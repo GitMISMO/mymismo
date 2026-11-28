@@ -466,14 +466,12 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 
 /* ---------- Summit welcome (Home) ---------- */
 .welcome{margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); overflow:hidden}
-/* Jonna, Nov 28, 2026: the Why Attend header stands out a bit more: warm light, a gold rule, a balcony railing */
-.wl-head{position:relative; overflow:hidden; isolation:isolate; padding:20px 20px 46px; border-bottom:1px solid var(--border);
+/* Jonna, Nov 28, 2026: the Why Attend header stands out a bit more: warm light and a gold rule (no railing) */
+.wl-head{position:relative; overflow:hidden; isolation:isolate; padding:20px 20px 22px; border-bottom:1px solid var(--border);
   background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.34), transparent 65%), radial-gradient(60% 80% at 0% 0%, rgba(116,191,235,.38), transparent 70%), linear-gradient(180deg, #f3f9fd, var(--surface))}
-.wl-head::after{content:''; position:absolute; left:0; right:0; bottom:0; height:26px; z-index:-1; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%230d314c' stroke-width='1.5' stroke-opacity='.16'%3E%3Cpath d='M0 3h36M0 24h36M2 3v21M34 3v21'/%3E%3Ccircle cx='18' cy='13.5' r='5.5'/%3E%3Cpath d='M18 3v5M18 19v5M8 3c0 6 4 6 4 10.5S8 18 8 24M28 3c0 6-4 6-4 10.5s4 4.5 4 10.5'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom; -webkit-mask:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)}
 .wl-head::before{content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, #74bfeb, #f2c14e 55%, #74bfeb)}
 :root[data-theme="dark"] .wl-head{background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.2), transparent 65%), linear-gradient(135deg, #14486e, var(--surface) 75%)}
-:root[data-theme="dark"] .wl-head::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%2374bfeb' stroke-width='1.5' stroke-opacity='.22'%3E%3Cpath d='M0 3h36M0 24h36M2 3v21M34 3v21'/%3E%3Ccircle cx='18' cy='13.5' r='5.5'/%3E%3Cpath d='M18 3v5M18 19v5M8 3c0 6 4 6 4 10.5S8 18 8 24M28 3c0 6-4 6-4 10.5s4 4.5 4 10.5'/%3E%3C/g%3E%3C/svg%3E")}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wl-head{background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.2), transparent 65%), linear-gradient(135deg, #14486e, var(--surface) 75%)} :root:not([data-theme="light"]) .wl-head::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%2374bfeb' stroke-width='1.5' stroke-opacity='.22'%3E%3Cpath d='M0 3h36M0 24h36M2 3v21M34 3v21'/%3E%3Ccircle cx='18' cy='13.5' r='5.5'/%3E%3Cpath d='M18 3v5M18 19v5M8 3c0 6 4 6 4 10.5S8 18 8 24M28 3c0 6-4 6-4 10.5s4 4.5 4 10.5'/%3E%3C/g%3E%3C/svg%3E")} }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wl-head{background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.2), transparent 65%), linear-gradient(135deg, #14486e, var(--surface) 75%)} }
 .wl-eye{display:inline-flex; align-items:center; gap:6px; margin-bottom:12px; padding:5px 10px 5px 8px; border-radius:6px; background:rgba(242,193,78,.22); border:1px solid rgba(201,133,0,.35); color:var(--ink); font-weight:700; font-size:13px}
 .wl-eye svg{width:15px; height:15px; color:#c98500; --star-fill:#f2c14e}
 .wl-title{font-family:var(--cond); font-size:clamp(30px, 8vw, 48px); line-height:1; letter-spacing:-.02em; color:var(--ink); text-wrap:balance}
@@ -2426,7 +2424,32 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .al-state .btn{grid-column:1 / -1}
 .al-state.on{border-left:4px solid var(--good)}
 .al-state.on > svg{color:var(--good)}
-.alerts{display:grid; gap:8px}
+.al-n .al-t{display:grid; gap:2px} .al-n .al-t em{order:-1}
+.al-n{display:grid; gap:4px; width:100%; text-align:left; font:inherit; color:var(--ink); cursor:pointer; border-left-color:#2477b8}
+.al-n.k-matters{border-left-color:#0d314c} .al-n.k-micdup{border-left-color:#d55181} .al-n.k-update{border-left-color:#1baf7a}
+.al-n .al-p{color:var(--ink-2); font-size:14px; line-height:1.4} .al-n .al-k{display:inline-flex; align-items:center; gap:2px; font-size:12.5px; font-weight:700; color:var(--link)} .al-n .al-k svg{width:14px; height:14px}
+.al.has-msg .linkbtn{display:inline-flex; align-items:center; gap:2px; font-weight:700} .al.has-msg .linkbtn svg{width:15px; height:15px}
+.al-tip{display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:13.5px; color:var(--ink-2)} .al-tip svg{width:16px; height:16px; flex:none; color:var(--link)}
+/* the message page */
+.mg{margin:0}
+.mg-hero{position:relative; overflow:hidden; isolation:isolate; padding:24px 20px 22px; color:#fff; background:radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--m1) 80%, #fff 20%), transparent 60%), linear-gradient(155deg, var(--m1), var(--m2) 50%, var(--m3))}
+.mg-glow{position:absolute; right:-60px; bottom:-90px; width:240px; height:240px; border-radius:50%; z-index:-1; background:radial-gradient(circle, rgba(255,255,255,.22), transparent 65%)}
+.mg-k{display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 8px; border-radius:6px; background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.35); font-size:12.5px; font-weight:700}
+.mg-k svg{width:15px; height:15px}
+.mg-hero h2{font-family:var(--cond); font-size:clamp(28px, 7.6vw, 40px); line-height:1.05; letter-spacing:-.015em; margin:14px 0 0; color:#fff; text-wrap:balance}
+.mg-when{display:block; margin-top:8px; font-size:13.5px; font-weight:600; color:rgba(255,255,255,.85)}
+.mg-banner{display:block; width:100%; max-height:260px; object-fit:cover; background:var(--surface-2)}
+.mg-body{padding:18px 20px 26px; font-size:16px; line-height:1.6; color:var(--ink)}
+.mg-body > p{margin:0 0 14px} .mg-body a:not(.btn){color:var(--link); font-weight:600}
+.mg-h{font-family:var(--cond); font-size:22px; line-height:1.15; margin:22px 0 8px; color:var(--ink)} .mg-body > .mg-h:first-child{margin-top:4px}
+.mg-img{display:block; width:100%; border-radius:12px; margin:6px 0 16px; border:1px solid var(--border)}
+.mg-list{margin:0 0 14px; padding-left:22px} .mg-list li{margin:4px 0} .mg-list li::marker{color:var(--m2)}
+.mg-q{margin:8px 0 18px; padding:14px 16px; border-left:4px solid var(--m2); border-radius:0 10px 10px 0; background:color-mix(in srgb, var(--m2) 9%, var(--surface))}
+.mg-q p{margin:0; font-style:italic; font-size:17px} .mg-q cite{display:block; margin-top:6px; font-style:normal; font-size:13.5px; font-weight:700; color:var(--ink-2)}
+.mg-hr{border:0; height:1px; background:var(--border); margin:20px 0}
+.mg-btn{display:flex; width:100%; justify-content:center; margin:6px 0 12px; text-decoration:none}
+.mg-btn svg{width:17px; height:17px}
+.alerts{display:grid; gap:8px} .sheet-pad > .d-h.first{margin-top:0}
 .al{background:var(--surface); border:1px solid var(--border); border-left:4px solid #eb6834; border-radius:10px; padding:12px 14px}
 .al-t{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
 .al-t em{font-style:normal; color:var(--ink-3); font-size:12px; white-space:nowrap}
@@ -6467,7 +6490,7 @@ function tvMarquee() {
 }
 function triviaSheet(tab0) {
   var test = triviaTester(), ts = load('trivia-test', { best: 0, games: 0 }), tab = tab0 || load('trivia-tab', 'solo');
-  var h = '<section class="tv-hero">' + triviaOrbit(true) + '<div class="tv-hin"><span class="tv-soon">Beta</span><h2>MISMO Trivia</h2><p>How well do you know MISMO? Test yourself, then take on your colleagues.</p>' +
+  var h = '<section class="tv-hero">' + triviaOrbit(true) + '<div class="tv-hin"><span class="tv-soon">Beta</span><h2>MISMO Trivia</h2><p>How well do you know MISMO? <br>Test yourself, then take on your colleagues.</p>' +
     '<span class="tv-tnote">' + (test ? 'You\'re one of the beta testers. Questions are still being added.' : 'Being tested by a small group before it opens to everyone.') + '</span></div></section><div class="sheet-pad tv">';
   /* Jonna, Nov 27, 2026: two ways to play, picked like a game show's big doors; no category picking (only the Final
      Square shows one), and the Board's values set how hard each question is */
@@ -7352,10 +7375,12 @@ function renderDash() {
 /* an alert tapped on the phone opens the session it names (?open=<session id>) */
 function openFromLink() {
   var m = /[?&]open=([^&]+)/.exec(location.search); if (m && S.summit) { var x = sessionById(decodeURIComponent(m[1])); if (x) setTimeout(function () { sessionSheet(x.id); }, 600); }
+  if (/[?&]msg=A/.test(location.search)) { setTimeout(function () { if (PUSH.ready) msgLink(); }, 1200); return; }
   if (/[?&]alert=/.test(location.search) && PUSH) setTimeout(function () { if (PUSH.ready) alertsSheet(); }, 1200);
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
   var u = e.data && e.data.alertUrl; if (!u) return;
+  if (/[?&]msg=A/.test(u)) { msgLink(u); return; }
   var nw = /[?&]news=(N[0-9a-z]+)/.exec(u);
   if (nw) { loadNews().then(function () { openNews(nw[1]); }); return; }
   var m = /[?&]open=([^&]+)/.exec(u); loadAlerts && loadAlerts();
@@ -8209,14 +8234,57 @@ function mergeNews() {
 function openNews(id) {
   var x = PUSH.items.filter(function (i) { return i.id === id; })[0]; if (!x) return false;
   closeSheet(true); show('dash');
-  if (x.kind === 'micdup' && x.video) { mergeNews(); micdupSheet(x.video.id); } else mattersSheet();
+  if (x.msg || x.kind === 'update') msgSheet(x, false); else if (x.kind === 'micdup' && x.video) { mergeNews(); micdupSheet(x.video.id); } else mattersSheet();
   return true;
 }
 function openNewsLink() {
   var m = /[?&]news=(N[0-9a-z]+)/.exec(location.search); if (!m || S.newsOpened) return;
   var x = PUSH.items.filter(function (i) { return i.id === m[1]; })[0]; if (!x) return;
-  if ((x.kind === 'micdup' ? !MU : !MM) && (S.newsTries = (S.newsTries || 0) + 1) < 12) { setTimeout(openNewsLink, 600); return; }   /* the episode list or editions are still loading */
+  if (!x.msg && x.kind !== 'update' && (x.kind === 'micdup' ? !MU : !MM) && (S.newsTries = (S.newsTries || 0) + 1) < 12) { setTimeout(openNewsLink, 600); return; }   /* the episode list or editions are still loading */
   if (openNews(m[1])) S.newsOpened = true;
+}
+/* ---------- Messages (relay request 19, Jonna, Nov 28, 2026) ----------
+   An alert or a MISMO news push can carry a message: an email-style page MISMO Media writes from blocks (heading,
+   paragraph, picture, button, list, quote, divider). Tapping the notification opens it; it stays in Notifications. */
+var MSG_TONE = { navy: ['#14486e', '#0d314c', '#06202f'], sky: ['#74bfeb', '#2477b8', '#14486e'], orange: ['#f08a5d', '#eb6834', '#c94c1c'],
+  gold: ['#f6cd66', '#e0a83c', '#a2701a'], green: ['#3cc79a', '#1baf7a', '#0f7b5c'], magenta: ['#ee9bbb', '#d55181', '#a83a63'] };
+var MSG_GO = { dash: 'data-go="dash"', home: 'data-go="home"', agenda: 'data-go="agenda"', mine: 'data-go="mine"', people: 'data-go="people"', explore: 'data-go="explore"',
+  webinars: 'data-webinars', news: 'data-news', matters: 'data-matters', micdup: 'data-micdup', groups: 'data-groups', certs: 'data-certs', trivia: 'data-trivia', sponsors: 'data-sponsors', map: 'data-map=""' };
+function msgInline(t) {   /* words are escaped first; then only **bold** and [words](https://...) become markup */
+  return esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)"'<>]+)\)/g, function (m, w, u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + w + '</a>'; });
+}
+function msgBlock(b) {
+  if (b.t === 'h') return '<h3 class="mg-h">' + esc(b.text) + '</h3>';
+  if (b.t === 'p') return String(b.text || '').split(/\n{2,}/).map(function (p) { return '<p>' + msgInline(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  if (b.t === 'img' && /^https:\/\//.test(b.src)) return '<img class="mg-img" src="' + esc(b.src) + '" alt="' + esc(b.alt || '') + '" loading="lazy">';
+  if (b.t === 'btn' && /^https:\/\//.test(b.url)) return '<a class="btn primary mg-btn" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + icon('i-link') + esc(b.label) + '</a>';
+  if (b.t === 'go' && MSG_GO[b.page]) return '<button type="button" class="btn primary mg-btn" ' + MSG_GO[b.page] + '>' + esc(b.label) + icon('i-chev') + '</button>';
+  if (b.t === 'list') return '<ul class="mg-list">' + (b.items || []).map(function (i) { return '<li>' + msgInline(i) + '</li>'; }).join('') + '</ul>';
+  if (b.t === 'quote') return '<blockquote class="mg-q"><p>' + msgInline(b.text) + '</p>' + (b.by ? '<cite>' + esc(b.by) + '</cite>' : '') + '</blockquote>';
+  if (b.t === 'hr') return '<hr class="mg-hr">';
+  return '';
+}
+function msgSheet(x, summitAlert) {
+  var m = x.msg || { blocks: [{ t: 'p', text: x.body || '' }] }, tone = MSG_TONE[m.color] || MSG_TONE.navy;
+  var when = x.at ? new Date(x.at) : null, kindLbl = summitAlert ? 'Summit Alert' : x.kind === 'matters' ? 'MISMO Matters' : x.kind === 'micdup' ? 'Mic\'d Up' : 'From the MISMO Team';
+  var h = '<article class="mg" style="--m1:' + tone[0] + ';--m2:' + tone[1] + ';--m3:' + tone[2] + '"><header class="mg-hero">' +
+    '<span class="mg-glow" aria-hidden="true"></span><span class="mg-k">' + icon(summitAlert ? 'i-bell' : 'i-mail') + esc(kindLbl) + '</span>' +
+    '<h2>' + esc(x.title) + '</h2>' + (when ? '<span class="mg-when">' + esc(DOW[when.getDay()] + ', ' + MONTH[when.getMonth()] + ' ' + when.getDate()) + '</span>' : '') + '</header>' +
+    (m.image ? '<img class="mg-banner" src="' + esc(m.image) + '" alt="" loading="lazy">' : '') +
+    '<div class="mg-body">' + m.blocks.map(msgBlock).join('') + '</div></article>';
+  openSheet(kindLbl, h, { plain: true });
+}
+function msgOpen(id) {
+  var a = (PUSH.alerts || []).filter(function (i) { return i.id === id; })[0]; if (a) { closeSheet(true); msgSheet(a, true); return true; }
+  var n = (PUSH.items || []).filter(function (i) { return i.id === id; })[0]; if (n) { closeSheet(true); msgSheet(n, false); return true; }
+  return false;
+}
+function msgLink(u) {   /* ?msg=<id> from a tapped notification: wait for the lists, then open it once */
+  var m = /[?&]msg=([AN][0-9a-z]+)/.exec(u || location.search); if (!m) return false;
+  if (!u && S.msgOpened) return true;
+  var tries = 0, go = function () { if (msgOpen(m[1])) { S.msgOpened = true; return; } if (++tries < 15) setTimeout(go, 600); };
+  (m[1][0] === 'A' && typeof loadAlerts === 'function' && PUSH.ready ? loadAlerts() : loadNews()).then(go, go);
+  return true;
 }
 function subscribePhone() {
   return Notification.requestPermission().then(function (perm) {
@@ -8273,15 +8341,25 @@ function turnOffAlerts() {
 function turnOffNews(done) { pushOff('news', function () { PUSH.news = false; save('news-on', false); if (done) done(); }); }
 function alertsSheet() {
   save('alerts-seen:' + S.sid, Date.now()); $('#bell-dot').classList.remove('on');
-  var h = '<div class="sheet-pad">';
+  var h = '';
   if (PUSH.on) h += '<div class="al-state on">' + icon('i-bell') + '<div><b>Alerts are on</b><span>You\'ll get room changes and news from the MISMO team during the summit.</span></div><button type="button" class="btn small" data-alerts-off>Turn Off</button></div>';
   else if (!PUSH.ready) h += '<div class="al-state">' + icon('i-bell') + '<div><b>Summit alerts</b><span>During a summit, the MISMO team sends room changes and news here. You can turn them on once the summit is in the app.</span></div></div>';
   else if (IOS && !standalone()) h += '<div class="al-state">' + icon('i-bell') + '<div><b>Get alerts on your iPhone</b><span>Add MyMISMO to your Home Screen first: tap Share, then Add to Home Screen. Open it from there and turn alerts on.</span></div></div>';
   else if (pushSupported()) h += '<div class="al-state">' + icon('i-bell') + '<div><b>Turn on alerts</b><span>Room changes and news from the MISMO team, right on your phone. Nothing else.</span></div><button type="button" class="btn primary" data-alerts-on>Turn On Alerts</button></div>';
-  h += '<div class="d-h">Alerts</div>' + (PUSH.alerts.length ? '<div class="alerts">' + PUSH.alerts.map(function (a) {
+  h += '<div class="d-h">Summit Alerts</div>' + (PUSH.alerts.length ? '<div class="alerts">' + PUSH.alerts.map(function (a) {
     var x = a.session && sessionById(a.session);
-    return '<article class="al"><div class="al-t"><b>' + esc(a.title) + '</b><em>' + esc(stamp(new Date(a.at).toISOString())) + '</em></div><p>' + esc(a.body) + '</p>' + (x ? '<button type="button" class="linkbtn" data-open="s:' + esc(x.id) + '">' + esc(x.title) + '</button>' : '') + '</article>';
+    return '<article class="al' + (a.msg ? ' has-msg' : '') + '"><div class="al-t"><b>' + esc(a.title) + '</b><em>' + esc(stamp(new Date(a.at).toISOString())) + '</em></div><p>' + esc(a.body) + '</p>' +
+      (a.msg ? '<button type="button" class="linkbtn" data-msg-open="' + esc(a.id) + '">Read the Message' + icon('i-chev') + '</button>' : x ? '<button type="button" class="linkbtn" data-open="s:' + esc(x.id) + '">' + esc(x.title) + '</button>' : '') + '</article>';
   }).join('') + '</div>' : '<div class="note">No alerts yet. The MISMO team sends them during the summit.</div>');
+  /* Jonna, Nov 28, 2026: year-round news from the MISMO team, beside the summit alerts */
+  var items = (PUSH.items || []).slice(0, 12), nws = '';
+  if (items.length) nws += '<div class="d-h first">From the MISMO Team</div><div class="alerts">' + items.map(function (n) {
+    var lbl = n.kind === 'matters' ? 'MISMO Matters' : n.kind === 'micdup' ? 'Mic\'d Up' : 'News';
+    return '<button type="button" class="al al-n k-' + esc(n.kind) + '" data-news-open="' + esc(n.id) + '"><span class="al-t"><b>' + esc(n.title) + '</b><em>' + esc(stamp(new Date(n.at).toISOString())) + '</em></span>' +
+      '<span class="al-p">' + esc(n.body) + '</span><span class="al-k">' + esc(lbl) + icon('i-chev') + '</span></button>';
+  }).join('') + '</div>' + (PUSH.news ? '' : '<p class="al-tip">' + icon('i-bell') + '<span>Get these on your phone: turn on <b>MISMO News and Updates</b> in Settings.</span></p>');
+  /* news first, all year; the summit part shows when there's a summit (or nothing else to show) */
+  h = '<div class="sheet-pad">' + nws + (PUSH.ready || PUSH.alerts.length || !nws ? h : '');
   openSheet('Notifications', h + '</div>', { plain: true });
 }
 
@@ -8311,13 +8389,14 @@ function settingsSheet() {
   else if (!pushSupported()) h += setRow('i-bell', 'Summit Alerts', 'This browser can\'t get alerts. Open MyMISMO in Chrome or Safari, or install it on your phone.');
   else if (window.Notification && Notification.permission === 'denied') h += setRow('i-bell', 'Summit Alerts', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.');
   else h += setRow('i-bell', 'Summit Alerts', 'Off. Turn on for room changes and news from the MISMO team. Nothing else.', '<button type="button" class="tgl" data-set="alerts-on" aria-pressed="false" aria-label="Turn on alerts"><i></i></button>');
-  var NW = 'a notification when a new MISMO Matters or Mic\'d Up episode comes out';
-  if (PUSH.news) h += setRow('i-mail', 'MISMO Matters and Mic\'d Up', 'On. You\'ll get ' + NW + '. Turn it off here any time.', '<button type="button" class="tgl on" data-set="news-off" aria-pressed="true" aria-label="Turn off MISMO Matters and Mic\'d Up notifications"><i></i></button>');
-  else if (!PUSH.newsReady) h += setRow('i-mail', 'MISMO Matters and Mic\'d Up', 'Turn on ' + NW + ' here once MISMO switches these notifications on.');
-  else if (IOS && !standalone()) h += setRow('i-mail', 'MISMO Matters and Mic\'d Up', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn this on from there.');
-  else if (!pushSupported()) h += setRow('i-mail', 'MISMO Matters and Mic\'d Up', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.');
-  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-mail', 'MISMO Matters and Mic\'d Up', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.');
-  else h += setRow('i-mail', 'MISMO Matters and Mic\'d Up', 'Off. Turn on for ' + NW + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="news-on" aria-pressed="false" aria-label="Turn on MISMO Matters and Mic\'d Up notifications"><i></i></button>');
+  /* Jonna, Nov 28, 2026: year-round news from the MISMO team joins MISMO Matters and Mic'd Up (relay request 19) */
+  var NW = 'MISMO Matters, new Mic\'d Up episodes and news from the MISMO team all year, like webinars and new standards';
+  if (PUSH.news) h += setRow('i-mail', 'MISMO News and Updates', 'On. You\'ll get ' + NW + '. Turn it off here any time.', '<button type="button" class="tgl on" data-set="news-off" aria-pressed="true" aria-label="Turn off MISMO News and Updates"><i></i></button>');
+  else if (!PUSH.newsReady) h += setRow('i-mail', 'MISMO News and Updates', 'Turn on ' + NW + ' here once MISMO switches these notifications on.');
+  else if (IOS && !standalone()) h += setRow('i-mail', 'MISMO News and Updates', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn this on from there.');
+  else if (!pushSupported()) h += setRow('i-mail', 'MISMO News and Updates', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.');
+  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-mail', 'MISMO News and Updates', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.');
+  else h += setRow('i-mail', 'MISMO News and Updates', 'Off. Turn on for ' + NW + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="news-on" aria-pressed="false" aria-label="Turn on MISMO News and Updates"><i></i></button>');
   h += setRow('i-cal', 'Session Reminders', 'Add to Calendar on a session (or Add All on My Schedule) puts it in your phone\'s calendar with a reminder before it starts.');
   h += '</div>';
   h += '<div class="d-h">Appearance</div><div class="set-card">' + setRow('i-sun', 'Dark Mode', dark ? 'On' : 'Off', '<button type="button" class="tgl' + (dark ? ' on' : '') + '" data-set="theme" aria-pressed="' + dark + '" aria-label="Dark mode"><i></i></button>') + '</div>';
@@ -8779,6 +8858,8 @@ document.addEventListener('click', function (e) {
   /* like other apps: tapping the tab you're already on goes back to its top */
   if (t.hasAttribute('data-hq')) { var hq = t.getAttribute('data-hq'); if (hq === S.page && !stack.length && window.scrollY > 0) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } show(hq); return; }
   if (t.id === 'bell-btn') { alertsSheet(); return; }
+  if (t.hasAttribute('data-msg-open')) { msgOpen(t.getAttribute('data-msg-open')); return; }
+  if (t.hasAttribute('data-news-open')) { openNews(t.getAttribute('data-news-open')); return; }
   if (t.hasAttribute('data-alerts-on')) { turnOnAlerts(t); return; }
   if (t.hasAttribute('data-alerts-off')) { turnOffAlerts(); return; }
   if (t.hasAttribute('data-slide')) { downloadSlide(t); return; }
