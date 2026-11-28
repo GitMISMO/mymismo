@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-06f): A MISMO on LinkedIn tile joins My Dashboard, paired with MISMO Merch (now a square on phones; side by side across the bottom on a phone turned sideways, tablets and computers). Once MISMO Media publishes MISMO's latest LinkedIn posts (CN-105), the tile shows the newest post and the follower count, and opens a window of the latest posts; until then it links to MISMO's LinkedIn page.
 - 2026-11-28 (mymismo-2026-12-06e): Before a workgroup's MISMO Connect community opens, a quick heads-up says that if you weren't already signed in you may see an error page after signing in, and tapping Back shows you're signed in. It has Open MISMO Connect and Don't show this again.
 - 2026-11-28 (mymismo-2026-12-06d): No holidays in MyMISMO, December included (CN-104): the santa hat on the logo, the snow and the extra room above the header in December are gone, so the header, the loading screen and the day switcher look the same in December as in November.
 - 2026-11-28 (mymismo-2026-12-06c): MyMISMO is navy from the very first moment it opens, so nothing flashes white before the opening or install screen. (The white "Opening Your Link" page after scanning a code is the QR Code Manager's; CN-101 asks it for the same navy.)

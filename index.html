@@ -3079,6 +3079,43 @@ html.gated #install{display:none}
 .mct-x{position:absolute; right:10px; top:10px; width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:8px; background:none; color:var(--ink-3); cursor:pointer} .mct-x svg{width:18px; height:18px}
 @keyframes mct-in{from{opacity:0}} @keyframes mct-pop{from{opacity:0; transform:scale(.95) translateY(8px)}}
 @media (prefers-reduced-motion: reduce){ #mc-tip, .mct-card{animation:none} }
+
+/* MISMO on LinkedIn tile and window */
+.w-li{border:0; color:#fff; background:radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.18), transparent 55%), linear-gradient(150deg, #1d7fd6 0%, #0a66c2 50%, #064786 100%); min-height:190px; justify-content:flex-start}
+.w-li .w-head{color:#fff} .w-li .li-bug{width:20px; height:20px; color:#fff} .w-li .li-bug path{fill:#0a66c2}
+.w-li .w-t{color:#fff; margin-top:6px}
+.li-go{display:inline-flex; align-items:center; gap:5px; margin-top:auto; align-self:flex-start; font-weight:700; font-size:13.5px; color:#0a66c2; background:#fff; border-radius:8px; padding:7px 11px} .li-go svg{width:15px; height:15px}
+.li-post{display:grid; gap:4px; margin-top:8px; flex:1 1 auto; min-height:0}
+.li-when{display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; color:#cfe6fb}
+.li-when i{display:inline-flex; align-items:center; gap:3px; font-style:normal} .li-when i svg{width:12px; height:12px}
+.li-when em{font-style:normal; font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px; background:rgba(10,102,194,.12); color:#0a66c2}
+.li-txt{font-size:13.5px; line-height:1.38; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; max-height:calc(1.38em * 4); color:#fff}
+.w-li .li-post{flex:0 1 auto}
+.w-li .w-sub{margin-top:auto}
+.w-li .w-sub{color:#cfe6fb}
+.li-hero{display:flex; align-items:center; gap:14px; padding:18px 16px; color:#fff; background:radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.18), transparent 55%), linear-gradient(150deg, #1d7fd6 0%, #0a66c2 50%, #064786 100%)}
+.li-hero > .li-bug{flex:none; width:46px; height:46px; color:#fff} .li-hero > .li-bug path{fill:#0a66c2}
+.li-hero h2{margin:0; font-family:var(--cond); font-size:24px; line-height:1.05} .li-hero p{margin:2px 0 0; font-size:13px; color:#cfe6fb}
+.li-follow{margin-left:auto; background:#fff; color:#0a66c2; border-color:#fff}
+.li-list{display:grid; gap:10px}
+.li-card{display:grid; gap:7px; padding:14px; border-radius:12px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none}
+.li-card .li-when{color:var(--ink-3)}
+.li-body{font-size:14.5px; line-height:1.45; white-space:pre-line; display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden}
+.li-foot{display:flex; align-items:center; gap:12px; font-size:12.5px; color:var(--ink-3)} .li-foot span{display:inline-flex; align-items:center; gap:4px} .li-foot svg{width:14px; height:14px}
+.li-foot b{margin-left:auto; display:inline-flex; align-items:center; gap:2px; color:#0a66c2} .li-foot b svg{width:15px; height:15px}
+.li-all{justify-content:center; margin-top:4px} .li-all .li-bug{width:18px; height:18px; color:#0a66c2}
+/* MISMO Merch as a square (Jonna, Nov 28, 2026) */
+.w-merch:not(.wide):not(.full):not(.grow) .mx-wt{max-width:none; font-size:22px}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-ws{max-width:none}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-shelf{position:static; width:100%; margin:8px 0 6px; --c:1}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-sh:nth-child(n+4){display:none}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-go{display:none}
+.w-merch:not(.wide):not(.full):not(.grow) .w-head > span{white-space:nowrap}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-mock{position:absolute; right:10px; bottom:10px; z-index:2; font-size:10px; padding:1px 5px; white-space:nowrap}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-wt{font-size:21px; margin-top:2px}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-ws{font-size:12.5px}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-shelf{margin:auto 0 0; height:62px; align-items:flex-end; overflow:visible}
+.w-merch:not(.wide):not(.full):not(.grow) .mx-sh{flex:0 0 auto; width:33%; max-height:62px}
 @media (prefers-reduced-motion: reduce){ .sheet,.sheet-back{transition:none} #loading .bar i{animation:none} .flip .tile.go b,.star.pop svg{animation:none} }
 </style>
 </head>
@@ -3348,6 +3385,7 @@ function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (
    there sets both to null). Until that file exists, can't be read or is for another summit, upcoming.announced and
    upcoming.announceAt from the agenda feed are used as before. Read with the agenda feed and on the two-minute check. */
 var FEED_NEXT = '/media/next-summit.json';
+function getLI() { return getJSON('/media/linkedin.json').then(function (j) { LI = j && typeof j === 'object' && Array.isArray(j.posts) ? j : null; }).catch(function () { LI = null; }); }
 function getNext() { return getJSON(FEED_NEXT).then(function (j) { return j && typeof j === 'object' && j.summit ? j : null; }).catch(function () { return null; }); }
 function nextAnn(u) {
   var m = S.nextAnn;
@@ -5853,6 +5891,7 @@ function loadExtras() {
     /* Jonna, Nov 28, 2026: fetch the hotel map picture now, so Find on Map and Walk There work offline even if the map was never opened */
     if (f && f.image) { var im = new Image(); im.decoding = 'async'; im.src = f.image; } }).catch(function () {});
   getJSON('data/logo-bg.json').then(function (l) { LOGOBG = l; again(['dash']); }).catch(function () {});
+  getLI().then(function () { if (LI) again(['dash']); });   /* MISMO on LinkedIn (CN-105) */
   getJSON('data/ai-webinars.json').then(function (a) { AIW = a; again(['dash']); }).catch(function () {});
   getJSON('data/workgroups.json').then(function (w) { WG = w; again(['agenda', 'mine', 'home']); }).catch(function () {});
   getJSON('data/agenda-tags.json').then(function (t) { TAGS = t; again(['home', 'agenda', 'mine', 'explore', 'dash', 'people']); }).catch(function () {});
@@ -6100,6 +6139,7 @@ var DASH = [
   { id: 'lenders', name: 'Membership for Lenders', desc: 'The Innovation Investment Fund: $0.75 per loan', icon: 'i-handshake' },
   { id: 'industry', name: 'Membership for Industry', desc: 'Compare membership levels, from Corporate to Chair Champion', icon: 'i-people' },
   { id: 'sponsor', name: 'Sponsor a Summit', desc: 'Put your company in front of the people who build the standards', icon: 'i-banner' },
+  { id: 'linkedin', name: 'MISMO on LinkedIn', desc: 'MISMO\'s latest posts on LinkedIn', icon: 'i-share' },
   { id: 'merch', name: 'MISMO Merch', desc: 'Hoodies, mugs and more (a mock-up for testers)', icon: 'i-tag' }
 ];
 function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch' && (STORE_RELEASE || !appTester())); }).map(function (d) { return d.id; }); }
@@ -7744,12 +7784,13 @@ function widget(id) {
   if (id === 'sponsor') return '<a class="wd w-spon wide" href="' + PROSP_URL + '">' + head() + '<span class="w-t">Sponsor a MISMO Summit</span><span class="wsp-sub">Put your company in front of the people who build the mortgage industry\'s standards.</span><span class="wsp-go">See the Opportunities' + icon('i-chev') + '</span><span class="wsp-art" aria-hidden="true">' + icon('i-banner') + '</span></a>';
   if (id === 'idea') return '<button type="button" class="wd w-idea" data-web="/submit-an-idea/" data-web-title="Submit an Idea">' + head() + '<span class="w-t">Have an idea for a standard?</span><span class="w-more"><span class="wm-p">Suggest a new standard or a change to an existing one, in a few sentences.</span><span class="wm-art" aria-hidden="true">' + icon('i-bulb') + '</span></span><span class="w-sub">Tell the community</span></button>';
   if (id === 'merch') {   /* a mock-up, for testers only (dashPicks leaves it out for everyone else) */
-    var show = ['hoodie', 'mug', 'cap', 'tote', 'tee', 'bottle'].map(function (k) { return MERCH.filter(function (p) { return p.id === k; })[0]; });
-    return '<button type="button" class="wd w-merch wide" data-merch>' + '<span class="w-head">' + icon('i-tag') + '<span>MISMO Merch</span><em class="mx-mock">Mock-up</em></span>' +
+    var show = ['hoodie', 'mug', 'cap'].map(function (k) { return MERCH.filter(function (p) { return p.id === k; })[0]; });
+    return '<button type="button" class="wd w-merch" data-merch>' + '<span class="w-head">' + icon('i-tag') + '<span>MISMO Merch</span><em class="mx-mock">Mock-up</em></span>' +
       '<span class="mx-wt">Wear the Standard</span><span class="mx-ws">Hoodies, mugs, caps and more</span>' +
       '<span class="mx-shelf" aria-hidden="true">' + show.map(function (p, i) { return '<span class="mx-sh" style="--i:' + i + '">' + merchArt(p) + '</span>'; }).join('') + '</span>' +
       '<span class="mx-go">Shop Now' + icon('i-chev') + '</span></button>';
   }
+  if (id === 'linkedin') return liTile();
   if (id === 'news') return newsTile();
   if (id === 'site') return '<button type="button" class="wd w-site" data-sitelinks>' + head() + '<span class="w-t">MISMO FRAME, Standards, and more</span><span class="w-more">' + SITE_LINKS.slice(0, 5).map(function (l) { return '<span class="wm-li">' + esc(l[0]) + '</span>'; }).join('') + '</span><span class="w-sub">' + SITE_LINKS.length + ' places to go</span></button>';
   return '';
@@ -7884,6 +7925,33 @@ var MEM = {
 };
 function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 /* data streams flowing across a membership hero or tile */
+
+/* ---------- MISMO on LinkedIn (Jonna, Nov 28, 2026) ----------
+   MISMO Media reads MISMO's LinkedIn page every 3 hours with the LinkedIn API (read only) and publishes the latest posts
+   for MyMISMO at /media/linkedin.json (CN-105): { updated, followers, posts: [{ url, date, text, media, likes, comments }] }.
+   Until that file is there, the tile is a plain link to the page. */
+var LI_PAGE = 'https://www.linkedin.com/company/11446712/', LI = null;
+var LI_BUG = '<svg class="li-bug" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="currentColor"/><path fill="#fff" d="M5.3 9.4h2.9V19H5.3zM6.7 4.9a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4M9.9 9.4h2.8v1.3c.4-.7 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19h-2.9v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19H9.9z"/></svg>';
+function liClean(t) { return String(t || '').replace(/@\[([^\]]+)\]\(urn:li:[^)]*\)/g, '$1').replace(/\\([()\[\]_*#])/g, '$1').replace(/\{hashtag\|\\?#\|([^}]+)\}/g, '#$1').trim(); }
+function liPosts() { return LI && Array.isArray(LI.posts) ? LI.posts.filter(function (x) { return x && /^https:\/\/www\.linkedin\.com\//.test(x.url || '') && x.date; }) : []; }
+function liDate(d) { var p = String(d).split('-'); return MON3[+p[1] - 1] + ' ' + (+p[2]); }
+function liTile() {
+  var ps = liPosts(), p = ps[0];
+  return '<button type="button" class="wd w-li" data-linkedin>' + '<span class="w-head">' + LI_BUG + '<span>MISMO on LinkedIn</span></span>' +
+    (p ? '<span class="li-post"><span class="li-when">' + esc(liDate(p.date)) + (p.likes ? '<i>' + icon('i-star') + p.likes + '</i>' : '') + '</span><span class="li-txt">' + esc(liClean(p.text)) + '</span></span>' +
+        '<span class="w-sub">' + (LI.followers ? Number(LI.followers).toLocaleString('en-US') + ' followers' : 'The latest from MISMO') + '</span>'
+      : '<span class="w-t">News, Mic\'d Up and summit updates</span><span class="li-go">' + icon('i-plus') + 'Follow MISMO</span>') + '</button>';
+}
+function liOpen() {
+  var ps = liPosts(); if (!ps.length) { window.open(LI_PAGE, '_blank', 'noopener'); return; }
+  var h = '<section class="li-hero">' + LI_BUG + '<div><h2>MISMO on LinkedIn</h2><p>' + (LI.followers ? Number(LI.followers).toLocaleString('en-US') + ' followers' : 'The latest from MISMO') + '</p></div>' +
+    '<a class="btn li-follow" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-plus') + 'Follow</a></section><div class="sheet-pad li-list">' +
+    ps.slice(0, 15).map(function (x) {
+      return '<a class="li-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="li-when">' + esc(liDate(x.date)) + (x.media && x.media !== 'text' ? '<em>' + esc({ video: 'Video', image: 'Photo', images: 'Photos', article: 'Article', document: 'Document', poll: 'Poll', repost: 'Repost' }[x.media] || '') + '</em>' : '') + '</span>' +
+        '<span class="li-body">' + esc(liClean(x.text)) + '</span><span class="li-foot">' + (x.likes ? '<span>' + icon('i-star') + x.likes + '</span>' : '') + (x.comments ? '<span>' + icon('i-chat') + x.comments + '</span>' : '') + '<b>View on LinkedIn' + icon('i-chev') + '</b></span></a>';
+    }).join('') + '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See All of MISMO\'s Posts</a></div>';
+  openSheet('MISMO on LinkedIn', h, { plain: true });
+}
 /* ---------- News (Jonna, Nov 28, 2026): the website's News page, newest first, read by the guide job ---------- */
 var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function newsDate(iso) { var p = String(iso).split('-'); return { d: +p[2], m: MON3[+p[1] - 1], y: p[0], long: MONTH[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] }; }
@@ -9554,6 +9622,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-certs')) { certsSheet(); return; }
   if (t.hasAttribute('data-trivia')) { triviaSheet(); return; }
   if (t.hasAttribute('data-merch')) { merchSheet(); return; }
+  if (t.hasAttribute('data-linkedin')) { liOpen(); return; }
   if (t.hasAttribute('data-groups')) { wgSheet(); return; }
   if (t.hasAttribute('data-wg')) { wgDetail(t.getAttribute('data-wg')); return; }
   if (t.hasAttribute('data-web')) { webSheet(t.getAttribute('data-web'), t.getAttribute('data-web-title') || ''); return; }
