@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05t): Four across (a phone on its side, tablets, computers), Submit an Idea and mismo.org grow to match the tile beside them so the row is even, and mismo.org fills the extra room with another link.
 - 2026-11-28 (mymismo-2026-12-05s): The next summit's announcement (Just Announced: Our Next Summit) now comes from MISMO Media's Next Summit Announcement (CN-099); until MISMO Media publishes it, Summit HQ's announcement is used as before. Name, dates, venue and Register Now are unchanged.
 - 2026-11-28 (mymismo-2026-12-05r): A phone on its side now looks like the computer: tiles four across at their usual sizes (a touch smaller on the narrowest phones), a slimmer top bar, the summit tabs in a rail down the left, and pop-ups as a side panel. MyMISMO opens straight from Android's icon screen to the app; its own logo screen only shows if loading takes more than a moment. MISMO Weather has a switch between Where You Are and the summit city (and shows the summit city if location is off).
 - 2026-11-28 (mymismo-2026-12-05q): Installing after scanning the QR code no longer gets interrupted: MyMISMO doesn't refresh itself to a new version in the first two minutes after opening (it's already the newest) or while the install offer is showing.

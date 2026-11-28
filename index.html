@@ -635,6 +635,9 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 /* and a second, shorter locked size for the small pair, Submit an Idea and mismo.org */
 .dash-grid{--short-h:166px}
 .dash-grid > .w-idea:not(.wide):not(.solo), .dash-grid > .w-site:not(.wide):not(.solo){height:var(--short-h)}
+/* Jonna, Nov 28, 2026: four across (a phone on its side, tablets, computers), Submit an Idea and mismo.org grow to the
+   height of the tile beside them so the row is even */
+@media (min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .dash-grid > .w-idea:not(.wide):not(.solo), .dash-grid > .w-site:not(.wide):not(.solo){height:auto; min-height:var(--short-h)} .dash-grid > .w-site:not(.wide):not(.solo) .w-t{font-size:15.5px; line-height:1.2} }
 @media (max-width:374px){ .dash-grid{--half-h:225px} }
 @media (min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .dash-grid{--half-h:210px; --short-h:190px} }
 .wd{position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; border-radius:18px; padding:16px; min-height:150px; cursor:pointer; text-decoration:none;
