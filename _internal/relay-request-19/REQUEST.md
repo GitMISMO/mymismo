@@ -5,7 +5,7 @@ Requested by Jonna, Nov 28, 2026. Apply after relay requests 13 to 18:
 `patch -p1 < relay-request-19-mymismo-messages.patch`), add `test-mymismo19.mjs` beside the other tests, and deploy.
 No new settings, keys, files or library. It can go in with 18 or right after it.
 
-`node test-mymismo19.mjs`: 32 checks, all pass. Requests 13 to 18's tests and test-relay.mjs still pass unchanged, and
+`node test-mymismo19.mjs`: 33 checks, all pass. Requests 13 to 18's tests and test-relay.mjs still pass unchanged, and
 test-mymismo19 passes with the S3 store too (run-suites-in-s3.mjs's way).
 
 ## What Jonna Decided
@@ -40,7 +40,8 @@ msg: { color?: 'navy'|'sky'|'orange'|'gold'|'green'|'magenta', image?: <https pi
   { t: 'img', src, alt }         a picture (a description is required, 200)
   { t: 'btn', label, url }       a button to a web page (label 40; https only)
   { t: 'go', label, page }       a button to a place in the app: dash, home, agenda, mine, people, explore, webinars,
-                                 news, matters, micdup, groups, certs, trivia, sponsors, map
+                                 news, matters, micdup, groups, certs, trivia, sponsors, map,
+                                 survey-sessions, survey-experience (opens that summit survey)
   { t: 'list', items: [text] }   a bulleted list (1 to 12 items, 300 each)
   { t: 'quote', text, by? }      a pull quote (600; who said it 80)
   { t: 'hr' } ] }                a divider

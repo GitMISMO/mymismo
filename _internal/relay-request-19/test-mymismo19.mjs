@@ -101,6 +101,7 @@ bad('a button to http (not https)', { blocks: [{ t: 'btn', label: 'Go', url: 'ht
 bad('a button to javascript:', { blocks: [{ t: 'btn', label: 'Go', url: 'javascript:alert(1)' }] });
 bad('a link in words to javascript:', { blocks: [{ t: 'p', text: 'Click [here](javascript:alert(1))' }] });
 bad('an unknown place in the app', { blocks: [{ t: 'go', label: 'Go', page: 'admin' }] });
+ok('a button into a survey is allowed', mm19msg({ blocks: [{ t: 'go', label: 'Rate the Sessions', page: 'survey-sessions' }] }).problems.length === 0);
 bad('an unknown color', { color: 'red', blocks: [{ t: 'h', text: 'Hi' }] });
 bad('an empty message', { blocks: [] });
 bad('41 blocks', { blocks: Array.from({ length: 41 }, () => ({ t: 'hr' })) });

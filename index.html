@@ -8435,6 +8435,12 @@ function surveyCard() {
     '<div class="sv-hd"><b>Tell Us How It Went</b><span>A few minutes. Your answers shape the next summit.</span></div><div class="sv-btns">' +
     open.map(function (k) { var dn = svDone(k); return '<button type="button" class="sv-go' + (dn ? ' dn' : '') + '" data-survey="' + k + '">' + icon(dn ? 'i-check' : k === 'sessions' ? 'i-mic' : 'i-star') + '<span>' + esc(D[k].title) + (dn ? '<i>Sent. Tap to change your answers.</i>' : '') + '</span>' + icon('i-chev') + '</button>'; }).join('') + '</div></section>';
 }
+function svLink() {
+  var m = /[?&]survey=(sessions|experience)/.exec(location.search); if (!m || S.svOpened) return;
+  var tries = 0, go = function () { if (S.summit && (m[1] === 'experience' || S.gs)) { S.svOpened = true; closeSheet(true); surveySheet(m[1]); return; } if (++tries < 20) setTimeout(go, 600); };
+  setTimeout(go, 900);
+}
+if (/[?&]survey=/.test(location.search)) setTimeout(svLink, 0);
 function svDraft(k) { return load('survey-draft:' + S.sid + ':' + k, {}); }
 function svShown(q, a) { return !q.when || a[q.when[0]] === q.when[1]; }
 function svQ(q, a, n) {
@@ -8550,7 +8556,7 @@ function openNewsLink() {
 var MSG_TONE = { navy: ['#14486e', '#0d314c', '#06202f', '#e0a83c'], sky: ['#74bfeb', '#2477b8', '#14486e'], orange: ['#f08a5d', '#eb6834', '#c94c1c'],
   gold: ['#f6cd66', '#e0a83c', '#a2701a'], green: ['#3cc79a', '#1baf7a', '#0f7b5c'], magenta: ['#ee9bbb', '#d55181', '#a83a63'] };
 var MSG_GO = { dash: 'data-go="dash"', home: 'data-go="home"', agenda: 'data-go="agenda"', mine: 'data-go="mine"', people: 'data-go="people"', explore: 'data-go="explore"',
-  webinars: 'data-webinars', news: 'data-news', matters: 'data-matters', micdup: 'data-micdup', groups: 'data-groups', certs: 'data-certs', trivia: 'data-trivia', sponsors: 'data-sponsors', map: 'data-map=""' };
+  webinars: 'data-webinars', 'survey-sessions': 'data-survey="sessions"', 'survey-experience': 'data-survey="experience"', news: 'data-news', matters: 'data-matters', micdup: 'data-micdup', groups: 'data-groups', certs: 'data-certs', trivia: 'data-trivia', sponsors: 'data-sponsors', map: 'data-map=""' };
 function msgInline(t) {   /* words are escaped first; then only **bold** and [words](https://...) become markup */
   return esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)"'<>]+)\)/g, function (m, w, u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + w + '</a>'; });
 }
@@ -8622,6 +8628,10 @@ function msgExamples() {
   if (ed) out.push({ id: 'Xmatters', example: true, kind: 'matters', title: 'MISMO Matters: ' + ed.label, body: vp ? 'The Vieaux Point: ' + vp.title : 'The latest edition is out.', at: 0,
     msg: { color: 'sky', blocks: [{ t: 'h', text: vp ? 'The Vieaux Point' : 'The Latest Edition' }].concat(vp ? [{ t: 'p', text: '**' + vp.title + '**' + (vp.summary ? '\n\n' + vp.summary : '') }] : [])
       .concat([{ t: 'go', label: 'Read MISMO Matters', page: 'matters' }]) } });
+  /* the summit survey, as the alert MISMO would send (Jonna, Nov 28, 2026) */
+  if (nm) out.push({ id: 'Xsurvey', example: true, summit: true, title: 'Tell Us How It Went', body: 'Two short surveys about the ' + nm + '. Your answers shape the next summit.', at: 0,
+    msg: { color: 'navy', blocks: [{ t: 'h', text: 'Your Opinion Really Matters' }, { t: 'p', text: 'The MISMO Summits are meant to serve you and your needs, so let us know how. Each survey takes a few minutes, and you can enter the drawing for a **$50 gift card**.' },
+      { t: 'go', label: 'Rate Tuesday\'s General Sessions', page: 'survey-sessions' }, { t: 'go', label: 'Share Your Summit Experience', page: 'survey-experience' }] } });
   /* Mic'd Up: the latest real episode (Jonna, Nov 28, 2026) */
   var ep = MU && MU.episodes && MU.episodes[0];
   if (ep) {
@@ -8643,6 +8653,7 @@ function msgExamples() {
       { t: 'h', text: 'Keep That Progress Moving' },
       { t: 'p', text: 'As you plan your 2027 budget, please include the [MISMO Innovation Investment Fund](https://www.mismo.org/membership/iif) and ensure MISMO is established as an approved vendor to support timely payment. Just as importantly, engage your compliance, technology, operations, and capital markets teams in putting these resources to work.\n\nIf you have questions or want to schedule time to discuss, please contact me directly at bvieaux@mismo.org.\n\nThank you for investing in MISMO. Together, we are building an industry that spends less time solving the same problems separately and more time delivering better outcomes for lenders and the borrowers we serve.\n\n**Brian Vieaux, CMB**\nPresident, MISMO' },
       { t: 'btn', label: 'The Innovation Investment Fund', url: 'https://www.mismo.org/membership/iif' }] } });
+  var ORD = ['Xsummit', 'Xsurvey', 'Xmatters', 'Xmicdup', 'Xteam']; out.sort(function (a, b) { return ORD.indexOf(a.id) - ORD.indexOf(b.id); });
   return out;
 }
 function exampleOpen(id) { var x = msgExamples().filter(function (e) { return e.id === id; })[0]; if (!x) return false; closeSheet(true); msgSheet(x, !!x.summit); return true; }

@@ -1,5 +1,5 @@
---- a/_dev/aws/index.mjs	2026-11-28 12:22:21.518530745 -0700
-+++ b/_dev/aws/index.mjs	2026-11-28 12:22:21.520375843 -0700
+--- a/_dev/aws/index.mjs	2026-11-28 13:29:23.815933074 -0700
++++ b/_dev/aws/index.mjs	2026-11-28 13:29:23.820042695 -0700
 @@ -3015,7 +3015,7 @@
    const summit = mmStr((event.queryStringParameters || {}).summit, 31); if (!MM_SUMMIT.test(summit)) return respond(400, { error: 'INVALID' });
    const r = await readFile(proj.repo, proj.branch || 'main', MM14_ALERTS); if (r.status !== 200 && r.status !== 404) return respond(502, { error: 'UNAVAILABLE' });
@@ -45,7 +45,7 @@
 + *     { t: 'img', src, alt }           a picture (alt required, 200)
 + *     { t: 'btn', label, url }         a button to a web page (label 40; https only)
 + *     { t: 'go', label, page }         a button to a place in the app: dash, home, agenda, mine, people, explore, webinars,
-+ *                                      news, matters, micdup, groups, certs, trivia, sponsors, map
++ *                                      news, matters, micdup, groups, certs, trivia, sponsors, map, survey-sessions, survey-experience
 + *     { t: 'list', items: [text] }     a bulleted list (12 items, 300 each)
 + *     { t: 'quote', text, by? }        a pull quote (600; by 80)
 + *     { t: 'hr' } ] }                  a divider
@@ -56,7 +56,7 @@
 +const MM19_IMG = /^https:\/\/(resources\.mismo\.org|www\.mismo\.org|higherlogicdownload\.s3\.amazonaws\.com|i\.ytimg\.com)\/[^\s"'<>()]*$/;
 +const MM19_HTTPS = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i;
 +const MM19_COLORS = ['navy', 'sky', 'orange', 'gold', 'green', 'magenta'];
-+const MM19_PAGES = ['dash', 'home', 'agenda', 'mine', 'people', 'explore', 'webinars', 'news', 'matters', 'micdup', 'groups', 'certs', 'trivia', 'sponsors', 'map'];
++const MM19_PAGES = ['dash', 'home', 'agenda', 'mine', 'people', 'explore', 'webinars', 'news', 'matters', 'micdup', 'groups', 'certs', 'trivia', 'sponsors', 'map', 'survey-sessions', 'survey-experience'];
 +export function mm19msg(m) {
 +  if (m == null || m === '') return { msg: null, problems: [] };
 +  const problems = [], out = { blocks: [] };
