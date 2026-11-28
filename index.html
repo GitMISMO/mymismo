@@ -3067,6 +3067,18 @@ html.gated #install{display:none}
 .ep.on{border-color:#d55181; box-shadow:0 0 0 1px #d55181, 0 10px 24px -14px rgba(213,81,129,.8)}
 .ep.on .th i{background:rgba(213,81,129,.4)}
 @media (prefers-reduced-motion: reduce){ .mic-glow, .mic-spk i, .mic-med, .mic-air::before, .mic-bars i{animation:none} }
+
+/* the MISMO Connect heads-up */
+#mc-tip{position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:20px; background:rgba(6,32,47,.55); animation:mct-in .2s ease}
+.mct-card{position:relative; width:100%; max-width:380px; display:grid; justify-items:center; gap:10px; text-align:center; padding:24px 20px 18px; border-radius:16px; background:var(--surface); color:var(--ink); box-shadow:0 24px 60px -20px rgba(6,32,47,.6); animation:mct-pop .25s cubic-bezier(.2,1.2,.3,1)}
+.mct-ic{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:rgba(116,191,235,.2)} .mct-ic svg{width:24px; height:24px; color:var(--link)}
+.mct-card h2{margin:2px 0 0; font-family:var(--cond); font-size:22px; line-height:1.1}
+.mct-card p{margin:0; font-size:14.5px; line-height:1.45; color:var(--ink-2)}
+.mct-card .btn{width:100%; justify-content:center; margin-top:6px; min-height:46px}
+.mct-off{display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-3); cursor:pointer}
+.mct-x{position:absolute; right:10px; top:10px; width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:8px; background:none; color:var(--ink-3); cursor:pointer} .mct-x svg{width:18px; height:18px}
+@keyframes mct-in{from{opacity:0}} @keyframes mct-pop{from{opacity:0; transform:scale(.95) translateY(8px)}}
+@media (prefers-reduced-motion: reduce){ #mc-tip, .mct-card{animation:none} }
 @media (prefers-reduced-motion: reduce){ .sheet,.sheet-back{transition:none} #loading .bar i{animation:none} .flip .tile.go b,.star.pop svg{animation:none} }
 </style>
 </head>
@@ -6631,7 +6643,7 @@ function wgDetail(key) {
     (ag && ag.items && ag.items.length ? '<h3 class="wg-h">Working On Now</h3><div class="wgd-ag">' + ag.items.map(function (it) { return '<div><span class="wgd-st">' + esc(it[0]) + '</span><b>' + esc(it[1]) + '</b><p>' + esc(it[2] || '') + '</p></div>'; }).join('') + '</div>' +
       (ag.date ? '<p class="wgd-from">From the agenda for ' + esc(longDate(ag.date)) + '</p>' : '') : '') +
     (lead.length ? '<h3 class="wg-h">Who Leads It</h3><div class="wgd-lead">' + lead.map(function (l) { return '<div>' + avatarHtml({ id: 'wg:' + l.name, name: l.name, photo: 0 }) + '<span><b>' + esc(l.name) + '</b><span>' + esc(l.role) + (l.company ? ', ' + esc(l.company) : '') + '</span></span></div>'; }).join('') + '</div>' : '') +
-    (connectFor(g.site) ? '<a class="btn wgd-page" href="' + esc(connectFor(g.site)) + '" target="_blank" rel="noopener">' + icon('i-people') + 'Open the Group in MISMO Connect</a><span class="wgd-mc">MISMO Connect is for members: sign in with your mismo.org account.</span>' :
+    (connectFor(g.site) ? '<a class="btn wgd-page" data-mc href="' + esc(connectFor(g.site)) + '" target="_blank" rel="noopener">' + icon('i-people') + 'Open the Group in MISMO Connect</a><span class="wgd-mc">MISMO Connect is for members: sign in with your mismo.org account.</span>' :
       g.site && g.site.url ? '<a class="btn wgd-page" href="' + esc(g.site.url) + '" target="_blank" rel="noopener">' + icon('i-globe') + 'Visit the Group\'s Page on mismo.org</a>' : '') + '</div>';
   var el = openSheet(g.name, h, { plain: true });
   el.addEventListener('click', function (e) {
@@ -8408,7 +8420,7 @@ function sessionSheet(id) {
   if (gv || gps.length) h += '<div class="d-h">Meet the Group' + (gps.length > 1 ? 's' : '') + '</div>' + (gv ? player(gv.youtube, x.title) : '');
   gps.forEach(function (gp) {
     var mc = connectFor(gp);
-    h += '<a class="grp-card" href="' + esc(mc || gp.url) + '" target="_blank" rel="noopener"><span class="grp-ic">' + icon('i-people') + '</span><span class="grp-tx"><b>' + esc(gp.name) + '</b>' +
+    h += '<a class="grp-card"' + (mc ? ' data-mc' : '') + ' href="' + esc(mc || gp.url) + '" target="_blank" rel="noopener"><span class="grp-ic">' + icon('i-people') + '</span><span class="grp-tx"><b>' + esc(gp.name) + '</b>' +
       (gp.about ? '<span>' + esc(gp.about) + '</span>' : '') + (gp.meets && /^Meets (every|\d|1st|2nd|3rd|4th|monthly|weekly)/i.test(gp.meets) ? '<em>' + icon('i-clock') + esc(gp.meets) + '</em>' : '') +
       '<strong>' + (mc ? 'Open the Group in MISMO Connect' : 'Visit the Group\'s Page on mismo.org') + icon('i-link') + '</strong></span></a>';
   });
@@ -9699,6 +9711,27 @@ function appGate() {
     if (e.target.closest('[data-gate-copy]')) { var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { mxToast('Link copied'); }, function () { mxToast(u); }); return; }
   });
 }
+
+/* Jonna, Nov 28, 2026 (the Connect links are janky): MISMO Connect's sign-in can land on an error page for someone who
+   wasn't signed in yet, though it has signed them in; a quick heads-up before it opens, until they say not to show it */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-mc]'); if (!a || load('mc-tip-off', false)) return;
+  e.preventDefault();
+  var old = document.getElementById('mc-tip'); if (old) old.remove();
+  var d = document.createElement('div'); d.id = 'mc-tip'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mc-tip-h');
+  d.innerHTML = '<div class="mct-card"><span class="mct-ic" aria-hidden="true">' + icon('i-info') + '</span><h2 id="mc-tip-h">Signing In to MISMO Connect</h2>' +
+    '<p>If you weren\'t already signed in, you may see an error page after you sign in. Just tap <b>Back</b> and you\'ll find you\'re signed in.</p>' +
+    '<a class="btn primary" data-mct-go href="' + esc(a.href) + '" target="_blank" rel="noopener">' + icon('i-people') + 'Open MISMO Connect</a>' +
+    '<label class="mct-off"><input type="checkbox" data-mct-off> Don\'t show this again</label><button type="button" class="mct-x" data-mct-x aria-label="Close">' + icon('i-x') + '</button></div>';
+  document.body.appendChild(d);
+  var close = function () { d.remove(); };
+  d.addEventListener('click', function (ev) {
+    if (ev.target === d || ev.target.closest('[data-mct-x]')) { close(); return; }
+    if (ev.target.closest('[data-mct-go]')) { setTimeout(close, 50); }
+  });
+  d.querySelector('[data-mct-off]').addEventListener('change', function (ev) { save('mc-tip-off', ev.target.checked); });
+  d.querySelector('[data-mct-go]').focus();
+}, true);
 appGate();
 start();
 setInterval(function () { if (S.summit && (S.page === 'home' || S.page === 'agenda' || S.page === 'dash') && !stack.length && !(document.activeElement && document.activeElement.matches('input,textarea'))) renderPage(S.page); }, 60000);
