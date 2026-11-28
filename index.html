@@ -1300,7 +1300,11 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .tv-top b::before{content:'#'; font-size:11px; margin-right:1px; opacity:.8}
 .tv-top > span{display:flex; flex-direction:column; line-height:1.15; font-weight:800; font-size:15px; color:#fff}
 .tv-top i{font-style:normal; font-weight:700; font-size:11px; color:#f2c14e; letter-spacing:.01em}
-.tv-top + .tv-soon{margin-top:10px}
+/* Jonna, Nov 28, 2026 (keep the box the same size): Beta sits beside the title and the #1 takes its old spot */
+.w-trivia .tv-beta{margin:0 0 0 4px; padding:2px 7px; font-size:10.5px; align-self:center; box-shadow:0 4px 12px -5px rgba(235,104,52,.8)}
+.w-trivia .tv-top{margin-top:8px}
+.w-trivia .tv-top b{width:28px; height:28px; font-size:14px}
+.w-trivia .tv-top > span{font-size:14px}
 .tv-soon{display:inline-block; margin-top:12px; align-self:flex-start; background:linear-gradient(90deg, #eda100, #eb6834); color:#06202f; font-weight:800; font-size:12px; letter-spacing:.02em; padding:4px 10px; border-radius:5px; box-shadow:0 6px 18px -6px rgba(235,104,52,.8)}
 .tv-orbit .tv-ring{fill:none; stroke:rgba(169,216,243,.28); stroke-width:1.5; stroke-dasharray:3 6}
 .tv-orbit .tv-ring.in{stroke-dasharray:none; stroke:rgba(169,216,243,.14)}
@@ -7520,7 +7524,7 @@ function widget(id) {
       : '<span class="nl-body"><span class="w-t">The monthly newsletter</span></span>') +
       '</span></span><span class="wm-env" aria-hidden="true">' + icon('i-mail') + '</span></button>';
   }
-  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span></span><span class="tv-wt">How well do you know MISMO?</span><span class="tv-ws">Play the Board, take on your colleagues</span>' + tvTopLine() + '<span class="tv-soon">Beta</span></button>';
+  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span><span class="tv-soon tv-beta">Beta</span></span><span class="tv-wt">How well do you know MISMO?</span><span class="tv-ws">Play the Board, take on your colleagues</span>' + tvTopLine() + '</button>';
   if (id === 'certs') {
     var pg = (PRG && PRG.programs) || [], orgs = {}, ppl = 0, now = new Date(), ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     pg.forEach(function (p) { p.members.forEach(function (m) { orgs[m.slug] = 1; }); });
