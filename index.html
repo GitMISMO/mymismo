@@ -2225,6 +2225,31 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .nws-tx b{display:block; font-size:14.5px; line-height:1.3} .nws-tx span{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:3px; font-size:12.5px; line-height:1.4; color:var(--ink-2)}
 .nws-all{display:grid; grid-template-columns:22px 1fr 16px; gap:12px; align-items:center; margin-top:6px; padding:14px; border-radius:14px; background:color-mix(in srgb, var(--nw) 10%, var(--surface)); border:1px solid var(--border); color:var(--ink); text-decoration:none; font-size:12.5px; color:var(--ink-2)}
 .nws-all b{display:block; font-size:15px; color:var(--ink)} .nws-all > svg{width:20px; height:20px; color:var(--nw)} .nws-all > svg:last-child{width:16px; height:16px}
+
+/* Share MyMISMO (Jonna, Nov 28, 2026) */
+.shs{position:relative; overflow:hidden; isolation:isolate; display:grid; justify-items:center; gap:14px; padding:26px 18px 28px; min-height:100%; text-align:center; color:#fff; background:radial-gradient(70% 45% at 50% 38%, rgba(116,191,235,.28), transparent 70%), linear-gradient(170deg, #14486e 0%, #0d314c 50%, #06202f 100%)}
+.shs-sky{position:absolute; inset:0; z-index:-1; pointer-events:none}
+.shs-sky i{position:absolute; width:6px; height:6px; border-radius:50%; background:#a9d8f3; box-shadow:0 0 12px #74bfeb; opacity:.2; animation:shs-tw 3.2s ease-in-out infinite; animation-delay:calc(var(--i) * -.45s)}
+.shs-sky i:nth-child(3n){background:#f2c14e; box-shadow:0 0 12px #f2c14e}
+@keyframes shs-tw{50%{opacity:.95; transform:scale(1.6)}}
+.shs-lock{display:flex; align-items:center; justify-content:center; height:46px; margin-top:4px}
+.shs-lock .sh-my{height:44px; width:auto; overflow:visible; filter:drop-shadow(0 0 10px rgba(116,191,235,.6)); transform:translateY(10.5%)}
+.shs-lock .sh-word{height:36px; width:auto; margin-left:-11px; --logo-body:#fff; --logo-s:#74bfeb}
+.shs-lead{margin:0; max-width:30ch; font-size:15px; line-height:1.45; color:#cfe3f1}
+.shs-qr{position:relative; width:min(72vw, 270px); aspect-ratio:1; display:grid; place-items:center; margin:8px 0 2px}
+.shs-ring{position:absolute; inset:-14px; border-radius:30px; background:conic-gradient(from 0deg, #74bfeb, #f2c14e, #1baf7a, #74bfeb); filter:blur(14px); opacity:.55; animation:shs-spin 6s linear infinite}
+@keyframes shs-spin{to{transform:rotate(360deg)}}
+.shs-card{position:relative; width:100%; height:100%; padding:24px; border-radius:22px; background:#fff; box-shadow:0 24px 50px -22px rgba(0,0,0,.7); overflow:hidden; animation:shs-pop .6s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes shs-pop{from{transform:scale(.8) rotate(-4deg); opacity:0}}
+.shs-card svg{display:block; width:100%; height:100%}
+.shs-card .c{position:absolute; width:20px; height:20px; border:4px solid #74bfeb} .shs-card .tl{left:7px; top:7px; border-right:0; border-bottom:0; border-radius:8px 0 0 0} .shs-card .tr{right:7px; top:7px; border-left:0; border-bottom:0; border-radius:0 8px 0 0} .shs-card .bl{left:7px; bottom:7px; border-right:0; border-top:0; border-radius:0 0 0 8px} .shs-card .br{right:7px; bottom:7px; border-left:0; border-top:0; border-radius:0 0 8px 0}
+.shs-scan{position:absolute; left:6%; right:6%; top:8%; height:3px; border-radius:2px; background:linear-gradient(90deg, transparent, #74bfeb, transparent); box-shadow:0 0 14px 2px rgba(116,191,235,.7); animation:shs-scan 2.6s ease-in-out infinite}
+@keyframes shs-scan{0%,100%{top:8%} 50%{top:90%}}
+.shs-how{display:flex; align-items:center; gap:8px; margin:0; font-size:14px; font-weight:600; color:#e4f2fb} .shs-how svg{width:18px; height:18px; color:#74bfeb}
+.shs-acts{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; width:100%; max-width:380px; margin-top:4px}
+.shs-acts .btn{justify-content:center} .shs-acts .btn:not(.primary){background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); color:#fff}
+.shs-acts .btn.primary{background:#f2c14e; border-color:#f2c14e; color:#0d314c}
+@media (prefers-reduced-motion: reduce){ .shs-sky i, .shs-ring, .shs-card, .shs-scan{animation:none} }
 /* Champions Lounge: the two paths */
 .lg-paths{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .lg-path{display:grid; gap:4px; justify-items:start; align-content:start; text-align:left; padding:14px 13px; border-radius:14px; border:0; color:#fff; font:inherit; cursor:pointer; background:radial-gradient(90% 90% at 100% 0%, rgba(116,191,235,.35), transparent 60%), linear-gradient(160deg, #14486e, #0d314c 60%, #06202f)}
@@ -5693,6 +5718,28 @@ function qrPhone() {
   return '<div class="qr-phone" aria-label="Open MyMISMO on your phone"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for MyMISMO"><rect width="33" height="33" fill="#fff"/><path fill="#0d314c" d="' + d + '"/></svg>' +
     '<div><b>' + icon('i-camera') + 'Open MyMISMO on Your Phone</b><span>Point your phone\'s camera at the code, then tap the link. Add it to your home screen to open it like an app.</span></div></div>';
 }
+/* Jonna, Nov 28, 2026: tapping MyMISMO while already on My Dashboard opens a share screen: the QR code (the QR Code
+   Manager's 7MZEEJ, so scans are counted) in a scanner frame, and Share or Copy Link for sending it to a friend */
+var SHARE_URL = 'https://resources.mismo.org/qr/?c=7MZEEJ';
+function shareSheet() {
+  var d = ''; QR_PHONE.split(',').forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] === '1') d += 'M' + (x + 2) + ' ' + (y + 2) + 'h1v1h-1z'; });
+  var mark = document.querySelector('.mast-in .my-mark'), lock = (mark ? mark.outerHTML.replace('class="my-mark', 'class="my-mark sh-my') : '') + '<svg class="sh-word" viewBox="0 0 708 108" aria-label="MISMO"><use href="#mismo-logo"/></svg>';
+  var spark = [[8, 18], [86, 12], [92, 64], [6, 72], [50, 4], [70, 90], [24, 92]].map(function (p, i) { return '<i style="left:' + p[0] + '%;top:' + p[1] + '%;--i:' + i + '"></i>'; }).join('');
+  var h = '<div class="shs"><div class="shs-sky" aria-hidden="true">' + spark + '</div>' +
+    '<div class="shs-lock">' + lock + '</div>' +
+    '<p class="shs-lead">All of MISMO in your pocket: the summit, the news, workgroups, webinars and more.</p>' +
+    '<div class="shs-qr"><span class="shs-ring" aria-hidden="true"></span><div class="shs-card"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for MyMISMO"><rect width="33" height="33" fill="#fff"/><path fill="#0d314c" d="' + d + '"/></svg>' +
+      '<i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><span class="shs-scan" aria-hidden="true"></span></div></div>' +
+    '<p class="shs-how">' + icon('i-camera') + 'Point a phone\'s camera at the code, then tap the link.</p>' +
+    '<div class="shs-acts">' + (navigator.share ? '<button type="button" class="btn primary" data-share-go>' + icon('i-share') + 'Share MyMISMO</button>' : '') +
+      '<button type="button" class="btn' + (navigator.share ? '' : ' primary') + '" data-share-copy>' + icon('i-link') + 'Copy Link</button></div></div>';
+  var el = openSheet('Share MyMISMO', h, { plain: true });
+  el.addEventListener('click', function (e) {
+    if (e.target.closest('[data-share-go]')) { navigator.share({ title: 'MyMISMO', text: 'MyMISMO, MISMO\'s app: the summit, the news, workgroups, webinars and more.', url: SHARE_URL }).catch(function () {}); return; }
+    var c = e.target.closest('[data-share-copy]');
+    if (c) { (navigator.clipboard ? navigator.clipboard.writeText(SHARE_URL) : Promise.reject()).then(function () { mxToast('Link copied'); }, function () { mxToast(SHARE_URL); }); }
+  });
+}
 function greetHead(qr) {
   var n = new Date(), f = firstName();
   return '<div class="dash-head"><div><div class="dh-date">' + esc(DOW[n.getDay()] + ', ' + MONTH[n.getMonth()] + ' ' + n.getDate()) + wxChip() + '</div><h1>' + greet() + (f ? ', ' + esc(f) : '') + '</h1>' + (f ? '' : '<button type="button" class="linkbtn dh-name" data-myname>Add Your Name</button>') + '</div>' + (qr && !standalone() ? qrPhone() : '') + '</div>';
@@ -5764,7 +5811,7 @@ function wxCurve(pts) {
 }
 function wxSheet() {
   var l = wxLoc(); if (!l) return;
-  var el = openSheet('Weather', '<div class="wxs"><div class="wxs-load">' + icon('wx-cloud') + '<span>Getting the forecast…</span></div></div>', { plain: true });
+  var el = openSheet('MISMO Weather', '<div class="wxs"><div class="wxs-load">' + icon('wx-cloud') + '<span>Getting the forecast…</span></div></div>', { plain: true });
   var fail = function () { var box = el.querySelector('.wxs'); if (box) box.innerHTML = '<div class="wxs-load">' + icon('wx-cloud') + '<span>The forecast didn\'t load. Try again in a minute.</span></div>'; };
   fetch('https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7')
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -8646,7 +8693,7 @@ document.addEventListener('click', function (e) {
   var dot = e.target.closest && e.target.closest('g[data-place]'); if (dot) { placeSheet(dot.getAttribute('data-place')); return; }
   if (e.target.closest && e.target.closest('.radar:not(.big)')) { radarSheet(); return; }
   var t = e.target.closest('button, a'); if (!t) return;
-  if (t.id === 'dash-btn') { zoomMark(); if (S.page === 'dash' && !stack.length && window.scrollY > 0) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } closeSheet(true); show('dash'); return; }
+  if (t.id === 'dash-btn') { zoomMark(); if (S.page === 'dash' && !stack.length) { if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' }); shareSheet(); return; } closeSheet(true); show('dash'); return; }
   /* like other apps: tapping the tab you're already on goes back to its top */
   if (t.hasAttribute('data-hq')) { var hq = t.getAttribute('data-hq'); if (hq === S.page && !stack.length && window.scrollY > 0) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } show(hq); return; }
   if (t.id === 'bell-btn') { alertsSheet(); return; }

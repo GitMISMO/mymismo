@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- Nov 28, 2026: Tap MyMISMO in the top bar while on My Dashboard for Share MyMISMO: the app's QR code in a glowing scanner frame, plus Share and Copy Link (the QR Code Manager's 7MZEEJ link, so scans and shares are counted).
+- Nov 28, 2026: The weather pop-up is called MISMO Weather.
 - Nov 28, 2026: Starring a place keeps it right where it was on the screen (the first star no longer jumps the page when My Spots appears).
 - Nov 28, 2026: Favorite places: a star on every restaurant and thing to do (and Save to My Spots on its page) puts it in My Spots at the top of Around the Hotel. Kept on the phone.
 - Nov 28, 2026: Webinars tile: the orange band shows a pulsing on-air signal and how many days until the next webinar (Today, Tomorrow or 9 days away).
