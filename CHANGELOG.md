@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-04r): Share MyMISMO: the y in MyMISMO now just touches the M.
 - 2026-11-28 (mymismo-2026-12-04q): The Webinars window gets a header like the others: the tile's orange with an On Air sign and broadcast rings, how many are coming up, and the next webinar with its countdown.
 - 2026-11-28 (mymismo-2026-12-04p): The Why Attend header (The Next Chapter Starts in New Orleans) stands out more: warm sky and gold light, a gold Why Attend tag, a gold rule under the title and a faint balcony railing along the bottom.
 - 2026-11-28 (mymismo-2026-12-04o): Tapping the summit header on Summit Home opens the agenda (today during the summit, the first day before it; Your Summit Recap after), with a See the Agenda cue. My Spots is easier to find: a tip says where saved places go, saving shows a See My Spots button that jumps there, and the place window's Save to My Spots is a full-width gold button.
