@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="boot">
 <head>
 <meta charset="utf-8">
+<style>html.boot, html.boot body{background:#06202f}</style><!-- Jonna, Nov 28, 2026: navy from the very first moment, so nothing flashes white before the opening screen -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyMISMO</title>
 <meta name="description" content="MISMO's own app: the summit agenda, speakers, sponsors, attendees and your schedule.">
@@ -9659,7 +9660,7 @@ function start() {
     var want = (/[?&]page=(\w+)/.exec(location.search) || [])[1] || 'dash';
     show(want);
     installHint();
-    setTimeout(function () { $('#loading').classList.add('done'); setTimeout(function () { $('#loading').hidden = true; }, 450); }, 0);   /* no waiting once it's ready */
+    setTimeout(function () { $('#loading').classList.add('done'); document.documentElement.classList.remove('boot'); setTimeout(function () { $('#loading').hidden = true; }, 450); }, 0);   /* no waiting once it's ready */
     if (S.summit) { checkReady(); checkSlides(); }
     checkPush();
     openFromLink();
