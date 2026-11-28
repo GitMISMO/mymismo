@@ -223,6 +223,7 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 .pass-go svg{width:16px; height:16px; color:#74bfeb; transition:transform .2s}
 .pass:hover .pass-go{background:rgba(116,191,235,.28)} .pass:hover .pass-go svg{transform:translateX(2px)}
 .pass:has(.pass-hit:active){transform:scale(.995)}
+
 /* the words flow around the moon (whatever the font or width), so they never run under it */
 .pass-room{float:right; width:calc(clamp(88px, 25vw, 136px) * .73 - 6px); height:calc(clamp(88px, 25vw, 136px) * .73 - 12px); shape-outside:margin-box}
 @media (min-width:700px) and (min-height:541px){ .pass-room{display:none} }
@@ -231,6 +232,20 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 .pass .city{font-family:var(--cond); font-weight:700; font-size:clamp(54px, 15.5vw, 132px); line-height:.86; letter-spacing:-.025em; margin:4px 0 0 -3px; color:#fff; text-wrap:balance}
 .pass .when{display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:12px; color:rgba(255,255,255,.88); font-size:14.5px}
 .pass .when span{display:inline-flex; align-items:center; gap:7px; white-space:nowrap}
+/* Jonna, Nov 28, 2026: on phones the Summit Home header sits close to My Dashboard's summit header in height */
+@media (max-width:699px){
+  .pass{gap:12px; padding:18px 18px 16px}
+  .pass .city{font-size:clamp(40px, 11.6vw, 52px); line-height:.9}
+  .pass .when{margin-top:8px; font-size:14px}
+  .pass-go{margin-top:10px; padding:5px 8px 5px 10px; font-size:13px}
+  .pass .flip{gap:10px}
+  .pass .flip .tiles{gap:3px}
+  .pass .flip .tile{width:36px; height:48px; font-size:32px; border-radius:6px}
+  .pass .flip .lbl{font-size:12px}
+  .pass .flip .state{font-size:34px}
+  .pass > svg.pass-moon.pass-moon{width:74px}
+  .pass-room{width:calc(74px * .73 - 6px); height:calc(74px * .73 - 10px)}
+}
 .pass .when svg{width:16px; height:16px; color:var(--sky)}
 .flip{display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap}
 .flip .unit{display:grid; gap:6px; justify-items:start}
