@@ -725,11 +725,14 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .w-mat .w-t{font-size:15.5px; line-height:1.22; color:#0d314c; -webkit-line-clamp:3}
 .wm-paper .wm-p{color:#456179} .wm-paper .wm-k{color:#7794aa} .wm-paper .wm-li{color:#14486e; border-top-color:#e5eef5}
 @media (prefers-reduced-motion: reduce){ .wm-paper{transition:none} }
-.lounge{width:100%; text-align:left; font:inherit; cursor:pointer; display:flex; align-items:center; gap:12px; margin:0 0 12px; padding:12px 14px; border-radius:12px; background:linear-gradient(100deg, #0d314c, #14486e); color:#fff; border:1px solid #f2c14e55}
+.lounge{width:100%; text-align:left; font:inherit; cursor:pointer; display:flex; align-items:center; gap:12px; margin:0 0 12px; padding:10px 14px; border-radius:12px; background:linear-gradient(100deg, #fff4d6, #fde4a0 60%, #f6cd66); color:#0d314c; border:1px solid #e0a83c; box-shadow:0 8px 18px -12px rgba(162,112,26,.6)}
 .lg-ic{flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:#f2c14e; color:#0d314c} .lg-ic svg{width:19px; height:19px; --star-fill:#0d314c}
 .lg-tx{flex:1; min-width:0; display:grid; gap:2px} .lg-tx b{font-size:15.5px} .lg-tx > span{font-size:13px; color:rgba(255,255,255,.8); line-height:1.35}
-.lg-tx .lg-rm{display:inline-flex; align-items:center; gap:4px; font-weight:700; color:#f2c14e; margin-top:2px} .lg-rm svg{width:14px; height:14px}
-.lounge .lg-go{flex:none; width:18px; height:18px; color:rgba(255,255,255,.7)}
+.lg-tx .lg-rm{display:inline-flex; align-items:center; gap:4px; font-weight:700; color:#7a5310; margin-top:1px} .lg-rm svg{width:14px; height:14px}
+.lounge .lg-go{flex:none; width:18px; height:18px; color:#7a5310}
+.lounge .lg-ic{background:#0d314c; color:#f2c14e} .lounge .lg-ic svg{--star-fill:#f2c14e}
+:root[data-theme="dark"] .lounge{background:linear-gradient(100deg, #3a2a08, #5a4211 60%, #7a5a17); color:#fff4d6; border-color:#a2701a} :root[data-theme="dark"] .lg-tx .lg-rm, :root[data-theme="dark"] .lounge .lg-go{color:#f6cd66}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .lounge{background:linear-gradient(100deg, #3a2a08, #5a4211 60%, #7a5a17); color:#fff4d6; border-color:#a2701a} :root:not([data-theme="light"]) .lg-tx .lg-rm, :root:not([data-theme="light"]) .lounge .lg-go{color:#f6cd66} }
 .lg-lead{margin:0 0 4px; font-size:15px; line-height:1.5} .lg-p{margin:0 0 12px; color:var(--ink-2); font-size:14px; line-height:1.5}
 .lg-levels{display:grid; gap:10px} @media (min-width:700px){ .lg-levels{grid-template-columns:repeat(3, minmax(0, 1fr))} }
 /* Jonna, Nov 27, 2026: Chair, Executive, Associate, each its own color */
@@ -4008,7 +4011,7 @@ function renderAgenda() {
 function loungeList(day) { return (S.lounges || []).filter(function (x) { return x && (!day || !x.days || x.days.indexOf(day) >= 0); }); }
 function lounges(day) {
   return loungeList(day).map(function (x) {
-    return '<button type="button" class="lounge" data-lounge="' + esc(x.title) + '" data-lounge-day="' + esc(day || '') + '"><span class="lg-ic">' + icon('i-star') + '</span><span class="lg-tx"><b>' + esc(x.title) + '</b><span>' + esc(x.desc || '') + '</span>' +
+    return '<button type="button" class="lounge" data-lounge="' + esc(x.title) + '" data-lounge-day="' + esc(day || '') + '"><span class="lg-ic">' + icon('i-star') + '</span><span class="lg-tx"><b>' + esc(x.title) + '</b>' +   /* Jonna, Nov 28, 2026: a row shorter; the description is in the pop-up */
       (x.room ? '<span class="lg-rm">' + icon('i-pin') + esc(x.room) + '</span>' : '') + '</span>' + icon('i-chev', 'lg-go') + '</button>';
   }).join('');
 }

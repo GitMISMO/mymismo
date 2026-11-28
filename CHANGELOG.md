@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05d): The Champions Lounge card on the agenda is champagne gold (deep gold in dark mode) and a row shorter: its name and room, with the description in its pop-up.
 - 2026-11-28 (mymismo-2026-12-05c): Workgroup Meeting Reminders: a switch in Settings (greyed out until relay request 20 is live) for a heads-up 15 minutes before meetings of the groups you follow; following or unfollowing keeps the list in step, Following a group offers Get Reminders, and a tapped reminder opens the group. Messages: MISMO Team messages carry the envelope (no rings), headings and list checks use an accent that stands apart from the header (gold on navy), and the summit alert header is the size of My Dashboard's summit header with the whole skyline and streetcar showing.
 - 2026-11-28 (mymismo-2026-12-05b): The home screen icons have new addresses (?v=c2) so phones that already have MyMISMO pick up the option C icon (Chrome only checks for a new icon when its address changes).
 - 2026-11-28 (mymismo-2026-12-05a): Summit Home header: the words flow around the moon, so New Orleans never runs under it, whatever the phone's font or width.
