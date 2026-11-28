@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-04n): Share MyMISMO: no moving scan line over the QR code, and the "y" in MyMISMO no longer runs into the M.
 - 2026-11-28 (mymismo-2026-12-04m): Meet Our Sponsors is a slim bar with no scrolling logos or tag line and opens the Sponsors page; the Thank You to Our Sponsors band gets the sweeping spotlights, with See All Sponsors and Sponsor a Summit as buttons under it.
 - Nov 28, 2026: Summit Home: the four boxes under the header (they repeated the tab bar) are replaced by Meet Our Sponsors, a stage with sweeping spotlights and the sponsors' logos gliding past, the same size as Snap the Summit.
 - Nov 28, 2026: Tap MyMISMO in the top bar while on My Dashboard for Share MyMISMO: the app's QR code in a glowing scanner frame, plus Share and Copy Link (the QR Code Manager's 7MZEEJ link, so scans and shares are counted).
