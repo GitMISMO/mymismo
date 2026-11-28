@@ -2479,7 +2479,10 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 /* the message page */
 .mg{margin:0; background:var(--ground)}
 .mg-hero{position:relative; overflow:hidden; isolation:isolate; padding:30px 20px 46px; color:#fff; background:linear-gradient(155deg, var(--m1) 0%, var(--m2) 45%, var(--m3) 100%)}
-.mg-hero > .hero-art, .mg-hero > svg.nola, .mg-hero > svg{position:absolute; inset:auto 0 0 0; width:100%; height:62%; z-index:-1; opacity:.55}
+.mg-hero > .hero-art, .mg-hero > svg.nola, .mg-hero > svg{position:absolute; inset:0; width:100%; height:100%; z-index:-1; opacity:.9}
+.mg-summit .mg-hero{min-height:301px; padding-bottom:40px}   /* the same height as the summit header on My Dashboard (277px showing above the card) */
+.mg-summit .mg-hero > svg{inset:0 0 24px 0; height:calc(100% - 24px)}
+.mg-summit .mg-hero::after{content:''; position:absolute; inset:0 0 auto 0; height:78%; z-index:-1; background:linear-gradient(180deg, rgba(6,32,47,.7), rgba(6,32,47,.35) 60%, rgba(6,32,47,0))}
 .mg-aur{position:absolute; z-index:-1; border-radius:50%; filter:blur(28px); opacity:.75; animation:mg-drift 9s ease-in-out infinite alternate}
 .mg-aur.a1{width:220px; height:220px; left:-60px; top:-70px; background:color-mix(in srgb, var(--m1) 80%, #fff 20%)}
 .mg-aur.a2{width:260px; height:260px; right:-80px; bottom:-120px; background:color-mix(in srgb, var(--m3) 70%, #000 10%); animation-duration:11s}
@@ -2504,12 +2507,12 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .mg-body > p{margin:0 0 14px} .mg-body a:not(.btn){color:var(--m2); font-weight:700; text-decoration-thickness:2px; text-underline-offset:3px}
 .mg-body b{color:var(--ink)}
 .mg-h{position:relative; font-family:var(--cond); font-size:24px; line-height:1.15; margin:24px 0 10px; padding-left:14px; color:var(--ink)}
-.mg-h::before{content:''; position:absolute; left:0; top:4px; bottom:4px; width:5px; border-radius:3px; background:linear-gradient(180deg, var(--m1), var(--m2))}
+.mg-h::before{content:''; position:absolute; left:0; top:4px; bottom:4px; width:5px; border-radius:3px; background:var(--ma, var(--m2))}
 .mg-body > .mg-h:first-child, .mg-body > .mg-ex + .mg-h{margin-top:2px}
 .mg-img{display:block; width:100%; border-radius:14px; margin:8px 0 18px; box-shadow:0 14px 30px -18px rgba(6,32,47,.7)}
 .mg-list{list-style:none; margin:4px 0 16px; padding:0; display:grid; gap:8px}
 .mg-list li{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; padding:10px 12px; border-radius:10px; background:color-mix(in srgb, var(--m2) 7%, var(--surface)); border:1px solid color-mix(in srgb, var(--m2) 18%, var(--border))}
-.mg-tick{width:22px; height:22px; margin-top:2px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg, var(--m1), var(--m2)); color:#fff} .mg-tick svg{width:13px; height:13px}
+.mg-tick{width:22px; height:22px; margin-top:2px; border-radius:50%; display:grid; place-items:center; background:var(--ma, var(--m2)); color:#fff} .mg-tick svg{width:13px; height:13px}
 .mg-q{position:relative; margin:12px 0 20px; padding:18px 18px 16px 20px; border-radius:14px; background:linear-gradient(135deg, color-mix(in srgb, var(--m2) 12%, var(--surface)), var(--surface)); border:1px solid color-mix(in srgb, var(--m2) 22%, var(--border)); overflow:hidden}
 .mg-qm{position:absolute; right:10px; top:-18px; font-family:Georgia, serif; font-size:110px; line-height:1; color:var(--m2); opacity:.18}
 .mg-q p{position:relative; margin:0; font-style:italic; font-size:18px; line-height:1.5} .mg-q cite{display:block; margin-top:8px; font-style:normal; font-size:13.5px; font-weight:800; color:var(--m2)}
@@ -6248,7 +6251,35 @@ function wgCard(g, i) {
    Picked for You at the summit, and a banner says when one is about to start so you can join in one tap. On this phone. */
 function wgFollowing() { return load('wg-follow', []); }
 function wgIsFollowed(key) { return wgFollowing().indexOf(key) >= 0; }
-function wgToggleFollow(key) { var f = wgFollowing(), i = f.indexOf(key); if (i >= 0) f.splice(i, 1); else f.push(key); save('wg-follow', f); return i < 0; }
+function wgToggleFollow(key) { var f = wgFollowing(), i = f.indexOf(key); if (i >= 0) f.splice(i, 1); else f.push(key); save('wg-follow', f); wgRemSync(); return i < 0; }
+/* Workgroup Meeting Reminders (relay request 20, Jonna, Nov 28, 2026): the phone tells the relay which groups it follows;
+   15 minutes before one of them meets, a reminder comes. Only phones that turned the switch on. */
+function wgRemSync() {
+  if (!PUSH.wg || !pushSupported()) return;
+  navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+    if (sub) return rp('POST', 'push/subscribe', { wg: wgFollowing(), sub: sub.toJSON() });
+  }).catch(function () {});
+}
+function turnOnWgRem(btn) {
+  if (!pushSupported() || !PUSH.key) return;
+  btn.disabled = true; save('alerts-on', !!PUSH.on);
+  subscribePhone().then(function (sub) { return rp('POST', 'push/subscribe', { wg: wgFollowing(), sub: sub.toJSON() }); }).then(function (r) {
+    if (!r.ok) throw new Error('save');
+    PUSH.wg = true; save('wgrem-on', true); closeSheet(false); settingsSheet();
+  }).catch(function (e) {
+    btn.disabled = false;
+    var row = btn.closest('.set-row') || btn.parentNode, n = row.querySelector('.problem') || row.appendChild(document.createElement('p')); n.className = 'problem';
+    n.textContent = e && e.message === 'denied' ? 'Notifications are blocked for MyMISMO. Turn them on in your phone\'s settings, then try again.' : 'Reminders couldn\'t be turned on just now. Try again in a minute.';
+  });
+}
+function turnOffWgRem(done) { pushOff('wg', function () { PUSH.wg = false; save('wgrem-on', false); if (done) done(); }); }
+/* a tapped reminder opens its group (?wg=<key>) once the schedule is in */
+function wgLink(u) {
+  var m = /[?&]wg=(wg[a-z0-9-]+)/.exec(u || location.search); if (!m || (!u && S.wgOpened)) return;
+  var tries = 0, go = function () { if (WGS.sched && wgGroups().some(function (g) { return g.key === m[1]; })) { S.wgOpened = true; closeSheet(true); wgDetail(m[1]); return; } if (++tries < 20) setTimeout(go, 600); };
+  setTimeout(go, u ? 0 : 1200);
+}
+if (/[?&]wg=wg/.test(location.search)) setTimeout(function () { wgLink(); }, 0);
 /* Jonna, Nov 27, 2026: on a group's page, Follow is a star in the corner of its header */
 function wgFollowStar(key) { var on = wgIsFollowed(key), t = on ? 'Following (tap to stop)' : 'Follow This Group'; return '<button type="button" class="wg-star' + (on ? ' on' : '') + '" data-wg-follow="' + esc(key) + '" aria-pressed="' + on + '" aria-label="' + t + '" title="' + t + '">' + icon('i-star') + '<span>' + (on ? 'Following' : 'Follow') + '</span></button>'; }
 function wgFollowBtn(key) { var on = wgIsFollowed(key); return '<button type="button" class="btn wg-fol' + (on ? ' on' : '') + '" data-wg-follow="' + esc(key) + '" aria-pressed="' + on + '">' + icon('i-star') + (on ? 'Following' : 'Follow') + '</button>'; }
@@ -6334,7 +6365,7 @@ function wgDetail(key) {
   var el = openSheet(g.name, h, { plain: true });
   el.addEventListener('click', function (e) {
     if (e.target.closest('[data-wg-cal]')) { var b = el.querySelector('.wgd-cals'); if (b) b.hidden = !b.hidden; return; }
-    var fb = e.target.closest('[data-wg-follow]'); if (fb) { var on = wgToggleFollow(g.key); fb.outerHTML = wgFollowStar(g.key); mxToast(on ? 'Following ' + g.name : 'Not following ' + g.name); if (on && feed) { var c = el.querySelector('.wgd-cals'); if (c) c.hidden = false; } if (S.page === 'dash') renderPage('dash'); }
+    var fb = e.target.closest('[data-wg-follow]'); if (fb) { var on = wgToggleFollow(g.key); fb.outerHTML = wgFollowStar(g.key); mxToast(on ? 'Following ' + g.name : 'Not following ' + g.name, on && PUSH.wgReady && !PUSH.wg ? { label: 'Get Reminders', fn: function () { closeSheet(true); settingsSheet(); } } : null); if (on && feed) { var c = el.querySelector('.wgd-cals'); if (c) c.hidden = false; } if (S.page === 'dash') renderPage('dash'); }
   });
 }
 /* ---------- MISMO Trivia (coming soon: waiting on the questions) ---------- */
@@ -7469,6 +7500,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   var u = e.data && e.data.alertUrl; if (!u) return;
   if (/[?&]msg=A/.test(u)) { msgLink(u); return; }
   if (/[?&]example=/.test(u)) { exampleLink(u); return; }
+  if (/[?&]wg=wg/.test(u)) { wgLink(u); return; }
   var nw = /[?&]news=(N[0-9a-z]+)/.exec(u);
   if (nw) { loadNews().then(function () { openNews(nw[1]); }); return; }
   var m = /[?&]open=([^&]+)/.exec(u); loadAlerts && loadAlerts();
@@ -8295,14 +8327,14 @@ function keyBytes(b64) { var s = (b64 + '===='.slice(b64.length % 4 || 4)).repla
 function checkPush() {
   return rp('GET', 'push/ready').then(function (r) {
     var key = r.ok && r.j && r.j.publicKey ? r.j.publicKey : '';
-    PUSH.key = key; PUSH.newsReady = !!key;
+    PUSH.key = key; PUSH.newsReady = !!key; PUSH.wgReady = !!(key && r.j.wgRemind);   /* relay request 20 */
     PUSH.ready = !!(key && S.sid && (r.j.summits || []).indexOf(S.sid) >= 0);
     /* the bell is always in the top bar now (Jonna, Nov 28, 2026); alerts themselves open during a summit */
     if (!key) return;
     loadNews();
     if (PUSH.ready) loadAlerts();
     if (pushSupported()) navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
-      PUSH.on = !!sub && load('alerts-on', true) !== false; PUSH.news = !!sub && load('news-on', false) === true;
+      PUSH.on = !!sub && load('alerts-on', true) !== false; PUSH.news = !!sub && load('news-on', false) === true; PUSH.wg = !!sub && load('wgrem-on', false) === true;
     }).catch(function () {});
   });
 }
@@ -8339,7 +8371,7 @@ function openNewsLink() {
 /* ---------- Messages (relay request 19, Jonna, Nov 28, 2026) ----------
    An alert or a MISMO news push can carry a message: an email-style page MISMO Media writes from blocks (heading,
    paragraph, picture, button, list, quote, divider). Tapping the notification opens it; it stays in Notifications. */
-var MSG_TONE = { navy: ['#14486e', '#0d314c', '#06202f'], sky: ['#74bfeb', '#2477b8', '#14486e'], orange: ['#f08a5d', '#eb6834', '#c94c1c'],
+var MSG_TONE = { navy: ['#14486e', '#0d314c', '#06202f', '#e0a83c'], sky: ['#74bfeb', '#2477b8', '#14486e'], orange: ['#f08a5d', '#eb6834', '#c94c1c'],
   gold: ['#f6cd66', '#e0a83c', '#a2701a'], green: ['#3cc79a', '#1baf7a', '#0f7b5c'], magenta: ['#ee9bbb', '#d55181', '#a83a63'] };
 var MSG_GO = { dash: 'data-go="dash"', home: 'data-go="home"', agenda: 'data-go="agenda"', mine: 'data-go="mine"', people: 'data-go="people"', explore: 'data-go="explore"',
   webinars: 'data-webinars', news: 'data-news', matters: 'data-matters', micdup: 'data-micdup', groups: 'data-groups', certs: 'data-certs', trivia: 'data-trivia', sponsors: 'data-sponsors', map: 'data-map=""' };
@@ -8362,7 +8394,7 @@ var NT_KIND = {
   summit: { lbl: 'Summit Alert', ic: 'i-bell', tone: ['#f6a77c', '#eb6834', '#b8471a'] },
   matters: { lbl: 'MISMO Matters', ic: 'i-mail', tone: ['#74bfeb', '#2477b8', '#0d314c'] },
   micdup: { lbl: 'Mic\'d Up', ic: 'i-mic', tone: ['#ee9bbb', '#d55181', '#7a2347'] },
-  update: { lbl: 'MISMO News', ic: 'i-news', tone: ['#5fe0b4', '#1baf7a', '#0b5e43'] } };
+  update: { lbl: 'MISMO News', ic: 'i-mail', tone: ['#5fe0b4', '#1baf7a', '#0b5e43'] } };   /* Jonna, Nov 28, 2026: the envelope, like MISMO Matters */
 function ntKind(x, summitAlert) { return summitAlert || x.summit ? 'summit' : NT_KIND[x.kind] ? x.kind : 'update'; }
 function ntAgo(at) {
   if (!at) return ''; var d = Date.now() - at, m = Math.round(d / 6e4);
@@ -8374,9 +8406,9 @@ function msgSheet(x, summitAlert) {
   var when = x.at ? new Date(x.at) : null, sparks = '';
   for (var i = 0; i < 9; i++) sparks += '<i style="left:' + ((i * 37 + 11) % 92 + 4) + '%;top:' + ((i * 53 + 7) % 70 + 6) + '%;--d:' + (i * .45).toFixed(2) + 's"></i>';
   var art = k === 'summit' && cityArt(S.place, {}) ? summitArt({ noMoon: true, noFade: true }) : '';
-  var h = '<article class="mg mg-' + k + '" style="--m1:' + tone[0] + ';--m2:' + tone[1] + ';--m3:' + tone[2] + '"><header class="mg-hero">' + art +
+  var h = '<article class="mg mg-' + k + '" style="--m1:' + tone[0] + ';--m2:' + tone[1] + ';--m3:' + tone[2] + ';--ma:' + (tone[3] || tone[1]) + '"><header class="mg-hero">' + art +
     '<span class="mg-aur a1" aria-hidden="true"></span><span class="mg-aur a2" aria-hidden="true"></span><span class="mg-spk" aria-hidden="true">' + sparks + '</span>' +
-    (k === 'update' || k === 'micdup' ? '<span class="mg-rings" aria-hidden="true"><i></i><i></i><i></i></span>' : '') +
+    (k === 'micdup' ? '<span class="mg-rings" aria-hidden="true"><i></i><i></i><i></i></span>' : '') +
     '<span class="mg-med" aria-hidden="true">' + icon(K.ic) + '</span>' +
     '<span class="mg-k">' + icon(K.ic) + esc(K.lbl) + '</span>' +
     '<h2>' + esc(x.title) + '</h2><span class="mg-when">From the MISMO Team' + (when ? ', ' + esc(DOW[when.getDay()] + ', ' + MONTH[when.getMonth()] + ' ' + when.getDate()) : '') + '</span></header>' +
@@ -8456,7 +8488,7 @@ function turnOnNews(btn) {
 /* turn off one list; the phone's push address is dropped only when both are off */
 function pushOff(what, done) {
   navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
-    if (!sub) return; var ep = sub.endpoint, other = what === 'news' ? PUSH.on : PUSH.news;
+    if (!sub) return; var ep = sub.endpoint, other = what === 'news' ? (PUSH.on || PUSH.wg) : what === 'wg' ? (PUSH.on || PUSH.news) : (PUSH.news || PUSH.wg);
     if (other) return rp('POST', 'push/unsubscribe', { endpoint: ep, what: what });
     return sub.unsubscribe().then(function () { return rp('POST', 'push/unsubscribe', { endpoint: ep }); });
   }).catch(function () {}).then(done);
@@ -8554,6 +8586,13 @@ function settingsSheet() {
   else if (!pushSupported()) h += setRow('i-mail', 'MISMO News and Updates', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.', TGL_OFF);
   else if (window.Notification && Notification.permission === 'denied') h += setRow('i-mail', 'MISMO News and Updates', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.', TGL_OFF);
   else h += setRow('i-mail', 'MISMO News and Updates', 'Off. Turn on for ' + NW + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="news-on" aria-pressed="false" aria-label="Turn on MISMO News and Updates"><i></i></button>');
+  var WR = 'A heads-up 15 minutes before each meeting of the workgroups you follow';
+  if (PUSH.wg) h += setRow('i-wgmark', 'Workgroup Meeting Reminders', wgFollowing().length ? 'On. ' + WR + ' (' + wgFollowing().length + ' followed).' : 'On. Follow a workgroup (the star on its page) to get its reminders.', '<button type="button" class="tgl on" data-set="wgrem-off" aria-pressed="true" aria-label="Turn off Workgroup Meeting Reminders"><i></i></button>');
+  else if (!PUSH.wgReady) h += setRow('i-wgmark', 'Workgroup Meeting Reminders', WR + '. Coming soon.', TGL_OFF);
+  else if (IOS && !standalone()) h += setRow('i-wgmark', 'Workgroup Meeting Reminders', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn this on from there.', TGL_OFF);
+  else if (!pushSupported()) h += setRow('i-wgmark', 'Workgroup Meeting Reminders', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.', TGL_OFF);
+  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-wgmark', 'Workgroup Meeting Reminders', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.', TGL_OFF);
+  else h += setRow('i-wgmark', 'Workgroup Meeting Reminders', 'Off. ' + WR + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="wgrem-on" aria-pressed="false" aria-label="Turn on Workgroup Meeting Reminders"><i></i></button>');
   h += setRow('i-cal', 'Session Reminders', 'Add to Calendar on a session (or Add All on My Schedule) puts it in your phone\'s calendar with a reminder before it starts.');
   h += '</div>';
   h += '<div class="d-h">Appearance</div><div class="set-card">' + setRow('i-sun', 'Dark Mode', dark ? 'On' : 'Off', '<button type="button" class="tgl' + (dark ? ' on' : '') + '" data-set="theme" aria-pressed="' + dark + '" aria-label="Dark mode"><i></i></button>') + '</div>';
@@ -8592,6 +8631,8 @@ function settingsSheet() {
     else if (k === 'alerts-on') { turnOnAlerts(b); setTimeout(again, 2500); }
     else if (k === 'alerts-off') { turnOffAlerts(); setTimeout(again, 1200); }
     else if (k === 'news-on') turnOnNews(b);
+    else if (k === 'wgrem-on') turnOnWgRem(b);
+    else if (k === 'wgrem-off') turnOffWgRem(again);
     else if (k === 'news-off') turnOffNews(again);
     else if (k === 'staff-in') { closeSheet(false); ResourcesSession.signIn().then(function () { paintStaff(); }, function () {}); }
     else if (k === 'staff-out') { save('staff-was', ''); ResourcesSession.signOut(); paintStaff(); again(); }
