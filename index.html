@@ -226,7 +226,7 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 
 /* the words flow around the moon (whatever the font or width), so they never run under it */
 .pass-room{float:right; width:calc(clamp(88px, 25vw, 136px) * .73 - 6px); height:calc(clamp(88px, 25vw, 136px) * .73 - 12px); shape-outside:margin-box}
-@media (min-width:700px) and (min-height:541px){ .pass-room{display:none} }
+@media (min-width:700px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .pass-room{display:none} }
 .pass > svg.pass-moon.pass-moon{position:absolute; top:4px; right:4px; width:clamp(88px, 25vw, 136px); height:auto; z-index:0; pointer-events:none}
 .pass .summit{font-weight:600; color:var(--sky-soft); font-size:15px}
 .pass .city{font-family:var(--cond); font-weight:700; font-size:clamp(54px, 15.5vw, 132px); line-height:.86; letter-spacing:-.025em; margin:4px 0 0 -3px; color:#fff; text-wrap:balance}
@@ -294,7 +294,7 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 /* Session cards */
 .list{display:grid; gap:8px}
 .grid2{display:grid; gap:8px; grid-template-columns:1fr}
-@media (min-width:760px) and (min-height:541px){ .grid2{grid-template-columns:1fr 1fr} }
+@media (min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .grid2{grid-template-columns:1fr 1fr} }
 .slot{display:grid; grid-template-columns:54px 1fr; gap:10px; margin-top:12px}
 .slot .tm{font-family:var(--cond); font-weight:700; font-size:18px; line-height:1.1; color:var(--ink); padding-top:10px; position:relative}
 .slot .tm small{display:block; font-family:"IBM Plex Sans",sans-serif; font-size:11.5px; font-weight:600; color:var(--ink-3)}
@@ -499,7 +499,7 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .wl-body p{margin:0 0 10px; font-size:15.5px; line-height:1.6}
 .wl-lede{font-size:16.5px !important}
 .wl-glance{display:grid; gap:10px; margin-top:12px}
-@media (min-width:640px) and (min-height:541px){ .wl-glance{grid-template-columns:repeat(auto-fit, minmax(240px,1fr))} }
+@media (min-width:640px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .wl-glance{grid-template-columns:repeat(auto-fit, minmax(240px,1fr))} }
 .wl-g{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--border); border-left:5px solid var(--wc); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow); animation:tile-in .45s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 80ms)}
 .wl-cal{display:flex; gap:5px}
 .wl-cal .cal{display:grid; flex:none; width:46px; border-radius:8px; overflow:hidden; background:var(--surface); border:1px solid var(--border); text-align:center; box-shadow:0 2px 6px -3px rgba(6,32,47,.35)}
@@ -517,7 +517,7 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .wl-btns .btn{justify-content:center; margin:0}
 .wl-reg{grid-column:1 / -1; background:var(--sky); border-color:var(--sky); color:#06202f; font-weight:700}
 .wl-ghost{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.35); color:#fff}
-@media (min-width:640px) and (min-height:541px){ .wl-btns{grid-template-columns:repeat(3, max-content)} .wl-reg{grid-column:auto} .wl-btns .btn{padding-left:20px; padding-right:20px} }
+@media (min-width:640px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .wl-btns{grid-template-columns:repeat(3, max-content)} .wl-reg{grid-column:auto} .wl-btns .btn{padding-left:20px; padding-right:20px} }
 
 /* ---------- My Dashboard ---------- */
 .w-new{display:block; margin-top:6px; font-size:12.5px; color:var(--ink-2)}
@@ -587,6 +587,11 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .wxs-d{display:grid; grid-template-columns:50px 24px 34px 34px 1fr 34px; gap:8px; align-items:center; padding:11px 12px; animation:wx-in .45s ease both; animation-delay:calc(var(--i) * 60ms)}
 @keyframes wx-in{from{opacity:0; transform:translateY(6px)}}
 .wxs-days > * + *{border-top:1px solid var(--rule)}
+.wxs-mode{display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:12px 14px 0; padding:4px; border-radius:12px; background:var(--surface-3); border:1px solid var(--border)}
+.wxs-mode button{display:flex; align-items:center; justify-content:center; gap:7px; border:0; background:none; padding:9px 8px; border-radius:9px; font:inherit; font-size:14px; font-weight:700; color:var(--ink-2); cursor:pointer; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wxs-mode button svg{flex:none; width:16px; height:16px}
+.wxs-mode button[aria-pressed=true]{background:var(--surface); color:var(--ink); box-shadow:0 2px 8px -3px rgba(13,49,76,.35)}
+.wxs-mode button[aria-pressed=true] svg{color:var(--link)}
 /* Jonna, Nov 28, 2026: hours and days can be tapped for details */
 button.wxs-h{border:0; background:none; padding:4px 0 2px; margin:0; font:inherit; color:inherit; cursor:pointer; border-radius:10px; transition:background .2s}
 button.wxs-h.on{background:rgba(116,191,235,.2)}
@@ -631,7 +636,7 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 .dash-grid{--short-h:166px}
 .dash-grid > .w-idea:not(.wide):not(.solo), .dash-grid > .w-site:not(.wide):not(.solo){height:var(--short-h)}
 @media (max-width:374px){ .dash-grid{--half-h:225px} }
-@media (min-width:760px) and (min-height:541px){ .dash-grid{--half-h:210px; --short-h:190px} }
+@media (min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .dash-grid{--half-h:210px; --short-h:190px} }
 .wd{position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; border-radius:18px; padding:16px; min-height:150px; cursor:pointer; text-decoration:none;
   background:var(--surface); border:1px solid var(--border); color:var(--ink); box-shadow:var(--shadow); font:inherit}
 .wd.wide{grid-column:1 / -1}
@@ -695,7 +700,7 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
   .wm-art{align-self:flex-end; margin-top:auto; opacity:.9}
   .wm-art svg{width:52px; height:52px; color:#e2b33c; filter:drop-shadow(0 0 14px rgba(240,185,58,.45))}
 }
-@media (min-width:760px) and (min-height:541px){
+@media (min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){
   .dash-grid .wd.grow{grid-column:span 2}
   .dash-grid .wd.full{grid-column:1 / -1}
 }
@@ -829,7 +834,7 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 .w-idea{background:linear-gradient(160deg, color-mix(in srgb, #f0b93a 18%, var(--surface)), var(--surface) 60%)}
 .w-idea .w-head svg{color:#c99a2e}
 .wd.solo{min-height:120px}
-@media (min-width:760px) and (min-height:541px){ .dash-grid{grid-template-columns:repeat(4,1fr)} .wd.wide{grid-column:span 2} .w-summit.wide{grid-column:span 4} .wd.solo{grid-column:span 2} }
+@media (min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .dash-grid{grid-template-columns:repeat(4,1fr)} .wd.wide{grid-column:span 2} .w-summit.wide{grid-column:span 4} .wd.solo{grid-column:span 2} }
 @media (max-width:0px){ .dash-grid{grid-template-columns:repeat(4,1fr)} .wd.wide{grid-column:span 2} .wd.solo{grid-column:span 2}
   /* Jonna, Nov 27, 2026: beside the Summit tile, MISMO Matters sits on top of Join a Workgroup */
   .dash-grid .w-summit.wide{grid-row:span 2} .dash-grid .w-mat, .dash-grid .w-wg{grid-column:span 2} }
@@ -944,7 +949,7 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 .cover .d-meta{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:14px; color:rgba(255,255,255,.92)}
 .cover .d-meta span{display:inline-flex; gap:6px; align-items:center}
 .cover .d-meta svg{width:16px; height:16px}
-@media (min-width:760px) and (min-height:541px){ .prail,.info-rail{grid-auto-columns:minmax(260px, 32%)} .radar{margin:0 auto} }
+@media (min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .prail,.info-rail{grid-auto-columns:minmax(260px, 32%)} .radar{margin:0 auto} }
 
 /* ---------- Players ---------- */
 .player{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; box-shadow:0 10px 30px rgba(6,32,47,.25)}
@@ -1784,7 +1789,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .tg-qn{float:right; font-size:12.5px; color:rgba(255,255,255,.55); font-weight:600}
 .tg-card h3{font-family:var(--cond); font-size:clamp(22px, 6vw, 28px); line-height:1.15; margin-top:10px; clear:both}
 .tg-ans{display:grid; gap:9px}
-@media (min-width:640px) and (min-height:541px){ .tg-ans{grid-template-columns:1fr 1fr} }
+@media (min-width:640px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .tg-ans{grid-template-columns:1fr 1fr} }
 .tg-a{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center; text-align:left; background:#fff; color:#0d314c; border:0; border-radius:12px; padding:12px 14px; font:inherit; font-weight:600; font-size:15.5px; cursor:pointer; box-shadow:0 8px 20px -12px rgba(0,0,0,.6); animation:tile-in .35s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--d); transition:transform .12s ease, background .2s ease, opacity .2s ease}
 .tg-a:active{transform:scale(.97)}
 .tg-l{width:32px; height:32px; border-radius:8px; display:grid; place-items:center; background:#e4f2fb; font-weight:800; color:#14486e}
@@ -2703,7 +2708,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .st-go{position:absolute; right:12px; bottom:12px; color:var(--ink-3)}
 .st-go svg{width:15px; height:15px}
 @keyframes tile-in{from{opacity:0; transform:translateY(12px) scale(.98)}}
-@media (min-width:640px) and (min-height:541px){ .site-grid{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:640px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .site-grid{grid-template-columns:repeat(4,1fr)} }
 
 /* ---------- Certifications ---------- */
 .cert-hero{position:relative; isolation:isolate; overflow:hidden; background:#071d2e; color:#fff; padding:22px 18px 20px}
@@ -2716,7 +2721,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .cert-hero p{color:rgba(255,255,255,.85); margin:0 0 16px; max-width:34ch; font-size:14.5px}
 .cert-nums{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .cert-nums div:last-child:nth-child(odd){grid-column:1 / -1}
-@media (min-width:640px) and (min-height:541px){ .cert-nums{grid-template-columns:repeat(4,1fr)} .cert-nums div:last-child:nth-child(odd){grid-column:auto} }
+@media (min-width:640px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .cert-nums{grid-template-columns:repeat(4,1fr)} .cert-nums div:last-child:nth-child(odd){grid-column:auto} }
 .cert-nums div{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:10px 12px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
 .cert-nums b{display:block; font-family:var(--cond); font-size:36px; line-height:1; color:var(--sky)}
 .cert-nums span{font-size:12px; font-weight:600; color:rgba(255,255,255,.85)}
@@ -2787,7 +2792,7 @@ button.tl-c:hover{border-color:var(--border-strong)}
 
 /* Certification tiles */
 .ctiles{display:grid; gap:12px}
-@media (min-width:640px) and (min-height:541px){ .ctiles{grid-template-columns:1fr 1fr} .ctile.wide{grid-column:1 / -1} }
+@media (min-width:640px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){ .ctiles{grid-template-columns:1fr 1fr} .ctile.wide{grid-column:1 / -1} }
 .ctile{position:relative; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-top:5px solid var(--c); border-radius:16px; padding:14px; box-shadow:var(--shadow); animation:tile-in .45s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 60ms)}
 .ctile:before{content:""; position:absolute; right:-40px; top:-40px; width:130px; height:130px; border-radius:50%; background:var(--c); opacity:.08}
 .ct-h{display:flex; gap:12px; align-items:center}
@@ -2928,6 +2933,11 @@ nav.tabbar .badge.on{display:grid}
 
 /* ---------- Loading screen ---------- */
 #loading{position:fixed; inset:0; z-index:100; background:var(--navy-deep); display:grid; place-items:center; transition:opacity .35s}
+/* Jonna, Nov 28, 2026 (icon screen, then a loading screen, then the app): Android always shows the app's icon first, on
+   this same navy. So the MyMISMO logo and bar only appear if loading takes more than a moment; a normal open goes
+   straight from the icon to the app. */
+#loading .in{animation:ld-show .3s ease .7s both}
+@keyframes ld-show{from{opacity:0; transform:scale(.97)} to{opacity:1; transform:none}}
 #loading.done{opacity:0; pointer-events:none}
 #loading .in{display:grid; gap:18px; justify-items:center}
 #loading .lplate{padding:calc(min(300px, 62vmin) * .06) calc(min(300px, 62vmin) * .09); border-radius:6px}
@@ -2941,16 +2951,16 @@ nav.tabbar .badge.on{display:grid}
 #loading .errtxt{color:#fff; max-width:320px; text-align:center; display:none; position:absolute; top:calc(100% + 20px); left:50%; transform:translateX(-50%); width:80vw}
 
 /* ---------- Sizes and orientation ---------- */
-@media (min-width:700px) and (min-height:541px){
+@media (min-width:700px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){
   .pass{grid-template-columns:1.35fr 1fr; align-items:end; padding:28px 26px 22px; column-gap:26px}
   .pass .flip{justify-content:flex-end; padding-bottom:0; flex-wrap:nowrap}
 }
-@media (min-width:700px) and (max-width:1023px) and (min-height:541px){
+@media (min-width:700px) and (max-width:1023px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){
   .pass .flip{gap:10px} .pass .flip .tiles{gap:3px} .pass .flip .tile{width:34px; height:48px; font-size:33px; border-radius:6px}
   .pass-figs{grid-column:auto; margin:12px 0 0}
   .rail{grid-auto-columns:minmax(260px, 32%)}
 }
-@media (min-width:900px) and (min-height:541px){
+@media (min-width:900px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px){
   .sheet{left:auto; top:0; width:min(72vw, 880px); border-radius:0; transform:translateX(100%); transition-property:transform, width}
   html.mm-wide .sheet{width:100vw}
   .sheet-head .iconbtn.grow{display:grid} .sheet-head .iconbtn.grow + .close{margin-left:0}
@@ -2966,16 +2976,26 @@ nav.tabbar .badge.on{display:grid}
 }
 @media (max-width:440px){ .appname{display:none} .vrule{display:none} }
 @media (max-width:420px){ body:not(.dash) .theme-btn{display:none} }
-/* Jonna, Nov 28, 2026: phones turn again, and on its side a phone shows the same app it does upright (no rail, no
-   stretched tiles): one phone-width column in the middle, the bars and pop-ups lined up with it */
+/* Jonna, Nov 28, 2026 ("more like the computer, like any good app"): a phone on its side gets the computer's grid (four
+   tiles across at their usual sizes, nothing stretched), a slim top bar, the summit tabs in a rail down the left side, and
+   pop-ups that open as a side panel */
 @media (orientation:landscape) and (max-height:540px){
-  :root{--col:min(100vw, 500px); --colx:calc((100vw - var(--col)) / 2)}
-  main{max-width:var(--col)}
-  .mast-in{max-width:var(--col); margin:0 auto}
-  nav.tabbar .in{max-width:var(--col)}
-  .sheet{left:var(--colx); right:var(--colx); top:calc(10px + env(safe-area-inset-top))}
-  #offline-bar{left:var(--colx); right:var(--colx)}
+  :root{--rail-w:calc(78px + env(safe-area-inset-left))}
+  .mast-in{padding-top:6px; padding-bottom:6px; max-width:none}
+  main{padding-top:12px}
+  body:not(.dash) nav.tabbar{top:0; right:auto; bottom:0; width:var(--rail-w); padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left); border-top:0; border-right:1px solid var(--border); z-index:25}
+  body:not(.dash) nav.tabbar .in{height:100%; max-width:none; grid-template-columns:1fr; grid-template-rows:repeat(5, minmax(0, 1fr)); padding:6px 0}
+  body:not(.dash) nav.tabbar button[aria-current]:before{top:22%; bottom:22%; left:0; right:auto; width:3px; height:auto; border-radius:0 2px 2px 0}
+  body:not(.dash) .mast, body:not(.dash) main, body:not(.dash) #offline-bar{margin-left:var(--rail-w)}
+  body:not(.dash) main{padding-bottom:24px}
+  .sheet{top:0}
+  /* headers sized for a short screen: the words stay big, the box doesn't fill the whole view */
+  .pass .city{font-size:clamp(40px, 6.4vw, 56px); line-height:.9}
+  .postcard{min-height:250px}
+  .pc-venue{font-size:clamp(30px, 5vw, 42px)}
 }
+/* the narrowest phones on their side (under 760 wide) show the same grid a touch smaller, rather than squeezing the tiles */
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px) and (max-width:759px){ main{zoom:.86} }
 @media (prefers-reduced-motion: reduce){ .sheet,.sheet-back{transition:none} #loading .bar i{animation:none} .flip .tile.go b,.star.pop svg{animation:none} }
 </style>
 </head>
@@ -6106,14 +6126,46 @@ function wxCurve(pts) {
     d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ', ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ', ' + p2[0] + ' ' + p2[1]; }
   return d;
 }
-function wxSheet() {
-  var l = wxLoc(); if (!l) return;
-  var el = openSheet('MISMO Weather', '<div class="wxs"><div class="wxs-load">' + icon('wx-cloud') + '<span>Getting the forecast…</span></div></div>', { plain: true });
-  var fail = function () { var box = el.querySelector('.wxs'); if (box) box.innerHTML = '<div class="wxs-load">' + icon('wx-cloud') + '<span>The forecast didn\'t load. Try again in a minute.</span></div>'; };
+/* Jonna, Nov 28, 2026: a switch between the weather where you are and at the summit city (found by name with
+   Open-Meteo's free place search, kept on the phone after the first time) */
+function wxSummitLoc() {
+  var city = S.summit && S.place; if (!city) return Promise.resolve(null);
+  var k = 'wx-sum:' + city, had = load(k, null); if (had && typeof had.lat === 'number') return Promise.resolve(had);
+  return fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=' + encodeURIComponent(String(city).split(',')[0]))
+    .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var g = j && j.results && j.results[0]; if (!g) return null;
+      var l = { lat: Math.round(g.latitude * 100) / 100, lon: Math.round(g.longitude * 100) / 100 }; save(k, l); return l;
+    }, function () { return null; });
+}
+function wxSheet(mode) {
+  var here = wxLoc(), canSum = !!(S.summit && S.place);
+  mode = mode === 'summit' && canSum ? 'summit' : here ? 'here' : canSum ? 'summit' : ''; if (!mode) return;
+  var sw = here && canSum ? '<div class="wxs-mode" role="group" aria-label="Whose weather"><button type="button" data-wx-mode="here" aria-pressed="' + (mode === 'here') + '">' + icon('i-pin') + 'Where You Are</button>' +
+    '<button type="button" data-wx-mode="summit" aria-pressed="' + (mode === 'summit') + '">' + icon('i-lines') + esc(String(S.place).split(',')[0]) + '</button></div>' : '';
+  var el = openSheet('MISMO Weather', sw + '<div class="wxs"><div class="wxs-load">' + icon('wx-cloud') + '<span>Getting the forecast…</span></div></div>', { plain: true });
+  el.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wx-mode]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    el.querySelectorAll('[data-wx-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    var old = el.querySelector('.wxs'), fresh = document.createElement('div'); fresh.className = 'wxs'; fresh.innerHTML = '<div class="wxs-load">' + icon('wx-cloud') + '<span>Getting the forecast…</span></div>'; old.parentNode.replaceChild(fresh, old);
+    wxStart(el, b.getAttribute('data-wx-mode'));
+  });
+  wxStart(el, mode);
+}
+function wxStart(el, mode) {
+  var tok = el._wxTok = (el._wxTok || 0) + 1, city = String(S.place || '').split(',')[0];
+  if (mode === 'here') return wxLoad(el, wxLoc(), 'Where you are now', tok);
+  wxSummitLoc().then(function (l) {
+    if (el._wxTok !== tok) return;
+    if (l) wxLoad(el, l, city + ', home of the ' + (S.summit ? S.summit.name : 'summit'), tok);
+    else { var box = el.querySelector('.wxs'); if (box) box.innerHTML = '<div class="wxs-load">' + icon('wx-cloud') + '<span>The summit city\'s forecast didn\'t load. Try again in a minute.</span></div>'; }
+  });
+}
+function wxLoad(el, l, where, tok) {
+  var fail = function () { var box = el.querySelector('.wxs'); if (box && el._wxTok === tok) box.innerHTML = '<div class="wxs-load">' + icon('wx-cloud') + '<span>The forecast didn\'t load. Try again in a minute.</span></div>'; };
   fetch('https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,relative_humidity_2m,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,sunrise,sunset,uv_index_max,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
-      var box = el.querySelector('.wxs'); if (!box) return;
+      var box = el.querySelector('.wxs'); if (!box || el._wxTok !== tok) return;
       if (!j || !j.current || !j.hourly || !j.daily) return fail();
       var c = j.current, D = j.daily, H = j.hourly, day = !!c.is_day;
       var now = c.time.slice(0, 13), start = Math.max(0, H.time.findIndex(function (t) { return t.slice(0, 13) >= now; }));
@@ -6140,7 +6192,7 @@ function wxSheet() {
         (nw > sr && nw < ss ? '<circle class="sun" cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="9"/>' : '') + '</svg>';
       var uv = D.uv_index_max ? Math.round(D.uv_index_max[0]) : null;
       box.innerHTML = '<section class="wxs-now k-' + wxIcon(c.weather_code).slice(3) + (day ? ' day' : ' night') + '">' + wxScene(c.weather_code, day) +
-          '<div class="wxs-in"><span class="wxs-where">' + icon('i-pin') + 'Where you are now</span>' +
+          '<div class="wxs-in"><span class="wxs-where">' + icon('i-pin') + esc(where) + '</span>' +
           '<div class="wxs-big"><b data-wx-count="' + Math.round(c.temperature_2m) + '">' + Math.round(c.temperature_2m) + '</b><sup>°F</sup></div>' +
           '<div class="wxs-say"><b>' + esc(wxWord(c.weather_code)) + '</b><span>Feels like ' + Math.round(c.apparent_temperature) + '° • H ' + Math.round(D.temperature_2m_max[0]) + '° L ' + Math.round(D.temperature_2m_min[0]) + '°</span></div>' +
           '<div class="wxs-facts"><span>' + icon('wx-wind') + '<b>' + Math.round(c.wind_speed_10m) + ' mph</b>Wind</span><span>' + icon('wx-drop') + '<b>' + Math.round(c.relative_humidity_2m) + '%</b>Humidity</span>' + (uv !== null ? '<span>' + icon('wx-clear') + '<b>' + uv + '</b>UV Index</span>' : '') + '</div></div></section>' +
@@ -6186,7 +6238,7 @@ function wxAsk(btn) {
   navigator.geolocation.getCurrentPosition(function (p) {
     save('wx-loc', { lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100 }); save('wx-off', false);
     WX.fail = false; wxPaint(); wxFetch();
-  }, function () { if (btn) btn.querySelector('span').textContent = 'Show Weather'; mxToast('Location is off for MyMISMO, so the weather can\'t show'); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 6 * 3600000 });
+  }, function () { if (btn) btn.querySelector('span').textContent = 'Show Weather'; if (S.summit && S.place) { wxSheet('summit'); return; } mxToast('Location is off for MyMISMO, so the weather can\'t show'); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 6 * 3600000 });
 }
 function greet() { var h = new Date().getHours(); return h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; }
 /* the AI Webinar Series with MBA Education, as the website's Education page lists it (data/ai-webinars.json, kept fresh by
@@ -7620,7 +7672,7 @@ function renderDash() {
   /* four across (tablets, computers, a phone on its side): count the columns used and widen the last squares so the
      final row has no empty space beside it (Jonna, Nov 26, 2026) */
   var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
-  if (mq('(min-width:760px) and (min-height:541px)')) {
+  if (mq('(min-width:760px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px)')) {
     var units = 0, big = true;   /* on a phone on its side the Summit tile spans two, not four */
     ws.forEach(function (w) { (w.match(/class="(?:wd|nextsum) [^"]*"|class="nextsum[^"]*"/g) || []).forEach(function (c) {
       units += /in-duo/.test(c) ? 0 : /\bduo\b/.test(c) ? 4 : /w-summit/.test(c) ? 4 : (!big && /w-mat|w-wg/.test(c)) ? 2 : /\bwide\b/.test(c) ? 2 : 1; }); });
@@ -8170,7 +8222,7 @@ function topSheet() { return stack[stack.length - 1] || null; }
   var g = null;
   document.addEventListener('touchstart', function (e) {
     var el = topSheet(); g = null;
-    if (!el || e.touches.length !== 1 || window.innerWidth >= 900 || !el.contains(e.target)) return;
+    if (!el || e.touches.length !== 1 || (window.matchMedia && matchMedia('(min-width:900px) and (min-height:541px), (orientation:landscape) and (max-height:540px) and (min-width:600px)').matches) || !el.contains(e.target)) return;   /* side panels close with X */
     if (e.target.closest('canvas, input, textarea, select, [contenteditable], .rd-scroll, .radar, .fmap-wrap, .findmap, .mapcard, .wk-floor, .zoom, [data-nodrag]')) return;
     var body = el.querySelector('.sheet-body'), head = e.target.closest('.sheet-head') || (body && !body.contains(e.target));   /* the top bar and the grab bar always pull */
     if (!head && body && body.scrollTop > 1) return;   /* phones can stop a fraction of a pixel short of the top */
@@ -9499,7 +9551,7 @@ function start() {
     var want = (/[?&]page=(\w+)/.exec(location.search) || [])[1] || 'dash';
     show(want);
     installHint();
-    setTimeout(function () { $('#loading').classList.add('done'); setTimeout(function () { $('#loading').hidden = true; }, 450); }, Math.max(0, 800 - (Date.now() - T0)));
+    setTimeout(function () { $('#loading').classList.add('done'); setTimeout(function () { $('#loading').hidden = true; }, 450); }, 0);   /* no waiting once it's ready */
     if (S.summit) { checkReady(); checkSlides(); }
     checkPush();
     openFromLink();
