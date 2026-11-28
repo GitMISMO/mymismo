@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05k): The small confirmation messages at the bottom (Following, Saved and the rest) size to their words, so short ones stay on one line, the check sits in a small circle beside the text, and long names wrap evenly.
 - 2026-11-28 (mymismo-2026-12-05j): Alerts on the phone no longer show the app icon twice. The picture on the right is now the icon from that message's header: the bell for Summit Alerts, the envelope for MISMO Matters, the mic for Mic'd Up, the S for the MISMO Team and the people mark for workgroup reminders.
 - 2026-11-28 (mymismo-2026-12-05i): The status-bar notification icon's three lines now match the speed lines before My (same lengths, offsets and lighter middle and bottom lines), at the same full size.
 - 2026-11-28 (mymismo-2026-12-05h): Testers' examples include the summit survey alert (Tell Us How It Went), whose buttons open each survey; ?survey=sessions and ?survey=experience open a survey directly. Message buttons can open a survey (relay request 19 allows survey-sessions and survey-experience).

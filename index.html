@@ -1127,8 +1127,12 @@ html[data-theme="dark"] .w-merch{background:linear-gradient(115deg, #123143 0%, 
 .mx-fly svg{width:100%; height:100%}
 .mx-toast{position:fixed; z-index:91; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:8px; align-items:center; background:#0d314c; color:#fff; padding:11px 16px; border-radius:10px; font-weight:700; font-size:14px; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); animation:mx-toast-in .35s cubic-bezier(.2,.8,.2,1); transition:opacity .4s, transform .4s}
 @keyframes mx-toast-in{from{opacity:0; transform:translate(-50%, 16px) scale(.98)} to{opacity:1; transform:translate(-50%, 0)}}
-.mx-toast svg{width:18px; height:18px; color:#5fe0a8} body:not(.dash) .mx-toast.act{bottom:calc(86px + env(safe-area-inset-bottom))} body.sheet-open .mx-toast.act, .sheet.on ~ .mx-toast.act{bottom:calc(24px + env(safe-area-inset-bottom))}
-.mx-toast.act{padding:8px 8px 8px 14px; z-index:200; white-space:nowrap; max-width:calc(100vw - 24px)} .mx-toast.act > span{white-space:nowrap} .mx-toast button{display:inline-flex; align-items:center; gap:2px; margin-left:6px; padding:7px 8px 7px 12px; border:0; border-radius:7px; background:#f2c14e; color:#0d314c; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer} .mx-toast button svg{width:15px; height:15px; color:#0d314c}
+.mx-toast svg{width:18px; height:18px; color:#5fe0a8}
+/* Jonna, Nov 28, 2026: the toast sizes to its words (it used to get only half the screen, so it wrapped early and the check sat apart), the check sits in a small circle, and long names wrap evenly */
+.mx-toast{width:max-content; max-width:min(440px, calc(100vw - 32px)); box-sizing:border-box; gap:10px; padding:10px 18px 10px 10px; line-height:1.3; text-align:left}
+.mx-toast > span{text-wrap:balance}
+.mx-toast > svg:first-child{flex:none; width:26px; height:26px; padding:5px; box-sizing:border-box; border-radius:50%; background:rgba(95,224,168,.16); color:#5fe0a8} body:not(.dash) .mx-toast.act{bottom:calc(86px + env(safe-area-inset-bottom))} body.sheet-open .mx-toast.act, .sheet.on ~ .mx-toast.act{bottom:calc(24px + env(safe-area-inset-bottom))}
+.mx-toast.act{padding:8px 8px 8px 10px; z-index:200; white-space:nowrap; max-width:calc(100vw - 24px)} .mx-toast.act > span{white-space:nowrap} .mx-toast button{display:inline-flex; align-items:center; gap:2px; margin-left:6px; padding:7px 8px 7px 12px; border:0; border-radius:7px; background:#f2c14e; color:#0d314c; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer} .mx-toast button svg{width:15px; height:15px; color:#0d314c}
 .mx-toast.out{opacity:0; transform:translateX(-50%) translateY(10px)}
 .mx-big{position:relative; background:radial-gradient(120% 100% at 50% 30%, #f6fbff, #d6e6f2)}
 .mx-big-art{max-width:440px; margin:0 auto} .mx-big-art svg{display:block; width:100%; height:auto}
