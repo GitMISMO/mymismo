@@ -3266,7 +3266,19 @@ function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (
    staff press Announce Next Summit in Summit HQ (announced: the time it was pressed), with a set time (announceAt) as a
    backup. Until then attendees see nothing of it; MyMISMO's testers see a preview marked as hidden. The current summit
    stays the summit through its last day; after that the Summit tile becomes the next summit, until its own agenda is
-   published (then the app simply moves to it). */
+   published (then the app simply moves to it).
+   CN-099 (Jonna, Nov 28, 2026): the announcement itself (announced, announceAt) now comes from MISMO Media's
+   /media/next-summit.json {source, updated, summit, announced, announceAt} when its summit is upcoming.id (Take Back
+   there sets both to null). Until that file exists, can't be read or is for another summit, upcoming.announced and
+   upcoming.announceAt from the agenda feed are used as before. Read with the agenda feed and on the two-minute check. */
+var FEED_NEXT = '/media/next-summit.json';
+function getNext() { return getJSON(FEED_NEXT).then(function (j) { return j && typeof j === 'object' && j.summit ? j : null; }).catch(function () { return null; }); }
+function nextAnn(u) {
+  var m = S.nextAnn;
+  if (m && u && m.summit === u.id) return { announced: m.announced || null, announceAt: m.announceAt || null };
+  return { announced: (u && u.announced) || null, announceAt: (u && u.announceAt) || null };
+}
+function nextIsOn(u) { var a = nextAnn(u); return !!a.announced || !!(a.announceAt && Date.now() >= Date.parse(a.announceAt)); }
 function upcomingOf(feed) {
   var u = feed && feed.upcoming;
   if (!u || typeof u !== 'object' || !u.name || !/^\d{4}-\d{2}-\d{2}$/.test(u.first || '') || !/^https:\/\//.test(u.register || '')) return null;
@@ -3275,7 +3287,7 @@ function upcomingOf(feed) {
 function nextShown() {
   var u = S.upcoming; if (!u) return null;
   if (S.sid && u.id === S.sid) return null;   /* it's already the summit */
-  var on = !!u.announced || (u.announceAt && Date.now() >= Date.parse(u.announceAt)) || (S.last && nowAt().date > S.last);
+  var on = nextIsOn(u) || (S.last && nowAt().date > S.last);
   if (on) return { u: u, preview: false };
   return appTester() ? { u: u, preview: true } : null;
 }
@@ -3293,10 +3305,11 @@ function nextCard(where) {
 /* staff press the button during the session: an open app picks it up within two minutes */
 setInterval(function () {
   if (document.hidden || !S.summit) return;
-  var u = S.upcoming; if (u && (u.announced || (u.announceAt && Date.now() >= Date.parse(u.announceAt)))) return;
-  getJSON(FEED_AGENDA).then(function (feed) {
-    var nu = upcomingOf(feed); if (JSON.stringify(nu) === JSON.stringify(S.upcoming)) return;
-    S.upcoming = nu; if (!stack.length && (S.page === 'dash' || S.page === 'home')) renderPage(S.page);
+  var u = S.upcoming; if (u && nextIsOn(u)) return;
+  Promise.all([getJSON(FEED_AGENDA), getNext()]).then(function (r) {
+    var nu = upcomingOf(r[0]), nm = r[1];
+    if (JSON.stringify(nu) === JSON.stringify(S.upcoming) && JSON.stringify(nm) === JSON.stringify(S.nextAnn)) return;
+    S.upcoming = nu; S.nextAnn = nm; if (!stack.length && (S.page === 'dash' || S.page === 'home')) renderPage(S.page);
   }).catch(function () {});
 }, 120000);
 function pickSummit(feed) {
@@ -9542,7 +9555,7 @@ function start() {
     S.checked = new Date(Date.parse(r.headers.get('date')) || Date.now()).toISOString(); return r.json();
   }).then(function (feed) {
     var pick = pickSummit(feed), sl = pick ? sponsorSlug(pick.s.name) : '';
-    return Promise.all([sl ? getJSON(FEED_SPONSORS(sl)).catch(function () { return null; }) : Promise.resolve(null), getJSON('data/agenda-extras.json').catch(function () { return null; })]).then(function (r) { XTRA = r[1]; build(feed, r[0]); });
+    return Promise.all([sl ? getJSON(FEED_SPONSORS(sl)).catch(function () { return null; }) : Promise.resolve(null), getJSON('data/agenda-extras.json').catch(function () { return null; }), getNext()]).then(function (r) { XTRA = r[1]; S.nextAnn = r[2]; build(feed, r[0]); });
   }).catch(function (err) {
     S.loadErr = navigator.onLine === false ? 'You\'re offline. Connect once and the summit will be saved to this phone.' : 'The summit couldn\'t be loaded right now. Try again in a moment.';
     if (window.console) console.error(err);
