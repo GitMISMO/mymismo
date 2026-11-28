@@ -2059,6 +2059,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .ph-row{display:flex; gap:16px; flex-wrap:wrap} .ph-row .linkbtn{display:inline-flex; align-items:center; gap:6px} .ph-row .linkbtn svg{width:16px; height:16px}
 .ph-ed .ph-cv{background:#071d2e; padding:12px; display:grid; place-items:center}
 .met-picrow{display:flex; gap:8px; flex-wrap:wrap; padding:12px 16px 0} .met-picrow .btn{flex:1 1 auto}
+.tp-m360{margin:0; padding:8px 16px 0; font-size:13px; color:var(--ink-2)} .tp-m360[hidden]{display:none}
 .ld-top .met-big{width:64px; height:64px; border-radius:12px; object-fit:cover; flex:none; box-shadow:0 2px 8px rgba(13,49,76,.25)}
 .met-row{width:34px; height:34px; border-radius:8px; object-fit:cover; flex:none}
 .rc-p.has-pic{display:grid; grid-template-columns:40px 1fr; column-gap:10px} .rc-p.has-pic .met-row{grid-row:span 3; width:40px; height:40px}
@@ -5072,13 +5073,44 @@ function camSound() {
     navigator.vibrate && navigator.vibrate(20);
   } catch (e) {}
 }
-function metPicture(cb) {
+function metPicture(cb, big) {
   try { var A0 = window.AudioContext || window.webkitAudioContext; if (A0 && !CAM_AC) CAM_AC = new A0(); } catch (e) {}   /* made on the tap, so phones allow the sound later */
   phPick('camera', function (fs) { camSound(); phLoad(fs[0], function (img) {
     var c = document.createElement('canvas'), n = 360, x = c.getContext('2d'), w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, m = Math.min(w, h);
-    c.width = n; c.height = n; x.drawImage(img, (w - m) / 2, Math.max(0, (h - m) / 3), m, m, 0, 0, n, n); cb(c.toDataURL('image/jpeg', .72));
+    c.width = n; c.height = n; x.drawImage(img, (w - m) / 2, Math.max(0, (h - m) / 3), m, m, 0, 0, n, n); cb(c.toDataURL('image/jpeg', .72), big ? tpShrink(img) : '');
   }); });
 }
+/* Touchpoint pictures (CN-106, Jonna, Nov 28, 2026): a staff member's touchpoint picture goes with the touchpoint to
+   Member 360 (relay request 12, POST /mymismo/scan/touchpic). The phone keeps the small square as before and, for staff,
+   a bigger copy to send: a JPEG at most 1200 px on the long side, quality about 0.8 (lower if needed) and under 700 KB
+   (the relay takes up to 700,000 characters). Who I Met pictures, and facilitators' and attendees', never leave the phone. */
+var TP_MAX = 700000;
+function tpShrink(img) {
+  var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height; if (!w || !h) return '';
+  var sizes = [1200, 900, 640];
+  for (var i = 0; i < sizes.length; i++) {
+    var k = Math.min(1, sizes[i] / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    for (var q = .8; q > .39; q -= .1) { var s = c.toDataURL('image/jpeg', q); if (!/^data:image\/jpeg;base64,/.test(s)) return ''; if (s.length <= TP_MAX) return s; }
+  }
+  return '';
+}
+function tpId(sc) { return 'n-' + Number(sc.at).toString(36); }
+var TP_DB = null;
+function tpDb(cb) {
+  if (TP_DB) { cb(TP_DB); return; }
+  try {
+    var rq = indexedDB.open('mymismo-touchpics', 1);
+    rq.onupgradeneeded = function () { rq.result.createObjectStore('t'); };
+    rq.onsuccess = function () { TP_DB = rq.result; cb(TP_DB); };
+    rq.onerror = function () { cb(null); };
+  } catch (e) { cb(null); }
+}
+function tpPut(id, s) { tpDb(function (db) { if (!db) return; try { db.transaction('t', 'readwrite').objectStore('t').put(s, id); } catch (e) {} }); }
+function tpDel(id) { tpDb(function (db) { if (!db) return; try { db.transaction('t', 'readwrite').objectStore('t').delete(id); } catch (e) {} }); }
+function tpGet(id, cb) { tpDb(function (db) { if (!db) { cb(''); return; } try { var r = db.transaction('t').objectStore('t').get(id); r.onsuccess = function () { cb(r.result || ''); }; r.onerror = function () { cb(''); }; } catch (e) { cb(''); } }); }
+/* the line under the picture shows only once the relay takes touchpoint pictures (until then, nothing about it) */
+function tpLive() { return load('touchpic-live', false) === true; }
 function metThumb(s, cls) { return s && s.pic ? '<img class="' + (cls || 'met-th') + '" alt="" src="' + s.pic + '">' : ''; }
 /* an attendee's scan: the name, title and company on that tag from the relay (never an email; nothing for people who hide
    themselves from the directory), kept with the names this phone already knows */
@@ -5100,6 +5132,7 @@ function leadSheet(sc, fresh) {
   var h = '<div class="ld-top">' + (sc.pic ? metThumb(sc, 'met-big') : who ? avatarHtml({ id: 'reg:' + sc.reg, name: who.name, photo: 0 }, 'big') : '<span class="ld-q">?</span>') +
     (who ? '<div><b>' + esc(who.name) + '</b><span>' + esc([who.title, who.company].filter(Boolean).join(', ')) + '</span>' + (sc.reg ? '<i>Registration ' + esc(sc.reg) + '</i>' : '') + '</div>'
       : '<div><b>' + (sc.reg ? 'Registration ' + esc(sc.reg) : att ? 'Who Is This?' : 'New Person') + '</b><span>' + unknown + '</span></div>') + '</div>' +
+    (sc.pic && scanRole() === 'staff' && tpLive() ? '<p class="tp-m360"' + (sc.kind === 'Touchpoint' ? '' : ' hidden') + '>Goes to Member 360 with your note.</p>' : '') +
     '<div class="met-picrow">' + (sc.pic ? '<button type="button" class="btn" data-ld-pic>' + icon('i-camera') + 'Retake the Picture</button><button type="button" class="btn quiet" data-ld-nopic>Remove the Picture</button>' : '<button type="button" class="btn" data-ld-pic>' + icon('i-camera') + 'Add a Picture Together</button>') + '</div>' +
     '<div class="sheet-pad ld">' +
     (kinds.length > 1 ? '<div class="ld-h">This Is</div><div class="seg ld-kind">' + kinds.map(function (k) { return '<button type="button" data-ld-kind="' + esc(k) + '" aria-pressed="' + (sc.kind === k) + '">' + esc(k === 'Touchpoint' ? 'A Touchpoint' : k) + '</button>'; }).join('') + '</div>' : '') +
@@ -5121,17 +5154,21 @@ function leadSheet(sc, fresh) {
     sc.note = el.querySelector('#ld-note').value.trim(); sc.email = el.querySelector('#ld-email').value.trim();
     sc.name = el.querySelector('#ld-name').value.trim(); sc.title = el.querySelector('#ld-title').value.trim(); sc.company = el.querySelector('#ld-co').value.trim();
     var orig = sc.reg ? scanLookup(sc.reg) : null; sc.edited = !!(orig && (orig.name !== sc.name || orig.title !== sc.title || orig.company !== sc.company)); sc.synced = false; setTimeout(scanSync, 300);
+    if (sc._nopic) { tpDel(tpId(sc)); if (sc.picSent) sc.picGone = true; delete sc.picV; delete sc.picSent; }   /* Remove the Picture: Member 360's copy is removed too */
+    if (sc._newpic) { if (sc._big) tpPut(tpId(sc), sc._big); else tpDel(tpId(sc)); sc.picV = Date.now(); delete sc.picGone; }   /* a new or retaken picture is sent (again) */
+    delete sc._big; delete sc._newpic; delete sc._nopic;
+    if (scanKind(sc) !== 'Touchpoint') { delete sc.picSent; delete sc.picGone; }   /* not a touchpoint (any more): the relay drops its picture */
     var l = myScans().filter(function (x) { return x.at !== sc.at; }); l.unshift(sc); saveScans(l);
   }
   el.addEventListener('click', function (e) {
     var t;
-    if (e.target.closest('[data-ld-pic]')) { metPicture(function (pic) { sc.pic = pic; var nm = el.querySelector('#ld-name').value, ti = el.querySelector('#ld-title').value, co = el.querySelector('#ld-co').value, no = el.querySelector('#ld-note').value, em = el.querySelector('#ld-email').value; sc.name = nm; sc.title = ti; sc.company = co; sc.note = no; sc.email = em; closeSheet(); leadSheet(sc, fresh); }); return; }
-    if (e.target.closest('[data-ld-nopic]')) { delete sc.pic; sc.name = el.querySelector('#ld-name').value; sc.note = el.querySelector('#ld-note').value; closeSheet(); leadSheet(sc, fresh); return; }
-    if ((t = e.target.closest('[data-ld-kind]'))) { sc.kind = t.getAttribute('data-ld-kind'); el.querySelectorAll('[data-ld-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); }); return; }
+    if (e.target.closest('[data-ld-pic]')) { metPicture(function (pic, big) { sc.pic = pic; sc._big = big || ''; sc._newpic = true; delete sc._nopic; var nm = el.querySelector('#ld-name').value, ti = el.querySelector('#ld-title').value, co = el.querySelector('#ld-co').value, no = el.querySelector('#ld-note').value, em = el.querySelector('#ld-email').value; sc.name = nm; sc.title = ti; sc.company = co; sc.note = no; sc.email = em; closeSheet(); leadSheet(sc, fresh); }, scanRole() === 'staff'); return; }
+    if (e.target.closest('[data-ld-nopic]')) { delete sc.pic; delete sc._big; delete sc._newpic; sc._nopic = true; sc.name = el.querySelector('#ld-name').value; sc.note = el.querySelector('#ld-note').value; closeSheet(); leadSheet(sc, fresh); return; }
+    if ((t = e.target.closest('[data-ld-kind]'))) { sc.kind = t.getAttribute('data-ld-kind'); el.querySelectorAll('[data-ld-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); }); var tl = el.querySelector('.tp-m360'); if (tl) tl.hidden = sc.kind !== 'Touchpoint'; return; }
     if ((t = e.target.closest('[data-ld-rate]'))) { sc.rate = sc.rate === t.getAttribute('data-ld-rate') ? '' : t.getAttribute('data-ld-rate'); el.querySelectorAll('[data-ld-rate]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ld-rate') === sc.rate)); }); return; }
     if (e.target.closest('[data-ld-save]')) { keep(); closeSheet(); mxToast('Scan saved'); return; }
     if (e.target.closest('[data-ld-again]')) { keep(); closeSheet(); mxToast('Scan saved'); if (!sc.hub) scanHub(null, sc.kind === 'Someone I Met' ? 'met' : 'touch'); return; }
-    if (e.target.closest('[data-ld-del]')) { if (sc.synced) { var dl = load('scans-del:' + (scanEvent() || S.sid), []); dl.push({ id: 'n-' + Number(sc.at).toString(36), kind: scanKind(sc) === 'Touchpoint' ? 'touch' : 'met' }); save('scans-del:' + (scanEvent() || S.sid), dl); setTimeout(scanSync, 300); } saveScans(myScans().filter(function (x) { return x.at !== sc.at; })); closeSheet(); mxToast('Scan deleted'); var l = document.querySelector('.scl-sheet'); if (l) { closeSheet(); scansSheet(); } }
+    if (e.target.closest('[data-ld-del]')) { if (sc.synced) { var dl = load('scans-del:' + (scanEvent() || S.sid), []); dl.push({ id: 'n-' + Number(sc.at).toString(36), kind: scanKind(sc) === 'Touchpoint' ? 'touch' : 'met' }); save('scans-del:' + (scanEvent() || S.sid), dl); setTimeout(scanSync, 300); } tpDel(tpId(sc)); saveScans(myScans().filter(function (x) { return x.at !== sc.at; })); closeSheet(); mxToast('Scan deleted'); var l = document.querySelector('.scl-sheet'); if (l) { closeSheet(); scansSheet(); } }
   });
   return el;
 }
@@ -5384,7 +5421,7 @@ function scanHub(sid, mode0) {
     if (e.target.closest('[data-ci-type]')) { var n = String(prompt('The number under the barcode on the name tag:') || '').replace(/\D/g, ''); if (n) onCode(n); return; }
     if (e.target.closest('[data-ci-find]')) { findPerson(onPerson, mode !== 'checkin'); return; }
     if (e.target.closest('[data-met-hand]')) { card({ reg: '', name: '', at: Date.now(), manual: true }); return; }
-    if (e.target.closest('[data-met-pic]')) { metPicture(function (pic) { card({ reg: '', name: '', at: Date.now(), manual: true, pic: pic }); }); return; }
+    if (e.target.closest('[data-met-pic]')) { metPicture(function (pic, big) { card({ reg: '', name: '', at: Date.now(), manual: true, pic: pic, _big: big || '', _newpic: true }); }, scanRole() === 'staff'); return; }
     if (e.target.closest('[data-ci-stats]')) { attendanceSheet(); return; }
     if (e.target.closest('[data-sc-list]')) { scansSheet(); return; }
     if (e.target.closest('[data-sc-badge]')) { testBadge(); }
@@ -5839,7 +5876,33 @@ function scanSync() {
     return scanApi('POST', '/scan/lookup', { summit: S.sid, regs: list }).then(function (r) { if (r.status !== 200 || !r.j.people) return; var m = load('scan-names:' + S.sid, {}); Object.keys(r.j.people).forEach(function (k) { m[k] = r.j.people[k]; }); save('scan-names:' + S.sid, m); });
   })
   .then(phSync)
+  .then(tpSync)
   .catch(function () {}).then(function () { SYNC.busy = false; });
+}
+/* touchpoint pictures (CN-106): once a touchpoint has synced (/scan/notes answered 200), its picture follows. 409 NOT_YET
+   means the touchpoint isn't there yet: it goes on the next sync. Before relay request 12 is live the route answers 404:
+   the picture stays on the phone, it's tried again in ten minutes, and nothing about it shows. A picture is marked sent
+   with its version, so it's never sent twice; a retaken one is sent again; Remove the Picture sends remove: true. */
+var TPS = { off: 0 };
+function tpTodo(x) { return x.synced && scanKind(x) === 'Touchpoint' && (x.pic ? x.picSent !== (x.picV || 1) : x.picGone === true); }
+function tpSync() {
+  if (scanRole() !== 'staff' || (TPS.off && Date.now() - TPS.off < 600000)) return;
+  var tok = scanTok(); if (!tok) return;
+  return [S.sid].concat(scanEvents().map(function (e) { return e.id; })).reduce(function (pr, ev) { return pr.then(function () {
+    return myScans(ev).filter(tpTodo).slice(0, 5).reduce(function (p2, x) { return p2.then(function () { return tpSend(ev, x, tok); }); }, Promise.resolve());
+  }); }, Promise.resolve()).catch(function () {});
+}
+function tpSend(ev, x, tok) {
+  var v = x.picV || 1, id = tpId(x), remove = !x.pic;
+  return new Promise(function (done) { if (remove) done(''); else tpGet(id, done); }).then(function (big) {
+    var body = remove ? { summit: ev, id: id, remove: true } : { summit: ev, id: id, data: big || x.pic };
+    return fetch(RELAY + '/mymismo/scan/touchpic', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body) }).then(function (r) {
+      if (r.status === 404) { TPS.off = Date.now(); if (tpLive()) save('touchpic-live', false); throw new Error('OFF'); }
+      TPS.off = 0; if (!tpLive()) save('touchpic-live', true);
+      if (r.status !== 200 && r.status !== 400 && r.status !== 413) return;   /* 409 NOT_YET and the rest: again on the next sync (a picture the relay can't use isn't retried) */
+      var l = myScans(ev); l.forEach(function (y) { if (y.at !== x.at) return; if (remove) { if (!y.pic) delete y.picGone; } else if (y.pic && (y.picV || 1) === v) y.picSent = v; }); saveScans(l, ev);
+    });
+  });
 }
 /* photos sent to MISMO from this phone go up one at a time */
 function phTokFor(p) { return p.by === 'staff' ? scanTok() : (A && A.token) || null; }

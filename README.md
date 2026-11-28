@@ -41,6 +41,7 @@ The app shows the next summit whose last day hasn't passed. A person's starred s
 - Add `?now=2027-01-12T10:30` to the address to see the app as it would look at that date and time in the summit's own time zone (Day 2, what's on now).
 - Add `?page=agenda` (or `mine`, `people`, `explore`) to open on a page.
 - No holidays: MyMISMO is left out of the holidays entirely, December included (no santa hat, snow or Santa; Jonna, Nov 28, 2026, CN-104). The app keeps no holiday code of its own, and the shared `/assets/holiday.js` (which `/assets/session.js` still loads) does nothing on /mymismo/, even with `?holiday=`.
+- Touchpoint pictures (CN-106): `node tests/test-touchpic.mjs` runs 28 checks on sending them (sent once after the touchpoint, 409 tried again, 404 kept on the phone, remove, staff only, the shrink). A staff touchpoint's picture is kept twice on the phone: the small square with the scan (localStorage) and the copy to send in IndexedDB `mymismo-touchpics`.
 - Offline: open it once with a connection; after that it opens and shows the last agenda without one (`sw.js`).
 
 ## Files
@@ -52,6 +53,7 @@ The app shows the next summit whose last day hasn't passed. A person's starred s
 | `sw.js` | Offline support: keeps the app and the last copy of the feeds on the phone |
 | `icons/` | The app icon (the MISMO S on navy, matching mismo.org's icon) |
 | `_internal/relay-request-13/` | The relay request for attendees (for Perry): REQUEST.md, the patch and its 58 checks |
+| `tests/test-touchpic.mjs` | Checks for touchpoint pictures going to Member 360 (CN-106): `node tests/test-touchpic.mjs`, no browser needed |
 | `CHANGELOG.md` | One line per change people would notice, newest first |
 
 ## Rules
@@ -75,6 +77,7 @@ The app shows the next summit whose last day hasn't passed. A person's starred s
 ## Store Privacy Answers and Permission Messages (Nov 28, 2026)
 - **Location (weather by the date):** asked only after someone taps Show Weather; rounded to about a mile, kept on the phone, sent to Open-Meteo for the forecast. Apple App Privacy: Coarse Location, App Functionality, not linked to the user, not used for tracking. Google Play Data safety: Approximate location, collected, optional, App functionality, not shared. Privacy policy wording: CN-080.
 - **Permission messages for the iPhone build:** NSCameraUsageDescription "MyMISMO uses the camera to scan name tags, take summit photos and add pictures to Who I Met." and NSLocationWhenInUseUsageDescription "MyMISMO uses your rough location to show the weather where you are."
+- **Touchpoint pictures (CN-106):** only MISMO staff send them, with the touchpoint, to Member 360 (MISMO's own system); the same Photos answer as Summit Photos covers it. Who I Met pictures stay on the phone.
 - **Payments:** Pay the Fund, Apply for Membership and Sponsor a Summit open MISMO's own pages for memberships and sponsorships used outside the app, so no in-app purchase is involved.
 
 ## Screen Orientation (Jonna, Nov 27, 2026)

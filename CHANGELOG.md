@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-06l): Touchpoint pictures go to Member 360 (CN-106). When MISMO staff add a picture to a touchpoint (Add a Picture Together), it now goes with the touchpoint once the touchpoint has been sent, shrunk to at most 1200 px and under 700 KB; a retaken picture replaces it and Remove the Picture removes it there too. On the touchpoint card a line under the picture says "Goes to Member 360 with your note." Who I Met pictures, and facilitators' and attendees' pictures, still stay on the phone. Until relay request 12 is live the picture stays on the phone, nothing about it shows, and it's sent once the relay takes it.
 - 2026-11-28 (mymismo-2026-12-06k): Every post in the MISMO on LinkedIn window shows the way LinkedIn does (photo or video, Like, Comment and Share), not just the newest three; each loads as you scroll and is sized to its kind.
 - 2026-11-28 (mymismo-2026-12-06j): MISMO Merch and MISMO on LinkedIn switched places (Merch first, LinkedIn last).
 - 2026-11-28 (mymismo-2026-12-06i): MISMO on LinkedIn: no list of what MISMO shares (the app has it all); until the posts arrive the window's header fills it, centered, with Follow MISMO and Open the Page. The network dots stay round.

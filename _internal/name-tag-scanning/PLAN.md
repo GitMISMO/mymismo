@@ -89,3 +89,11 @@ touchpoints from MBA Annual reach Member 360 the same way. Names fill in from th
 a CSV on the phone (registration or badge number, name, title, company; emails are never read). A summit's lookups never
 apply to another event's numbers. If MBA shares the report with MISMO, it could be loaded once for everyone through the
 relay instead of on each phone (a later request).
+
+## Touchpoint pictures (CN-106, Jonna, Nov 28, 2026)
+A staff touchpoint's picture (Add a Picture Together) goes with it to Member 360 through relay request 12's
+`POST /mymismo/scan/touchpic { summit, id, data | remove: true }`, after the touchpoint itself has synced (409 NOT_YET until
+then, tried again next sync). The phone sends a copy shrunk to at most 1200 px on the long side, JPEG about 0.8 and under
+700 KB, marks it sent by version (a retake goes again), and sends `remove: true` for Remove the Picture. Until the route
+answers (404), the picture stays on the phone and nothing about it shows; after that the card says "Goes to Member 360 with
+your note." Who I Met pictures and facilitators' and attendees' pictures never leave the phone.
