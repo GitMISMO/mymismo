@@ -1,5 +1,5 @@
---- a/_dev/aws/index.mjs	2026-11-28 13:29:23.833138859 -0700
-+++ b/_dev/aws/index.mjs	2026-11-28 13:29:23.834839525 -0700
+--- a/_dev/aws/index.mjs	2026-11-28 13:32:36.763586904 -0700
++++ b/_dev/aws/index.mjs	2026-11-28 13:32:36.765365784 -0700
 @@ -2972,7 +2972,7 @@
    const raw = await mm14raw(); if (!mm14pushOn(raw)) return respond(404, { error: 'NOT_FOUND' });
    const feed = await mmFeed(proj).catch(() => ({ error: true })), now = Date.now();
@@ -119,7 +119,7 @@
 +  const v = mm14vapid(); let sent = 0, failed = 0; const gone = [], done = {};
 +  for (const m of todo) {
 +    const list = all.filter(([, s]) => s.wg.includes(m.key));
-+    const payload = JSON.stringify({ id: 'W' + m.key.slice(2, 40) + '-' + m.date, title: m.name + ' starts in ' + m.left + ' minute' + (m.left === 1 ? '' : 's'),
++    const payload = JSON.stringify({ id: 'W' + m.key.slice(2, 40) + '-' + m.date, kind: 'workgroup', title: m.name + ' starts in ' + m.left + ' minute' + (m.left === 1 ? '' : 's'),
 +      body: (m.time ? m.time.replace(/\s*ET$/i, '') + ' ET. ' : '') + 'Tap to see the group and join.', url: '/mymismo/?page=dash&wg=' + encodeURIComponent(m.key) });
 +    for (let i = 0; i < list.length; i += 50) {
 +      const res = await Promise.all(list.slice(i, i + 50).map(([k, s]) => mm14push(s, payload, v, nowMs).then(st => [k, st])));

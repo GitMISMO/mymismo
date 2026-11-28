@@ -57,3 +57,5 @@ The relay checks every message (`mm19msg`) and answers 400 with plain-language p
 
 MyMISMO escapes every word before showing it, so the message can never run code even if something got past the
 relay.
+
+**Update, Nov 28, 2026:** each alert now also carries a `kind` field (`'summit'` for Summit Alerts, and `matters`, `micdup` or `update` for news pushes). MyMISMO uses it to show the icon from that message's header beside the alert. It only adds a field; nothing else changes, and older phones simply ignore it.

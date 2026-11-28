@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05j): Alerts on the phone no longer show the app icon twice. The picture on the right is now the icon from that message's header: the bell for Summit Alerts, the envelope for MISMO Matters, the mic for Mic'd Up, the S for the MISMO Team and the people mark for workgroup reminders.
 - 2026-11-28 (mymismo-2026-12-05i): The status-bar notification icon's three lines now match the speed lines before My (same lengths, offsets and lighter middle and bottom lines), at the same full size.
 - 2026-11-28 (mymismo-2026-12-05h): Testers' examples include the summit survey alert (Tell Us How It Went), whose buttons open each survey; ?survey=sessions and ?survey=experience open a survey directly. Message buttons can open a survey (relay request 19 allows survey-sessions and survey-experience).
 - 2026-11-28 (mymismo-2026-12-05g): The summit survey is in the app: a Tell Us How It Went card on Summit Home with the General Sessions "Top 3" survey (Tuesday's real sessions from the agenda) and the Summit Experience survey (in person and virtual in one), MISMO's own questions from the 2026 surveys, the $50 gift card drawing as a checkbox, answers saved on the phone until sent (sending goes live with relay request 21). The status-bar notification icon is now just the three speed lines, filling the space like other apps' icons.

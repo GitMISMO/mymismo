@@ -41,3 +41,5 @@ the relay.
 
 `push/subs.json` entries gain `wg: [group keys]` (no name, email or IP, as before). `push/wg-sent.json`:
 `{ sent: { "<group key>:<date>": <time sent> } }`. Both in MyMISMO's live store (S3 with request 18, or GitHub).
+
+**Update, Nov 28, 2026:** each reminder also carries `kind: 'workgroup'`, so MyMISMO shows the workgroup icon beside it. It only adds a field.
