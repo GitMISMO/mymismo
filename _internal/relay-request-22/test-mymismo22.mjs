@@ -1,5 +1,5 @@
-/* MyMISMO: name tag scanning and Summit Photos (relay request 17), with request 22: anyone given MyMISMO, at any level, can
- * check people in and keep Who I Met. Run: node test-mymismo22.mjs. A stand-in GitHub and mail
+/* MyMISMO: name tag scanning and Summit Photos (relay request 17), with request 22: an @mba.org sign-in never scans as
+ * staff or a facilitator, whatever its access. Run: node test-mymismo22.mjs. A stand-in GitHub and mail
  * flow, as test-mymismo16.mjs. Every person, address and registration number here is made up. */
 import { pbkdf2Sync, createHmac, createHash } from 'node:crypto';
 const ORIGIN = 'https://resources.example';
@@ -14,7 +14,7 @@ put('Org/Accounts:access.json', { people: {
   'staff@example.org': { name: 'Sky Staff', hash: pb('x'), access: { mymismo: 'admin', 'summit-hq': 'admin' } },
   'fac@example.org': { name: 'Fay Facilitator', hash: pb('x'), access: { mymismo: 'staff', 'meeting-trackers': 'staff' } },
   'view@example.org': { name: 'Vic View', hash: pb('x'), access: { mymismo: 'view', 'summit-hq': 'view' } },
-  'mba@example.org': { name: 'Mo MBA', hash: pb('x'), access: { mymismo: 'staff' } },
+  'pat@mba.org': { name: 'Pat MBA', hash: pb('x'), access: { mymismo: 'staff', 'summit-hq': 'staff', 'meeting-trackers': 'staff' } },
   'none@example.org': { name: 'No App', hash: pb('x'), access: { 'summit-hq': 'admin' } } } });
 const LAST = new Date(Date.now() + 20 * 86400000).toISOString().slice(0, 10), FIRST = new Date(Date.now() + 17 * 86400000).toISOString().slice(0, 10);
 put('Org/SummitData:data/feed-mymismo-attendees.json', { updated: new Date().toISOString(), summits: {
@@ -64,14 +64,14 @@ r = await call('GET', '/mymismo/scan/me', { tok: ST }); d = J(r);
 ok('staff (MyMISMO and Summit HQ) scan as staff', r.statusCode === 200 && d.role === 'staff', d);
 r = await call('GET', '/mymismo/scan/me', { tok: FA }); d = J(r);
 ok('facilitators (MyMISMO and Meeting Trackers) scan as facilitators', r.statusCode === 200 && d.role === 'facilitator', d);
-r = await call('GET', '/mymismo/scan/me', { tok: VI }); d = J(r);
-ok('view-only MyMISMO scans as a facilitator (request 22)', r.statusCode === 200 && d.role === 'facilitator', d);
-r = await call('GET', '/mymismo/scan/me', { tok: staffTok('mba@example.org') }); d = J(r);
-ok('MyMISMO alone (no Meeting Trackers) scans as a facilitator (request 22)', r.statusCode === 200 && d.role === 'facilitator', d);
-r = await call('POST', '/mymismo/scan/notes', { tok: VI, body: { summit: 'nola', items: [{ id: 'n-view1', kind: 'touch', name: 'Pat', at: Date.now() }] } });
-ok('Summit HQ view-only can\'t log a touchpoint (request 22)', r.statusCode === 403, r.statusCode);
+r = await call('GET', '/mymismo/scan/me', { tok: VI });
+ok('view-only MyMISMO can\'t scan', r.statusCode === 403, r.statusCode);
 r = await call('GET', '/mymismo/scan/me', { tok: NO });
 ok('no MyMISMO, no scanning', r.statusCode === 403, r.statusCode);
+r = await call('GET', '/mymismo/scan/me', { tok: staffTok('pat@mba.org') });
+ok('an @mba.org sign-in doesn\'t scan, even with MyMISMO, Summit HQ and Meeting Trackers (request 22)', r.statusCode === 403, r.statusCode);
+r = await call('POST', '/mymismo/scan/checkins', { tok: staffTok('pat@mba.org'), body: { summit: 'nola', items: [{ id: 'c-mba111', ses: 'x', reg: '1', at: Date.now() }] } });
+ok('an @mba.org sign-in can\'t send check-ins (request 22)', r.statusCode === 403, r.statusCode);
 r = await call('GET', '/mymismo/scan/me', {});
 ok('no sign-in, no scanning', r.statusCode === 401, r.statusCode);
 r = await call('GET', '/mymismo/scan/me', { tok: ST, origin: 'https://evil.example' });

@@ -3041,7 +3041,6 @@ html.gated #install{display:none}
 .gate-point{position:fixed; left:50%; bottom:calc(10px + env(safe-area-inset-bottom)); transform:translateX(-50%) rotate(90deg); color:#f2c14e; animation:gate-bob 1.4s ease-in-out infinite}
 .gate-point svg{width:30px; height:30px}
 @keyframes gate-bob{0%,100%{transform:translateX(-50%) rotate(90deg) translateX(0)} 50%{transform:translateX(-50%) rotate(90deg) translateX(8px)}}
-.gate-web{margin-top:10px; background:none; border:0; color:#a9c8dc; font:inherit; font-size:13px; text-decoration:underline; cursor:pointer}
 @media (prefers-reduced-motion: reduce){ .gate-point{animation:none} }
 
 /* Mic'd Up window glow up (Jonna, Nov 28, 2026) */
@@ -4884,12 +4883,13 @@ function scanEventSheet(done) {
     if ((t = e.target.closest('[data-ev]'))) { save('scan-event', t.getAttribute('data-ev')); closeSheet(); if (done) done(); }
   });
 }
-/* who can scan (Jonna, Nov 27, 2026; Nov 28: anyone given MyMISMO, relay request 22): staff (Summit HQ at admin or
-   staff) get Log a Touchpoint too; everyone else with MyMISMO checks people in and keeps Who I Met */
+/* who can scan (Jonna, Nov 27 and 28, 2026): only MISMO staff (Summit HQ at Edit or Admin) and facilitators (Meeting
+   Trackers at Edit or Admin), both with MyMISMO and not an @mba.org address, check people in; only staff log touchpoints;
+   anyone else uses Who I Met like any attendee, and can check in for a session through a helper link */
 function scanRole() {
   var st = staffSession(), acc = (st && st.access) || {};
-  if (st && appTester() && (/^(admin|staff|facilitator)$/.test(acc['summit-hq'] || '') || st.platformAdmin)) return 'staff';   /* Log a Touchpoint: Summit HQ at admin or staff, as the relay checks */
-  if (st && appTester()) return 'facilitator';   /* Jonna, Nov 28, 2026: anyone given MyMISMO (MBA staff too) can check people in and keep Who I Met, without Meeting Trackers */
+  if (st && appTester() && (editLevel(acc['summit-hq']) || st.platformAdmin)) return 'staff';   /* MISMO staff: Summit HQ at Edit or Admin */
+  if (st && appTester() && editLevel(acc['meeting-trackers'])) return 'facilitator';   /* facilitators: Meeting Trackers at Edit or Admin */
   if (helperPass()) return 'helper';
   var nd = S.summit ? nowAt().date : ''; return S.summit && ((A && A.token) || (nd >= S.first && nd <= S.last)) ? 'attendee' : '';   /* Jonna, Nov 27, 2026: everyone at a summit gets Who I Met (scan, picture or both), kept on their phone; signed-in attendees also get names from tags */
 }
@@ -6107,11 +6107,17 @@ var DASH = [
 ];
 function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch' && (STORE_RELEASE || !appTester())); }).map(function (d) { return d.id; }); }
 /* First name of whoever is signed in: MISMO staff and contractors (the shared resources.mismo.org sign-in), else the attendee */
-function staffSession() { try { return window.ResourcesSession && ResourcesSession.current(); } catch (e) { return null; } }
+function rawSession() { try { return window.ResourcesSession && ResourcesSession.current(); } catch (e) { return null; } }
+/* everything in MyMISMO goes by this one: an @mba.org sign-in counts as no staff sign-in (they're members here) */
+function staffSession() { var st = rawSession(); return mbaPerson(st) ? null : st; }
 /* Jonna, Nov 25, 2026: the early features (Trivia Test Run, the attendee preview) are only for people given MyMISMO in
    People & Access (the staff, and Erin), not everyone with a MISMO Resources sign-in. Facilitators and contractors get
    them when MyMISMO is added for them. */
-function appTester() { var st = staffSession(); return !!(st && ((st.access || {}).mymismo || st.platformAdmin)); }
+/* Jonna, Nov 28, 2026: MBA colleagues (an @mba.org sign-in) are treated like any member in MyMISMO; their sign-in only
+   gives them the account chip, to reach their other tools and change their password */
+function mbaPerson(st) { return !!(st && /@mba\.org$/i.test(String(st.email || '').trim())); }
+function editLevel(v) { return v === 'admin' || v === 'staff' || v === 'facilitator'; }
+function appTester() { var st = staffSession(); return !!(st && !mbaPerson(st) && ((st.access || {}).mymismo || st.platformAdmin)); }
 function firstName() {
   var st = staffSession(); if (st && st.name) return String(st.name).split(/\s+/)[0];
   if (A.me && A.me.first) return A.me.first;
@@ -9107,7 +9113,7 @@ function settingsSheet() {
 /* Jonna, Nov 26, 2026: a staff sign-in ends after 8 hours (the rule for every MISMO Resources tool). MyMISMO remembers
    that this phone had one, and the dashboard offers Sign In again at the top, so nobody has to go to another tool for it.
    Signing out on purpose forgets it. */
-function paintStaff(rerender) { var st = staffSession(), box = $('#rs-account'); if (box) box.hidden = !st; paintMe(); if (st) save('staff-was', st.name || 'yes'); if (!st) { PV.state = ''; PV.people = []; } if (rerender !== false && (S.page === 'dash' || S.page === 'home' || S.page === 'people')) renderPage(S.page); }
+function paintStaff(rerender) { var st = staffSession(), raw = rawSession(), box = $('#rs-account'); if (box) box.hidden = !(st || (raw && Object.keys(raw.access || {}).some(function (k) { return k !== 'mymismo' && raw.access[k]; })));   /* MBA colleagues get the chip only when they have another tool */ paintMe(); if (st) save('staff-was', st.name || 'yes'); if (!st) { PV.state = ''; PV.people = []; } if (rerender !== false && (S.page === 'dash' || S.page === 'home' || S.page === 'people')) renderPage(S.page); }
 if (window.ResourcesSession) { try { ResourcesSession.onChange(function () { paintStaff(); }); } catch (e) {} }
 paintStaff(false);
 
@@ -9663,11 +9669,9 @@ function start() {
 /* ---------- App only (Jonna, Nov 28, 2026) ----------
    MyMISMO is used as the app, not as a web page. In a computer's browser it shows only a big QR code and the steps to
    get the app on a phone. In a phone's browser it shows only the install screen: Install on Android, Share then Add to
-   Home Screen on iPhone. The installed app (and the store versions) open as usual. People given MyMISMO in People &
-   Access can still open the web version, for testing. */
+   Home Screen on iPhone. The installed app (and the store versions) open as usual. Everyone installs it, testers too. */
 function gateMode() {
   if (standalone()) return '';
-  if (appTester() && load('web-ok', false)) return '';
   var ua = navigator.userAgent || '', phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || IOS || (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(hover: hover)').matches);
   return phone ? 'phone' : 'computer';
 }
@@ -9700,7 +9704,6 @@ function appGate() {
       '<ol class="gate-steps" data-gate-manual>' + step(1, 'Tap the ⋮ menu in Chrome', 'Top right of the screen.') + step(2, 'Tap Install App or Add to Home Screen', '') + step(3, 'Open MyMISMO from your home screen', 'It opens like any other app.') + '</ol>' +
       '<p class="gate-done" hidden>' + icon('i-check') + '<span><b>MyMISMO is installed.</b>Open it from your home screen.</span></p>';
   }
-  if (appTester()) h += '<button type="button" class="gate-web" data-gate-web>MyMISMO testers: open the web version</button>';
   var g = document.createElement('div'); g.id = 'app-gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', 'Get the MyMISMO app');
   g.innerHTML = h + '</div>'; document.body.appendChild(g); document.documentElement.classList.add('gated');
   var paint = function () { var b = g.querySelector('[data-gate-install]'), m = g.querySelector('[data-gate-manual]'); if (!b) return; b.hidden = !deferred; if (m) m.hidden = !!deferred; };
@@ -9709,7 +9712,6 @@ function appGate() {
   g.addEventListener('click', function (e) {
     if (e.target.closest('[data-gate-install]') && deferred) { INSTALL_ASKING = true; deferred.prompt(); deferred.userChoice.then(function (c) { INSTALL_ASKING = false; deferred = null; paint(); if (c && c.outcome === 'accepted') { var dn = g.querySelector('.gate-done'); if (dn) dn.hidden = false; var m = g.querySelector('[data-gate-manual]'); if (m) m.hidden = true; } }, function () { INSTALL_ASKING = false; }); return; }
     if (e.target.closest('[data-gate-copy]')) { var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { mxToast('Link copied'); }, function () { mxToast(u); }); return; }
-    if (e.target.closest('[data-gate-web]')) { save('web-ok', true); g.remove(); document.documentElement.classList.remove('gated'); }
   });
 }
 appGate();

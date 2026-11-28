@@ -1,0 +1,23 @@
+--- a/_dev/aws/index.mjs	2026-11-28 15:48:04.309197119 -0700
++++ b/_dev/aws/index.mjs	2026-11-28 15:48:04.313191774 -0700
+@@ -3352,7 +3352,8 @@
+  * Switched on in the mymismo entry of projects.json: scan: true for /scan/*, photos: true for /photos/*. Both need the
+  * attendee list (attendeeFeed) carrying each person's registration numbers (reg, CN-055).
+  *
+- * Who can scan (a MISMO Resources sign-in, MyMISMO given in People & Access, at admin or staff level):
++ * Who can scan (a MISMO Resources sign-in, MyMISMO given in People & Access, at admin or staff level, and not an
++ * @mba.org address: MBA colleagues are members in MyMISMO and check people in only through a helper link):
+  *   staff        also Summit HQ (or a platform administrator): check-in, Who I Met, Log a Touchpoint
+  *   facilitator  also Meeting Trackers: check-in, Who I Met
+  * No email address ever leaves here: a lookup gives name, title and company only.
+@@ -3396,7 +3397,9 @@
+   if (!person || isExpired(person) || tokenIsStale(t, person)) return { error: respond(401, { error: 'SIGN_IN', message: 'Please sign in again.' }) };
+   const acc = person.access || {}, admin = person.platformAdmin === true;
+   const can = k => admin || ['admin', 'staff'].includes(normaliseRole(acc[k]));
+-  if (!can(MM_PROJECT)) return { error: respond(403, { error: 'NOT_ALLOWED', message: 'Scanning is for MISMO staff and facilitators.' }) };
++  /* Jonna, Nov 28, 2026: only MISMO staff and facilitators scan; MBA colleagues (an @mba.org sign-in) are treated as members
++     in MyMISMO (Who I Met stays on their phone), and can still check people in through a helper link */
++  if (!can(MM_PROJECT) || /@mba\.org$/i.test(String(t.sub).trim())) return { error: respond(403, { error: 'NOT_ALLOWED', message: 'Scanning is for MISMO staff and facilitators.' }) };
+   const role = admin || can('summit-hq') ? 'staff' : can('meeting-trackers') ? 'facilitator' : '';
+   return { email: String(t.sub).toLowerCase(), name: mmStr(person.name || t.sub, 120), role };
+ }
