@@ -1335,6 +1335,7 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){ .wg-slot{animation:none} .wg-tk i, .wg-nx.live i{animation:none} }
 .w-trivia .tv-orbit{position:absolute; right:-6%; top:50%; width:58%; max-width:300px; transform:translateY(-50%); z-index:-1}
 .tv-wt{display:block; font-family:var(--cond); font-weight:700; font-size:clamp(24px, 6.6vw, 34px); line-height:1.02; margin-top:8px; letter-spacing:-.01em}
+.w-trivia .tv-wt .nw{white-space:nowrap}
 .w-trivia .tv-wt{font-size:20px; line-height:1.15; letter-spacing:0}   /* Jonna, Nov 28, 2026: the same size as the Mic'd Up and Summit Sponsors titles */
 .tv-ws{display:block; color:rgba(255,255,255,.75); font-size:13.5px; margin-top:6px}
 .tv-top{display:flex; align-items:center; gap:9px; margin-top:12px; align-self:flex-start; text-align:left}
@@ -7652,7 +7653,7 @@ function widget(id) {
       : '<span class="nl-body"><span class="w-t">The monthly newsletter</span></span>') +
       '</span></span><span class="wm-env" aria-hidden="true">' + icon('i-mail') + '</span></button>';
   }
-  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span><span class="tv-soon tv-beta">Beta</span></span><span class="tv-wt">How well do you know MISMO?</span>' + tvTopLine() + '</button>';
+  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span><span class="tv-soon tv-beta">Beta</span></span><span class="tv-wt">How well do you <span class="nw">know MISMO?</span></span>' + tvTopLine() + '</button>';
   if (id === 'certs') {
     var pg = (PRG && PRG.programs) || [], orgs = {}, ppl = 0, now = new Date(), ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     pg.forEach(function (p) { p.members.forEach(function (m) { orgs[m.slug] = 1; }); });

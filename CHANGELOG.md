@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05v): On the Trivia tile, "know MISMO?" always stays together on one line.
 - 2026-11-28 (mymismo-2026-12-05u): On My Dashboard, the Trivia tile's title is the same size as Mic'd Up's and Summit Sponsors', without the Play the Board line. The Mic'd Up tile carries its on-air look: rings pulse out from the play button and a small sound meter moves beside Latest Episode (still with Reduce Motion on). In the Trivia window, "colleagues" stays on the line with its sentence.
 - 2026-11-28 (mymismo-2026-12-05t): Four across (a phone on its side, tablets, computers), Submit an Idea and mismo.org grow to match the tile beside them so the row is even, and mismo.org fills the extra room with another link.
 - 2026-11-28 (mymismo-2026-12-05s): The next summit's announcement (Just Announced: Our Next Summit) now comes from MISMO Media's Next Summit Announcement (CN-099); until MISMO Media publishes it, Summit HQ's announcement is used as before. Name, dates, venue and Register Now are unchanged.
