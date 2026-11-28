@@ -7818,6 +7818,21 @@ function renderDash() {
        goes full width, or the last pair of squares widens together. */
     if (rem === 2 && last >= 0 && / wide/.test(ws[last]) && !/w-summit|wd duo/.test(ws[last])) ws[last] = ws[last].replace(/class="wd /, 'class="wd full ');
     else if (rem === 2) { for (var j = last, n = 0; j >= 0 && n < 2; j--) if (ws[j].indexOf(' wide') < 0) { ws[j] = ws[j].replace(/class="wd /, 'class="wd grow '); n++; } }
+    /* Jonna, Nov 28, 2026: rows of two squares and a wide tile take turns, the wide one on the right, then on the left,
+       instead of every wide tile down one side */
+    var uOf = function (w) { var u = 0; (w.match(/class="(?:wd|nextsum) [^"]*"|class="nextsum[^"]*"/g) || []).forEach(function (c) {
+      u += /in-duo/.test(c) ? 0 : /\bduo\b/.test(c) ? 4 : /w-summit|\bfull\b/.test(c) ? 4 : (/\bwide\b|\bgrow\b/.test(c)) ? 2 : 1; }); return u; };
+    var rows = [], row = [], sum = 0;
+    ws.forEach(function (w) { row.push(w); sum += uOf(w); if (sum >= 4) { rows.push(row); row = []; sum = 0; } });
+    if (row.length) rows.push(row);
+    var mixed = 0;
+    rows.forEach(function (r) {
+      if (r.length !== 3) return; var wi = -1; r.forEach(function (w, i) { if (uOf(w) === 2) wi = i; });
+      if (wi < 0 || r.filter(function (w) { return uOf(w) === 1; }).length !== 2) return;
+      var wide = r.splice(wi, 1)[0];
+      if (mixed++ % 2) r.unshift(wide); else r.push(wide);
+    });
+    ws = [].concat.apply([], rows);
   }
   h += '<div class="dash-grid">' + ws.join('') + '</div>';
   return h;
