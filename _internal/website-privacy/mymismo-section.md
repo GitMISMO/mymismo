@@ -17,7 +17,7 @@ you and doesn't track what you do in the app. Your schedule, settings and the na
   send your sign-in code and isn't shown to anyone unless you choose to show it.
 - **Messages and reports:** messages you send and receive in the app, and any report you make about another attendee, so
   the MISMO team can act on it. The person reported isn't told who reported them.
-- **Notifications:** if you turn on Summit Alerts or MISMO Matters and Mic'd Up notifications, the delivery address your
+- **Notifications:** if you turn on Summit Alerts or MISMO News and Updates, the delivery address your
   phone's notification service gives the app (it doesn't name you). Turning them off removes it. Notifications are
   always your choice, are off until you turn them on, and the app works the same without them.
 - **MISMO Trivia ranked play and Head to Head:** the name you give (shown as first name and last initial), your scores,

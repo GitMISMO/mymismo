@@ -1,0 +1,136 @@
+--- a/_dev/aws/index.mjs	2026-11-28 12:22:21.518530745 -0700
++++ b/_dev/aws/index.mjs	2026-11-28 12:22:21.520375843 -0700
+@@ -3015,7 +3015,7 @@
+   const summit = mmStr((event.queryStringParameters || {}).summit, 31); if (!MM_SUMMIT.test(summit)) return respond(400, { error: 'INVALID' });
+   const r = await readFile(proj.repo, proj.branch || 'main', MM14_ALERTS); if (r.status !== 200 && r.status !== 404) return respond(502, { error: 'UNAVAILABLE' });
+   const alerts = ((r.data && r.data.alerts) || []).filter(a => a && a.summit === summit).slice(-100).reverse()
+-    .map(a => ({ id: a.id, title: mmStr(a.title, 80), body: mmStr(a.body, 300), session: mmStr(a.session, 60), at: a.at }));
++    .map(a => ({ id: a.id, title: mmStr(a.title, 80), body: mmStr(a.body, 300), session: mmStr(a.session, 60), msg: a.msg || null, at: a.at }));
+   return respond(200, { alerts });
+ }
+ async function mm14send(event, proj, headers) {
+@@ -3032,11 +3032,12 @@
+   if (!mmAllowed('send', t.sub, MM14_LIMITS.send, now)) return respond(429, { error: 'TOO_MANY', message: 'That’s a lot of alerts in an hour. Please wait.' });
+   const summit = mmStr(b.summit, 31), title = mmStr(b.title, 80), text = mmStr(b.body, 300), session = mmStr(b.session, 60);
+   if (!MM_SUMMIT.test(summit) || !title || !text) return respond(400, { error: 'INVALID', problems: ['An alert needs a summit, a title and a message.'] });
++  const mg = mm19msg(b.msg); if (mg.problems.length) return respond(400, { error: 'INVALID', problems: mg.problems });   /* request 19 */
+   const v = mm14vapid();
+   const subs = await readFile(proj.repo, proj.branch || 'main', MM14_SUBS); if (subs.status !== 200 && subs.status !== 404) return respond(502, { error: 'UNAVAILABLE' });
+   const list = Object.entries((subs.data && subs.data.docs) || {}).filter(([, s]) => s && s.summit === summit && MM14_PUSH_HOSTS.test(s.endpoint));
+   const id = 'A' + now.toString(36);
+-  const payload = JSON.stringify({ id, title, body: text, url: '/mymismo/?page=home' + (session ? '&open=' + encodeURIComponent(session) : '') + '&alert=' + id });
++  const payload = JSON.stringify({ id, title, body: text, url: '/mymismo/?page=home' + (session && !mg.msg ? '&open=' + encodeURIComponent(session) : '') + '&alert=' + id + (mg.msg ? '&msg=' + id : '') });
+   let sent = 0, failed = 0; const gone = [];
+   for (let i = 0; i < list.length; i += 50) {
+     const res = await Promise.all(list.slice(i, i + 50).map(([k, s]) => mm14push(s, payload, v, now).then(st => [k, st])));
+@@ -3045,13 +3046,64 @@
+   if (gone.length) await updateRepoJson(proj.repo, proj.branch || 'main', MM14_SUBS, d => { d.docs = d.docs || {}; gone.forEach(k => delete d.docs[k]); return d; }, 'MyMISMO: removed phones that turned alerts off').catch(() => null);
+   await updateRepoJson(proj.repo, proj.branch || 'main', MM14_ALERTS, d => {
+     d.alerts = Array.isArray(d.alerts) ? d.alerts : [];
+-    d.alerts.push({ id, summit, title, body: text, session, at: now, by: String(t.sub).toLowerCase(), sent, failed });
++    d.alerts.push({ id, summit, title, body: text, session, ...(mg.msg ? { msg: mg.msg } : {}), at: now, by: String(t.sub).toLowerCase(), sent, failed });
+     if (d.alerts.length > 1000) d.alerts = d.alerts.slice(-1000);
+     return d;
+   }, 'MyMISMO alert sent').catch(() => null);
+   return respond(200, { ok: true, id, sent, failed, removed: gone.length });
+ }
+ 
++/* --- relay request 19: messages (Jonna, Nov 28, 2026) ------------------------------------------------------------
++ * An alert (/push/send) or a MISMO news push (/push/news) may carry a message: the full, email-style page MyMISMO
++ * opens when the notification is tapped, and keeps in its Notifications list. MISMO Media writes it from blocks (never
++ * raw HTML), so it always looks like MISMO and can carry nothing harmful:
++ *   msg: { color?: 'navy'|'sky'|'orange'|'gold'|'green'|'magenta', image?: <https picture>, blocks: [
++ *     { t: 'h', text }                 a heading (120)
++ *     { t: 'p', text }                 a paragraph (3,000); **bold** and [words](https://...) links; blank line = new paragraph
++ *     { t: 'img', src, alt }           a picture (alt required, 200)
++ *     { t: 'btn', label, url }         a button to a web page (label 40; https only)
++ *     { t: 'go', label, page }         a button to a place in the app: dash, home, agenda, mine, people, explore, webinars,
++ *                                      news, matters, micdup, groups, certs, trivia, sponsors, map
++ *     { t: 'list', items: [text] }     a bulleted list (12 items, 300 each)
++ *     { t: 'quote', text, by? }        a pull quote (600; by 80)
++ *     { t: 'hr' } ] }                  a divider
++ * Pictures come only from MISMO's own sites (resources.mismo.org, www.mismo.org, the website's Higher Logic picture
++ * store) or YouTube thumbnails. At most 40 blocks and 30,000 characters in all.
++ * News gains a third kind, 'update' (year-round news from the MISMO team: webinars, standards, membership), sent to the
++ * same opt-in list as MISMO Matters and Mic'd Up. */
++const MM19_IMG = /^https:\/\/(resources\.mismo\.org|www\.mismo\.org|higherlogicdownload\.s3\.amazonaws\.com|i\.ytimg\.com)\/[^\s"'<>()]*$/;
++const MM19_HTTPS = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i;
++const MM19_COLORS = ['navy', 'sky', 'orange', 'gold', 'green', 'magenta'];
++const MM19_PAGES = ['dash', 'home', 'agenda', 'mine', 'people', 'explore', 'webinars', 'news', 'matters', 'micdup', 'groups', 'certs', 'trivia', 'sponsors', 'map'];
++export function mm19msg(m) {
++  if (m == null || m === '') return { msg: null, problems: [] };
++  const problems = [], out = { blocks: [] };
++  if (typeof m !== 'object' || Array.isArray(m) || !Array.isArray(m.blocks)) return { msg: null, problems: ['The message must have blocks.'] };
++  if (m.color != null && m.color !== '') { if (!MM19_COLORS.includes(m.color)) problems.push('Unknown message color.'); else out.color = m.color; }
++  if (m.image != null && m.image !== '') { const u = mmStr(m.image, 600); if (!MM19_IMG.test(u)) problems.push('The header picture must be on MISMO\'s own sites.'); else out.image = u; }
++  if (!m.blocks.length) problems.push('The message is empty.');
++  if (m.blocks.length > 40) problems.push('A message can have at most 40 blocks.');
++  m.blocks.slice(0, 40).forEach((b, i) => {
++    const n = 'Block ' + (i + 1) + ': ', t = b && typeof b === 'object' ? b.t : '';
++    const txt = (v, max) => { const x = typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim() : ''; return x.length > max ? null : x; };
++    if (t === 'h') { const x = txt(b.text, 120); if (!x) problems.push(n + 'a heading needs words (120 at most).'); else out.blocks.push({ t, text: x }); }
++    else if (t === 'p') {
++      const x = txt(b.text, 3000); if (!x) { problems.push(n + 'a paragraph needs words (3,000 at most).'); return; }
++      const bad = [...x.matchAll(/\]\(([^)\s]*)\)/g)].map(z => z[1]).filter(u => !MM19_HTTPS.test(u));
++      if (bad.length) problems.push(n + 'links must start with https://.'); else out.blocks.push({ t, text: x });
++    }
++    else if (t === 'img') { const src = mmStr(b.src, 600), alt = txt(b.alt, 200); if (!MM19_IMG.test(src)) problems.push(n + 'pictures must be on MISMO\'s own sites.'); else if (!alt) problems.push(n + 'a picture needs a description (200 at most).'); else out.blocks.push({ t, src, alt }); }
++    else if (t === 'btn') { const label = txt(b.label, 40), url = mmStr(b.url, 600); if (!label) problems.push(n + 'a button needs words (40 at most).'); else if (!MM19_HTTPS.test(url)) problems.push(n + 'a button\'s link must start with https://.'); else out.blocks.push({ t, label, url }); }
++    else if (t === 'go') { const label = txt(b.label, 40); if (!label) problems.push(n + 'a button needs words (40 at most).'); else if (!MM19_PAGES.includes(b.page)) problems.push(n + 'unknown place in the app.'); else out.blocks.push({ t, label, page: b.page }); }
++    else if (t === 'list') { const items = Array.isArray(b.items) ? b.items.map(v => txt(v, 300)) : []; if (!items.length || items.length > 12 || items.some(v => !v)) problems.push(n + 'a list needs 1 to 12 items (300 each).'); else out.blocks.push({ t, items }); }
++    else if (t === 'quote') { const x = txt(b.text, 600), by = b.by == null ? '' : txt(b.by, 80); if (!x || by === null) problems.push(n + 'a quote needs words (600 at most; who said it 80).'); else out.blocks.push(by ? { t, text: x, by } : { t, text: x }); }
++    else if (t === 'hr') out.blocks.push({ t });
++    else problems.push(n + 'unknown kind of block.');
++  });
++  if (JSON.stringify(out).length > 30000) problems.push('The message is too long (30,000 characters at most).');
++  return problems.length ? { msg: null, problems } : { msg: out, problems };
++}
++
+ /* --- relay request 16: MISMO Matters and Mic'd Up notifications ---------------------------------------------------
+  * A separate, opt-in list from summit alerts: a phone turns on "MISMO Matters and Mic'd Up" in MyMISMO's Settings
+  * (POST /push/subscribe with news: true). MISMO Media's "Push to MyMISMO" button sends one notification for a new
+@@ -3071,7 +3123,7 @@
+   if (!mmAllowed('have', mmIp(event), MM14_LIMITS.have, Date.now())) return respond(429, { error: 'TOO_MANY' });
+   const r = await readFile(proj.repo, proj.branch || 'main', MM16_NEWS); if (r.status !== 200 && r.status !== 404) return respond(502, { error: 'UNAVAILABLE' });
+   const items = ((r.data && r.data.items) || []).slice(-20).reverse()
+-    .map(a => ({ id: a.id, kind: a.kind, ref: a.ref, title: a.title, body: a.body, url: a.url || null, video: a.video || null, at: a.at }));
++    .map(a => ({ id: a.id, kind: a.kind, ref: a.ref, title: a.title, body: a.body, url: a.url || null, video: a.video || null, msg: a.msg || null, at: a.at }));
+   return respond(200, { items });
+ }
+ async function mm16news(event, proj, headers) {
+@@ -3085,10 +3137,11 @@
+   if (dir.error || !personByEmail(dir.people, t.sub) || tokenIsStale(t, personByEmail(dir.people, t.sub))) return respond(401, { error: 'SIGN_IN' });
+   const pre = mmPre(event, proj, headers); if (pre.error) return pre.error;
+   const b = pre.body, now = Date.now();
+-  const kind = b.kind === 'matters' || b.kind === 'micdup' ? b.kind : '', ref = mmStr(b.ref, 80), title = mmStr(b.title, 80), text = mmStr(b.body, 300);
++  const kind = b.kind === 'matters' || b.kind === 'micdup' || b.kind === 'update' ? b.kind : '', ref = mmStr(b.ref, 80), title = mmStr(b.title, 80), text = mmStr(b.body, 300);
+   const url = b.url == null || b.url === '' ? null : mmStr(b.url, 400);
+   const problems = [];
+-  if (!kind) problems.push('kind must be matters or micdup.');
++  if (!kind) problems.push('kind must be matters, micdup or update.');
++  const mg = mm19msg(b.msg); problems.push(...mg.problems);   /* request 19 */
+   if (!ref || !title || !text) problems.push('A push needs a ref, a title and a message.');
+   if (url && !MM16_URL.test(url)) problems.push('The link must be on www.mismo.org or resources.mismo.org.');
+   let video = null;
+@@ -3106,7 +3159,7 @@
+   const subs = await readFile(proj.repo, proj.branch || 'main', MM14_SUBS); if (subs.status !== 200 && subs.status !== 404) return respond(502, { error: 'UNAVAILABLE' });
+   const list = Object.entries((subs.data && subs.data.docs) || {}).filter(([, s]) => s && s.news === true && MM14_PUSH_HOSTS.test(s.endpoint));
+   const id = 'N' + now.toString(36);
+-  const payload = JSON.stringify({ id, title, body: text, url: '/mymismo/?page=dash&news=' + id });
++  const payload = JSON.stringify({ id, title, body: text, url: '/mymismo/?page=dash&news=' + id + (mg.msg ? '&msg=' + id : '') });
+   let sent = 0, failed = 0; const gone = [];
+   for (let i = 0; i < list.length; i += 50) {
+     const res = await Promise.all(list.slice(i, i + 50).map(([k, s]) => mm14push(s, payload, v, now).then(st => [k, st])));
+@@ -3115,10 +3168,10 @@
+   if (gone.length) await updateRepoJson(proj.repo, proj.branch || 'main', MM14_SUBS, d => { d.docs = d.docs || {}; gone.forEach(k => delete d.docs[k]); return d; }, 'MyMISMO: removed phones that turned notifications off').catch(() => null);
+   const w = await updateRepoJson(proj.repo, proj.branch || 'main', MM16_NEWS, d => {
+     d.items = Array.isArray(d.items) ? d.items : [];
+-    d.items.push({ id, kind, ref, title, body: text, url, video, at: now, by: String(t.sub).toLowerCase(), sent, failed });
++    d.items.push({ id, kind, ref, title, body: text, url, video, ...(mg.msg ? { msg: mg.msg } : {}), at: now, by: String(t.sub).toLowerCase(), sent, failed });
+     if (d.items.length > 200) d.items = d.items.slice(-200);
+     return d;
+-  }, kind === 'matters' ? 'MyMISMO: MISMO Matters pushed' : 'MyMISMO: Mic\'d Up episode pushed').catch(() => null);
++  }, kind === 'matters' ? 'MyMISMO: MISMO Matters pushed' : kind === 'update' ? 'MyMISMO: MISMO update pushed' : 'MyMISMO: Mic\'d Up episode pushed').catch(() => null);
+   if (!w || w.error) return respond(200, { ok: true, id, sent, failed, removed: gone.length, warning: 'Sent, but the record couldn’t be saved, so the app won’t list it.' });
+   return respond(200, { ok: true, id, sent, failed, removed: gone.length });
+ }
