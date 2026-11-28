@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05b): The home screen icons have new addresses (?v=c2) so phones that already have MyMISMO pick up the option C icon (Chrome only checks for a new icon when its address changes).
 - 2026-11-28 (mymismo-2026-12-05a): Summit Home header: the words flow around the moon, so New Orleans never runs under it, whatever the phone's font or width.
 - 2026-11-28 (mymismo-2026-12-04z): The little pop-up messages at the bottom (Saved to My Spots and the rest) slide up in the middle instead of starting on the right and jumping over.
 - 2026-11-28 (mymismo-2026-12-04y): Notifications redone: a Notifications window with a swinging gold bell, ripples, what's new and which switches are on; each notification a card with its own color and icon (Summit Alert orange bell, MISMO Matters blue envelope, Mic'd Up magenta mic, MISMO News green), how long ago, and New. Messages open with a moving colored header (the city skyline for summit alerts), a floating icon, and a body card with accent headings, checked lists, a pull quote, colored buttons and a MISMO Team sign-off. The bell's dot also counts new MISMO news. Status-bar icon is now the three lines and My, as large as Android allows. Settings shows the notification switches greyed out until they can be used.
