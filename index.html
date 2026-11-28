@@ -1786,6 +1786,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .tgl{width:50px; height:30px; border-radius:15px; border:0; background:var(--border-strong); position:relative; cursor:pointer; flex:none; transition:background .2s ease}
 .tgl i{position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(6,32,47,.35); transition:transform .2s ease}
 .tgl.on{background:var(--good)}
+.tgl[disabled]{opacity:.4; cursor:not-allowed; filter:grayscale(1)}
 .tgl.on i{transform:translateX(20px)}
 #rs-account[hidden]{display:none}
 #rs-account{display:inline-flex; align-items:center}
@@ -2434,25 +2435,89 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .al-n .al-p{color:var(--ink-2); font-size:14px; line-height:1.4} .al-n .al-k{display:inline-flex; align-items:center; gap:2px; font-size:12.5px; font-weight:700; color:var(--link)} .al-n .al-k svg{width:14px; height:14px}
 .al.has-msg .linkbtn{display:inline-flex; align-items:center; gap:2px; font-weight:700} .al.has-msg .linkbtn svg{width:15px; height:15px}
 .al-tip{display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:13.5px; color:var(--ink-2)} .al-tip svg{width:16px; height:16px; flex:none; color:var(--link)}
+/* ---------- Notifications and messages (Jonna, Nov 28, 2026: "100x") ---------- */
+.nt-hero{position:relative; overflow:hidden; isolation:isolate; padding:26px 20px 20px; color:#fff; text-align:center;
+  background:radial-gradient(90% 70% at 50% 0%, rgba(116,191,235,.38), transparent 70%), radial-gradient(60% 60% at 100% 100%, rgba(242,193,78,.22), transparent 70%), linear-gradient(170deg, #14486e, #0d314c 55%, #06202f)}
+.nt-rings{position:absolute; left:50%; top:62px; width:0; height:0; z-index:-1}
+.nt-rings i{position:absolute; left:-90px; top:-90px; width:180px; height:180px; border-radius:50%; border:1.5px solid rgba(116,191,235,.5); transform:scale(.3); opacity:0; animation:nt-ring 3.6s ease-out infinite}
+.nt-rings i:nth-child(2){animation-delay:1.2s} .nt-rings i:nth-child(3){animation-delay:2.4s}
+@keyframes nt-ring{0%{transform:scale(.3); opacity:.8} 100%{transform:scale(1.25); opacity:0}}
+.nt-bell{position:relative; display:inline-grid; place-items:center; width:72px; height:72px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffe08a, #e0a83c 70%, #a2701a); color:#0d314c; box-shadow:0 0 0 6px rgba(242,193,78,.18), 0 0 34px rgba(242,193,78,.55)}
+.nt-bell svg{width:36px; height:36px; transform-origin:50% 8%; animation:nt-swing 2.8s ease-in-out infinite}
+@keyframes nt-swing{0%,55%,100%{transform:rotate(0)} 62%{transform:rotate(16deg)} 70%{transform:rotate(-13deg)} 78%{transform:rotate(8deg)} 86%{transform:rotate(-4deg)}}
+.nt-bell b{position:absolute; top:-2px; right:-4px; min-width:24px; height:24px; padding:0 6px; border-radius:12px; display:grid; place-items:center; background:#e5484d; color:#fff; font-size:13px; font-weight:800; box-shadow:0 0 0 3px #0d314c}
+.nt-hero h2{font-family:var(--cond); font-size:clamp(30px, 8vw, 40px); line-height:1; letter-spacing:-.015em; margin:14px 0 0; color:#fff}
+.nt-hero > p{margin:6px 0 0; font-size:15px; font-weight:600; color:#cfe3f1}
+.nt-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:14px}
+.nt-chip{display:inline-flex; align-items:center; gap:7px; padding:5px 10px; border-radius:6px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); font-size:12.5px; font-weight:700; color:#e9f4fb}
+.nt-chip i{width:8px; height:8px; border-radius:50%; background:#7a9db4} .nt-chip.on i{background:#4fc79b; box-shadow:0 0 8px #4fc79b}
+.nt-set{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:6px; border:1px solid #f2c14e; background:rgba(242,193,78,.18); color:#ffe7a3; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer} .nt-set svg{width:14px; height:14px}
+.nt-pad{padding-top:18px}
+.nt-list{display:grid; gap:10px}
+.nt-card{position:relative; border-radius:14px; background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 24px -18px rgba(6,32,47,.6); overflow:hidden; animation:nt-in .5s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--n, 0) * 70ms)}
+.nt-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg, var(--k1), var(--k3))}
+@keyframes nt-in{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.nt-open{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; width:100%; padding:14px 12px 14px 16px; border:0; background:none; text-align:left; font:inherit; color:var(--ink); cursor:pointer}
+.nt-open:active{background:var(--surface-2)}
+.nt-med{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; color:#fff; background:radial-gradient(circle at 32% 28%, var(--k1), var(--k2) 60%, var(--k3)); box-shadow:0 6px 14px -6px var(--k2), inset 0 1px 0 rgba(255,255,255,.35)}
+.nt-med svg{width:22px; height:22px}
+.nt-tx{display:grid; gap:3px; min-width:0}
+.nt-meta{display:flex; align-items:center; gap:8px; font-size:12.5px} .nt-meta b{color:var(--k2); font-weight:800} .nt-meta i{font-style:normal; color:var(--ink-3)}
+.nt-new{font-style:normal; padding:1px 6px; border-radius:4px; background:#e5484d; color:#fff; font-size:11px; font-weight:800}
+.nt-card.new{border-color:color-mix(in srgb, var(--k2) 40%, var(--border)); box-shadow:0 0 0 3px color-mix(in srgb, var(--k2) 12%, transparent), 0 10px 24px -18px rgba(6,32,47,.6)}
+.nt-tt{font-weight:700; font-size:15.5px; line-height:1.3}
+.nt-pv{font-size:14px; line-height:1.4; color:var(--ink-2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.nt-go{width:18px; height:18px; color:var(--ink-3)}
+.nt-card.ex{border-style:dashed; border-color:#e0a83c}
+.nt-phone{display:flex; align-items:center; justify-content:center; gap:7px; width:calc(100% - 28px); margin:0 14px 14px 16px; padding:9px 12px; border-radius:8px; border:1px solid color-mix(in srgb, var(--k2) 45%, var(--border)); background:color-mix(in srgb, var(--k2) 8%, var(--surface)); color:var(--ink); font:inherit; font-size:13.5px; font-weight:700; cursor:pointer}
+.nt-phone svg{width:16px; height:16px; color:var(--k2)}
+.nt-empty{display:grid; justify-items:center; gap:6px; padding:28px 12px; text-align:center; color:var(--ink-2)} .nt-empty svg{width:34px; height:34px; color:#1baf7a} .nt-empty b{font-size:17px; color:var(--ink)}
 /* the message page */
-.mg{margin:0}
-.mg-hero{position:relative; overflow:hidden; isolation:isolate; padding:24px 20px 22px; color:#fff; background:radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--m1) 80%, #fff 20%), transparent 60%), linear-gradient(155deg, var(--m1), var(--m2) 50%, var(--m3))}
-.mg-glow{position:absolute; right:-60px; bottom:-90px; width:240px; height:240px; border-radius:50%; z-index:-1; background:radial-gradient(circle, rgba(255,255,255,.22), transparent 65%)}
-.mg-k{display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 8px; border-radius:6px; background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.35); font-size:12.5px; font-weight:700}
+.mg{margin:0; background:var(--ground)}
+.mg-hero{position:relative; overflow:hidden; isolation:isolate; padding:30px 20px 46px; color:#fff; background:linear-gradient(155deg, var(--m1) 0%, var(--m2) 45%, var(--m3) 100%)}
+.mg-hero > .hero-art, .mg-hero > svg.nola, .mg-hero > svg{position:absolute; inset:auto 0 0 0; width:100%; height:62%; z-index:-1; opacity:.55}
+.mg-aur{position:absolute; z-index:-1; border-radius:50%; filter:blur(28px); opacity:.75; animation:mg-drift 9s ease-in-out infinite alternate}
+.mg-aur.a1{width:220px; height:220px; left:-60px; top:-70px; background:color-mix(in srgb, var(--m1) 80%, #fff 20%)}
+.mg-aur.a2{width:260px; height:260px; right:-80px; bottom:-120px; background:color-mix(in srgb, var(--m3) 70%, #000 10%); animation-duration:11s}
+@keyframes mg-drift{from{transform:translate(0,0) scale(1)} to{transform:translate(30px,18px) scale(1.15)}}
+.mg-spk{position:absolute; inset:0; z-index:-1} .mg-spk i{position:absolute; width:4px; height:4px; border-radius:50%; background:#fff; opacity:.2; animation:mg-tw 3.2s ease-in-out infinite; animation-delay:var(--d)}
+@keyframes mg-tw{0%,100%{opacity:.15; transform:scale(.6)} 50%{opacity:.95; transform:scale(1.2)}}
+.mg-rings{position:absolute; right:58px; top:62px; width:0; height:0; z-index:-1}
+.mg-rings i{position:absolute; left:-80px; top:-80px; width:160px; height:160px; border-radius:50%; border:2px solid rgba(255,255,255,.45); transform:scale(.3); opacity:0; animation:nt-ring 3.8s ease-out infinite}
+.mg-rings i:nth-child(2){animation-delay:1.25s} .mg-rings i:nth-child(3){animation-delay:2.5s}
+.mg-med{position:absolute; right:22px; top:26px; width:72px; height:72px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.4); box-shadow:0 12px 30px -10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.4); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:mg-float 5s ease-in-out infinite}
+.mg-med svg{width:34px; height:34px; color:#fff}
+@keyframes mg-float{0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-7px) rotate(4deg)}}
+.mg-k{display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 8px; border-radius:6px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.35); font-size:12.5px; font-weight:800; letter-spacing:.01em}
 .mg-k svg{width:15px; height:15px}
-.mg-hero h2{font-family:var(--cond); font-size:clamp(28px, 7.6vw, 40px); line-height:1.05; letter-spacing:-.015em; margin:14px 0 0; color:#fff; text-wrap:balance}
-.mg-when{display:block; margin-top:8px; font-size:13.5px; font-weight:600; color:rgba(255,255,255,.85)}
+.mg-hero h2{font-family:var(--cond); font-size:clamp(30px, 8.4vw, 44px); line-height:1.03; letter-spacing:-.02em; margin:16px 86px 0 0; color:#fff; text-wrap:balance; text-shadow:0 2px 18px rgba(0,0,0,.25); animation:mg-rise .7s cubic-bezier(.2,.8,.2,1) both .1s}
+.mg-when{display:block; margin-top:10px; font-size:13.5px; font-weight:600; color:rgba(255,255,255,.88); animation:mg-rise .7s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes mg-rise{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+.mg-card{position:relative; margin:-24px 0 0; border-radius:22px 22px 0 0; background:var(--surface); box-shadow:0 -12px 30px -20px rgba(6,32,47,.5); overflow:hidden}
 .mg-banner{display:block; width:100%; max-height:260px; object-fit:cover; background:var(--surface-2)}
-.mg-body{padding:18px 20px 26px; font-size:16px; line-height:1.6; color:var(--ink)}
-.mg-body > p{margin:0 0 14px} .mg-body a:not(.btn){color:var(--link); font-weight:600}
-.mg-h{font-family:var(--cond); font-size:22px; line-height:1.15; margin:22px 0 8px; color:var(--ink)} .mg-body > .mg-h:first-child{margin-top:4px}
-.mg-img{display:block; width:100%; border-radius:12px; margin:6px 0 16px; border:1px solid var(--border)}
-.mg-list{margin:0 0 14px; padding-left:22px} .mg-list li{margin:4px 0} .mg-list li::marker{color:var(--m2)}
-.mg-q{margin:8px 0 18px; padding:14px 16px; border-left:4px solid var(--m2); border-radius:0 10px 10px 0; background:color-mix(in srgb, var(--m2) 9%, var(--surface))}
-.mg-q p{margin:0; font-style:italic; font-size:17px} .mg-q cite{display:block; margin-top:6px; font-style:normal; font-size:13.5px; font-weight:700; color:var(--ink-2)}
-.mg-hr{border:0; height:1px; background:var(--border); margin:20px 0}
-.mg-btn{display:flex; width:100%; justify-content:center; margin:6px 0 12px; text-decoration:none}
-.mg-btn svg{width:17px; height:17px}
+.mg-body{padding:22px 20px 8px; font-size:16.5px; line-height:1.62; color:var(--ink)}
+.mg-body > *{animation:mg-rise .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(.25s + var(--n, 0) * 70ms)}
+.mg-body > p{margin:0 0 14px} .mg-body a:not(.btn){color:var(--m2); font-weight:700; text-decoration-thickness:2px; text-underline-offset:3px}
+.mg-body b{color:var(--ink)}
+.mg-h{position:relative; font-family:var(--cond); font-size:24px; line-height:1.15; margin:24px 0 10px; padding-left:14px; color:var(--ink)}
+.mg-h::before{content:''; position:absolute; left:0; top:4px; bottom:4px; width:5px; border-radius:3px; background:linear-gradient(180deg, var(--m1), var(--m2))}
+.mg-body > .mg-h:first-child, .mg-body > .mg-ex + .mg-h{margin-top:2px}
+.mg-img{display:block; width:100%; border-radius:14px; margin:8px 0 18px; box-shadow:0 14px 30px -18px rgba(6,32,47,.7)}
+.mg-list{list-style:none; margin:4px 0 16px; padding:0; display:grid; gap:8px}
+.mg-list li{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; padding:10px 12px; border-radius:10px; background:color-mix(in srgb, var(--m2) 7%, var(--surface)); border:1px solid color-mix(in srgb, var(--m2) 18%, var(--border))}
+.mg-tick{width:22px; height:22px; margin-top:2px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg, var(--m1), var(--m2)); color:#fff} .mg-tick svg{width:13px; height:13px}
+.mg-q{position:relative; margin:12px 0 20px; padding:18px 18px 16px 20px; border-radius:14px; background:linear-gradient(135deg, color-mix(in srgb, var(--m2) 12%, var(--surface)), var(--surface)); border:1px solid color-mix(in srgb, var(--m2) 22%, var(--border)); overflow:hidden}
+.mg-qm{position:absolute; right:10px; top:-18px; font-family:Georgia, serif; font-size:110px; line-height:1; color:var(--m2); opacity:.18}
+.mg-q p{position:relative; margin:0; font-style:italic; font-size:18px; line-height:1.5} .mg-q cite{display:block; margin-top:8px; font-style:normal; font-size:13.5px; font-weight:800; color:var(--m2)}
+.mg-hr{border:0; height:6px; margin:22px auto; width:60px; background:radial-gradient(circle, var(--m2) 2.5px, transparent 3px) 0 0 / 20px 6px repeat-x}
+.mg-btn{display:flex; width:100%; align-items:center; justify-content:center; gap:8px; margin:8px 0 12px; padding:14px 16px; border-radius:12px; font-size:15.5px; font-weight:800; text-decoration:none}
+.mg-go{border:0; color:#fff; background:linear-gradient(135deg, var(--m1), var(--m2) 55%, var(--m3)); box-shadow:0 12px 24px -14px var(--m2)}
+.mg-go svg{width:18px; height:18px; transition:transform .2s} .mg-go:hover svg{transform:translateX(3px)} .mg-go:active{transform:scale(.99)}
+.mg-web{border:1.5px solid var(--m2); background:var(--surface); color:var(--ink)} .mg-web svg{width:17px; height:17px; color:var(--m2)}
+.mg-sig{display:flex; align-items:center; gap:12px; margin:8px 20px 0; padding:16px 0 26px; border-top:1px dashed var(--border)}
+.mg-sig-m{width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:#0d314c; color:#74bfeb} .mg-sig-m svg{width:22px; height:22px}
+.mg-sig b{display:block; font-size:14.5px} .mg-sig i{font-style:normal; font-size:12.5px; color:var(--ink-3)}
+@media (prefers-reduced-motion: reduce){ .nt-rings i, .nt-bell svg, .nt-card, .mg-aur, .mg-spk i, .mg-rings i, .mg-med, .mg-hero h2, .mg-when, .mg-body > *{animation:none} }
 .mg-ex{display:flex; align-items:center; gap:8px; margin:0 0 16px !important; padding:9px 12px; border-radius:8px; border:1px dashed #e0a83c; background:color-mix(in srgb, #f2c14e 12%, var(--surface)); font-size:13.5px; line-height:1.35; color:var(--ink-2)} .mg-ex svg{width:16px; height:16px; flex:none; color:#c98500}
 .sheet-pad > .d-h:first-child{margin-top:0} .al-exnote{margin:-4px 0 10px; font-size:13.5px; color:var(--ink-2)}
 .al-ex{display:grid; gap:10px; cursor:default; border-left-color:#e0a83c; border-style:dashed; border-left-style:solid}
@@ -8239,7 +8304,11 @@ function checkPush() {
 }
 /* what MISMO Media pushed: a Mic'd Up episode joins the list right away, before the website's job catches up */
 function loadNews() {
-  return rp('GET', 'push/news').then(function (r) { if (!r.ok) return; PUSH.items = (r.j && r.j.items) || []; mergeNews(); openNewsLink(); });
+  return rp('GET', 'push/news').then(function (r) {
+    if (!r.ok) return; PUSH.items = (r.j && r.j.items) || []; mergeNews(); openNewsLink();
+    var seen = load('nt-seen', 0), fresh = PUSH.items.filter(function (x) { return x.at > seen; }).length, dot = $('#bell-dot');
+    if (fresh && dot) { dot.textContent = fresh; dot.classList.add('on'); }
+  });
 }
 function mergeNews() {
   if (!MU || !MU.episodes) return;
@@ -8277,22 +8346,41 @@ function msgBlock(b) {
   if (b.t === 'h') return '<h3 class="mg-h">' + esc(b.text) + '</h3>';
   if (b.t === 'p') return String(b.text || '').split(/\n{2,}/).map(function (p) { return '<p>' + msgInline(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
   if (b.t === 'img' && /^https:\/\//.test(b.src)) return '<img class="mg-img" src="' + esc(b.src) + '" alt="' + esc(b.alt || '') + '" loading="lazy">';
-  if (b.t === 'btn' && /^https:\/\//.test(b.url)) return '<a class="btn primary mg-btn" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + icon('i-link') + esc(b.label) + '</a>';
-  if (b.t === 'go' && MSG_GO[b.page]) return '<button type="button" class="btn primary mg-btn" ' + MSG_GO[b.page] + '>' + esc(b.label) + icon('i-chev') + '</button>';
-  if (b.t === 'list') return '<ul class="mg-list">' + (b.items || []).map(function (i) { return '<li>' + msgInline(i) + '</li>'; }).join('') + '</ul>';
-  if (b.t === 'quote') return '<blockquote class="mg-q"><p>' + msgInline(b.text) + '</p>' + (b.by ? '<cite>' + esc(b.by) + '</cite>' : '') + '</blockquote>';
+  if (b.t === 'btn' && /^https:\/\//.test(b.url)) return '<a class="btn mg-btn mg-web" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + icon('i-link') + esc(b.label) + '</a>';
+  if (b.t === 'go' && MSG_GO[b.page]) return '<button type="button" class="btn mg-btn mg-go" ' + MSG_GO[b.page] + '><span>' + esc(b.label) + '</span>' + icon('i-chev') + '</button>';
+  if (b.t === 'list') return '<ul class="mg-list">' + (b.items || []).map(function (i) { return '<li><span class="mg-tick">' + icon('i-check') + '</span><span>' + msgInline(i) + '</span></li>'; }).join('') + '</ul>';
+  if (b.t === 'quote') return '<blockquote class="mg-q"><span class="mg-qm" aria-hidden="true">\u201C</span><p>' + msgInline(b.text) + '</p>' + (b.by ? '<cite>' + esc(b.by) + '</cite>' : '') + '</blockquote>';
   if (b.t === 'hr') return '<hr class="mg-hr">';
   return '';
 }
+/* Jonna, Nov 28, 2026 ("100x them"): each kind of notification has its own look */
+var NT_KIND = {
+  summit: { lbl: 'Summit Alert', ic: 'i-bell', tone: ['#f6a77c', '#eb6834', '#b8471a'] },
+  matters: { lbl: 'MISMO Matters', ic: 'i-mail', tone: ['#74bfeb', '#2477b8', '#0d314c'] },
+  micdup: { lbl: 'Mic\'d Up', ic: 'i-mic', tone: ['#ee9bbb', '#d55181', '#7a2347'] },
+  update: { lbl: 'MISMO News', ic: 'i-news', tone: ['#5fe0b4', '#1baf7a', '#0b5e43'] } };
+function ntKind(x, summitAlert) { return summitAlert || x.summit ? 'summit' : NT_KIND[x.kind] ? x.kind : 'update'; }
+function ntAgo(at) {
+  if (!at) return ''; var d = Date.now() - at, m = Math.round(d / 6e4);
+  if (m < 1) return 'Just now'; if (m < 60) return m + 'm ago'; if (m < 1440) return Math.round(m / 60) + 'h ago';
+  var t = new Date(at); return d < 6 * 864e5 ? DOW[t.getDay()] : MONTH[t.getMonth()].slice(0, 3) + ' ' + t.getDate();
+}
 function msgSheet(x, summitAlert) {
-  var m = x.msg || { blocks: [{ t: 'p', text: x.body || '' }] }, tone = MSG_TONE[m.color] || MSG_TONE.navy;
-  var when = x.at ? new Date(x.at) : null, kindLbl = summitAlert ? 'Summit Alert' : x.kind === 'matters' ? 'MISMO Matters' : x.kind === 'micdup' ? 'Mic\'d Up' : 'From the MISMO Team';
-  var h = '<article class="mg" style="--m1:' + tone[0] + ';--m2:' + tone[1] + ';--m3:' + tone[2] + '"><header class="mg-hero">' +
-    '<span class="mg-glow" aria-hidden="true"></span><span class="mg-k">' + icon(summitAlert ? 'i-bell' : 'i-mail') + esc(kindLbl) + '</span>' +
-    '<h2>' + esc(x.title) + '</h2>' + (when ? '<span class="mg-when">' + esc(DOW[when.getDay()] + ', ' + MONTH[when.getMonth()] + ' ' + when.getDate()) + '</span>' : '') + '</header>' +
-    (m.image ? '<img class="mg-banner" src="' + esc(m.image) + '" alt="" loading="lazy">' : '') +
-    '<div class="mg-body">' + (x.example ? '<p class="mg-ex">' + icon('i-star') + '<span><b>Example</b> for testers. It wasn\'t sent to anyone.</span></p>' : '') + m.blocks.map(msgBlock).join('') + '</div></article>';
-  openSheet(kindLbl, h, { plain: true });
+  var m = x.msg || { blocks: [{ t: 'p', text: x.body || '' }] }, k = ntKind(x, summitAlert), K = NT_KIND[k], tone = (m.color && MSG_TONE[m.color]) || K.tone;
+  var when = x.at ? new Date(x.at) : null, sparks = '';
+  for (var i = 0; i < 9; i++) sparks += '<i style="left:' + ((i * 37 + 11) % 92 + 4) + '%;top:' + ((i * 53 + 7) % 70 + 6) + '%;--d:' + (i * .45).toFixed(2) + 's"></i>';
+  var art = k === 'summit' && cityArt(S.place, {}) ? summitArt({ noMoon: true, noFade: true }) : '';
+  var h = '<article class="mg mg-' + k + '" style="--m1:' + tone[0] + ';--m2:' + tone[1] + ';--m3:' + tone[2] + '"><header class="mg-hero">' + art +
+    '<span class="mg-aur a1" aria-hidden="true"></span><span class="mg-aur a2" aria-hidden="true"></span><span class="mg-spk" aria-hidden="true">' + sparks + '</span>' +
+    (k === 'update' || k === 'micdup' ? '<span class="mg-rings" aria-hidden="true"><i></i><i></i><i></i></span>' : '') +
+    '<span class="mg-med" aria-hidden="true">' + icon(K.ic) + '</span>' +
+    '<span class="mg-k">' + icon(K.ic) + esc(K.lbl) + '</span>' +
+    '<h2>' + esc(x.title) + '</h2><span class="mg-when">From the MISMO Team' + (when ? ', ' + esc(DOW[when.getDay()] + ', ' + MONTH[when.getMonth()] + ' ' + when.getDate()) : '') + '</span></header>' +
+    '<div class="mg-card">' + (m.image ? '<img class="mg-banner" src="' + esc(m.image) + '" alt="" loading="lazy">' : '') +
+    '<div class="mg-body">' + (x.example ? '<p class="mg-ex">' + icon('i-star') + '<span><b>Example</b> for testers. It wasn\'t sent to anyone.</span></p>' : '') +
+    m.blocks.map(function (b, n) { var html = msgBlock(b); return html ? html.replace(/^<(\w+)/, '<$1 style="--n:' + n + '"') : ''; }).join('') + '</div>' +
+    '<footer class="mg-sig"><span class="mg-sig-m">' + icon('i-s') + '</span><span><b>The MISMO Team</b><i>Sent with MyMISMO</i></span></footer></div></article>';
+  openSheet(K.lbl, h, { plain: true });
 }
 function msgOpen(id) {
   var a = (PUSH.alerts || []).filter(function (i) { return i.id === id; })[0]; if (a) { closeSheet(true); msgSheet(a, true); return true; }
@@ -8394,33 +8482,35 @@ function turnOffAlerts() {
   pushOff('summit', function () { PUSH.on = false; save('alerts-on', false); closeSheet(false); alertsSheet(); });
 }
 function turnOffNews(done) { pushOff('news', function () { PUSH.news = false; save('news-on', false); if (done) done(); }); }
+function ntCard(x, kind, attr, isNew, n, extra) {
+  var K = NT_KIND[kind];
+  return '<div class="nt-card k-' + kind + (isNew ? ' new' : '') + (x.example ? ' ex' : '') + '" style="--n:' + n + ';--k1:' + K.tone[0] + ';--k2:' + K.tone[1] + ';--k3:' + K.tone[2] + '">' +
+    '<button type="button" class="nt-open" ' + attr + '><span class="nt-med">' + icon(K.ic) + '</span><span class="nt-tx"><span class="nt-meta"><b>' + esc(x.example ? 'Example ' + K.lbl : K.lbl) + '</b>' +
+    (x.example ? '' : '<i>' + esc(ntAgo(x.at)) + '</i>') + (isNew ? '<em class="nt-new">New</em>' : '') + '</span><span class="nt-tt">' + esc(x.title) + '</span><span class="nt-pv">' + esc(x.body) + '</span></span>' + icon('i-chev', 'nt-go') + '</button>' + (extra || '') + '</div>';
+}
 function alertsSheet() {
+  var seen = load('nt-seen', 0); save('nt-seen', Date.now());
   save('alerts-seen:' + S.sid, Date.now()); $('#bell-dot').classList.remove('on');
-  var h = '';
-  if (PUSH.on) h += '<div class="al-state on">' + icon('i-bell') + '<div><b>Alerts are on</b><span>You\'ll get room changes and news from the MISMO team during the summit.</span></div><button type="button" class="btn small" data-alerts-off>Turn Off</button></div>';
-  else if (!PUSH.ready) h += '<div class="al-state">' + icon('i-bell') + '<div><b>Summit alerts</b><span>During a summit, the MISMO team sends room changes and news here. You can turn them on once the summit is in the app.</span></div></div>';
-  else if (IOS && !standalone()) h += '<div class="al-state">' + icon('i-bell') + '<div><b>Get alerts on your iPhone</b><span>Add MyMISMO to your Home Screen first: tap Share, then Add to Home Screen. Open it from there and turn alerts on.</span></div></div>';
-  else if (pushSupported()) h += '<div class="al-state">' + icon('i-bell') + '<div><b>Turn on alerts</b><span>Room changes and news from the MISMO team, right on your phone. Nothing else.</span></div><button type="button" class="btn primary" data-alerts-on>Turn On Alerts</button></div>';
-  h += '<div class="d-h">Summit Alerts</div>' + (PUSH.alerts.length ? '<div class="alerts">' + PUSH.alerts.map(function (a) {
-    var x = a.session && sessionById(a.session);
-    return '<article class="al' + (a.msg ? ' has-msg' : '') + '"><div class="al-t"><b>' + esc(a.title) + '</b><em>' + esc(stamp(new Date(a.at).toISOString())) + '</em></div><p>' + esc(a.body) + '</p>' +
-      (a.msg ? '<button type="button" class="linkbtn" data-msg-open="' + esc(a.id) + '">Read the Message' + icon('i-chev') + '</button>' : x ? '<button type="button" class="linkbtn" data-open="s:' + esc(x.id) + '">' + esc(x.title) + '</button>' : '') + '</article>';
-  }).join('') + '</div>' : '<div class="note">No alerts yet. The MISMO team sends them during the summit.</div>');
-  /* Jonna, Nov 28, 2026: year-round news from the MISMO team, beside the summit alerts */
-  var items = (PUSH.items || []).slice(0, 12), nws = '';
-  if (items.length) nws += '<div class="d-h first">From the MISMO Team</div><div class="alerts">' + items.map(function (n) {
-    var lbl = n.kind === 'matters' ? 'MISMO Matters' : n.kind === 'micdup' ? 'Mic\'d Up' : 'News';
-    return '<button type="button" class="al al-n k-' + esc(n.kind) + '" data-news-open="' + esc(n.id) + '"><span class="al-t"><b>' + esc(n.title) + '</b><em>' + esc(stamp(new Date(n.at).toISOString())) + '</em></span>' +
-      '<span class="al-p">' + esc(n.body) + '</span><span class="al-k">' + esc(lbl) + icon('i-chev') + '</span></button>';
-  }).join('') + '</div>' + (PUSH.news ? '' : '<p class="al-tip">' + icon('i-bell') + '<span>Get these on your phone: turn on <b>MISMO News and Updates</b> in Settings.</span></p>');
-  /* news first, all year; the summit part shows when there's a summit (or nothing else to show) */
-  var exs = STORE_RELEASE ? [] : msgExamples();
-  h = '<div class="sheet-pad">' + nws + (PUSH.ready || PUSH.alerts.length || (!nws && !exs.length) ? h : '');
+  var items = (PUSH.items || []).slice(0, 12), alerts = PUSH.alerts || [], exs = STORE_RELEASE ? [] : msgExamples();
+  var fresh = items.filter(function (n) { return n.at > seen; }).length + alerts.filter(function (a) { return a.at > seen; }).length;
   var canPhone = !!(window.Notification && navigator.serviceWorker && !(IOS && !standalone()));
-  if (exs.length) h += '<div class="d-h">What Notifications Look Like</div><p class="al-exnote">Examples for testers, made from the real summit and the latest MISMO Matters. They aren\'t sent to anyone.</p><div class="alerts">' + exs.map(function (x) {
-    return '<div class="al al-n al-ex' + (x.summit ? ' k-summit' : ' k-matters') + '"><button type="button" class="al-exopen" data-ex-open="' + x.id + '"><span class="al-t"><em>Example ' + (x.summit ? 'Summit Alert' : 'MISMO Matters') + '</em><b>' + esc(x.title) + '</b></span><span class="al-p">' + esc(x.body) + '</span><span class="al-k">Open the Message' + icon('i-chev') + '</span></button>' +
-      (canPhone ? '<button type="button" class="btn small al-exphone" data-ex-phone="' + x.id + '">' + icon('i-bell') + 'Show It on This Phone</button>' : '') + '</div>';
+  var sub = fresh ? fresh + ' new since you last looked' : items.length || alerts.length ? 'You\'re all caught up' : 'News from the MISMO team lands here';
+  var chips = '<span class="nt-chip' + (PUSH.news ? ' on' : '') + '"><i></i>MISMO News and Updates: ' + (PUSH.news ? 'On' : 'Off') + '</span>' +
+    (PUSH.ready ? '<span class="nt-chip' + (PUSH.on ? ' on' : '') + '"><i></i>Summit Alerts: ' + (PUSH.on ? 'On' : 'Off') + '</span>' : '');
+  var h = '<section class="nt-hero"><span class="nt-rings" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-bell" aria-hidden="true">' + icon('i-bell') + (fresh ? '<b>' + fresh + '</b>' : '') + '</span>' +
+    '<h2>Notifications</h2><p>' + esc(sub) + '</p><div class="nt-chips">' + chips + (PUSH.news && (!PUSH.ready || PUSH.on) ? '' : '<button type="button" class="nt-set" data-nt-settings>' + icon('i-gear') + 'Turn On in Settings</button>') + '</div></section><div class="sheet-pad nt-pad">';
+  var first = ' first';
+  if (alerts.length) { h += '<div class="d-h' + first + '">Summit Alerts</div><div class="nt-list">' + alerts.map(function (a, n) {
+    var x = a.session && sessionById(a.session);
+    return ntCard(a, 'summit', a.msg || !x ? 'data-msg-open="' + esc(a.id) + '"' : 'data-open="s:' + esc(x.id) + '"', a.at > seen, n);
+  }).join('') + '</div>'; first = ''; }
+  if (items.length) { h += '<div class="d-h' + first + '">From the MISMO Team</div><div class="nt-list">' + items.map(function (x, n) {
+    return ntCard(x, ntKind(x), 'data-news-open="' + esc(x.id) + '"', x.at > seen, n);
+  }).join('') + '</div>'; first = ''; }
+  if (exs.length) h += '<div class="d-h' + first + '">What Notifications Look Like</div><p class="al-exnote">Examples for testers, made from the real summit and the latest MISMO Matters. They aren\'t sent to anyone.</p><div class="nt-list">' + exs.map(function (x, n) {
+    return ntCard(x, ntKind(x), 'data-ex-open="' + x.id + '"', false, n, canPhone ? '<button type="button" class="nt-phone" data-ex-phone="' + x.id + '">' + icon('i-bell') + 'Show It on This Phone</button>' : '');
   }).join('') + '</div>';
+  if (!alerts.length && !items.length && !exs.length) h += '<div class="nt-empty">' + icon('i-check') + '<b>You\'re all caught up</b><span>When the MISMO team sends news or a summit alert, it shows up here.</span></div>';
   openSheet('Notifications', h + '</div>', { plain: true });
 }
 
@@ -8443,20 +8533,22 @@ function settingsSheet() {
     (load('trivia-tester', false) ? '' : '<input type="text" id="set-code" class="set-input" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Code">') + '</div></div>';
   h += '</div>';
   h += '<div class="d-h">Notifications</div><div class="set-card">';
-  if (!S.summit) h += setRow('i-bell', 'Summit Alerts', 'Room changes and news from the MISMO team during a summit. You can turn them on once the summit is in the app.');
+  /* Jonna, Nov 28, 2026: the switch is always there; greyed out until it can be used on this phone */
+  var TGL_OFF = '<button type="button" class="tgl" disabled aria-disabled="true" aria-pressed="false" aria-label="Not available yet"><i></i></button>';
+  if (!S.summit) h += setRow('i-bell', 'Summit Alerts', 'Room changes and news from the MISMO team during a summit. You can turn them on once the summit is in the app.', TGL_OFF);
   else if (PUSH.on) h += setRow('i-bell', 'Summit Alerts', 'On. Room changes and news from the MISMO team during the ' + esc(S.summit.name) + '.', '<button type="button" class="tgl on" data-set="alerts-off" aria-pressed="true" aria-label="Turn off alerts"><i></i></button>');
-  else if (!PUSH.ready) h += setRow('i-bell', 'Summit Alerts', 'Alerts open here when the MISMO team turns them on for the ' + esc(S.summit.name) + '.');
-  else if (IOS && !standalone()) h += setRow('i-bell', 'Summit Alerts', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn alerts on from there.');
-  else if (!pushSupported()) h += setRow('i-bell', 'Summit Alerts', 'This browser can\'t get alerts. Open MyMISMO in Chrome or Safari, or install it on your phone.');
-  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-bell', 'Summit Alerts', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.');
+  else if (!PUSH.ready) h += setRow('i-bell', 'Summit Alerts', 'Room changes and news from the MISMO team during the ' + esc(S.summit.name) + '. Coming soon.', TGL_OFF);
+  else if (IOS && !standalone()) h += setRow('i-bell', 'Summit Alerts', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn alerts on from there.', TGL_OFF);
+  else if (!pushSupported()) h += setRow('i-bell', 'Summit Alerts', 'This browser can\'t get alerts. Open MyMISMO in Chrome or Safari, or install it on your phone.', TGL_OFF);
+  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-bell', 'Summit Alerts', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.', TGL_OFF);
   else h += setRow('i-bell', 'Summit Alerts', 'Off. Turn on for room changes and news from the MISMO team. Nothing else.', '<button type="button" class="tgl" data-set="alerts-on" aria-pressed="false" aria-label="Turn on alerts"><i></i></button>');
   /* Jonna, Nov 28, 2026: year-round news from the MISMO team joins MISMO Matters and Mic'd Up (relay request 19) */
   var NW = 'MISMO Matters, new Mic\'d Up episodes and news from the MISMO team all year, like webinars and new standards';
   if (PUSH.news) h += setRow('i-mail', 'MISMO News and Updates', 'On. You\'ll get ' + NW + '. Turn it off here any time.', '<button type="button" class="tgl on" data-set="news-off" aria-pressed="true" aria-label="Turn off MISMO News and Updates"><i></i></button>');
-  else if (!PUSH.newsReady) h += setRow('i-mail', 'MISMO News and Updates', 'Turn on ' + NW + ' here once MISMO switches these notifications on.');
-  else if (IOS && !standalone()) h += setRow('i-mail', 'MISMO News and Updates', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn this on from there.');
-  else if (!pushSupported()) h += setRow('i-mail', 'MISMO News and Updates', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.');
-  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-mail', 'MISMO News and Updates', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.');
+  else if (!PUSH.newsReady) h += setRow('i-mail', 'MISMO News and Updates', NW.charAt(0).toUpperCase() + NW.slice(1) + '. Coming soon.', TGL_OFF);
+  else if (IOS && !standalone()) h += setRow('i-mail', 'MISMO News and Updates', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn this on from there.', TGL_OFF);
+  else if (!pushSupported()) h += setRow('i-mail', 'MISMO News and Updates', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.', TGL_OFF);
+  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-mail', 'MISMO News and Updates', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.', TGL_OFF);
   else h += setRow('i-mail', 'MISMO News and Updates', 'Off. Turn on for ' + NW + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="news-on" aria-pressed="false" aria-label="Turn on MISMO News and Updates"><i></i></button>');
   h += setRow('i-cal', 'Session Reminders', 'Add to Calendar on a session (or Add All on My Schedule) puts it in your phone\'s calendar with a reminder before it starts.');
   h += '</div>';
@@ -8920,6 +9012,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-hq')) { var hq = t.getAttribute('data-hq'); if (hq === S.page && !stack.length && window.scrollY > 0) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } show(hq); return; }
   if (t.id === 'bell-btn') { alertsSheet(); return; }
   if (t.hasAttribute('data-msg-open')) { msgOpen(t.getAttribute('data-msg-open')); return; }
+  if (t.hasAttribute('data-nt-settings')) { closeSheet(true); settingsSheet(); return; }
   if (t.hasAttribute('data-ex-open')) { exampleOpen(t.getAttribute('data-ex-open')); return; }
   if (t.hasAttribute('data-ex-phone')) { exampleOnPhone(t.getAttribute('data-ex-phone'), t); return; }
   if (t.hasAttribute('data-news-open')) { openNews(t.getAttribute('data-news-open')); return; }
