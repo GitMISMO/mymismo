@@ -1129,6 +1129,7 @@ html[data-theme="dark"] .w-merch{background:linear-gradient(115deg, #123143 0%, 
 @keyframes mx-toast-in{from{opacity:0; transform:translate(-50%, 16px) scale(.98)} to{opacity:1; transform:translate(-50%, 0)}}
 .mx-toast svg{width:18px; height:18px; color:#5fe0a8}
 /* Jonna, Nov 28, 2026: the toast sizes to its words (it used to get only half the screen, so it wrapped early and the check sat apart), the check sits in a small circle, and long names wrap evenly */
+@media (max-width:899px){ .sheet-head{touch-action:none} .sheet-head :is(button, a, input){touch-action:manipulation} }
 .mx-toast{width:max-content; max-width:min(440px, calc(100vw - 32px)); box-sizing:border-box; gap:10px; padding:10px 18px 10px 10px; line-height:1.3; text-align:left}
 .mx-toast > span{text-wrap:balance}
 .mx-toast > svg:first-child{flex:none; width:26px; height:26px; padding:5px; box-sizing:border-box; border-radius:50%; background:rgba(95,224,168,.16); color:#5fe0a8} body:not(.dash) .mx-toast.act{bottom:calc(86px + env(safe-area-inset-bottom))} body.sheet-open .mx-toast.act, .sheet.on ~ .mx-toast.act{bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -8107,17 +8108,21 @@ function topSheet() { return stack[stack.length - 1] || null; }
     var el = topSheet(); g = null;
     if (!el || e.touches.length !== 1 || window.innerWidth >= 900 || !el.contains(e.target)) return;
     if (e.target.closest('canvas, input, textarea, select, [contenteditable], .rd-scroll, .radar, .fmap-wrap, .findmap, .mapcard, .wk-floor, .zoom, [data-nodrag]')) return;
-    var body = el.querySelector('.sheet-body'), head = e.target.closest('.sheet-head');
-    if (!head && body && body.scrollTop > 0) return;
-    g = { el: el, body: body, y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now(), dy: 0, on: false };
+    var body = el.querySelector('.sheet-body'), head = e.target.closest('.sheet-head') || (body && !body.contains(e.target));   /* the top bar and the grab bar always pull */
+    if (!head && body && body.scrollTop > 1) return;   /* phones can stop a fraction of a pixel short of the top */
+    g = { el: el, body: body, head: !!head, y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now(), dy: 0, on: false };
   }, { passive: true });
   document.addEventListener('touchmove', function (e) {
     if (!g) return;
     var dy = e.touches[0].clientY - g.y, dx = e.touches[0].clientX - g.x;
     if (!g.on) {
       if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { g = null; return; }   /* a sideways swipe belongs to what's inside */
-      if (dy < 8 || (g.body && g.body.scrollTop > 0)) { if (dy < -4) g = null; return; }
+      if (!g.head && g.body && g.body.scrollTop > 1) { g = null; return; }
+      /* Jonna, Nov 28, 2026 (the survey wouldn't swipe closed): a real phone hands a pull to its own scrolling unless the first
+         small downward moves are held, so hold them at the top rather than waiting for a full 8px */
+      if (dy < 8) { if (dy < -4) g = null; else if (dy > 0 && dy >= Math.abs(dx) && e.cancelable) e.preventDefault(); return; }
       g.on = true; g.el.style.transition = 'none';
+      var f = document.activeElement; if (f && g.el.contains(f) && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.blur();
     }
     g.dy = Math.max(0, dy); g.el.style.transform = 'translateY(' + g.dy + 'px)';
     if (e.cancelable) e.preventDefault();
