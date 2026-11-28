@@ -223,6 +223,7 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 .pass-go svg{width:16px; height:16px; color:#74bfeb; transition:transform .2s}
 .pass:hover .pass-go{background:rgba(116,191,235,.28)} .pass:hover .pass-go svg{transform:translateX(2px)}
 .pass:has(.pass-hit:active){transform:scale(.995)}
+.pass > svg.pass-moon.pass-moon{position:absolute; top:4px; right:4px; width:clamp(88px, 25vw, 136px); height:auto; z-index:0; pointer-events:none}
 .pass .summit{font-weight:600; color:var(--sky-soft); font-size:15px}
 .pass .city{font-family:var(--cond); font-weight:700; font-size:clamp(54px, 15.5vw, 132px); line-height:.86; letter-spacing:-.025em; margin:4px 0 0 -3px; color:#fff; text-wrap:balance}
 .pass .when{display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:12px; color:rgba(255,255,255,.88); font-size:14.5px}
@@ -467,16 +468,15 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 /* ---------- Summit welcome (Home) ---------- */
 .welcome{margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); overflow:hidden}
 /* Jonna, Nov 28, 2026: the Why Attend header stands out a bit more: warm light and a gold rule (no railing) */
-.wl-head{position:relative; overflow:hidden; isolation:isolate; padding:20px 20px 22px; border-bottom:1px solid var(--border);
+.wl-head{position:relative; overflow:hidden; isolation:isolate; padding:20px 20px 18px;
   background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.34), transparent 65%), radial-gradient(60% 80% at 0% 0%, rgba(116,191,235,.38), transparent 70%), linear-gradient(180deg, #f3f9fd, var(--surface))}
-.wl-head::before{content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, #74bfeb, #f2c14e 55%, #74bfeb)}
 :root[data-theme="dark"] .wl-head{background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.2), transparent 65%), linear-gradient(135deg, #14486e, var(--surface) 75%)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wl-head{background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.2), transparent 65%), linear-gradient(135deg, #14486e, var(--surface) 75%)} }
 .wl-eye{display:inline-flex; align-items:center; gap:6px; margin-bottom:12px; padding:5px 10px 5px 8px; border-radius:6px; background:rgba(242,193,78,.22); border:1px solid rgba(201,133,0,.35); color:var(--ink); font-weight:700; font-size:13px}
 .wl-eye svg{width:15px; height:15px; color:#c98500; --star-fill:#f2c14e}
 .wl-title{font-family:var(--cond); font-size:clamp(30px, 8vw, 48px); line-height:1; letter-spacing:-.02em; color:var(--ink); text-wrap:balance}
-.wl-title::after{content:''; display:block; width:56px; height:4px; margin-top:14px; border-radius:2px; background:linear-gradient(90deg, #f2c14e, #e0a83c)}
-.wl-sub{margin:12px 0 0; font-size:clamp(17px, 4.4vw, 22px); font-weight:600; color:var(--link)}
+.wl-sub::after{content:''; display:block; width:56px; height:4px; margin-top:14px; border-radius:2px; background:linear-gradient(90deg, #f2c14e, #e0a83c)}
+.wl-sub{margin:10px 0 0; font-size:clamp(17px, 4.4vw, 22px); font-weight:600; color:var(--link)}
 .wl-body{padding:16px 20px 14px}
 .wl-body p{margin:0 0 10px; font-size:15.5px; line-height:1.6}
 .wl-lede{font-size:16.5px !important}
@@ -2293,6 +2293,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .sp-mini{position:relative; overflow:hidden; isolation:isolate; display:block; width:100%; margin-top:14px; padding:12px 0; border:0; border-radius:16px; color:#fff; text-align:left; font:inherit; cursor:pointer;
   background:radial-gradient(120% 90% at 50% 120%, rgba(242,193,78,.28), transparent 60%), linear-gradient(165deg, #14486e 0%, #0d314c 55%, #06202f 100%); box-shadow:0 14px 30px -20px rgba(6,32,47,.9)}
 .spm-beam{position:absolute; top:-40%; width:46%; height:180%; z-index:-1; background:linear-gradient(180deg, rgba(255,226,150,.42), rgba(255,226,150,0) 75%); clip-path:polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter:blur(6px); transform-origin:50% 0; mix-blend-mode:screen}
+.spband .spm-beam{filter:none; mix-blend-mode:normal; background:linear-gradient(180deg, rgba(255,226,150,.22), rgba(255,226,150,0) 80%)}
 .spm-beam.b1{left:2%; animation:spm-sweep 7s ease-in-out infinite} .spm-beam.b2{right:2%; animation:spm-sweep 7s ease-in-out infinite reverse; animation-delay:-3.5s}
 @keyframes spm-sweep{0%,100%{transform:rotate(-24deg)} 50%{transform:rotate(24deg)}}
 .spm-top{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; padding:0 12px 0 14px}
@@ -2761,6 +2762,9 @@ nav.tabbar .badge.on{display:grid}
 @media (min-width:700px) and (min-height:541px){
   .pass{grid-template-columns:1.35fr 1fr; align-items:end; padding:28px 26px 22px; column-gap:26px}
   .pass .flip{justify-content:flex-end; padding-bottom:0; flex-wrap:nowrap}
+}
+@media (min-width:700px) and (max-width:1023px) and (min-height:541px){
+  .pass .flip{gap:10px} .pass .flip .tiles{gap:3px} .pass .flip .tile{width:34px; height:48px; font-size:33px; border-radius:6px}
   .pass-figs{grid-column:auto; margin:12px 0 0}
   .rail{grid-auto-columns:minmax(260px, 32%)}
 }
@@ -3638,7 +3642,9 @@ function renderHome() {
   var hit = after ? '<button type="button" class="pass-hit" data-recap aria-label="See Your Summit Recap"></button>'
     : '<button type="button" class="pass-hit" data-go-agenda data-day="' + esc(goDay) + '" aria-label="See the Agenda"></button>';
   var cue = '<span class="pass-go">' + (after ? 'See Your Summit Recap' : 'See the Agenda') + icon('i-chev') + '</span>';
-  var h = greetHead() + '<div class="pass">' + summitArt({ moon: [1132, 82, .95] }) + hit +
+  /* Jonna, Nov 28, 2026: the moon sits in the header's own top-right corner at every width, never touching the words */
+  var moon = cityArt(S.place, {}) ? '<svg class="pass-moon" viewBox="1000 -14 220 220" aria-hidden="true" focusable="false"><defs><radialGradient id="pmh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#cfeafb" stop-opacity=".35"/><stop offset="100%" stop-color="#cfeafb" stop-opacity="0"/></radialGradient></defs><circle cx="1110" cy="96" r="100" fill="url(#pmh)"/><path d="M1098,50 a50,50 0 1,0 50,74 a40,40 0 1,1 -50,-74 Z" fill="#d9eefa"/></svg>' : '';
+  var h = greetHead() + '<div class="pass">' + summitArt(moon ? { noMoon: true } : { moon: [1132, 82, .95] }) + moon + hit +
     '<div><div class="summit">' + esc(s.name) + '</div><div class="city">' + esc(S.place) + '</div>' +
       '<div class="when"><span>' + icon('i-agenda') + esc(s.dates || '') + '</span>' + (s.city ? '<span>' + icon('i-pin') + esc(s.city) + '</span>' : '') + '</div>' + cue + '</div>' +
     '<div class="flip" id="flip">' + flip + '</div></div>' +
@@ -3721,7 +3727,7 @@ function nolaArt(opts) {
     (opts.ground === false ? '' : '<rect width="1200" height="560" fill="url(#' + g + 'g)"/>') +
     '<rect width="1200" height="' + GROUND + '" fill="url(#' + g + 'p)"/>' +
     '<g fill="#e6f4fc" class="no-stars">' + stars.map(function (s, i) { return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '" style="animation-delay:' + ((i * 0.53) % 4).toFixed(2) + 's"/>'; }).join('') + '</g>' +
-    '<g' + (opts.moon ? ' transform="translate(' + opts.moon[0] + ',' + opts.moon[1] + ') scale(' + opts.moon[2] + ') translate(-1110,-96)"' : '') + '><circle cx="1110" cy="96" r="100" fill="url(#' + g + 'm)" class="no-halo"/><path d="M1098,50 a50,50 0 1,0 50,74 a40,40 0 1,1 -50,-74 Z" fill="#d9eefa"/></g>' +
+    (opts.noMoon ? '' : '<g' + (opts.moon ? ' transform="translate(' + opts.moon[0] + ',' + opts.moon[1] + ') scale(' + opts.moon[2] + ') translate(-1110,-96)"' : '') + '><circle cx="1110" cy="96" r="100" fill="url(#' + g + 'm)" class="no-halo"/><path d="M1098,50 a50,50 0 1,0 50,74 a40,40 0 1,1 -50,-74 Z" fill="#d9eefa"/></g>') +
     (opts.sky ? '</svg>' : (
     (opts.noChurch ? '' : (
     /* the skyline, low and soft */
@@ -3802,7 +3808,7 @@ function slcArt(opts) {
     (opts.ground === false ? '' : '<rect width="1200" height="560" fill="url(#' + g + 'g)"/>') +
     '<rect width="1200" height="' + GROUND + '" fill="url(#' + g + 'p)"/>' +
     '<g fill="#e6f4fc" class="no-stars">' + stars.map(function (s, i) { return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '" style="animation-delay:' + ((i * 0.53) % 4).toFixed(2) + 's"/>'; }).join('') + '</g>' +
-    '<g' + (opts.moon ? ' transform="translate(' + opts.moon[0] + ',' + opts.moon[1] + ') scale(' + opts.moon[2] + ') translate(-1110,-96)"' : '') + '><circle cx="1110" cy="96" r="100" fill="url(#' + g + 'm)" class="no-halo"/><path d="M1098,50 a50,50 0 1,0 50,74 a40,40 0 1,1 -50,-74 Z" fill="#d9eefa"/></g>' +
+    (opts.noMoon ? '' : '<g' + (opts.moon ? ' transform="translate(' + opts.moon[0] + ',' + opts.moon[1] + ') scale(' + opts.moon[2] + ') translate(-1110,-96)"' : '') + '><circle cx="1110" cy="96" r="100" fill="url(#' + g + 'm)" class="no-halo"/><path d="M1098,50 a50,50 0 1,0 50,74 a40,40 0 1,1 -50,-74 Z" fill="#d9eefa"/></g>') +
     (opts.sky ? '</svg>' : (
     /* the Wasatch Range, then the foothills */
     '<g class="no-mtn">' + ridge([[0, 372], [80, 326], [150, 344], [236, 286], [316, 314], [404, 246], [470, 276], [552, 214], [616, 246], [694, 186], [756, 228], [826, 200], [898, 156], [962, 212], [1028, 198], [1094, 252], [1158, 226], [1200, 242]], '#15456b', 262) +
@@ -8325,7 +8331,7 @@ function exampleOnPhone(id, btn) {
     if (perm !== 'granted') throw new Error('denied');
     return navigator.serviceWorker.ready;
   }).then(function (reg) {
-    return reg.showNotification(x.title, { body: x.body, tag: 'mymismo-example-' + id, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: '/mymismo/?page=dash&example=' + id } });
+    return reg.showNotification(x.title, { body: x.body, tag: 'mymismo-example-' + id, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { url: '/mymismo/?page=dash&example=' + id } });
   }).then(function () { mxToast('Sent to this phone only'); }, function (e) {
     mxToast(e && e.message === 'denied' ? 'Notifications are blocked for MyMISMO on this phone' : 'This browser can\'t show it');
   });

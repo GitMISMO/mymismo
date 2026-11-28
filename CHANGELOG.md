@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-04x): Notifications now show a white MISMO S in the phone's status bar (was a white square). Summit Home header: the moon sits in the top-right corner at every width, never touching the words, and the countdown fits on tablets and narrow windows. Why Attend: no full line under the tag line, just one gold accent dash. Thank You to Our Sponsors: the spotlights have no glow.
 - 2026-11-28 (mymismo-2026-12-04w): For testers, Notifications shows What Notifications Look Like: an example summit alert (from the real summit's dates, venue and General Sessions day) and an example MISMO Matters notification (from the latest real edition), each marked Example and never sent to anyone. Open the Message shows the full message page; Show It on This Phone puts the notification on that phone only. Hidden in the store release.
 - 2026-11-28 (mymismo-2026-12-04v): A place's Save star moved from the header (it covered the moon) to beside the Website button.
 - 2026-11-28 (mymismo-2026-12-04u): A place's window in Explore saves to My Spots with a star in its header (Save / Saved, like Follow on a workgroup) instead of the big gold button.
