@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-25T20:19:51Z",
+ "updated": "2026-11-28T20:57:48Z",
  "source": "https://www.mismo.org/events/hotel",
  "summit": "MISMO Winter Summit",
  "dates": "January 11–14, 2027",
@@ -101,6 +101,38 @@
      "url": "https://www.willajean.com",
      "address": "611 O’Keefe Avenue",
      "text": "A bakery and all-day Southern kitchen. The best option near the hotel for an early breakfast meeting."
+    },
+    {
+     "name": "Emeril’s",
+     "kind": "Fine Dining",
+     "distance": "12 minutes",
+     "url": "https://emerilsrestaurant.com/",
+     "address": "800 Tchoupitoulas Street",
+     "text": "Emeril Lagasse’s flagship in the Warehouse District, with two Michelin stars. Dinner only, Tuesday through Saturday."
+    },
+    {
+     "name": "Acme Oyster House",
+     "kind": "Oysters",
+     "distance": "8 minutes",
+     "url": "https://www.acmeoyster.com/",
+     "address": "724 Iberville Street",
+     "text": "A casual French Quarter oyster bar a block off Canal Street, known for its raw and chargrilled oysters. Expect a line at busy times."
+    },
+    {
+     "name": "Brennan’s",
+     "kind": "Breakfast",
+     "distance": "12 minutes",
+     "url": "https://www.brennansneworleans.com/",
+     "address": "417 Royal Street",
+     "text": "The pink French Quarter home of Breakfast at Brennan’s and the birthplace of Bananas Foster, celebrating 80 years in 2026."
+    },
+    {
+     "name": "Café du Monde",
+     "kind": "Beignets",
+     "distance": "20 minutes",
+     "url": "https://shop.cafedumonde.com/",
+     "address": "800 Decatur Street",
+     "text": "Beignets and café au lait in the French Market. Open 7 AM to 11 PM, and until midnight on Friday and Saturday."
     }
    ],
    "note": "Walking times are approximate and measured from the InterContinental at 444 St Charles Avenue."
@@ -174,6 +206,14 @@
      "url": "https://magazinestreet.com",
      "address": "Lower Garden District",
      "text": "Six miles of independent shops, antiques, bookstores and coffee. Catch it on the way back from the WWII Museum."
+    },
+    {
+     "name": "Audubon Aquarium and Insectarium",
+     "kind": "Aquarium",
+     "distance": "12 minutes",
+     "url": "https://audubonnatureinstitute.org/aquarium",
+     "address": "1 Canal Street",
+     "text": "More than 3,600 animals on the riverfront at the foot of Canal Street, with the Audubon Insectarium included in the same ticket."
     }
    ],
    "note": "Walking times are approximate and measured from the InterContinental at 444 St Charles Avenue."
