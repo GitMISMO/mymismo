@@ -4236,7 +4236,7 @@ function renderScanTab() {
         return '<button type="button" class="scl-row" data-scans><span class="scl-r r-' + esc((x.rate || 'none').toLowerCase()) + '">' + esc(x.rate || '–') + '</span><span class="scl-t"><b>' + esc(x.name || (w && w.name) || 'Registration ' + x.reg) + '</b><span>' + esc([x.company || (w && w.company), scanKind(x)].filter(Boolean).join(', ')) + '</span></span><i>' + esc(MON[d.getMonth()] + ' ' + d.getDate()) + '</i></button>'; }).join('') + '</div>'
       : '<div class="note">No scans yet. People you met and touchpoints you log show up here with your notes.</div>') +
     (ci.length ? '<p class="sc-fine">' + ci.length + (ci.length === 1 ? ' check-in' : ' check-ins') + ' on this phone. See them in Attendance Now.</p>' : '') +
-    '<p class="sc-fine">' + (role === 'facilitator' ? 'Facilitator test' : 'Staff test') + ': scans and check-ins stay on this phone until scanning goes live.</p></div>';
+    '<p class="sc-fine">' + 'Test: scans and check-ins stay on this phone until scanning goes live.</p></div>';
 }
 function renderPeople() {
   var h = summitHead('People');
@@ -4822,12 +4822,12 @@ function scanEventSheet(done) {
     if ((t = e.target.closest('[data-ev]'))) { save('scan-event', t.getAttribute('data-ev')); closeSheet(); if (done) done(); }
   });
 }
-/* who can scan (Jonna, Nov 27, 2026): staff (Summit HQ access) and facilitators (Meeting Trackers access), both with
-   MyMISMO; sponsors when the relay part is live */
+/* who can scan (Jonna, Nov 27, 2026; Nov 28: anyone given MyMISMO, relay request 22): staff (Summit HQ at admin or
+   staff) get Log a Touchpoint too; everyone else with MyMISMO checks people in and keeps Who I Met */
 function scanRole() {
   var st = staffSession(), acc = (st && st.access) || {};
-  if (st && appTester() && (acc['summit-hq'] || st.platformAdmin)) return 'staff';
-  if (st && appTester() && acc['meeting-trackers']) return 'facilitator';
+  if (st && appTester() && (/^(admin|staff|facilitator)$/.test(acc['summit-hq'] || '') || st.platformAdmin)) return 'staff';   /* Log a Touchpoint: Summit HQ at admin or staff, as the relay checks */
+  if (st && appTester()) return 'facilitator';   /* Jonna, Nov 28, 2026: anyone given MyMISMO (MBA staff too) can check people in and keep Who I Met, without Meeting Trackers */
   if (helperPass()) return 'helper';
   var nd = S.summit ? nowAt().date : ''; return S.summit && ((A && A.token) || (nd >= S.first && nd <= S.last)) ? 'attendee' : '';   /* Jonna, Nov 27, 2026: everyone at a summit gets Who I Met (scan, picture or both), kept on their phone; signed-in attendees also get names from tags */
 }
@@ -4967,7 +4967,7 @@ function leadSheet(sc, fresh) {
   sc.kind = sc.kind || kinds[0]; sc.rate = sc.rate || '';
   var att = scanRole() === 'attendee';
   var unknown = att ? (sc.reg ? (A && A.token ? 'Their name fills in from their name tag when you\'re online. You can type it below too.' : 'Type their name below. Sign in to MyMISMO and names fill in from name tags.') : 'Add their name below so you remember.')
-    : scanRole() === 'facilitator' ? 'Type their name below for now. Names fill in for facilitators once scanning goes live.' : PV.state === 'ready' && !PV.hasReg ? 'Names show here once Summit HQ adds registration numbers to the attendee list.' : 'Not on the ' + esc(S.summit ? S.summit.name : 'summit') + ' list yet. It\'s kept, and the name fills in when the list catches up (onsite registrations do).';
+    : scanRole() === 'facilitator' ? 'Type their name below for now. Names fill in once scanning goes live.' : PV.state === 'ready' && !PV.hasReg ? 'Names show here once Summit HQ adds registration numbers to the attendee list.' : 'Not on the ' + esc(S.summit ? S.summit.name : 'summit') + ' list yet. It\'s kept, and the name fills in when the list catches up (onsite registrations do).';
   var h = '<div class="ld-top">' + (sc.pic ? metThumb(sc, 'met-big') : who ? avatarHtml({ id: 'reg:' + sc.reg, name: who.name, photo: 0 }, 'big') : '<span class="ld-q">?</span>') +
     (who ? '<div><b>' + esc(who.name) + '</b><span>' + esc([who.title, who.company].filter(Boolean).join(', ')) + '</span>' + (sc.reg ? '<i>Registration ' + esc(sc.reg) + '</i>' : '') + '</div>'
       : '<div><b>' + (sc.reg ? 'Registration ' + esc(sc.reg) : att ? 'Who Is This?' : 'New Person') + '</b><span>' + unknown + '</span></div>') + '</div>' +

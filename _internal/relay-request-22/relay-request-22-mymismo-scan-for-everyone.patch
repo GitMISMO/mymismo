@@ -1,0 +1,28 @@
+--- a/_dev/aws/index.mjs	2026-11-28 15:29:55.277080153 -0700
++++ b/_dev/aws/index.mjs	2026-11-28 15:29:55.278831726 -0700
+@@ -3352,9 +3352,9 @@
+  * Switched on in the mymismo entry of projects.json: scan: true for /scan/*, photos: true for /photos/*. Both need the
+  * attendee list (attendeeFeed) carrying each person's registration numbers (reg, CN-055).
+  *
+- * Who can scan (a MISMO Resources sign-in, MyMISMO given in People & Access, at admin or staff level):
+- *   staff        also Summit HQ (or a platform administrator): check-in, Who I Met, Log a Touchpoint
+- *   facilitator  also Meeting Trackers: check-in, Who I Met
++ * Who can scan (a MISMO Resources sign-in, MyMISMO given in People & Access, at any level):
++ *   staff        also Summit HQ at admin or staff (or a platform administrator): check-in, Who I Met, Log a Touchpoint
++ *   facilitator  everyone else with MyMISMO: check-in, Who I Met
+  * No email address ever leaves here: a lookup gives name, title and company only.
+  *
+  *   GET  /mymismo/scan/me                                   -> { role, name }
+@@ -3396,8 +3396,10 @@
+   if (!person || isExpired(person) || tokenIsStale(t, person)) return { error: respond(401, { error: 'SIGN_IN', message: 'Please sign in again.' }) };
+   const acc = person.access || {}, admin = person.platformAdmin === true;
+   const can = k => admin || ['admin', 'staff'].includes(normaliseRole(acc[k]));
+-  if (!can(MM_PROJECT)) return { error: respond(403, { error: 'NOT_ALLOWED', message: 'Scanning is for MISMO staff and facilitators.' }) };
+-  const role = admin || can('summit-hq') ? 'staff' : can('meeting-trackers') ? 'facilitator' : '';
++  /* Jonna, Nov 28, 2026: anyone given MyMISMO, at any level (MBA staff with view-only access too), can check people in
++     and keep Who I Met; Log a Touchpoint stays with Summit HQ at admin or staff */
++  if (!admin && !normaliseRole(acc[MM_PROJECT])) return { error: respond(403, { error: 'NOT_ALLOWED', message: 'Scanning is for MISMO staff and facilitators.' }) };
++  const role = admin || can('summit-hq') ? 'staff' : 'facilitator';
+   return { email: String(t.sub).toLowerCase(), name: mmStr(person.name || t.sub, 120), role };
+ }
+ function mm17Summit(v) { const s = mmStr(v, 31); return MM_SUMMIT.test(s) ? s : ''; }

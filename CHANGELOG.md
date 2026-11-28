@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05x): Anyone given MyMISMO in People & Access, at any level (MBA staff included), gets the name tag scanner for Check-In and Who I Met, with no Meeting Trackers access needed; Log a Touchpoint stays with Summit HQ at admin or staff. Relay request 22 makes the relay match.
 - 2026-11-28 (mymismo-2026-12-05w): In a place's details on Explore, saving to My Spots is just the star (no Save word), matching the star on the place tiles; it fills gold once saved.
 - 2026-11-28 (mymismo-2026-12-05v): On the Trivia tile, "know MISMO?" always stays together on one line.
 - 2026-11-28 (mymismo-2026-12-05u): On My Dashboard, the Trivia tile's title is the same size as Mic'd Up's and Summit Sponsors', without the Play the Board line. The Mic'd Up tile carries its on-air look: rings pulse out from the play button and a small sound meter moves beside Latest Episode (still with Reduce Motion on). In the Trivia window, "colleagues" stays on the line with its sentence.
