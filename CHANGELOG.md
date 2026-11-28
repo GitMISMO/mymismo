@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05y): MyMISMO is app only. In a computer's browser it shows a big QR code and three steps to get the app on a phone; in a phone's browser it shows the install screen (Install on Android, Share then Add to Home Screen on iPhone, or open-in-your-browser for in-app browsers like LinkedIn's). The installed app opens as usual. People given MyMISMO in People & Access keep a link to the web version for testing.
 - 2026-11-28 (mymismo-2026-12-05x): Anyone given MyMISMO in People & Access, at any level (MBA staff included), gets the name tag scanner for Check-In and Who I Met, with no Meeting Trackers access needed; Log a Touchpoint stays with Summit HQ at admin or staff. Relay request 22 makes the relay match.
 - 2026-11-28 (mymismo-2026-12-05w): In a place's details on Explore, saving to My Spots is just the star (no Save word), matching the star on the place tiles; it fills gold once saved.
 - 2026-11-28 (mymismo-2026-12-05v): On the Trivia tile, "know MISMO?" always stays together on one line.

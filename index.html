@@ -3014,6 +3014,30 @@ nav.tabbar .badge.on{display:grid}
 }
 /* the narrowest phones on their side (under 760 wide) show the same grid a touch smaller, rather than squeezing the tiles */
 @media (orientation:landscape) and (max-height:540px) and (min-width:600px) and (max-width:759px){ main{zoom:.86} }
+
+/* App only (Jonna, Nov 28, 2026): the get-the-app screen covers everything in a browser */
+#app-gate{position:fixed; inset:0; z-index:300; overflow-y:auto; background:#06202f}
+#app-gate .shs{min-height:100%; align-content:center; padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+html.gated, html.gated body{overflow:hidden}
+html.gated #install{display:none}
+.gate-h{margin:4px 0 0; font-family:var(--cond); font-size:clamp(26px, 7vw, 40px); line-height:1.05; color:#fff; text-wrap:balance}
+.gate-row{display:flex; align-items:center; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:10px}
+.gate-computer .shs-qr{width:min(60vh, 320px)}
+.gate-steps{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:10px; width:100%; max-width:380px; text-align:left}
+.gate-steps li{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14)}
+.gate-steps li > b{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#f2c14e; color:#0d314c; font-size:14px}
+.gate-steps strong{display:block; color:#fff; font-size:15px; line-height:1.3}
+.gate-steps em{display:block; font-style:normal; color:#a9c8dc; font-size:13px; line-height:1.4; margin-top:2px}
+.gate-steps svg{color:#74bfeb}
+.gate .shs-acts{max-width:320px}
+.gate .shs-acts .btn{min-height:52px; font-size:16px}
+.gate-done{display:flex; gap:10px; align-items:center; margin:4px 0 0; padding:12px 16px; border-radius:12px; background:rgba(27,175,122,.18); border:1px solid rgba(95,224,180,.5); color:#fff; text-align:left; font-size:14px}
+.gate-done svg{flex:none; width:22px; height:22px; color:#5fe0b4} .gate-done b{display:block}
+.gate-point{position:fixed; left:50%; bottom:calc(10px + env(safe-area-inset-bottom)); transform:translateX(-50%) rotate(90deg); color:#f2c14e; animation:gate-bob 1.4s ease-in-out infinite}
+.gate-point svg{width:30px; height:30px}
+@keyframes gate-bob{0%,100%{transform:translateX(-50%) rotate(90deg) translateX(0)} 50%{transform:translateX(-50%) rotate(90deg) translateX(8px)}}
+.gate-web{margin-top:10px; background:none; border:0; color:#a9c8dc; font:inherit; font-size:13px; text-decoration:underline; cursor:pointer}
+@media (prefers-reduced-motion: reduce){ .gate-point{animation:none} }
 @media (prefers-reduced-motion: reduce){ .sheet,.sheet-back{transition:none} #loading .bar i{animation:none} .flip .tile.go b,.star.pop svg{animation:none} }
 </style>
 </head>
@@ -9589,6 +9613,59 @@ function start() {
     loadExtras();
   });
 }
+/* ---------- App only (Jonna, Nov 28, 2026) ----------
+   MyMISMO is used as the app, not as a web page. In a computer's browser it shows only a big QR code and the steps to
+   get the app on a phone. In a phone's browser it shows only the install screen: Install on Android, Share then Add to
+   Home Screen on iPhone. The installed app (and the store versions) open as usual. People given MyMISMO in People &
+   Access can still open the web version, for testing. */
+function gateMode() {
+  if (standalone()) return '';
+  if (appTester() && load('web-ok', false)) return '';
+  var ua = navigator.userAgent || '', phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || IOS || (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(hover: hover)').matches);
+  return phone ? 'phone' : 'computer';
+}
+function inAppBrowser() { return /FBAN|FBAV|Instagram|LinkedInApp|Line\/|Twitter|MicroMessenger|Snapchat|GSA\//i.test(navigator.userAgent || ''); }
+function appGate() {
+  var mode = gateMode(); if (!mode) return;
+  var d = ''; QR_PHONE.split(',').forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] === '1') d += 'M' + (x + 2) + ' ' + (y + 2) + 'h1v1h-1z'; });
+  var mark = document.querySelector('.mast-in .my-mark'), lock = (mark ? mark.outerHTML.replace('class="my-mark', 'class="my-mark sh-my') : '') + '<svg class="sh-word" viewBox="0 0 708 108" aria-label="MISMO"><use href="#mismo-logo"/></svg>';
+  var spark = [[8, 18], [86, 12], [92, 64], [6, 72], [50, 4], [70, 90], [24, 92]].map(function (p, i) { return '<i style="left:' + p[0] + '%;top:' + p[1] + '%;--i:' + i + '"></i>'; }).join('');
+  var step = function (n, t, sub) { return '<li><b>' + n + '</b><span><strong>' + t + '</strong>' + (sub ? '<em>' + sub + '</em>' : '') + '</span></li>'; };
+  var share = '<svg width="16" height="16" style="vertical-align:-3px" aria-label="Share"><use href="#i-share"/></svg>';
+  var h = '<div class="shs gate gate-' + mode + '"><div class="shs-sky" aria-hidden="true">' + spark + '</div><div class="shs-lock">' + lock + '</div>';
+  if (mode === 'computer') {
+    h += '<h1 class="gate-h">MyMISMO Is an App for Your Phone</h1><p class="shs-lead">All of MISMO in your pocket: the summit, the news, workgroups, webinars and more.</p>' +
+      '<div class="gate-row"><div class="shs-qr"><span class="shs-ring" aria-hidden="true"></span><div class="shs-card"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for MyMISMO"><rect width="33" height="33" fill="#fff"/><path fill="#0d314c" d="' + d + '"/></svg>' +
+      '<i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div></div>' +
+      '<ol class="gate-steps">' + step(1, 'Point your phone\'s camera at the code', 'Then tap the link that pops up.') +
+        step(2, 'Install MyMISMO', 'Android: tap Install. iPhone: tap ' + share + ' Share, then Add to Home Screen.') +
+        step(3, 'Open MyMISMO from your home screen', 'It opens like any other app.') + '</ol></div>';
+  } else if (inAppBrowser()) {
+    h += '<h1 class="gate-h">Open This in Your Phone\'s Browser</h1><p class="shs-lead">MyMISMO installs from Safari on iPhone or Chrome on Android. Copy the link, open your browser, and paste it in.</p>' +
+      '<div class="shs-acts"><button type="button" class="btn primary" data-gate-copy>' + icon('i-link') + 'Copy the Link</button></div>';
+  } else if (IOS) {
+    h += '<h1 class="gate-h">Get the MyMISMO App</h1><p class="shs-lead">All of MISMO in your pocket: the summit, the news, workgroups, webinars and more.</p>' +
+      '<ol class="gate-steps">' + step(1, 'Tap ' + share + ' Share', 'At the bottom of Safari (or the top right in Chrome).') + step(2, 'Tap Add to Home Screen, then Add', 'Scroll down the list if you don\'t see it.') + step(3, 'Open MyMISMO from your home screen', 'It opens like any other app.') + '</ol>' +
+      '<span class="gate-point" aria-hidden="true">' + icon('i-chev') + '</span>';
+  } else {
+    h += '<h1 class="gate-h">Get the MyMISMO App</h1><p class="shs-lead">All of MISMO in your pocket: the summit, the news, workgroups, webinars and more.</p>' +
+      '<div class="shs-acts"><button type="button" class="btn primary" data-gate-install hidden>' + icon('i-download') + 'Install MyMISMO</button></div>' +
+      '<ol class="gate-steps" data-gate-manual>' + step(1, 'Tap the ⋮ menu in Chrome', 'Top right of the screen.') + step(2, 'Tap Install App or Add to Home Screen', '') + step(3, 'Open MyMISMO from your home screen', 'It opens like any other app.') + '</ol>' +
+      '<p class="gate-done" hidden>' + icon('i-check') + '<span><b>MyMISMO is installed.</b>Open it from your home screen.</span></p>';
+  }
+  if (appTester()) h += '<button type="button" class="gate-web" data-gate-web>MyMISMO testers: open the web version</button>';
+  var g = document.createElement('div'); g.id = 'app-gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', 'Get the MyMISMO app');
+  g.innerHTML = h + '</div>'; document.body.appendChild(g); document.documentElement.classList.add('gated');
+  var paint = function () { var b = g.querySelector('[data-gate-install]'), m = g.querySelector('[data-gate-manual]'); if (!b) return; b.hidden = !deferred; if (m) m.hidden = !!deferred; };
+  paint(); window.addEventListener('beforeinstallprompt', function () { setTimeout(paint, 0); });
+  window.addEventListener('appinstalled', function () { var dn = g.querySelector('.gate-done'), b = g.querySelector('[data-gate-install]'), m = g.querySelector('[data-gate-manual]'); if (dn) dn.hidden = false; if (b) b.hidden = true; if (m) m.hidden = true; });
+  g.addEventListener('click', function (e) {
+    if (e.target.closest('[data-gate-install]') && deferred) { INSTALL_ASKING = true; deferred.prompt(); deferred.userChoice.then(function (c) { INSTALL_ASKING = false; deferred = null; paint(); if (c && c.outcome === 'accepted') { var dn = g.querySelector('.gate-done'); if (dn) dn.hidden = false; var m = g.querySelector('[data-gate-manual]'); if (m) m.hidden = true; } }, function () { INSTALL_ASKING = false; }); return; }
+    if (e.target.closest('[data-gate-copy]')) { var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { mxToast('Link copied'); }, function () { mxToast(u); }); return; }
+    if (e.target.closest('[data-gate-web]')) { save('web-ok', true); g.remove(); document.documentElement.classList.remove('gated'); }
+  });
+}
+appGate();
 start();
 setInterval(function () { if (S.summit && (S.page === 'home' || S.page === 'agenda' || S.page === 'dash') && !stack.length && !(document.activeElement && document.activeElement.matches('input,textarea'))) renderPage(S.page); }, 60000);
 /* Keep the installed app current: check for a new version whenever it's opened or brought back, and when one
