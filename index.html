@@ -466,13 +466,19 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 
 /* ---------- Summit welcome (Home) ---------- */
 .welcome{margin-top:22px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); overflow:hidden}
-.wl-head{padding:20px 20px 18px; background:linear-gradient(135deg, var(--sky-wash, #e4f2fb), var(--surface) 70%); border-bottom:1px solid var(--border)}
-:root[data-theme="dark"] .wl-head{background:linear-gradient(135deg, #14486e, var(--surface) 70%)}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wl-head{background:linear-gradient(135deg, #14486e, var(--surface) 70%)} }
-.wl-eye{display:flex; align-items:center; gap:6px; color:var(--link); font-weight:700; font-size:13.5px; margin-bottom:8px}
-.wl-eye svg{width:15px; height:15px; color:var(--star)}
+/* Jonna, Nov 28, 2026: the Why Attend header stands out a bit more: warm light, a gold rule, a balcony railing */
+.wl-head{position:relative; overflow:hidden; isolation:isolate; padding:20px 20px 46px; border-bottom:1px solid var(--border);
+  background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.34), transparent 65%), radial-gradient(60% 80% at 0% 0%, rgba(116,191,235,.38), transparent 70%), linear-gradient(180deg, #f3f9fd, var(--surface))}
+.wl-head::after{content:''; position:absolute; left:0; right:0; bottom:0; height:26px; z-index:-1; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%230d314c' stroke-width='1.5' stroke-opacity='.16'%3E%3Cpath d='M0 3h36M0 24h36M2 3v21M34 3v21'/%3E%3Ccircle cx='18' cy='13.5' r='5.5'/%3E%3Cpath d='M18 3v5M18 19v5M8 3c0 6 4 6 4 10.5S8 18 8 24M28 3c0 6-4 6-4 10.5s4 4.5 4 10.5'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom; -webkit-mask:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)}
+.wl-head::before{content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, #74bfeb, #f2c14e 55%, #74bfeb)}
+:root[data-theme="dark"] .wl-head{background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.2), transparent 65%), linear-gradient(135deg, #14486e, var(--surface) 75%)}
+:root[data-theme="dark"] .wl-head::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%2374bfeb' stroke-width='1.5' stroke-opacity='.22'%3E%3Cpath d='M0 3h36M0 24h36M2 3v21M34 3v21'/%3E%3Ccircle cx='18' cy='13.5' r='5.5'/%3E%3Cpath d='M18 3v5M18 19v5M8 3c0 6 4 6 4 10.5S8 18 8 24M28 3c0 6-4 6-4 10.5s4 4.5 4 10.5'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wl-head{background:radial-gradient(70% 90% at 100% 0%, rgba(242,193,78,.2), transparent 65%), linear-gradient(135deg, #14486e, var(--surface) 75%)} :root:not([data-theme="light"]) .wl-head::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cg fill='none' stroke='%2374bfeb' stroke-width='1.5' stroke-opacity='.22'%3E%3Cpath d='M0 3h36M0 24h36M2 3v21M34 3v21'/%3E%3Ccircle cx='18' cy='13.5' r='5.5'/%3E%3Cpath d='M18 3v5M18 19v5M8 3c0 6 4 6 4 10.5S8 18 8 24M28 3c0 6-4 6-4 10.5s4 4.5 4 10.5'/%3E%3C/g%3E%3C/svg%3E")} }
+.wl-eye{display:inline-flex; align-items:center; gap:6px; margin-bottom:12px; padding:5px 10px 5px 8px; border-radius:6px; background:rgba(242,193,78,.22); border:1px solid rgba(201,133,0,.35); color:var(--ink); font-weight:700; font-size:13px}
+.wl-eye svg{width:15px; height:15px; color:#c98500; --star-fill:#f2c14e}
 .wl-title{font-family:var(--cond); font-size:clamp(30px, 8vw, 48px); line-height:1; letter-spacing:-.02em; color:var(--ink); text-wrap:balance}
-.wl-sub{margin:10px 0 0; font-size:clamp(17px, 4.4vw, 22px); font-weight:600; color:var(--link)}
+.wl-title::after{content:''; display:block; width:56px; height:4px; margin-top:14px; border-radius:2px; background:linear-gradient(90deg, #f2c14e, #e0a83c)}
+.wl-sub{margin:12px 0 0; font-size:clamp(17px, 4.4vw, 22px); font-weight:600; color:var(--link)}
 .wl-body{padding:16px 20px 14px}
 .wl-body p{margin:0 0 10px; font-size:15.5px; line-height:1.6}
 .wl-lede{font-size:16.5px !important}
