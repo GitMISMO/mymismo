@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-04u): A place's window in Explore saves to My Spots with a star in its header (Save / Saved, like Follow on a workgroup) instead of the big gold button.
 - 2026-11-28 (mymismo-2026-12-04t): Messages: a notification from the MISMO team can open a full email-style message (header, words, pictures, lists, quotes, buttons into the app or to a web page), kept under From the MISMO Team in Notifications all year; summit alerts show below it during a summit. The Settings switch is now MISMO News and Updates (MISMO Matters, Mic'd Up and year-round news). The message part goes live with relay request 19. Also: no balcony railing on the Why Attend header, and the Trivia intro breaks after "How well do you know MISMO?"
 - 2026-11-28 (mymismo-2026-12-04s): Share MyMISMO: the y moved back a touch so its tip just meets the M.
 - 2026-11-28 (mymismo-2026-12-04r): Share MyMISMO: the y in MyMISMO now just touches the M.

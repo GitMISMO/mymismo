@@ -2335,6 +2335,8 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .wg-star svg{width:22px; height:22px; transition:transform .2s ease}
 .wg-star.on{background:#fff6dd; border-color:#e0a83c; color:#7a5310} .wg-star.on svg{--star-fill:#e0a83c; color:#c98500; transform:scale(1.08)}
 .wg-star:active svg{transform:scale(.9)}
+.cover > .wg-star.spot-hd{position:absolute; top:6px; right:60px; left:auto}
+@media (min-width:900px) and (min-height:541px){ .cover > .wg-star.spot-hd{right:106px} }
 .wg-fol svg{color:#a2701a} .wg-fol.on{background:#fff6dd; border-color:#e0a83c; color:#7a5310} .wg-fol.on svg{fill:currentColor}
 .wg-tip{display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:12px; background:var(--surface-2); border:1px dashed var(--border-strong); font-size:14px; color:var(--ink-2); margin-bottom:6px} .wg-tip svg{width:18px; height:18px; flex:none; color:#a2701a; margin-top:2px}
 .wg-mine{display:grid; gap:10px; margin-bottom:8px}
@@ -5682,11 +5684,14 @@ function pcard(p) {
 }
 function placeSheet(k) {
   var p = placeByKey(k); if (!p) return; var c = p.c;
-  var h = '<div class="cover place-cover" style="--pc:' + PL_COLORS[p.cat] + '"><div class="cv-in"><span class="tag dark">' + esc(c.kind || '') + '</span><div class="d-title">' + esc(c.name) + '</div>' +
+  /* Jonna, Nov 28, 2026: save is a star in the header, like Follow on a workgroup, not a big button */
+  var sid = spotId(p), son = isSpot(sid), stl = son ? 'Saved in My Spots (tap to remove)' : 'Save to My Spots';
+  var star = '<button type="button" class="wg-star spot-hd' + (son ? ' on' : '') + '" data-spot="' + esc(sid) + '" aria-pressed="' + son + '" aria-label="' + stl + '" title="' + stl + '">' + icon('i-star') + '<span>' + (son ? 'Saved' : 'Save') + '</span></button>';
+  var h = '<div class="cover place-cover" style="--pc:' + PL_COLORS[p.cat] + '">' + star + '<div class="cv-in"><span class="tag dark">' + esc(c.kind || '') + '</span><div class="d-title">' + esc(c.name) + '</div>' +
     '<div class="d-meta"><span>' + icon('i-walk') + esc(c.distance || '') + '</span>' + (c.address ? '<span>' + icon('i-pin') + esc(c.address) + '</span>' : '') + '</div></div></div>' +
     '<div class="sheet-pad">' + (c.text ? '<p class="lede">' + esc(c.text) + '</p>' : '') +
     '<div class="place-acts"><div class="d-actions"><a class="btn primary" href="' + esc(mapUrl(c.name, c.address)) + '" target="_blank" rel="noopener">' + icon('i-pin') + 'Directions</a>' +
-    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + '</div>' + spotStar(p, true) + '<p class="spot-hint">Saved places show up in Explore under My Spots.</p></div>' + (c.url ? placePeek(c.url) : '') + '</div>';
+    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + '</div></div>' + (c.url ? placePeek(c.url) : '') + '</div>';
   watchPeeks(openSheet(c.name, h));
 }
 function cutoff() {
@@ -8888,7 +8893,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-live')) { liveSheet(); return; }
   if (t.hasAttribute('data-spot')) {
     var on = toggleSpot(t.getAttribute('data-spot'));
-    document.querySelectorAll('[data-spot="' + t.getAttribute('data-spot') + '"]').forEach(function (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); var sp = b.querySelector('span'); if (sp) sp.textContent = on ? 'In My Spots' : 'Save to My Spots'; });
+    document.querySelectorAll('[data-spot="' + t.getAttribute('data-spot') + '"]').forEach(function (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); var sp = b.querySelector('span'); if (sp) sp.textContent = b.classList.contains('spot-hd') ? (on ? 'Saved' : 'Save') : on ? 'In My Spots' : 'Save to My Spots'; });
     mxToast(on ? 'Saved to My Spots' : 'Removed from My Spots', on && !(S.page === 'explore' && !stack.length && document.getElementById('x-spots') && document.getElementById('x-spots').getBoundingClientRect().top > 60) ? { label: 'See My Spots', fn: seeSpots } : null);
     if (S.page === 'explore' && !stack.length) {
       /* keep the star you tapped right where it was, even when My Spots appears or disappears above it */
