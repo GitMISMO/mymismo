@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Nov 28, 2026: My Dashboard in sections: Summit; MISMO Matters, News and Mic'd Up; Join a Workgroup, Certifications, Webinars (full width), Submit an Idea and mismo.org; MISMO Trivia; the two Membership tiles and Sponsor a Summit; MISMO Merch last.
 - Nov 28, 2026: Find on Map and Walk There work offline even if the map was never opened (the hotel map picture is kept on the phone as soon as the app loads).
 - Nov 28, 2026: My Dashboard order: News beside MISMO Matters; Join a Workgroup and Certifications side by side under Mic'd Up.
 - Nov 28, 2026: One Sign In for everyone: enter your email and MyMISMO picks the sign-in (a MISMO or MBA email gets the MISMO Resources sign-in and the staff chip; attendees get their email code; contractors have a link).

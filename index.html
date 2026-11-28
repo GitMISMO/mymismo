@@ -5641,13 +5641,13 @@ var DASH = [
   { id: 'micdup', name: 'MISMO Mic\'d Up', desc: 'The video show, played right in the app', icon: 'i-mic' },
   { id: 'groups', name: 'Join a Workgroup', desc: 'Every workgroup, when it meets and how to join', icon: 'i-people' },
   { id: 'certs', name: 'Certifications', desc: 'Newly certified products and MISMO professionals', icon: 'i-cert' },
+  { id: 'webinars', name: 'Webinars', desc: 'Upcoming MISMO webinars and how to register', icon: 'i-webinar' },
+  { id: 'idea', name: 'Submit an Idea', desc: 'Suggest a new standard or an improvement', icon: 'i-bulb' },
+  { id: 'site', name: 'mismo.org', desc: 'MISMO FRAME, the standards, Boot Camp and more', icon: 'i-globe' },
   { id: 'trivia', name: 'MISMO Trivia', desc: 'Play the Board, take on your colleagues and climb the leaderboard', icon: 'i-star' },
   { id: 'lenders', name: 'Membership for Lenders', desc: 'The Innovation Investment Fund: $0.75 per loan', icon: 'i-handshake' },
   { id: 'industry', name: 'Membership for Industry', desc: 'Compare membership levels, from Corporate to Chair Champion', icon: 'i-people' },
   { id: 'sponsor', name: 'Sponsor a Summit', desc: 'Put your company in front of the people who build the standards', icon: 'i-banner' },
-  { id: 'idea', name: 'Submit an Idea', desc: 'Suggest a new standard or an improvement', icon: 'i-bulb' },
-  { id: 'site', name: 'mismo.org', desc: 'MISMO FRAME, the standards, Boot Camp and more', icon: 'i-globe' },
-  { id: 'webinars', name: 'Webinars', desc: 'Upcoming MISMO webinars and how to register', icon: 'i-webinar' },
   { id: 'merch', name: 'MISMO Merch', desc: 'Hoodies, mugs and more (a mock-up for testers)', icon: 'i-tag' }
 ];
 function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch' && (STORE_RELEASE || !appTester())); }).map(function (d) { return d.id; }); }
@@ -7113,7 +7113,7 @@ function widget(id) {
   if (id === 'webinars') {
     /* Jonna, Nov 27, 2026 ("needs a glow up"): the next webinar as a ticket: the date on the stub, a tear line, the title */
     var up = upcomingWebinars(), w = up[0], wp = w ? dparts(w.date) : null;
-    return '<button type="button" class="wd w-web" data-webinars><span class="wt-wm" aria-hidden="true">' + icon('i-webinar') + '</span><span class="wt-top">' + head() +
+    return '<button type="button" class="wd w-web wide solo" data-webinars><span class="wt-wm" aria-hidden="true">' + icon('i-webinar') + '</span><span class="wt-top">' + head() +
       (w ? '<span class="wt-stub"><span class="wt-day"><i>' + DOW[wp.dow] + (w.start ? ', ' + esc(w.start) + ' ET' : '') + '</i><b>' + MONTH[wp.m - 1].slice(0, 3) + ' ' + wp.d + '</b></span></span></span>' +
         '<span class="wt-perf" aria-hidden="true"></span><span class="w-t">' + esc(w.title) + '</span>' +
         (up.length > 1 ? '<span class="w-more">' + up.slice(1, 4).map(function (x) { var p = dparts(x.date); return '<span class="wm-row"><span class="wm-d"><i>' + MON[p.m - 1] + '</i>' + p.d + '</span><span class="wm-t">' + esc(x.title) + '</span></span>'; }).join('') + '</span>' : '') +
