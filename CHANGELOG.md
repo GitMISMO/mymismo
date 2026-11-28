@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05m): The MISMO Trivia tile on My Dashboard shows a gold #1, Top of the Board, with the signed-in person's first name and last initial, until the real leaderboard is set up.
 - 2026-11-28 (mymismo-2026-12-05l): Pulling a pop-up down to close it (the survey included) is sturdier on phones: the top bar and grab bar always pull, the phone no longer takes over the first bit of the pull, a pop-up a hair short of the top still closes, and an open keyboard tucks away as you pull.
 - 2026-11-28 (mymismo-2026-12-05k): The small confirmation messages at the bottom (Following, Saved and the rest) size to their words, so short ones stay on one line, the check sits in a small circle beside the text, and long names wrap evenly.
 - 2026-11-28 (mymismo-2026-12-05j): Alerts on the phone no longer show the app icon twice. The picture on the right is now the icon from that message's header: the bell for Summit Alerts, the envelope for MISMO Matters, the mic for Mic'd Up, the S for the MISMO Team and the people mark for workgroup reminders.

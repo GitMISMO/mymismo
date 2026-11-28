@@ -1295,6 +1295,12 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .w-trivia .tv-orbit{position:absolute; right:-6%; top:50%; width:58%; max-width:300px; transform:translateY(-50%); z-index:-1}
 .tv-wt{display:block; font-family:var(--cond); font-weight:700; font-size:clamp(24px, 6.6vw, 34px); line-height:1.02; margin-top:8px; letter-spacing:-.01em}
 .tv-ws{display:block; color:rgba(255,255,255,.75); font-size:13.5px; margin-top:6px}
+.tv-top{display:flex; align-items:center; gap:9px; margin-top:12px; align-self:flex-start; text-align:left}
+.tv-top b{flex:none; display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffe08a, #eda100 60%, #b97a00); color:#06202f; font-size:15px; font-weight:800; box-shadow:0 0 0 3px rgba(237,161,0,.22), 0 6px 16px -6px rgba(237,161,0,.9)}
+.tv-top b::before{content:'#'; font-size:11px; margin-right:1px; opacity:.8}
+.tv-top > span{display:flex; flex-direction:column; line-height:1.15; font-weight:800; font-size:15px; color:#fff}
+.tv-top i{font-style:normal; font-weight:700; font-size:11px; color:#f2c14e; letter-spacing:.01em}
+.tv-top + .tv-soon{margin-top:10px}
 .tv-soon{display:inline-block; margin-top:12px; align-self:flex-start; background:linear-gradient(90deg, #eda100, #eb6834); color:#06202f; font-weight:800; font-size:12px; letter-spacing:.02em; padding:4px 10px; border-radius:5px; box-shadow:0 6px 18px -6px rgba(235,104,52,.8)}
 .tv-orbit .tv-ring{fill:none; stroke:rgba(169,216,243,.28); stroke-width:1.5; stroke-dasharray:3 6}
 .tv-orbit .tv-ring.in{stroke-dasharray:none; stroke:rgba(169,216,243,.14)}
@@ -6476,6 +6482,14 @@ function triviaOrbit(big) {
    Board and checks each answer, so the leaderboard can be trusted. Until the server is ready, Solo plays the Board on
    the phone for practice and Head to Head says it's on its way. */
 var TVS = { ready: null, at: 0 };
+/* Jonna, Nov 28, 2026: until the leaderboard is live, the Trivia tile shows whoever is signed in at #1 (the way the
+   leaderboard will show names: first name and last initial). Swap this for the real #1 once the Trivia server is set up. */
+function tvTopName() {
+  var st = staffSession(), n = (st && st.name) || (A.me && (A.me.name || [A.me.first, A.me.last].filter(Boolean).join(' '))) || ((tvsPlayer() || {}).name) || load('myname', '');
+  var w = String(n || '').trim().split(/\s+/).filter(Boolean); if (!w.length) return '';
+  return w.length > 1 ? w[0] + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.' : w[0];
+}
+function tvTopLine() { var n = tvTopName(); return n ? '<span class="tv-top"><b aria-hidden="true">1</b><span><i>Top of the Board</i>' + esc(n) + '</span></span>' : ''; }
 function tvsPlayer() { var p = load('trivia-player', null); return p && p.token && Date.parse(p.exp) > Date.now() ? p : null; }
 function tvsApi(method, path, body) {
   var p = tvsPlayer(), h = { 'Content-Type': 'application/json' }; if (p) h.Authorization = 'Bearer ' + p.token;
@@ -7506,7 +7520,7 @@ function widget(id) {
       : '<span class="nl-body"><span class="w-t">The monthly newsletter</span></span>') +
       '</span></span><span class="wm-env" aria-hidden="true">' + icon('i-mail') + '</span></button>';
   }
-  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span></span><span class="tv-wt">How well do you know MISMO?</span><span class="tv-ws">Play the Board, take on your colleagues</span><span class="tv-soon">Beta</span></button>';
+  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span></span><span class="tv-wt">How well do you know MISMO?</span><span class="tv-ws">Play the Board, take on your colleagues</span>' + tvTopLine() + '<span class="tv-soon">Beta</span></button>';
   if (id === 'certs') {
     var pg = (PRG && PRG.programs) || [], orgs = {}, ppl = 0, now = new Date(), ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     pg.forEach(function (p) { p.members.forEach(function (m) { orgs[m.slug] = 1; }); });
