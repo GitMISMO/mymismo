@@ -3119,6 +3119,8 @@ html.gated #install{display:none}
 .li-list{display:grid; gap:12px}
 .li-embed{display:grid; gap:6px; padding:10px; border-radius:14px; background:var(--surface); border:1px solid var(--border); animation:wx-in .4s ease both; animation-delay:calc(var(--n) * 90ms)}
 .li-embed .li-when{color:var(--ink-3)}
+.li-embed.li-text iframe, .li-embed.li-poll iframe{height:340px}
+.li-embed.li-article iframe{height:520px}
 .li-embed iframe{width:100%; height:600px; border:0; border-radius:10px; background:var(--surface-2)}
 .li-open{justify-self:end; display:inline-flex; align-items:center; gap:2px; font-size:13px; font-weight:700; color:#0a66c2; text-decoration:none} .li-open svg{width:15px; height:15px}
 .li-card{display:grid; gap:7px; padding:14px; border-radius:12px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none}
@@ -8004,11 +8006,11 @@ function liOpen() {
     '<div class="li-hacts"><a class="btn li-follow" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-plus') + 'Follow MISMO</a>' +
     '<a class="btn li-page" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-link') + 'Open the Page</a></div></section><div class="sheet-pad li-list">';
   if (ps.length) {
-    var emb = 0;
     h += '<div class="d-h first">Latest Posts</div>' + ps.slice(0, 15).map(function (x, n) {
       var urn = (/urn:li:(?:share|ugcPost|activity):\d+/.exec(x.url) || [])[0];
       /* the newest three as LinkedIn shows them (pictures, video and all); the rest as cards */
-      if (urn && n < 8 && /^(image|images|video|document)$/.test(x.media || '') && emb++ < 3) return '<div class="li-embed" style="--n:' + n + '"><span class="li-when"><i class="li-dot"></i>' + esc(liDate(x.date)) + '</span><iframe src="https://www.linkedin.com/embed/feed/update/' + esc(urn) + '" title="MISMO LinkedIn post, ' + esc(liDate(x.date)) + '" loading="lazy" allowfullscreen></iframe><a class="li-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">View on LinkedIn' + icon('i-chev') + '</a></div>';
+      /* Jonna, Nov 28, 2026: every post as LinkedIn shows it (photo or video, Like, Comment and Share), sized to its kind */
+      if (urn) return '<div class="li-embed li-' + esc(/^(image|images|video|document|article|text|poll|repost)$/.test(x.media || '') ? x.media : 'image') + '" style="--n:' + Math.min(n, 4) + '"><span class="li-when"><i class="li-dot"></i>' + esc(liDate(x.date)) + '</span><iframe src="https://www.linkedin.com/embed/feed/update/' + esc(urn) + '" title="MISMO LinkedIn post, ' + esc(liDate(x.date)) + '" loading="lazy" allowfullscreen></iframe><a class="li-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">View on LinkedIn' + icon('i-chev') + '</a></div>';
       return '<a class="li-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="li-when">' + esc(liDate(x.date)) + (x.media && x.media !== 'text' ? '<em>' + esc({ video: 'Video', image: 'Photo', images: 'Photos', article: 'Article', document: 'Document', poll: 'Poll', repost: 'Repost' }[x.media] || '') + '</em>' : '') + '</span>' +
         '<span class="li-body">' + esc(liClean(x.text)) + '</span><span class="li-foot">' + (x.likes ? '<span>' + icon('i-star') + x.likes + '</span>' : '') + (x.comments ? '<span>' + icon('i-chat') + x.comments + '</span>' : '') + '<b>View on LinkedIn' + icon('i-chev') + '</b></span></a>';
     }).join('') + '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See All of MISMO\'s Posts</a>';

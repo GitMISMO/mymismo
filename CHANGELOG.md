@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-06k): Every post in the MISMO on LinkedIn window shows the way LinkedIn does (photo or video, Like, Comment and Share), not just the newest three; each loads as you scroll and is sized to its kind.
 - 2026-11-28 (mymismo-2026-12-06j): MISMO Merch and MISMO on LinkedIn switched places (Merch first, LinkedIn last).
 - 2026-11-28 (mymismo-2026-12-06i): MISMO on LinkedIn: no list of what MISMO shares (the app has it all); until the posts arrive the window's header fills it, centered, with Follow MISMO and Open the Page. The network dots stay round.
 - 2026-11-28 (mymismo-2026-12-06h): MISMO on LinkedIn jazzed up: the tile has a glowing network of connections, a lit-up in badge, the newest post and the follower count; tapping it opens MyMISMO's own LinkedIn window (no longer straight to LinkedIn) with a header to match (badge with pulsing rings, a follower count that counts up, Follow MISMO and Open the Page) and the latest posts, the newest photo and video posts shown as LinkedIn shows them. Until MISMO Media publishes the posts (CN-105), the window shows what MISMO shares there.
