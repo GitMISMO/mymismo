@@ -682,6 +682,18 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 .w-mic .w-head svg{color:#fff}   /* Jonna, Nov 27, 2026: white so it stands out on the dark tile */
 .w-mic .play{position:absolute; right:16px; top:12px; width:46px; height:46px; border-radius:50%; background:var(--sky); color:#06202f; display:grid; place-items:center; box-shadow:0 0 0 6px rgba(116,191,235,.25)}
 .w-mic .play svg{width:22px; height:22px; margin-left:2px}
+/* Jonna, Nov 28, 2026: Mic'd Up's on-air look on the tile, kept quiet: rings pulse out from the play button and a small
+   sound meter moves beside Latest Episode */
+.w-mic .play{z-index:1}
+.mic-rings{position:absolute; inset:0; pointer-events:none}
+.mic-rings i{position:absolute; inset:0; border-radius:50%; border:2px solid rgba(116,191,235,.7); opacity:0; animation:mic-ring 3.6s ease-out infinite}
+.mic-rings i:nth-child(2){animation-delay:1.2s} .mic-rings i:nth-child(3){animation-delay:2.4s}
+@keyframes mic-ring{0%{transform:scale(1); opacity:.75} 100%{transform:scale(2.3); opacity:0}}
+.w-mic .lbl{display:inline-flex; align-items:center; gap:7px}
+.mic-eq{display:inline-flex; align-items:flex-end; gap:2px; height:12px}
+.mic-eq i{width:3px; height:35%; border-radius:2px 2px 0 0; background:var(--sky); animation:mg-eq .9s ease-in-out infinite alternate}
+.mic-eq i:nth-child(2){animation-delay:-.3s} .mic-eq i:nth-child(3){animation-delay:-.6s} .mic-eq i:nth-child(4){animation-delay:-.15s} .mic-eq i:nth-child(5){animation-delay:-.45s}
+@media (prefers-reduced-motion: reduce){ .mic-rings i, .mic-eq i{animation:none} .mic-eq i{height:60%} }
 .w-foot .lbl{font-size:12px; font-weight:700; color:var(--sky-soft)}
 .w-foot b{display:block; font-family:var(--cond); font-size:20px; line-height:1.15}
 .w-row{display:flex; gap:10px; align-items:flex-start; margin-top:4px}
@@ -1323,6 +1335,7 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){ .wg-slot{animation:none} .wg-tk i, .wg-nx.live i{animation:none} }
 .w-trivia .tv-orbit{position:absolute; right:-6%; top:50%; width:58%; max-width:300px; transform:translateY(-50%); z-index:-1}
 .tv-wt{display:block; font-family:var(--cond); font-weight:700; font-size:clamp(24px, 6.6vw, 34px); line-height:1.02; margin-top:8px; letter-spacing:-.01em}
+.w-trivia .tv-wt{font-size:20px; line-height:1.15; letter-spacing:0}   /* Jonna, Nov 28, 2026: the same size as the Mic'd Up and Summit Sponsors titles */
 .tv-ws{display:block; color:rgba(255,255,255,.75); font-size:13.5px; margin-top:6px}
 .tv-top{display:flex; align-items:center; gap:9px; margin-top:12px; align-self:flex-start; text-align:left}
 .tv-top b{flex:none; display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffe08a, #eda100 60%, #b97a00); color:#06202f; font-size:15px; font-weight:800; box-shadow:0 0 0 3px rgba(237,161,0,.22), 0 6px 16px -6px rgba(237,161,0,.9)}
@@ -1491,7 +1504,8 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .tv-hero{position:relative; overflow:hidden; isolation:isolate; color:#fff; background:radial-gradient(120% 120% at 50% 20%, #14486e 0%, #071d2e 60%, #040f18 100%); padding:22px 20px 26px; text-align:center}
 .tv-hero .tv-orbit{width:min(260px, 70vw); display:block; margin:0 auto -6px}
 .tv-hero h2{font-family:var(--cond); font-size:clamp(38px, 11vw, 60px); line-height:.95; letter-spacing:-.02em; margin:8px 0 8px; background:linear-gradient(180deg, #fff, #a9d8f3); -webkit-background-clip:text; background-clip:text; color:transparent}
-.tv-hero p{color:rgba(255,255,255,.82); max-width:30ch; margin:0 auto}
+.tv-hero p{color:rgba(255,255,255,.82); max-width:46ch; margin:0 auto}   /* Jonna, Nov 28, 2026: wide enough that "colleagues" stays with its sentence */
+.tv-tnote{text-wrap:balance}
 .tv-hero .tv-soon{margin-top:0}
 .tv-modes{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .tv-mode{position:relative; overflow:hidden; display:grid; gap:4px; align-content:start; background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--mc); border-radius:14px; padding:14px; box-shadow:var(--shadow)}
@@ -7609,7 +7623,7 @@ function widget(id) {
   if (id === 'micdup') {
     var ep = MU && MU.episodes && MU.episodes[0];
     return '<button type="button" class="wd w-mic wide" data-micdup>' + (ep ? '<img class="bg" src="' + esc(ytThumb(ep.id)) + '" alt="" loading="lazy">' : '') + '<span class="shade"></span>' +
-      head('MISMO Mic\'d Up') + '<span class="play">' + icon('i-play') + '</span><span class="w-foot"><span class="lbl">Latest Episode</span><b>' + (ep ? esc(ep.title) : 'The weekly video show') + '</b></span></button>';
+      head('MISMO Mic\'d Up') + '<span class="play"><span class="mic-rings" aria-hidden="true"><i></i><i></i><i></i></span>' + icon('i-play') + '</span><span class="w-foot"><span class="lbl"><span class="mic-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Latest Episode</span><b>' + (ep ? esc(ep.title) : 'The weekly video show') + '</b></span></button>';
   }
   if (id === 'webinars') {
     /* Jonna, Nov 28, 2026: the orange band's empty side gets an on-air signal and how far off the next one is */
@@ -7638,7 +7652,7 @@ function widget(id) {
       : '<span class="nl-body"><span class="w-t">The monthly newsletter</span></span>') +
       '</span></span><span class="wm-env" aria-hidden="true">' + icon('i-mail') + '</span></button>';
   }
-  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span><span class="tv-soon tv-beta">Beta</span></span><span class="tv-wt">How well do you know MISMO?</span><span class="tv-ws">Play the Board, take on your colleagues</span>' + tvTopLine() + '</button>';
+  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span><span class="tv-soon tv-beta">Beta</span></span><span class="tv-wt">How well do you know MISMO?</span>' + tvTopLine() + '</button>';
   if (id === 'certs') {
     var pg = (PRG && PRG.programs) || [], orgs = {}, ppl = 0, now = new Date(), ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     pg.forEach(function (p) { p.members.forEach(function (m) { orgs[m.slug] = 1; }); });
