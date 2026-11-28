@@ -3105,6 +3105,8 @@ html.gated #install{display:none}
 .li-more{margin-left:auto; display:inline-flex; align-items:center; font-weight:700; color:#fff} .li-more svg{width:15px; height:15px}
 .li-hero{position:relative; overflow:hidden; isolation:isolate; display:grid; justify-items:start; gap:6px; padding:22px 18px 20px; color:#fff; background:radial-gradient(120% 90% at 100% 0%, rgba(140,200,255,.4), transparent 55%), radial-gradient(80% 70% at 0% 100%, rgba(0,40,90,.6), transparent 60%), linear-gradient(150deg, #2a8ae0 0%, #0a66c2 48%, #053f7a 100%)}
 .li-hero .li-net{opacity:.6}
+.li-hero.solo{min-height:100%; align-content:center; justify-items:center; text-align:center; gap:10px; padding:40px 22px} .li-hero.solo .li-hacts{justify-content:center} .li-hero.solo .li-hbadge{width:84px; height:84px; border-radius:20px} .li-hero.solo .li-hbadge > .li-bug{width:60px; height:60px} .li-hero.solo .li-rings i{border-radius:20px}
+.sheet-body > .li-hero.solo{flex:1}
 .li-hwm{position:absolute; right:-30px; bottom:-40px; z-index:-1; transform:rotate(-12deg); opacity:.1} .li-hwm .li-bug{width:220px; height:220px; color:#fff} .li-hwm .li-bug path{fill:#0a66c2}
 .li-hbadge{position:relative; display:grid; place-items:center; width:62px; height:62px; border-radius:16px; background:#fff; box-shadow:0 14px 30px -12px rgba(0,0,0,.55), 0 0 24px rgba(140,200,255,.7); animation:mg-float 5s ease-in-out infinite}
 .li-hbadge > .li-bug{width:44px; height:44px; color:#0a66c2} .li-hbadge > .li-bug path{fill:#fff}
@@ -7982,7 +7984,7 @@ function liDate(d) { var p = String(d).split('-'); return MON3[+p[1] - 1] + ' ' 
 function liNet(n) {
   var pts = [[8, 22], [26, 10], [44, 30], [64, 14], [86, 24], [16, 58], [38, 70], [58, 52], [78, 66], [94, 50], [30, 92], [70, 90]].slice(0, n || 12);
   var ln = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [8, 9], [4, 9], [2, 7], [6, 10], [8, 11], [3, 7], [10, 11]].filter(function (l) { return l[0] < pts.length && l[1] < pts.length; });
-  return '<svg class="li-net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+  return '<svg class="li-net" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
     ln.map(function (l, k) { var a = pts[l[0]], b = pts[l[1]]; return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="--i:' + k + '"/>'; }).join('') +
     pts.map(function (p, k) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (k % 3 ? 1.1 : 1.7) + '" style="--i:' + k + '"/>'; }).join('') + '</svg>';
 }
@@ -7992,13 +7994,13 @@ function liTile() {
     '<span class="w-head"><span class="li-badge">' + LI_BUG + '</span><span>MISMO on LinkedIn</span></span>' +
     (p ? '<span class="li-post"><span class="li-when"><i class="li-dot"></i><span class="li-lp">Latest Post, </span>' + esc(liDate(p.date)) + (p.likes ? '<i class="li-likes">' + icon('i-star') + p.likes + '</i>' : '') + '</span><span class="li-txt">' + esc(liClean(p.text)) + '</span></span>' +
         '<span class="li-foot2">' + (LI.followers ? '<b>' + Number(LI.followers).toLocaleString('en-US') + '</b> followers' : 'The latest from MISMO') + '<span class="li-more">See Posts' + icon('i-chev') + '</span></span>'
-      : '<span class="w-t">News, Mic\'d Up and summit updates, straight from MISMO</span><span class="li-go">' + icon('i-plus') + 'Follow MISMO</span>') + '</button>';
+      : '<span class="w-t">News and updates from MISMO</span><span class="li-go">' + icon('i-plus') + 'Follow MISMO</span>') + '</button>';
 }
 function liOpen() {
   var ps = liPosts(), f = LI && LI.followers ? Number(LI.followers) : 0;
-  var h = '<section class="li-hero">' + liNet(12) + '<span class="li-hwm" aria-hidden="true">' + LI_BUG + '</span>' +
+  var h = '<section class="li-hero' + (ps.length ? '' : ' solo') + '">' + liNet(12) + '<span class="li-hwm" aria-hidden="true">' + LI_BUG + '</span>' +
     '<span class="li-hbadge" aria-hidden="true"><span class="li-rings"><i></i><i></i><i></i></span>' + LI_BUG + '</span>' +
-    '<h2>MISMO on LinkedIn</h2><p>' + (f ? '<b data-li-count="' + f + '">' + f.toLocaleString('en-US') + '</b> professionals follow MISMO' : 'Standards news, Mic\'d Up, summits and the people behind them') + '</p>' +
+    '<h2>MISMO on LinkedIn</h2><p>' + (f ? '<b data-li-count="' + f + '">' + f.toLocaleString('en-US') + '</b> professionals follow MISMO' : 'News and updates from MISMO') + '</p>' +
     '<div class="li-hacts"><a class="btn li-follow" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-plus') + 'Follow MISMO</a>' +
     '<a class="btn li-page" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-link') + 'Open the Page</a></div></section><div class="sheet-pad li-list">';
   if (ps.length) {
@@ -8011,15 +8013,9 @@ function liOpen() {
         '<span class="li-body">' + esc(liClean(x.text)) + '</span><span class="li-foot">' + (x.likes ? '<span>' + icon('i-star') + x.likes + '</span>' : '') + (x.comments ? '<span>' + icon('i-chat') + x.comments + '</span>' : '') + '<b>View on LinkedIn' + icon('i-chev') + '</b></span></a>';
     }).join('') + '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See All of MISMO\'s Posts</a>';
   } else {
-    var tip = function (ic, t, d) { return '<div class="li-tip"><span>' + icon(ic) + '</span><div><b>' + t + '</b><p>' + d + '</p></div></div>'; };
-    h += '<div class="d-h first">What MISMO Shares There</div><div class="li-tips">' +
-      tip('i-mic', 'MISMO Mic\'d Up', 'Every episode, with the guests behind the standards.') +
-      tip('i-news', 'News and Releases', 'New standards, certifications and press releases.') +
-      tip('i-agenda', 'Summits and Events', 'What\'s coming up, and highlights when it\'s done.') +
-      tip('i-people', 'Our Members and Sponsors', 'Spotlights from MISMO Matters and thank-yous.') + '</div>' +
-      '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See MISMO\'s Posts on LinkedIn</a>';
+    /* the latest posts show here once MISMO Media publishes them (CN-105); until then the header fills the window */
   }
-  var el = openSheet('MISMO on LinkedIn', h + '</div>', { plain: true });
+  var el = openSheet('MISMO on LinkedIn', ps.length ? h + '</div>' : h.replace(/<div class="sheet-pad li-list">$/, ''), { plain: true });
   var big = el.querySelector('[data-li-count]');
   if (big && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { var to = +big.getAttribute('data-li-count'), t0 = null; (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); big.textContent = Math.round(to * e).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(performance.now()); }
 }
