@@ -2452,6 +2452,12 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .mg-hr{border:0; height:1px; background:var(--border); margin:20px 0}
 .mg-btn{display:flex; width:100%; justify-content:center; margin:6px 0 12px; text-decoration:none}
 .mg-btn svg{width:17px; height:17px}
+.mg-ex{display:flex; align-items:center; gap:8px; margin:0 0 16px !important; padding:9px 12px; border-radius:8px; border:1px dashed #e0a83c; background:color-mix(in srgb, #f2c14e 12%, var(--surface)); font-size:13.5px; line-height:1.35; color:var(--ink-2)} .mg-ex svg{width:16px; height:16px; flex:none; color:#c98500}
+.sheet-pad > .d-h:first-child{margin-top:0} .al-exnote{margin:-4px 0 10px; font-size:13.5px; color:var(--ink-2)}
+.al-ex{display:grid; gap:10px; cursor:default; border-left-color:#e0a83c; border-style:dashed; border-left-style:solid}
+.al-exopen{display:grid; gap:4px; padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer}
+.al-ex .al-t em{color:#a2701a; font-weight:700}
+.al-exphone{justify-self:start} .al-exphone svg{width:15px; height:15px}
 .alerts{display:grid; gap:8px} .sheet-pad > .d-h.first{margin-top:0}
 .al{background:var(--surface); border:1px solid var(--border); border-left:4px solid #eb6834; border-radius:10px; padding:12px 14px}
 .al-t{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
@@ -7387,6 +7393,7 @@ function openFromLink() {
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
   var u = e.data && e.data.alertUrl; if (!u) return;
   if (/[?&]msg=A/.test(u)) { msgLink(u); return; }
+  if (/[?&]example=/.test(u)) { exampleLink(u); return; }
   var nw = /[?&]news=(N[0-9a-z]+)/.exec(u);
   if (nw) { loadNews().then(function () { openNews(nw[1]); }); return; }
   var m = /[?&]open=([^&]+)/.exec(u); loadAlerts && loadAlerts();
@@ -8243,6 +8250,7 @@ function openNews(id) {
   if (x.msg || x.kind === 'update') msgSheet(x, false); else if (x.kind === 'micdup' && x.video) { mergeNews(); micdupSheet(x.video.id); } else mattersSheet();
   return true;
 }
+if (/[?&]example=/.test(location.search)) setTimeout(function () { exampleLink(); }, 0);
 function openNewsLink() {
   var m = /[?&]news=(N[0-9a-z]+)/.exec(location.search); if (!m || S.newsOpened) return;
   var x = PUSH.items.filter(function (i) { return i.id === m[1]; })[0]; if (!x) return;
@@ -8277,7 +8285,7 @@ function msgSheet(x, summitAlert) {
     '<span class="mg-glow" aria-hidden="true"></span><span class="mg-k">' + icon(summitAlert ? 'i-bell' : 'i-mail') + esc(kindLbl) + '</span>' +
     '<h2>' + esc(x.title) + '</h2>' + (when ? '<span class="mg-when">' + esc(DOW[when.getDay()] + ', ' + MONTH[when.getMonth()] + ' ' + when.getDate()) + '</span>' : '') + '</header>' +
     (m.image ? '<img class="mg-banner" src="' + esc(m.image) + '" alt="" loading="lazy">' : '') +
-    '<div class="mg-body">' + m.blocks.map(msgBlock).join('') + '</div></article>';
+    '<div class="mg-body">' + (x.example ? '<p class="mg-ex">' + icon('i-star') + '<span><b>Example</b> for testers. It wasn\'t sent to anyone.</span></p>' : '') + m.blocks.map(msgBlock).join('') + '</div></article>';
   openSheet(kindLbl, h, { plain: true });
 }
 function msgOpen(id) {
@@ -8291,6 +8299,41 @@ function msgLink(u) {   /* ?msg=<id> from a tapped notification: wait for the li
   var tries = 0, go = function () { if (msgOpen(m[1])) { S.msgOpened = true; return; } if (++tries < 15) setTimeout(go, 600); };
   (m[1][0] === 'A' && typeof loadAlerts === 'function' && PUSH.ready ? loadAlerts() : loadNews()).then(go, go);
   return true;
+}
+/* Examples for testers (Jonna, Nov 28, 2026): what a summit alert and a MISMO Matters notification look like, built
+   only from real information (the summit's own details and the latest real edition), clearly marked Example, never
+   sent to anyone. Shown only while MyMISMO is in testing (not in the store release). */
+function msgExamples() {
+  var out = [], sm = S.summit, ev = EV || {}, nm = sm ? sm.name : '', dates = (sm && sm.dates) || ev.dates || '', venue = ev.venue || (sm && sm.city) || '';
+  if (nm && dates) {
+    var gs = (ev.glance || []).filter(function (g) { return /General Session/i.test(g.what || ''); })[0];
+    out.push({ id: 'Xsummit', example: true, summit: true, title: 'Welcome to the ' + nm, body: 'Your agenda, the floor map and what\'s near the hotel are all in MyMISMO.', at: 0,
+      msg: { color: 'navy', blocks: [{ t: 'h', text: 'See You in ' + (S.place || 'the Summit') }, { t: 'p', text: 'The ' + nm + ' runs **' + dates + '**' + (venue ? ' at the ' + venue : '') + '.' + (gs ? '\n\n' + gs.when + ': ' + gs.what : '') },
+        { t: 'go', label: 'Open the Agenda', page: 'agenda' }, { t: 'go', label: 'Find Your Way on the Floor Map', page: 'map' }, { t: 'go', label: 'See What\'s Around the Hotel', page: 'explore' }] } });
+  }
+  var ed = MM && MM.editions && MM.editions[0], vp = ed && ed.vieauxPoint;
+  if (ed) out.push({ id: 'Xmatters', example: true, kind: 'matters', title: 'MISMO Matters: ' + ed.label, body: vp ? 'The Vieaux Point: ' + vp.title : 'The latest edition is out.', at: 0,
+    msg: { color: 'sky', blocks: [{ t: 'h', text: vp ? 'The Vieaux Point' : 'The Latest Edition' }].concat(vp ? [{ t: 'p', text: '**' + vp.title + '**' + (vp.summary ? '\n\n' + vp.summary : '') }] : [])
+      .concat([{ t: 'go', label: 'Read MISMO Matters', page: 'matters' }]) } });
+  return out;
+}
+function exampleOpen(id) { var x = msgExamples().filter(function (e) { return e.id === id; })[0]; if (!x) return false; closeSheet(true); msgSheet(x, !!x.summit); return true; }
+/* shows the example as a notification on this phone only (nothing goes through the relay or to anyone else) */
+function exampleOnPhone(id, btn) {
+  var x = msgExamples().filter(function (e) { return e.id === id; })[0]; if (!x || !window.Notification || !navigator.serviceWorker) return;
+  Notification.requestPermission().then(function (perm) {
+    if (perm !== 'granted') throw new Error('denied');
+    return navigator.serviceWorker.ready;
+  }).then(function (reg) {
+    return reg.showNotification(x.title, { body: x.body, tag: 'mymismo-example-' + id, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: '/mymismo/?page=dash&example=' + id } });
+  }).then(function () { mxToast('Sent to this phone only'); }, function (e) {
+    mxToast(e && e.message === 'denied' ? 'Notifications are blocked for MyMISMO on this phone' : 'This browser can\'t show it');
+  });
+}
+function exampleLink(u) {
+  var m = /[?&]example=(X[a-z]+)/.exec(u || location.search); if (!m || (!u && S.exOpened)) return;
+  var tries = 0, go = function () { if (exampleOpen(m[1])) { S.exOpened = true; return; } if (++tries < 15) setTimeout(go, 600); };
+  setTimeout(go, u ? 0 : 1200);
 }
 function subscribePhone() {
   return Notification.requestPermission().then(function (perm) {
@@ -8365,7 +8408,13 @@ function alertsSheet() {
       '<span class="al-p">' + esc(n.body) + '</span><span class="al-k">' + esc(lbl) + icon('i-chev') + '</span></button>';
   }).join('') + '</div>' + (PUSH.news ? '' : '<p class="al-tip">' + icon('i-bell') + '<span>Get these on your phone: turn on <b>MISMO News and Updates</b> in Settings.</span></p>');
   /* news first, all year; the summit part shows when there's a summit (or nothing else to show) */
-  h = '<div class="sheet-pad">' + nws + (PUSH.ready || PUSH.alerts.length || !nws ? h : '');
+  var exs = STORE_RELEASE ? [] : msgExamples();
+  h = '<div class="sheet-pad">' + nws + (PUSH.ready || PUSH.alerts.length || (!nws && !exs.length) ? h : '');
+  var canPhone = !!(window.Notification && navigator.serviceWorker && !(IOS && !standalone()));
+  if (exs.length) h += '<div class="d-h">What Notifications Look Like</div><p class="al-exnote">Examples for testers, made from the real summit and the latest MISMO Matters. They aren\'t sent to anyone.</p><div class="alerts">' + exs.map(function (x) {
+    return '<div class="al al-n al-ex' + (x.summit ? ' k-summit' : ' k-matters') + '"><button type="button" class="al-exopen" data-ex-open="' + x.id + '"><span class="al-t"><em>Example ' + (x.summit ? 'Summit Alert' : 'MISMO Matters') + '</em><b>' + esc(x.title) + '</b></span><span class="al-p">' + esc(x.body) + '</span><span class="al-k">Open the Message' + icon('i-chev') + '</span></button>' +
+      (canPhone ? '<button type="button" class="btn small al-exphone" data-ex-phone="' + x.id + '">' + icon('i-bell') + 'Show It on This Phone</button>' : '') + '</div>';
+  }).join('') + '</div>';
   openSheet('Notifications', h + '</div>', { plain: true });
 }
 
@@ -8865,6 +8914,8 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-hq')) { var hq = t.getAttribute('data-hq'); if (hq === S.page && !stack.length && window.scrollY > 0) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } show(hq); return; }
   if (t.id === 'bell-btn') { alertsSheet(); return; }
   if (t.hasAttribute('data-msg-open')) { msgOpen(t.getAttribute('data-msg-open')); return; }
+  if (t.hasAttribute('data-ex-open')) { exampleOpen(t.getAttribute('data-ex-open')); return; }
+  if (t.hasAttribute('data-ex-phone')) { exampleOnPhone(t.getAttribute('data-ex-phone'), t); return; }
   if (t.hasAttribute('data-news-open')) { openNews(t.getAttribute('data-news-open')); return; }
   if (t.hasAttribute('data-alerts-on')) { turnOnAlerts(t); return; }
   if (t.hasAttribute('data-alerts-off')) { turnOffAlerts(); return; }
