@@ -3080,30 +3080,58 @@ html.gated #install{display:none}
 @keyframes mct-in{from{opacity:0}} @keyframes mct-pop{from{opacity:0; transform:scale(.95) translateY(8px)}}
 @media (prefers-reduced-motion: reduce){ #mc-tip, .mct-card{animation:none} }
 
-/* MISMO on LinkedIn tile and window */
-.w-li{border:0; color:#fff; background:radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.18), transparent 55%), linear-gradient(150deg, #1d7fd6 0%, #0a66c2 50%, #064786 100%); min-height:190px; justify-content:flex-start}
-.w-li .w-head{color:#fff} .w-li .li-bug{width:20px; height:20px; color:#fff} .w-li .li-bug path{fill:#0a66c2}
-.w-li .w-t{color:#fff; margin-top:6px}
-.li-go{display:inline-flex; align-items:center; gap:5px; margin-top:auto; align-self:flex-start; font-weight:700; font-size:13.5px; color:#0a66c2; background:#fff; border-radius:8px; padding:7px 11px} .li-go svg{width:15px; height:15px}
-.li-post{display:grid; gap:4px; margin-top:8px; flex:1 1 auto; min-height:0}
-.li-when{display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; color:#cfe6fb}
-.li-when i{display:inline-flex; align-items:center; gap:3px; font-style:normal} .li-when i svg{width:12px; height:12px}
+/* MISMO on LinkedIn tile and window (Jonna, Nov 28, 2026: jazzed up) */
+.w-li{position:relative; overflow:hidden; isolation:isolate; border:0; color:#fff; background:radial-gradient(120% 90% at 100% 0%, rgba(140,200,255,.35), transparent 55%), radial-gradient(80% 70% at 0% 100%, rgba(0,40,90,.55), transparent 60%), linear-gradient(150deg, #2a8ae0 0%, #0a66c2 48%, #053f7a 100%); min-height:190px; justify-content:flex-start}
+.li-net{position:absolute; inset:0; width:100%; height:100%; z-index:-1; opacity:.55; pointer-events:none}
+.li-net line{stroke:rgba(255,255,255,.35); stroke-width:.35; vector-effect:non-scaling-stroke; stroke-dasharray:3 3; animation:li-flow 6s linear infinite; animation-delay:calc(var(--i) * -.4s)}
+.li-net circle{fill:#fff; animation:mg-tw 3.2s ease-in-out infinite; animation-delay:calc(var(--i) * -.37s); transform-box:fill-box; transform-origin:center}
+@keyframes li-flow{to{stroke-dashoffset:-24}}
+.li-wm{position:absolute; right:-18px; bottom:-22px; z-index:-1; transform:rotate(-12deg); opacity:.12} .li-wm .li-bug{width:120px; height:120px; color:#fff} .li-wm .li-bug path{fill:#0a66c2}
+.w-li .w-head{color:#fff; align-items:center}
+.li-badge{flex:none; display:grid; place-items:center; width:26px; height:26px; border-radius:7px; background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.18), 0 0 16px rgba(140,200,255,.8)}
+.li-badge .li-bug{width:20px; height:20px; color:#0a66c2} .li-badge .li-bug path{fill:#fff}
+.w-li .w-t{color:#fff; margin-top:8px; font-size:17px; line-height:1.2}
+.li-go{display:inline-flex; align-items:center; gap:5px; margin-top:auto; align-self:flex-start; font-weight:700; font-size:13.5px; color:#0a66c2; background:#fff; border-radius:8px; padding:7px 11px; box-shadow:0 8px 18px -8px rgba(0,0,0,.45)} .li-go svg{width:15px; height:15px}
+.li-post{display:grid; gap:5px; margin-top:10px; flex:0 1 auto; min-height:0}
+.li-when{display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; color:#d6ebff}
+.li-dot{width:7px; height:7px; border-radius:50%; background:#5fe0a8; box-shadow:0 0 8px #5fe0a8; animation:mic-blink 1.8s ease-in-out infinite}
+.li-likes{display:inline-flex; align-items:center; gap:3px; font-style:normal; margin-left:auto} .li-likes svg{width:12px; height:12px}
 .li-when em{font-style:normal; font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px; background:rgba(10,102,194,.12); color:#0a66c2}
 .li-txt{font-size:13.5px; line-height:1.38; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; max-height:calc(1.38em * 4); color:#fff}
-.w-li .li-post{flex:0 1 auto}
-.w-li .w-sub{margin-top:auto}
-.w-li .w-sub{color:#cfe6fb}
-.li-hero{display:flex; align-items:center; gap:14px; padding:18px 16px; color:#fff; background:radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.18), transparent 55%), linear-gradient(150deg, #1d7fd6 0%, #0a66c2 50%, #064786 100%)}
-.li-hero > .li-bug{flex:none; width:46px; height:46px; color:#fff} .li-hero > .li-bug path{fill:#0a66c2}
-.li-hero h2{margin:0; font-family:var(--cond); font-size:24px; line-height:1.05} .li-hero p{margin:2px 0 0; font-size:13px; color:#cfe6fb}
-.li-follow{margin-left:auto; background:#fff; color:#0a66c2; border-color:#fff}
-.li-list{display:grid; gap:10px}
+.w-li:not(.grow):not(.wide):not(.full) .li-lp, .w-li:not(.grow):not(.wide):not(.full) .li-more{display:none}
+.w-li:not(.grow):not(.wide):not(.full) .li-txt{-webkit-line-clamp:4; max-height:calc(1.38em * 4); font-size:13px}
+.w-li:not(.grow):not(.wide):not(.full) .w-head > span:last-child{line-height:1.15}
+.li-foot2{display:flex; align-items:center; gap:4px; margin-top:auto; font-size:12.5px; color:#d6ebff} .li-foot2 b{color:#fff; font-size:15px}
+.li-more{margin-left:auto; display:inline-flex; align-items:center; font-weight:700; color:#fff} .li-more svg{width:15px; height:15px}
+.li-hero{position:relative; overflow:hidden; isolation:isolate; display:grid; justify-items:start; gap:6px; padding:22px 18px 20px; color:#fff; background:radial-gradient(120% 90% at 100% 0%, rgba(140,200,255,.4), transparent 55%), radial-gradient(80% 70% at 0% 100%, rgba(0,40,90,.6), transparent 60%), linear-gradient(150deg, #2a8ae0 0%, #0a66c2 48%, #053f7a 100%)}
+.li-hero .li-net{opacity:.6}
+.li-hwm{position:absolute; right:-30px; bottom:-40px; z-index:-1; transform:rotate(-12deg); opacity:.1} .li-hwm .li-bug{width:220px; height:220px; color:#fff} .li-hwm .li-bug path{fill:#0a66c2}
+.li-hbadge{position:relative; display:grid; place-items:center; width:62px; height:62px; border-radius:16px; background:#fff; box-shadow:0 14px 30px -12px rgba(0,0,0,.55), 0 0 24px rgba(140,200,255,.7); animation:mg-float 5s ease-in-out infinite}
+.li-hbadge > .li-bug{width:44px; height:44px; color:#0a66c2} .li-hbadge > .li-bug path{fill:#fff}
+.li-rings{position:absolute; inset:0; pointer-events:none} .li-rings i{position:absolute; inset:0; border-radius:16px; border:2px solid rgba(255,255,255,.7); opacity:0; animation:mic-ring-s 3.2s ease-out infinite} .li-rings i:nth-child(2){animation-delay:1.05s} .li-rings i:nth-child(3){animation-delay:2.1s}
+.li-hero h2{margin:8px 0 0; font-family:var(--cond); font-size:clamp(28px, 8vw, 38px); line-height:1; letter-spacing:-.01em}
+.li-hero p{margin:0; font-size:14px; color:#d6ebff} .li-hero p b{color:#fff; font-size:17px}
+.li-hacts{display:flex; gap:8px; margin-top:8px; flex-wrap:wrap}
+.li-follow{background:#fff; color:#0a66c2; border-color:#fff}
+.li-page{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.4)}
+.li-list{display:grid; gap:12px}
+.li-embed{display:grid; gap:6px; padding:10px; border-radius:14px; background:var(--surface); border:1px solid var(--border); animation:wx-in .4s ease both; animation-delay:calc(var(--n) * 90ms)}
+.li-embed .li-when{color:var(--ink-3)}
+.li-embed iframe{width:100%; height:600px; border:0; border-radius:10px; background:var(--surface-2)}
+.li-open{justify-self:end; display:inline-flex; align-items:center; gap:2px; font-size:13px; font-weight:700; color:#0a66c2; text-decoration:none} .li-open svg{width:15px; height:15px}
 .li-card{display:grid; gap:7px; padding:14px; border-radius:12px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none}
 .li-card .li-when{color:var(--ink-3)}
 .li-body{font-size:14.5px; line-height:1.45; white-space:pre-line; display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden}
 .li-foot{display:flex; align-items:center; gap:12px; font-size:12.5px; color:var(--ink-3)} .li-foot span{display:inline-flex; align-items:center; gap:4px} .li-foot svg{width:14px; height:14px}
 .li-foot b{margin-left:auto; display:inline-flex; align-items:center; gap:2px; color:#0a66c2} .li-foot b svg{width:15px; height:15px}
-.li-all{justify-content:center; margin-top:4px} .li-all .li-bug{width:18px; height:18px; color:#0a66c2}
+.li-tips{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px}
+.li-tip{display:flex; gap:12px; align-items:flex-start; padding:14px; border-radius:12px; background:var(--surface); border:1px solid var(--border)}
+.li-tip > span{flex:none; width:38px; height:38px; border-radius:10px; display:grid; place-items:center; background:rgba(10,102,194,.12)} .li-tip > span svg{width:20px; height:20px; color:#0a66c2}
+.li-tip b{font-size:15px} .li-tip p{margin:2px 0 0; font-size:13px; color:var(--ink-2); line-height:1.4}
+.li-all{justify-content:center; margin-top:4px; min-height:48px} .li-all .li-bug{width:18px; height:18px; color:#0a66c2}
+:root[data-theme="dark"] .li-tip > span svg, :root[data-theme="dark"] .li-foot b, :root[data-theme="dark"] .li-open{color:#70b5f9}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .li-tip > span svg, :root:not([data-theme="light"]) .li-foot b, :root:not([data-theme="light"]) .li-open{color:#70b5f9} }
+@media (prefers-reduced-motion: reduce){ .li-net line, .li-net circle, .li-dot, .li-hbadge, .li-rings i, .li-embed{animation:none} }
 /* MISMO Merch as a square (Jonna, Nov 28, 2026) */
 .w-merch:not(.wide):not(.full):not(.grow) .mx-wt{max-width:none; font-size:22px}
 .w-merch:not(.wide):not(.full):not(.grow) .mx-ws{max-width:none}
@@ -7950,22 +7978,50 @@ var LI_BUG = '<svg class="li-bug" viewBox="0 0 24 24" aria-hidden="true"><rect w
 function liClean(t) { return String(t || '').replace(/@\[([^\]]+)\]\(urn:li:[^)]*\)/g, '$1').replace(/\\([()\[\]_*#])/g, '$1').replace(/\{hashtag\|\\?#\|([^}]+)\}/g, '#$1').trim(); }
 function liPosts() { return LI && Array.isArray(LI.posts) ? LI.posts.filter(function (x) { return x && /^https:\/\/www\.linkedin\.com\//.test(x.url || '') && x.date; }) : []; }
 function liDate(d) { var p = String(d).split('-'); return MON3[+p[1] - 1] + ' ' + (+p[2]); }
+/* Jonna, Nov 28, 2026 ("super jazz it up"): a network of glowing connections behind the tile and the window's header */
+function liNet(n) {
+  var pts = [[8, 22], [26, 10], [44, 30], [64, 14], [86, 24], [16, 58], [38, 70], [58, 52], [78, 66], [94, 50], [30, 92], [70, 90]].slice(0, n || 12);
+  var ln = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [8, 9], [4, 9], [2, 7], [6, 10], [8, 11], [3, 7], [10, 11]].filter(function (l) { return l[0] < pts.length && l[1] < pts.length; });
+  return '<svg class="li-net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+    ln.map(function (l, k) { var a = pts[l[0]], b = pts[l[1]]; return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="--i:' + k + '"/>'; }).join('') +
+    pts.map(function (p, k) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (k % 3 ? 1.1 : 1.7) + '" style="--i:' + k + '"/>'; }).join('') + '</svg>';
+}
 function liTile() {
   var ps = liPosts(), p = ps[0];
-  return '<button type="button" class="wd w-li" data-linkedin>' + '<span class="w-head">' + LI_BUG + '<span>MISMO on LinkedIn</span></span>' +
-    (p ? '<span class="li-post"><span class="li-when">' + esc(liDate(p.date)) + (p.likes ? '<i>' + icon('i-star') + p.likes + '</i>' : '') + '</span><span class="li-txt">' + esc(liClean(p.text)) + '</span></span>' +
-        '<span class="w-sub">' + (LI.followers ? Number(LI.followers).toLocaleString('en-US') + ' followers' : 'The latest from MISMO') + '</span>'
-      : '<span class="w-t">News, Mic\'d Up and summit updates</span><span class="li-go">' + icon('i-plus') + 'Follow MISMO</span>') + '</button>';
+  return '<button type="button" class="wd w-li" data-linkedin>' + liNet(9) + '<span class="li-wm" aria-hidden="true">' + LI_BUG + '</span>' +
+    '<span class="w-head"><span class="li-badge">' + LI_BUG + '</span><span>MISMO on LinkedIn</span></span>' +
+    (p ? '<span class="li-post"><span class="li-when"><i class="li-dot"></i><span class="li-lp">Latest Post, </span>' + esc(liDate(p.date)) + (p.likes ? '<i class="li-likes">' + icon('i-star') + p.likes + '</i>' : '') + '</span><span class="li-txt">' + esc(liClean(p.text)) + '</span></span>' +
+        '<span class="li-foot2">' + (LI.followers ? '<b>' + Number(LI.followers).toLocaleString('en-US') + '</b> followers' : 'The latest from MISMO') + '<span class="li-more">See Posts' + icon('i-chev') + '</span></span>'
+      : '<span class="w-t">News, Mic\'d Up and summit updates, straight from MISMO</span><span class="li-go">' + icon('i-plus') + 'Follow MISMO</span>') + '</button>';
 }
 function liOpen() {
-  var ps = liPosts(); if (!ps.length) { window.open(LI_PAGE, '_blank', 'noopener'); return; }
-  var h = '<section class="li-hero">' + LI_BUG + '<div><h2>MISMO on LinkedIn</h2><p>' + (LI.followers ? Number(LI.followers).toLocaleString('en-US') + ' followers' : 'The latest from MISMO') + '</p></div>' +
-    '<a class="btn li-follow" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-plus') + 'Follow</a></section><div class="sheet-pad li-list">' +
-    ps.slice(0, 15).map(function (x) {
+  var ps = liPosts(), f = LI && LI.followers ? Number(LI.followers) : 0;
+  var h = '<section class="li-hero">' + liNet(12) + '<span class="li-hwm" aria-hidden="true">' + LI_BUG + '</span>' +
+    '<span class="li-hbadge" aria-hidden="true"><span class="li-rings"><i></i><i></i><i></i></span>' + LI_BUG + '</span>' +
+    '<h2>MISMO on LinkedIn</h2><p>' + (f ? '<b data-li-count="' + f + '">' + f.toLocaleString('en-US') + '</b> professionals follow MISMO' : 'Standards news, Mic\'d Up, summits and the people behind them') + '</p>' +
+    '<div class="li-hacts"><a class="btn li-follow" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-plus') + 'Follow MISMO</a>' +
+    '<a class="btn li-page" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-link') + 'Open the Page</a></div></section><div class="sheet-pad li-list">';
+  if (ps.length) {
+    var emb = 0;
+    h += '<div class="d-h first">Latest Posts</div>' + ps.slice(0, 15).map(function (x, n) {
+      var urn = (/urn:li:(?:share|ugcPost|activity):\d+/.exec(x.url) || [])[0];
+      /* the newest three as LinkedIn shows them (pictures, video and all); the rest as cards */
+      if (urn && n < 8 && /^(image|images|video|document)$/.test(x.media || '') && emb++ < 3) return '<div class="li-embed" style="--n:' + n + '"><span class="li-when"><i class="li-dot"></i>' + esc(liDate(x.date)) + '</span><iframe src="https://www.linkedin.com/embed/feed/update/' + esc(urn) + '" title="MISMO LinkedIn post, ' + esc(liDate(x.date)) + '" loading="lazy" allowfullscreen></iframe><a class="li-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">View on LinkedIn' + icon('i-chev') + '</a></div>';
       return '<a class="li-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="li-when">' + esc(liDate(x.date)) + (x.media && x.media !== 'text' ? '<em>' + esc({ video: 'Video', image: 'Photo', images: 'Photos', article: 'Article', document: 'Document', poll: 'Poll', repost: 'Repost' }[x.media] || '') + '</em>' : '') + '</span>' +
         '<span class="li-body">' + esc(liClean(x.text)) + '</span><span class="li-foot">' + (x.likes ? '<span>' + icon('i-star') + x.likes + '</span>' : '') + (x.comments ? '<span>' + icon('i-chat') + x.comments + '</span>' : '') + '<b>View on LinkedIn' + icon('i-chev') + '</b></span></a>';
-    }).join('') + '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See All of MISMO\'s Posts</a></div>';
-  openSheet('MISMO on LinkedIn', h, { plain: true });
+    }).join('') + '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See All of MISMO\'s Posts</a>';
+  } else {
+    var tip = function (ic, t, d) { return '<div class="li-tip"><span>' + icon(ic) + '</span><div><b>' + t + '</b><p>' + d + '</p></div></div>'; };
+    h += '<div class="d-h first">What MISMO Shares There</div><div class="li-tips">' +
+      tip('i-mic', 'MISMO Mic\'d Up', 'Every episode, with the guests behind the standards.') +
+      tip('i-news', 'News and Releases', 'New standards, certifications and press releases.') +
+      tip('i-agenda', 'Summits and Events', 'What\'s coming up, and highlights when it\'s done.') +
+      tip('i-people', 'Our Members and Sponsors', 'Spotlights from MISMO Matters and thank-yous.') + '</div>' +
+      '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See MISMO\'s Posts on LinkedIn</a>';
+  }
+  var el = openSheet('MISMO on LinkedIn', h + '</div>', { plain: true });
+  var big = el.querySelector('[data-li-count]');
+  if (big && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { var to = +big.getAttribute('data-li-count'), t0 = null; (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); big.textContent = Math.round(to * e).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(performance.now()); }
 }
 /* ---------- News (Jonna, Nov 28, 2026): the website's News page, newest first, read by the guide job ---------- */
 var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
