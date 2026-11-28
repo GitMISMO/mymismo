@@ -2250,6 +2250,24 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .shs-acts .btn{justify-content:center} .shs-acts .btn:not(.primary){background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); color:#fff}
 .shs-acts .btn.primary{background:#f2c14e; border-color:#f2c14e; color:#0d314c}
 @media (prefers-reduced-motion: reduce){ .shs-sky i, .shs-ring, .shs-card, .shs-scan{animation:none} }
+
+/* Meet Our Sponsors on the summit Home (Jonna, Nov 28, 2026) */
+.sp-mini{position:relative; overflow:hidden; isolation:isolate; display:grid; gap:12px; width:100%; margin-top:14px; padding:14px 0 14px; border:0; border-radius:16px; color:#fff; text-align:left; font:inherit; cursor:pointer;
+  background:radial-gradient(120% 90% at 50% 120%, rgba(242,193,78,.28), transparent 60%), linear-gradient(165deg, #14486e 0%, #0d314c 55%, #06202f 100%); box-shadow:0 14px 30px -20px rgba(6,32,47,.9)}
+.spm-beam{position:absolute; top:-40%; width:46%; height:180%; z-index:-1; background:linear-gradient(180deg, rgba(255,226,150,.42), rgba(255,226,150,0) 75%); clip-path:polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter:blur(6px); transform-origin:50% 0; mix-blend-mode:screen}
+.spm-beam.b1{left:2%; animation:spm-sweep 7s ease-in-out infinite} .spm-beam.b2{right:2%; animation:spm-sweep 7s ease-in-out infinite reverse; animation-delay:-3.5s}
+@keyframes spm-sweep{0%,100%{transform:rotate(-24deg)} 50%{transform:rotate(24deg)}}
+.spm-top{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; padding:0 12px 0 14px}
+.spm-ic{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 35% 30%, #ffe08a, #c98500); color:#0d314c; box-shadow:0 0 0 4px rgba(242,193,78,.2), 0 0 22px rgba(242,193,78,.55)} .spm-ic svg{width:24px; height:24px}
+.spm-tx{display:grid; gap:2px; min-width:0} .spm-tx b{font-family:var(--cond); font-size:21px; line-height:1.1; color:#f2c14e} .spm-tx span{font-size:13.5px; color:#cfe3f1; line-height:1.35}
+.spm-top > svg.go{width:20px; height:20px; color:#fff; opacity:.8}
+.spm-rib{display:block; overflow:hidden; padding:4px 0; -webkit-mask:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)}
+.spm-run{display:flex; gap:10px; width:max-content; animation:spm-glide calc(var(--n) * 3.2s) linear infinite}
+.sp-mini:hover .spm-run{animation-play-state:paused}
+@keyframes spm-glide{from{transform:translateX(0)} to{transform:translateX(calc(-50% - 5px))}}
+.spm-plate{flex:none; width:104px; height:46px; border-radius:9px; background:#fff; display:grid; place-items:center; padding:6px 10px; box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.spm-plate img{max-width:100%; max-height:100%; object-fit:contain}
+@media (prefers-reduced-motion: reduce){ .spm-beam, .spm-run{animation:none} }
 /* Champions Lounge: the two paths */
 .lg-paths{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .lg-path{display:grid; gap:4px; justify-items:start; align-content:start; text-align:left; padding:14px 13px; border-radius:14px; border:0; color:#fff; font:inherit; cursor:pointer; background:radial-gradient(90% 90% at 100% 0%, rgba(116,191,235,.35), transparent 60%), linear-gradient(160deg, #14486e, #0d314c 60%, #06202f)}
@@ -3552,13 +3570,8 @@ function renderHome() {
     '<div><div class="summit">' + esc(s.name) + '</div><div class="city">' + esc(S.place) + '</div>' +
       '<div class="when"><span>' + icon('i-agenda') + esc(s.dates || '') + '</span>' + (s.city ? '<span>' + icon('i-pin') + esc(s.city) + '</span>' : '') + '</div></div>' +
     '<div class="flip" id="flip">' + flip + '</div></div>' +
-    /* Jonna, Nov 26, 2026: under the header, each in its own box; Nov 27: no numbers, just the cards */
-    '<div class="pass-figs">' +
-      '<button type="button" data-sponsors>' + icon('i-handshake') + '<span>Sponsors</span></button>' +
-      '<button type="button" data-go="agenda">' + icon('i-agenda') + '<span>Agenda</span></button>' +
-      '<button type="button" data-go="people">' + icon('i-people') + '<span>Speakers</span></button>' +
-      '<button type="button" data-go="mine">' + icon('i-star') + '<span>Starred</span></button>' +
-    '</div>' +
+    /* Jonna, Nov 28, 2026: the four boxes repeated the tab bar; Sponsors (the one place the tabs don't go) gets its own stage */
+    sponsorsCard() +
     (during ? photosCard() + recapCard('home') : '') +   /* the recap always sits right under Summit Photos */   /* Jonna, Nov 27, 2026: once the summit starts, photos sit right under the four cards */
     nextCard('home');
 
@@ -5200,6 +5213,14 @@ function phTake(kind, prompt) { phPick(kind, function (fs) { phEditor(fs[0], pro
 /* Jonna, Nov 27, 2026 ("jazz up the summit photos section"): a fan of framed photos (yours once you've taken some, else
    samples in the real frames), one big Take a Photo, and the Photo Challenge with your progress */
 /* Jonna, Nov 27, 2026: on the Summit page, a card the size of Book Your Room; it opens Summit Photos in its own big pop-up */
+/* the summit's sponsors on a stage: spotlights sweeping, the logos gliding past on a ribbon */
+function sponsorsCard() {
+  var list = (S.sponsors || []).filter(function (sp) { return sp.logo; }); if (!S.sponsors || !S.sponsors.length) return '';
+  var plates = list.map(function (sp) { return '<span class="spm-plate"><img src="' + esc(sp.logo) + '" alt="" loading="lazy"></span>'; }).join('');
+  return '<button type="button" class="sp-mini" data-sponsors style="--n:' + Math.max(list.length, 4) + '"><span class="spm-beam b1" aria-hidden="true"></span><span class="spm-beam b2" aria-hidden="true"></span>' +
+    '<span class="spm-top"><span class="spm-ic">' + icon('i-banner') + '</span><span class="spm-tx"><b>Meet Our Sponsors</b><span>' + S.sponsors.length + ' companies make the ' + esc(S.summit ? S.summit.name : 'summit') + ' happen</span></span>' + icon('i-chev', 'go') + '</span>' +
+    (list.length ? '<span class="spm-rib" aria-hidden="true"><span class="spm-run">' + plates + plates + '</span></span>' : '') + '</button>';
+}
 function photosCard() {
   setTimeout(phMiniPaint, 0);
   return '<button type="button" class="ph-mini" data-ph-open>' +

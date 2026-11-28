@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Nov 28, 2026: Summit Home: the four boxes under the header (they repeated the tab bar) are replaced by Meet Our Sponsors, a stage with sweeping spotlights and the sponsors' logos gliding past, the same size as Snap the Summit.
 - Nov 28, 2026: Tap MyMISMO in the top bar while on My Dashboard for Share MyMISMO: the app's QR code in a glowing scanner frame, plus Share and Copy Link (the QR Code Manager's 7MZEEJ link, so scans and shares are counted).
 - Nov 28, 2026: The weather pop-up is called MISMO Weather.
 - Nov 28, 2026: Starring a place keeps it right where it was on the screen (the first star no longer jumps the page when My Spots appears).
