@@ -661,6 +661,13 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .w-web .wt-top .w-head, .w-web .wt-top .w-head svg{color:#fff3ec}
 .wt-wm{position:absolute; right:-18px; bottom:-22px; z-index:-1; color:#eb6834; opacity:.08} .wt-wm svg{width:120px; height:120px}
 .wt-stub{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; width:100%}
+.wt-count{display:flex; align-items:center; gap:10px; color:#fff}
+.wt-air{width:46px; height:30px; flex:none} .wt-air circle{fill:#fff} .wt-air path{fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; opacity:.25; animation:wt-air 2.4s ease-in-out infinite}
+.wt-air .a2{animation-delay:.4s} @keyframes wt-air{0%,100%{opacity:.2} 35%{opacity:1}}
+.wt-n{display:grid; justify-items:end; line-height:1} .wt-n b{font-family:var(--cond); font-size:34px; font-weight:800; font-variant-numeric:tabular-nums} .wt-n b.w{font-size:22px} .wt-n i{font-style:normal; font-size:11.5px; font-weight:800; color:#fff3ec; margin-top:2px}
+@container (max-width:240px){ .wt-air{display:none} .wt-n b{font-size:26px} }
+.w-web{container-type:inline-size}
+@media (prefers-reduced-motion: reduce){ .wt-air path{animation:none; opacity:.7} }
 .wt-day{display:grid; gap:3px; line-height:1} .wt-day i{font-style:normal; font-size:12px; font-weight:800; color:#fff3ec; white-space:nowrap} .wt-day b{font-family:var(--cond); font-size:32px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
 .wt-perf{position:relative; display:block; align-self:stretch; height:0; border-top:2px dashed #f3b59a; margin:0 0 3px}
 .wt-perf:before, .wt-perf:after{content:""; position:absolute; top:-12px; width:22px; height:22px; border-radius:50%; background:var(--ground)}
@@ -5806,6 +5813,12 @@ function etOffset(iso) {
   var y = +iso.slice(0, 4), d = function (m, n) { var t = new Date(Date.UTC(y, m, 1)), first = (7 - t.getUTCDay()) % 7 + 1; return Date.UTC(y, m, first + 7 * (n - 1)); };
   var t = Date.parse(iso + 'T12:00:00Z'); return t >= d(2, 2) && t < d(10, 1) ? '-04:00' : '-05:00';
 }
+function wtCount(date) {
+  var t = new Date(); t.setHours(0, 0, 0, 0); var d = new Date(date + 'T00:00:00'), n = Math.round((d - t) / 864e5);
+  var big = n <= 0 ? 'Today' : n === 1 ? 'Tomorrow' : n, small = n <= 1 ? '' : (n === 1 ? 'day away' : 'days away');
+  return '<span class="wt-count"><svg class="wt-air" viewBox="0 0 48 32" aria-hidden="true"><circle cx="24" cy="16" r="4"/><path class="a1" d="M15 8a12 12 0 0 0 0 16M33 8a12 12 0 0 1 0 16"/><path class="a2" d="M9 3a19 19 0 0 0 0 26M39 3a19 19 0 0 1 0 26"/></svg>' +
+    '<span class="wt-n"><b' + (typeof big === 'number' ? '' : ' class="w"') + '>' + big + '</b>' + (small ? '<i>' + small + '</i>' : '') + '</span></span>';
+}
 function aiWebinars() {
   var a = AIW || {}; if (!a.sessions) return [];
   return a.sessions.map(function (x) {
@@ -7111,10 +7124,11 @@ function widget(id) {
       head('MISMO Mic\'d Up') + '<span class="play">' + icon('i-play') + '</span><span class="w-foot"><span class="lbl">Latest Episode</span><b>' + (ep ? esc(ep.title) : 'The weekly video show') + '</b></span></button>';
   }
   if (id === 'webinars') {
+    /* Jonna, Nov 28, 2026: the orange band's empty side gets an on-air signal and how far off the next one is */
     /* Jonna, Nov 27, 2026 ("needs a glow up"): the next webinar as a ticket: the date on the stub, a tear line, the title */
     var up = upcomingWebinars(), w = up[0], wp = w ? dparts(w.date) : null;
     return '<button type="button" class="wd w-web wide solo" data-webinars><span class="wt-wm" aria-hidden="true">' + icon('i-webinar') + '</span><span class="wt-top">' + head() +
-      (w ? '<span class="wt-stub"><span class="wt-day"><i>' + DOW[wp.dow] + (w.start ? ', ' + esc(w.start) + ' ET' : '') + '</i><b>' + MONTH[wp.m - 1].slice(0, 3) + ' ' + wp.d + '</b></span></span></span>' +
+      (w ? '<span class="wt-stub"><span class="wt-day"><i>' + DOW[wp.dow] + (w.start ? ', ' + esc(w.start) + ' ET' : '') + '</i><b>' + MONTH[wp.m - 1].slice(0, 3) + ' ' + wp.d + '</b></span>' + wtCount(w.date) + '</span></span>' +
         '<span class="wt-perf" aria-hidden="true"></span><span class="w-t">' + esc(w.title) + '</span>' +
         (up.length > 1 ? '<span class="w-more">' + up.slice(1, 4).map(function (x) { var p = dparts(x.date); return '<span class="wm-row"><span class="wm-d"><i>' + MON[p.m - 1] + '</i>' + p.d + '</span><span class="wm-t">' + esc(x.title) + '</span></span>'; }).join('') + '</span>' : '') +
         (up.length > 1 ? '<span class="w-sub">' + (up.length - 1) + ' more coming up</span>' : '')
