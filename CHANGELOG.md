@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-04s): Share MyMISMO: the y moved back a touch so its tip just meets the M.
 - 2026-11-28 (mymismo-2026-12-04r): Share MyMISMO: the y in MyMISMO now just touches the M.
 - 2026-11-28 (mymismo-2026-12-04q): The Webinars window gets a header like the others: the tile's orange with an On Air sign and broadcast rings, how many are coming up, and the next webinar with its countdown.
 - 2026-11-28 (mymismo-2026-12-04p): The Why Attend header (The Next Chapter Starts in New Orleans) stands out more: warm sky and gold light, a gold Why Attend tag, a gold rule under the title and a faint balcony railing along the bottom.
