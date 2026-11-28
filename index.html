@@ -2498,6 +2498,17 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .mg-med{position:absolute; right:22px; top:26px; width:72px; height:72px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.4); box-shadow:0 12px 30px -10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.4); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:mg-float 5s ease-in-out infinite}
 .mg-med svg{width:34px; height:34px; color:#fff}
 @keyframes mg-float{0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-7px) rotate(4deg)}}
+.mg-wm{position:absolute; right:-34px; top:8px; width:210px; height:210px; z-index:-1; color:#fff; opacity:.13; transform:rotate(-14deg); pointer-events:none}
+.mg-wm svg{width:100%; height:100%; stroke-width:1.2}
+.mg-matters .mg-wm{animation:mg-env 7s ease-in-out infinite} @keyframes mg-env{0%,100%{transform:rotate(-14deg) translateY(0)} 50%{transform:rotate(-10deg) translateY(-8px)}}
+.mg-update .mg-wm{right:-46px; top:-6px; width:240px; height:240px; opacity:.11; transform:rotate(0)}
+.mg-micdup .mg-wm{right:-26px; top:14px; transform:rotate(18deg)}
+.mg-eq{position:absolute; left:20px; right:20px; bottom:30px; height:26px; display:flex; align-items:flex-end; gap:5px; z-index:-1; opacity:.35}
+.mg-eq i{flex:1; max-width:7px; height:30%; border-radius:3px 3px 0 0; background:#fff; animation:mg-eq 1.1s ease-in-out infinite alternate}
+.mg-eq i:nth-child(2){animation-delay:-.2s} .mg-eq i:nth-child(3){animation-delay:-.5s} .mg-eq i:nth-child(4){animation-delay:-.8s} .mg-eq i:nth-child(5){animation-delay:-.3s} .mg-eq i:nth-child(6){animation-delay:-.65s} .mg-eq i:nth-child(7){animation-delay:-.95s}
+@keyframes mg-eq{from{height:18%} to{height:100%}}
+.mg-spk i{box-shadow:0 0 6px rgba(255,255,255,.8)}
+@media (prefers-reduced-motion: reduce){ .mg-wm, .mg-eq i{animation:none} }
 .mg-k{display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 8px; border-radius:6px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.35); font-size:12.5px; font-weight:800; letter-spacing:.01em}
 .mg-k svg{width:15px; height:15px}
 .mg-hero h2{font-family:var(--cond); font-size:clamp(30px, 8.4vw, 44px); line-height:1.03; letter-spacing:-.02em; margin:16px 86px 0 0; color:#fff; text-wrap:balance; text-shadow:0 2px 18px rgba(0,0,0,.25); animation:mg-rise .7s cubic-bezier(.2,.8,.2,1) both .1s}
@@ -8395,9 +8406,9 @@ function msgBlock(b) {
 /* Jonna, Nov 28, 2026 ("100x them"): each kind of notification has its own look */
 var NT_KIND = {
   summit: { lbl: 'Summit Alert', ic: 'i-bell', tone: ['#f6a77c', '#eb6834', '#b8471a'] },
-  matters: { lbl: 'MISMO Matters', ic: 'i-mail', tone: ['#74bfeb', '#2477b8', '#0d314c'] },
-  micdup: { lbl: 'Mic\'d Up', ic: 'i-mic', tone: ['#ee9bbb', '#d55181', '#7a2347'] },
-  update: { lbl: 'MISMO News', ic: 'i-mail', tone: ['#5fe0b4', '#1baf7a', '#0b5e43'] } };   /* Jonna, Nov 28, 2026: the envelope, like MISMO Matters */
+  matters: { lbl: 'MISMO Matters', ic: 'i-mail', wm: 'i-mail', tone: ['#74bfeb', '#2477b8', '#0d314c'] },
+  micdup: { lbl: 'Mic\'d Up', ic: 'i-mic', wm: 'i-mic', tone: ['#ee9bbb', '#d55181', '#7a2347'] },
+  update: { lbl: 'From the MISMO Team', ic: 'i-s', wm: 'i-s', tone: ['#5fe0b4', '#1baf7a', '#0b5e43'] } };   /* Jonna, Nov 28, 2026: each kind its own icon and header */
 function ntKind(x, summitAlert) { return summitAlert || x.summit ? 'summit' : NT_KIND[x.kind] ? x.kind : 'update'; }
 function ntAgo(at) {
   if (!at) return ''; var d = Date.now() - at, m = Math.round(d / 6e4);
@@ -8412,9 +8423,10 @@ function msgSheet(x, summitAlert) {
   var h = '<article class="mg mg-' + k + '" style="--m1:' + tone[0] + ';--m2:' + tone[1] + ';--m3:' + tone[2] + ';--ma:' + (tone[3] || tone[1]) + '"><header class="mg-hero">' + art +
     '<span class="mg-aur a1" aria-hidden="true"></span><span class="mg-aur a2" aria-hidden="true"></span><span class="mg-spk" aria-hidden="true">' + sparks + '</span>' +
     (k === 'micdup' ? '<span class="mg-rings" aria-hidden="true"><i></i><i></i><i></i></span>' : '') +
+    (K.wm ? '<span class="mg-wm" aria-hidden="true">' + icon(K.wm) + '</span>' : '') + (k === 'micdup' ? '<span class="mg-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '') +
     '<span class="mg-med" aria-hidden="true">' + icon(K.ic) + '</span>' +
     '<span class="mg-k">' + icon(K.ic) + esc(K.lbl) + '</span>' +
-    '<h2>' + esc(x.title) + '</h2><span class="mg-when">From the MISMO Team' + (when ? ', ' + esc(DOW[when.getDay()] + ', ' + MONTH[when.getMonth()] + ' ' + when.getDate()) : '') + '</span></header>' +
+    '<h2>' + esc(x.title) + '</h2>' + (k === 'update' && !when ? '' : '<span class="mg-when">' + (k === 'update' ? '' : 'From the MISMO Team' + (when ? ', ' : '')) + (when ? esc(DOW[when.getDay()] + ', ' + MONTH[when.getMonth()] + ' ' + when.getDate()) : '') + '</span>') + '</header>' +
     '<div class="mg-card">' + (m.image ? '<img class="mg-banner" src="' + esc(m.image) + '" alt="" loading="lazy">' : '') +
     '<div class="mg-body">' + (x.example ? '<p class="mg-ex">' + icon('i-star') + '<span><b>Example</b> for testers. It wasn\'t sent to anyone.</span></p>' : '') +
     m.blocks.map(function (b, n) { var html = msgBlock(b); return html ? html.replace(/^<(\w+)/, '<$1 style="--n:' + n + '"') : ''; }).join('') + '</div>' +
@@ -8448,6 +8460,27 @@ function msgExamples() {
   if (ed) out.push({ id: 'Xmatters', example: true, kind: 'matters', title: 'MISMO Matters: ' + ed.label, body: vp ? 'The Vieaux Point: ' + vp.title : 'The latest edition is out.', at: 0,
     msg: { color: 'sky', blocks: [{ t: 'h', text: vp ? 'The Vieaux Point' : 'The Latest Edition' }].concat(vp ? [{ t: 'p', text: '**' + vp.title + '**' + (vp.summary ? '\n\n' + vp.summary : '') }] : [])
       .concat([{ t: 'go', label: 'Read MISMO Matters', page: 'matters' }]) } });
+  /* Mic'd Up: the latest real episode (Jonna, Nov 28, 2026) */
+  var ep = MU && MU.episodes && MU.episodes[0];
+  if (ep) {
+    var pd = ep.published ? new Date(ep.published) : null;
+    out.push({ id: 'Xmicdup', example: true, kind: 'micdup', title: 'New MISMO Mic\'d Up Episode', body: ep.title, at: 0,
+      msg: { blocks: [{ t: 'h', text: ep.title }, { t: 'img', src: ytThumb(ep.id), alt: 'The episode\'s thumbnail' }].concat(pd || ep.duration ? [{ t: 'p', text: (pd ? 'Out ' + MONTH[pd.getMonth()] + ' ' + pd.getDate() + ', ' + pd.getFullYear() : '') + (pd && ep.duration ? '. ' : '') + (ep.duration ? 'Runs ' + ep.duration + '.' : '.') }] : [])
+        .concat([{ t: 'go', label: 'Watch It in MyMISMO', page: 'micdup' }]) } });
+  }
+  /* a message from the MISMO team: Brian's IIF letter, word for word from the email Jonna shared (Nov 28, 2026) */
+  out.push({ id: 'Xteam', example: true, kind: 'update', title: 'A Message from MISMO President Brian Vieaux, CMB', body: 'Your Investment. Our Industry’s Progress.', at: 0,
+    msg: { blocks: [
+      { t: 'h', text: 'Your Investment. Our Industry’s Progress.' },
+      { t: 'p', text: 'Dear Industry Colleagues,\n\nLenders have every reason to ask what they receive for their investment in MISMO. With margins under pressure and every expense subject to scrutiny, the answer needs to be specific.\n\nThis year, we have meaningful results to share. Your support through the Innovation Investment Fund (IIF) helped turn shared industry challenges into practical tools, advance standards into implementation, and bring lenders together to tackle costs that no company should have to solve alone.' },
+      { t: 'h', text: 'Turning Investment into Results' },
+      { t: 'p', text: 'Last year, I highlighted our work to establish responsible-use guardrails for artificial intelligence. This year, MISMO delivered FRAME, the Framework for Responsible AI in the Mortgage Ecosystem.\n\nAvailable to MISMO member companies, [FRAME](https://www.mismo.org/mismo-frame) provides an AI Governance Policy Template, AI System Inventory, Risk Assessment tools, and implementation guidance. These resources give lenders a foundation they can adapt to their businesses, reducing the need to build an AI governance program from a blank page.\n\nThat has a direct business benefit: less duplicative development work, a clearer process for evaluating AI use, and stronger oversight of the risks that accompany it. Lenders still own their governance responsibilities. FRAME helps them do that work more efficiently.\n\n[The Mortgage Compliance Dataset (MCD)](https://www.mismo.org/mcd) is moving from standards development into implementation, with Regulators in California and Iowa moving forward. Developed with the Conference of State Bank Supervisors, MCD establishes a consistent structure for the loan data used in state supervisory examinations.\n\nFor lenders, particularly independent mortgage banks operating across multiple states, this addresses a recurring expense. Preparing, reformatting, validating, and reconciling examination data consumes time that skilled compliance and technology teams could spend elsewhere. As adoption expands, MCD can reduce that repetitive work and change the underlying cost structure of examination preparation. The opportunity extends well beyond a single exam.\n\nWe also launched collaborative work on the [eNote Master Control Agreement](https://www.mismo.org/get-involved/tri-party-enote-bailee), bringing lenders, warehouse lenders, investors, and other stakeholders together to develop a common agreement template.\n\nToday, companies negotiate many substantively similar agreements across their trading relationships. A shared starting point can reduce repetitive legal review, simplify onboarding, and remove an obstacle to broader eNote adoption. This work is underway, with a clear objective: reduce the time and expense required to conduct business electronically.' },
+      { t: 'h', text: 'The Return Grows through Adoption' },
+      { t: 'p', text: 'These initiatives address three expenses lenders know well: building governance programs, preparing for examinations, and negotiating trading agreements. Each offers a practical path to reducing duplicated effort and managing risk.\n\nThat is the economic value of MISMO. We bring the industry together to solve common problems once, then make that work available for companies to implement across their businesses.' },
+      { t: 'quote', text: 'In my view, MISMO has never been stronger in the breadth and relevance of the work underway. Your investment sustains that work. Your adoption turns it into operational value.', by: 'Brian Vieaux, CMB, President, MISMO' },
+      { t: 'h', text: 'Keep That Progress Moving' },
+      { t: 'p', text: 'As you plan your 2027 budget, please include the [MISMO Innovation Investment Fund](https://www.mismo.org/membership/iif) and ensure MISMO is established as an approved vendor to support timely payment. Just as importantly, engage your compliance, technology, operations, and capital markets teams in putting these resources to work.\n\nIf you have questions or want to schedule time to discuss, please contact me directly at bvieaux@mismo.org.\n\nThank you for investing in MISMO. Together, we are building an industry that spends less time solving the same problems separately and more time delivering better outcomes for lenders and the borrowers we serve.\n\n**Brian Vieaux, CMB**\nPresident, MISMO' },
+      { t: 'btn', label: 'The Innovation Investment Fund', url: 'https://www.mismo.org/membership/iif' }] } });
   return out;
 }
 function exampleOpen(id) { var x = msgExamples().filter(function (e) { return e.id === id; })[0]; if (!x) return false; closeSheet(true); msgSheet(x, !!x.summit); return true; }
@@ -8546,7 +8579,7 @@ function alertsSheet() {
   if (items.length) { h += '<div class="d-h' + first + '">From the MISMO Team</div><div class="nt-list">' + items.map(function (x, n) {
     return ntCard(x, ntKind(x), 'data-news-open="' + esc(x.id) + '"', x.at > seen, n);
   }).join('') + '</div>'; first = ''; }
-  if (exs.length) h += '<div class="d-h' + first + '">What Notifications Look Like</div><p class="al-exnote">Examples for testers, made from the real summit and the latest MISMO Matters. They aren\'t sent to anyone.</p><div class="nt-list">' + exs.map(function (x, n) {
+  if (exs.length) h += '<div class="d-h' + first + '">What Notifications Look Like</div><p class="al-exnote">Examples for testers, one of each kind, made from real MISMO content. They aren\'t sent to anyone.</p><div class="nt-list">' + exs.map(function (x, n) {
     return ntCard(x, ntKind(x), 'data-ex-open="' + x.id + '"', false, n, canPhone ? '<button type="button" class="nt-phone" data-ex-phone="' + x.id + '">' + icon('i-bell') + 'Show It on This Phone</button>' : '');
   }).join('') + '</div>';
   if (!alerts.length && !items.length && !exs.length) h += '<div class="nt-empty">' + icon('i-check') + '<b>You\'re all caught up</b><span>When the MISMO team sends news or a summit alert, it shows up here.</span></div>';
