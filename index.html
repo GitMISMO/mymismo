@@ -2418,8 +2418,8 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .wg-star svg{width:22px; height:22px; transition:transform .2s ease}
 .wg-star.on{background:#fff6dd; border-color:#e0a83c; color:#7a5310} .wg-star.on svg{--star-fill:#e0a83c; color:#c98500; transform:scale(1.08)}
 .wg-star:active svg{transform:scale(.9)}
-.d-actions > .wg-star.spot-hd{position:static; align-self:stretch; min-width:54px; padding:4px 8px 3px; justify-content:center; align-content:center; border-color:var(--border); background:var(--surface); color:var(--ink-2); -webkit-backdrop-filter:none; backdrop-filter:none}
-.d-actions > .wg-star.spot-hd svg{color:#c98500}
+.d-actions > .wg-star.spot-hd{position:static; align-self:stretch; min-width:0; aspect-ratio:1; width:auto; padding:0 12px; display:grid; place-items:center; justify-content:center; align-content:center; border-color:var(--border); background:var(--surface); color:var(--ink-2); -webkit-backdrop-filter:none; backdrop-filter:none}
+.d-actions > .wg-star.spot-hd svg{color:#c98500; width:22px; height:22px}
 .d-actions > .wg-star.spot-hd.on{background:#fff6dd; border-color:#e0a83c; color:#7a5310}
 .wg-fol svg{color:#a2701a} .wg-fol.on{background:#fff6dd; border-color:#e0a83c; color:#7a5310} .wg-fol.on svg{fill:currentColor}
 .wg-tip{display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:12px; background:var(--surface-2); border:1px dashed var(--border-strong); font-size:14px; color:var(--ink-2); margin-bottom:6px} .wg-tip svg{width:18px; height:18px; flex:none; color:#a2701a; margin-top:2px}
@@ -5932,7 +5932,7 @@ function placeSheet(k) {
   var p = placeByKey(k); if (!p) return; var c = p.c;
   /* Jonna, Nov 28, 2026: save is a star like Follow on a workgroup, beside Website (not over the moon, not a big button) */
   var sid = spotId(p), son = isSpot(sid), stl = son ? 'Saved in My Spots (tap to remove)' : 'Save to My Spots';
-  var star = '<button type="button" class="wg-star spot-hd' + (son ? ' on' : '') + '" data-spot="' + esc(sid) + '" aria-pressed="' + son + '" aria-label="' + stl + '" title="' + stl + '">' + icon('i-star') + '<span>' + (son ? 'Saved' : 'Save') + '</span></button>';
+  var star = '<button type="button" class="wg-star spot-hd' + (son ? ' on' : '') + '" data-spot="' + esc(sid) + '" aria-pressed="' + son + '" aria-label="' + stl + '" title="' + stl + '">' + icon('i-star') + '</button>';   /* Jonna, Nov 28, 2026: just the star, like on the place tiles */
   var h = '<div class="cover place-cover" style="--pc:' + PL_COLORS[p.cat] + '"><div class="cv-in"><span class="tag dark">' + esc(c.kind || '') + '</span><div class="d-title">' + esc(c.name) + '</div>' +
     '<div class="d-meta"><span>' + icon('i-walk') + esc(c.distance || '') + '</span>' + (c.address ? '<span>' + icon('i-pin') + esc(c.address) + '</span>' : '') + '</div></div></div>' +
     '<div class="sheet-pad">' + (c.text ? '<p class="lede">' + esc(c.text) + '</p>' : '') +
