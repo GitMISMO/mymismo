@@ -1760,10 +1760,12 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .empty-sched p{color:var(--ink-2); max-width:34ch; margin:0 0 8px}
 
 /* Sponsor band (foot of Home and Explore): one scrolling row of logos, each with its level */
-.spband{position:relative; overflow:hidden; isolation:isolate; margin:28px -14px 8px; border-radius:0; color:#fff; background:#071d2e; padding:24px 0 22px; box-shadow:0 18px 40px -22px rgba(6,32,47,.7)}
+.spband{position:relative; overflow:hidden; isolation:isolate; margin:28px -14px 0; border-radius:0; color:#fff; background:#071d2e; padding:24px 0 24px; box-shadow:0 18px 40px -22px rgba(6,32,47,.7)}
 .spband > .hero-art{z-index:-1; opacity:.9}
 .spband h2{font-family:var(--cond); font-size:clamp(26px, 7.5vw, 38px); line-height:1.05; letter-spacing:-.015em; text-align:center; margin:0 16px 18px}
-.sb-acts{display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:16px} .sb-acts .sb-all{margin:0; text-decoration:none} .sb-all.sb-be{border-color:rgba(242,193,78,.7); background:rgba(242,193,78,.16); color:#ffe7a3} .sb-all.sb-be svg{color:#f2c14e}
+.sb-acts{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; max-width:560px; margin:12px auto 8px} .sb-acts .sb-all{margin:0; justify-content:center; padding:11px 10px; white-space:nowrap; text-decoration:none; background:#0d314c; border-color:#0d314c; color:#fff; box-shadow:0 8px 18px -12px rgba(6,32,47,.8)} .sb-acts .sb-all:hover{background:#14486e} .sb-acts .sb-all.sb-be{background:#f2c14e; border-color:#e0ac2c; color:#0d314c} .sb-acts .sb-all.sb-be:hover{background:#f6cd66} .sb-acts .sb-all.sb-be svg{color:#0d314c}
+:root[data-theme="dark"] .sb-acts .sb-all:not(.sb-be){background:#14486e; border-color:#74bfeb}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sb-acts .sb-all:not(.sb-be){background:#14486e; border-color:#74bfeb} }
 .sb-all{display:flex; align-items:center; gap:7px; margin:16px auto 0; padding:10px 16px; border-radius:8px; border:1px solid rgba(116,191,235,.55); background:rgba(116,191,235,.12); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer}
 .sb-all:hover{background:rgba(116,191,235,.22)}
 .sb-all svg{width:17px; height:17px; color:#74bfeb}
@@ -2252,22 +2254,16 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 @media (prefers-reduced-motion: reduce){ .shs-sky i, .shs-ring, .shs-card, .shs-scan{animation:none} }
 
 /* Meet Our Sponsors on the summit Home (Jonna, Nov 28, 2026) */
-.sp-mini{position:relative; overflow:hidden; isolation:isolate; display:grid; gap:12px; width:100%; margin-top:14px; padding:14px 0 14px; border:0; border-radius:16px; color:#fff; text-align:left; font:inherit; cursor:pointer;
+.sp-mini{position:relative; overflow:hidden; isolation:isolate; display:block; width:100%; margin-top:14px; padding:12px 0; border:0; border-radius:16px; color:#fff; text-align:left; font:inherit; cursor:pointer;
   background:radial-gradient(120% 90% at 50% 120%, rgba(242,193,78,.28), transparent 60%), linear-gradient(165deg, #14486e 0%, #0d314c 55%, #06202f 100%); box-shadow:0 14px 30px -20px rgba(6,32,47,.9)}
 .spm-beam{position:absolute; top:-40%; width:46%; height:180%; z-index:-1; background:linear-gradient(180deg, rgba(255,226,150,.42), rgba(255,226,150,0) 75%); clip-path:polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter:blur(6px); transform-origin:50% 0; mix-blend-mode:screen}
 .spm-beam.b1{left:2%; animation:spm-sweep 7s ease-in-out infinite} .spm-beam.b2{right:2%; animation:spm-sweep 7s ease-in-out infinite reverse; animation-delay:-3.5s}
 @keyframes spm-sweep{0%,100%{transform:rotate(-24deg)} 50%{transform:rotate(24deg)}}
 .spm-top{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; padding:0 12px 0 14px}
-.spm-ic{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 35% 30%, #ffe08a, #c98500); color:#0d314c; box-shadow:0 0 0 4px rgba(242,193,78,.2), 0 0 22px rgba(242,193,78,.55)} .spm-ic svg{width:24px; height:24px}
+.spm-ic{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 35% 30%, #ffe08a, #c98500); color:#0d314c; box-shadow:0 0 0 4px rgba(242,193,78,.2), 0 0 22px rgba(242,193,78,.55)} .spm-ic svg{width:24px; height:24px}
 .spm-tx{display:grid; gap:2px; min-width:0} .spm-tx b{font-family:var(--cond); font-size:21px; line-height:1.1; color:#f2c14e} .spm-tx span{font-size:13.5px; color:#cfe3f1; line-height:1.35}
 .spm-top > svg.go{width:20px; height:20px; color:#fff; opacity:.8}
-.spm-rib{display:block; overflow:hidden; padding:4px 0; -webkit-mask:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)}
-.spm-run{display:flex; gap:10px; width:max-content; animation:spm-glide calc(var(--n) * 3.2s) linear infinite}
-.sp-mini:hover .spm-run{animation-play-state:paused}
-@keyframes spm-glide{from{transform:translateX(0)} to{transform:translateX(calc(-50% - 5px))}}
-.spm-plate{flex:none; width:104px; height:46px; border-radius:9px; background:#fff; display:grid; place-items:center; padding:6px 10px; box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
-.spm-plate img{max-width:100%; max-height:100%; object-fit:contain}
-@media (prefers-reduced-motion: reduce){ .spm-beam, .spm-run{animation:none} }
+@media (prefers-reduced-motion: reduce){ .spm-beam{animation:none} }
 /* Champions Lounge: the two paths */
 .lg-paths{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .lg-path{display:grid; gap:4px; justify-items:start; align-content:start; text-align:left; padding:14px 13px; border-radius:14px; border:0; color:#fff; font:inherit; cursor:pointer; background:radial-gradient(90% 90% at 100% 0%, rgba(116,191,235,.35), transparent 60%), linear-gradient(160deg, #14486e, #0d314c 60%, #06202f)}
@@ -4046,9 +4042,9 @@ function sponsorBand() {
   var run = list.length > 2 ? list.concat(list) : list, dur = Math.max(26, list.length * 4.5);
   /* endless: the list runs twice, so moving by exactly one copy lands where it began. Opening a page starts it at the top
      level (Platinum); the page refreshing itself every minute carries on from where it was instead of jumping back. */
-  return '<section class="spband" aria-label="Sponsors">' + heroArt({ city: false }) + '<h2>Thank You to Our Sponsors</h2>' +   /* Jonna, Nov 27, 2026: no skyline here */
-    '<div class="sb-run' + (list.length > 2 ? ' go' : '') + '" data-dur="' + dur + '"><div class="run">' + run.map(tile).join('') + '</div></div>' +
-    '<div class="sb-acts"><button type="button" class="sb-all" data-sponsors>' + icon('i-sponsor') + 'See All Sponsors</button>' + (prospOn() ? '<a class="sb-all sb-be" href="' + PROSP_URL + '">' + icon('i-banner') + 'Sponsor a Summit</a>' : '') + '</div></section>';
+  return '<section class="spband" aria-label="Sponsors">' + heroArt({ city: false }) + '<span class="spm-beam b1" aria-hidden="true"></span><span class="spm-beam b2" aria-hidden="true"></span><h2>Thank You to Our Sponsors</h2>' +   /* Jonna, Nov 27, 2026: no skyline here; Nov 28: the spotlights */
+    '<div class="sb-run' + (list.length > 2 ? ' go' : '') + '" data-dur="' + dur + '"><div class="run">' + run.map(tile).join('') + '</div></div></section>' +
+    '<div class="sb-acts"><button type="button" class="sb-all" data-sponsors>' + icon('i-sponsor') + 'See All Sponsors</button>' + (prospOn() ? '<a class="sb-all sb-be" href="' + PROSP_URL + '">' + icon('i-banner') + 'Sponsor a Summit</a>' : '') + '</div>';
 }
 /* Jonna, Nov 26, 2026: the sponsor band glides on its own, and people can swipe it back and forth (or drag it with a
    mouse). It pauses while touched and carries on a few seconds after. Endless both ways: the list runs twice, so
@@ -5215,11 +5211,10 @@ function phTake(kind, prompt) { phPick(kind, function (fs) { phEditor(fs[0], pro
 /* Jonna, Nov 27, 2026: on the Summit page, a card the size of Book Your Room; it opens Summit Photos in its own big pop-up */
 /* the summit's sponsors on a stage: spotlights sweeping, the logos gliding past on a ribbon */
 function sponsorsCard() {
-  var list = (S.sponsors || []).filter(function (sp) { return sp.logo; }); if (!S.sponsors || !S.sponsors.length) return '';
-  var plates = list.map(function (sp) { return '<span class="spm-plate"><img src="' + esc(sp.logo) + '" alt="" loading="lazy"></span>'; }).join('');
-  return '<button type="button" class="sp-mini" data-sponsors style="--n:' + Math.max(list.length, 4) + '"><span class="spm-beam b1" aria-hidden="true"></span><span class="spm-beam b2" aria-hidden="true"></span>' +
-    '<span class="spm-top"><span class="spm-ic">' + icon('i-banner') + '</span><span class="spm-tx"><b>Meet Our Sponsors</b><span>' + S.sponsors.length + ' companies make the ' + esc(S.summit ? S.summit.name : 'summit') + ' happen</span></span>' + icon('i-chev', 'go') + '</span>' +
-    (list.length ? '<span class="spm-rib" aria-hidden="true"><span class="spm-run">' + plates + plates + '</span></span>' : '') + '</button>';
+  /* Jonna, Nov 28, 2026: smaller, no scrolling logos, no tag line; opens the Sponsors page */
+  if (!S.sponsors || !S.sponsors.length) return '';
+  return '<button type="button" class="sp-mini" data-sponsors><span class="spm-beam b1" aria-hidden="true"></span><span class="spm-beam b2" aria-hidden="true"></span>' +
+    '<span class="spm-top"><span class="spm-ic">' + icon('i-banner') + '</span><span class="spm-tx"><b>Meet Our Sponsors</b></span>' + icon('i-chev', 'go') + '</span></button>';
 }
 function photosCard() {
   setTimeout(phMiniPaint, 0);
