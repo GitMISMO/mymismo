@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05o): MISMO Team messages and the Summit tile on My Dashboard use the three lines from the MyMISMO mark instead of the S (header, watermark and phone alert picture). In MISMO Weather, tap any hour for its details (feels like, rain, wind, humidity) or any day to open that day (rain chance, wind, UV, sunrise to sunset). The top bar fits on the smallest phones even with the staff tools and Sign in showing. Full bug and stress test: 159 feature checks, 48 stress checks and the full crawl, all clean.
 - 2026-11-28 (mymismo-2026-12-05n): On the Trivia tile, Beta moved up beside the MISMO Trivia title and the #1 took its old spot, so the tile is the same size as before.
 - 2026-11-28 (mymismo-2026-12-05m): The MISMO Trivia tile on My Dashboard shows a gold #1, Top of the Board, with the signed-in person's first name and last initial, until the real leaderboard is set up.
 - 2026-11-28 (mymismo-2026-12-05l): Pulling a pop-up down to close it (the survey included) is sturdier on phones: the top bar and grab bar always pull, the phone no longer takes over the first bit of the pull, a pop-up a hair short of the top still closes, and an open keyboard tucks away as you pull.

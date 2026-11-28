@@ -586,7 +586,25 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .wxs-days{display:grid; border-radius:16px; background:var(--surface); border:1px solid var(--border); overflow:hidden}
 .wxs-d{display:grid; grid-template-columns:50px 24px 34px 34px 1fr 34px; gap:8px; align-items:center; padding:11px 12px; animation:wx-in .45s ease both; animation-delay:calc(var(--i) * 60ms)}
 @keyframes wx-in{from{opacity:0; transform:translateY(6px)}}
-.wxs-d + .wxs-d{border-top:1px solid var(--rule)}
+.wxs-days > * + *{border-top:1px solid var(--rule)}
+/* Jonna, Nov 28, 2026: hours and days can be tapped for details */
+button.wxs-h{border:0; background:none; padding:4px 0 2px; margin:0; font:inherit; color:inherit; cursor:pointer; border-radius:10px; transition:background .2s}
+button.wxs-h.on{background:rgba(116,191,235,.2)}
+button.wxs-h.on span{color:var(--ink)}
+.wxs-dh{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.wxs-dh span{font-size:11.5px; font-weight:600; color:var(--ink-3); text-transform:none; letter-spacing:0}
+.wxs-hd{margin-top:8px}
+.wxs-det{display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--border); animation:wx-in .3s ease both}
+.wxs-dic{flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:rgba(116,191,235,.2)} .wxs-dic svg{width:22px; height:22px; color:var(--link)}
+.wxs-dtx{display:grid; gap:2px; min-width:0} .wxs-dtx b{font-size:14.5px} .wxs-dtx span{font-size:12.5px; color:var(--ink-2); line-height:1.35}
+button.wxs-d{width:100%; border:0; background:none; margin:0; font:inherit; color:inherit; text-align:left; cursor:pointer; grid-template-columns:50px 24px 34px 34px 1fr 34px 14px}
+button.wxs-d > svg:last-child{width:14px; height:14px; color:var(--ink-3); transition:transform .25s}
+button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-expanded=true] > svg:last-child{transform:rotate(90deg)}
+.wxs-dd{padding:4px 14px 14px; background:var(--surface-2); animation:wx-in .3s ease both}
+.wxs-dsay{margin:0 0 10px; font-size:13.5px; color:var(--ink-2); line-height:1.4} .wxs-dsay b{display:block; color:var(--ink); font-size:14px; margin-bottom:2px}
+.wxs-dgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.wxs-dgrid span{display:grid; gap:1px; padding:9px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--border); font-size:11px; color:var(--ink-3); font-weight:600}
+.wxs-dgrid svg{width:16px; height:16px; color:var(--link)} .wxs-dgrid b{font-size:14px; color:var(--ink); font-weight:800}
 .wxs-d b{font-size:14px} .wxs-d svg{width:22px; height:22px; color:var(--link)} .wxs-d em{font-style:normal; font-size:11px; font-weight:800; color:#2477b8}
 .wxs-lo{text-align:right; color:var(--ink-3); font-weight:600} .wxs-hi{font-weight:800}
 .wxs-bar{position:relative; height:7px; border-radius:4px; background:var(--surface-3)}
@@ -1130,6 +1148,9 @@ html[data-theme="dark"] .w-merch{background:linear-gradient(115deg, #123143 0%, 
 .mx-toast svg{width:18px; height:18px; color:#5fe0a8}
 /* Jonna, Nov 28, 2026: the toast sizes to its words (it used to get only half the screen, so it wrapped early and the check sat apart), the check sits in a small circle, and long names wrap evenly */
 @media (max-width:899px){ .sheet-head{touch-action:none} .sheet-head :is(button, a, input){touch-action:manipulation} }
+/* small phones: the top bar fits even with the staff tools and the site's Sign in button showing together */
+@media (max-width:380px){ .mast-right{gap:4px} .mast-right .rs-signin{padding:0 9px; font-size:12.5px} }
+@media (max-width:350px){ .mast-in{padding-left:8px; padding-right:8px} .mast-right{gap:3px} .mast-right .mast-icon{width:34px; height:34px} .mast-right .mast-icon svg{width:18px; height:18px} .mast-right .rs-signin{padding:0 7px; font-size:12px; height:34px} }
 .mx-toast{width:max-content; max-width:min(440px, calc(100vw - 32px)); box-sizing:border-box; gap:10px; padding:10px 18px 10px 10px; line-height:1.3; text-align:left}
 .mx-toast > span{text-wrap:balance}
 .mx-toast > svg:first-child{flex:none; width:26px; height:26px; padding:5px; box-sizing:border-box; border-radius:50%; background:rgba(95,224,168,.16); color:#5fe0a8} body:not(.dash) .mx-toast.act{bottom:calc(86px + env(safe-area-inset-bottom))} body.sheet-open .mx-toast.act, .sheet.on ~ .mx-toast.act{bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -1284,7 +1305,7 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .wgd-about{margin:0; color:var(--ink-2); line-height:1.5}
 .wgd-ag{display:grid; gap:8px} .wgd-ag > div{display:grid; gap:4px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface)}
 .wgd-ag b{font-size:14.5px} .wgd-ag p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.45}
-.wgd-st{justify-self:start; font-size:11px; font-weight:800; color:#14486e; background:var(--sky-wash, #e4f2fb); border-radius:5px; padding:3px 7px}
+.wgd-st{justify-self:start; font-size:11px; font-weight:800; color:#14486e; background:rgba(116,191,235,.2); border-radius:5px; padding:3px 7px}
 .wgd-from{margin:0; font-size:12.5px; color:var(--ink-3)}
 .wgd-lead{display:grid; gap:10px} .wgd-lead > div{display:flex; gap:12px; align-items:center} .wgd-lead .avatar{width:44px; height:44px; flex:none}
 .wgd-lead span span{display:block; font-size:13px; color:var(--ink-3)}
@@ -3031,7 +3052,7 @@ c57 -33 76 -84 76 -200 0 -116 -19 -167 -76 -200 -32 -19 -52 -20 -294 -20
 46 29 c79 50 122 121 139 231 21 140 -19 248 -111 299 -79 44 -134 50 -555 62
 -220 5 -410 14 -422 19 -29 12 -30 43 -3 70 19 19 33 20 288 20 277 0 331 -6
 355 -41 13 -18 24 -19 218 -17 l204 3 3 44 c4 60 -31 168 -70 215 -17 21 -52
-52 -77 67 l-45 29 -550 0 c-440 -1 -557 -3 -581 -14z"/></g></g></symbol>
+52 -77 67 l-45 29 -550 0 c-440 -1 -557 -3 -581 -14z"/></g></g></symbol><symbol id="i-lines" viewBox="-97 26 100 100"><g stroke="currentColor" stroke-linecap="round" stroke-width="13" fill="none"><path d="M-60 46h55"/><path d="M-90 76h70" opacity=".6"/><path d="M-45 106h38" opacity=".8"/></g></symbol>
 <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9.5 9 1.7 1.7L14.8 7.3M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-webinar" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m10.2 8 4.3 2.5-4.3 2.5z" fill="currentColor"/></symbol>
 <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.2-1.6 8 .9 4.6-5.1c.8-.9 2.4-1.3 3-.7.6.6.2 2.2-.7 3l-5.1 4.6.9 8L13.3 21l-2.5-7.5-3.6 3.2.4 2.6-1.2 1-1.6-3.2L1.6 15.5l1-1.2 2.6.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
@@ -6089,7 +6110,7 @@ function wxSheet() {
   var l = wxLoc(); if (!l) return;
   var el = openSheet('MISMO Weather', '<div class="wxs"><div class="wxs-load">' + icon('wx-cloud') + '<span>Getting the forecast…</span></div></div>', { plain: true });
   var fail = function () { var box = el.querySelector('.wxs'); if (box) box.innerHTML = '<div class="wxs-load">' + icon('wx-cloud') + '<span>The forecast didn\'t load. Try again in a minute.</span></div>'; };
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7')
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,relative_humidity_2m,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,sunrise,sunset,uv_index_max,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       var box = el.querySelector('.wxs'); if (!box) return;
@@ -6106,12 +6127,12 @@ function wxSheet() {
         '<path class="ar" d="' + area + '" fill="url(#wxg)"/><path class="ln" d="' + line + '" stroke="url(#wxl)"/>' +
         pts.map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i ? 3 : 5) + '" class="' + (i ? 'pt' : 'pt now') + '"/><text x="' + p[0] + '" y="' + (p[1] - 10) + '">' + Math.round(temps[i]) + '°</text>'; }).join('') + '</svg>';
       var hrs = idx.map(function (k, i) { var h = +H.time[k].slice(11, 13), pr = H.precipitation_probability[k];
-        return '<div class="wxs-h' + (i ? '' : ' now') + '"><span>' + (i ? (h % 12 || 12) + (h < 12 ? 'a' : 'p') : 'Now') + '</span>' + icon(H.is_day && !H.is_day[k] && wxIcon(H.weather_code[k]) === 'wx-clear' ? 'wx-moon' : wxIcon(H.weather_code[k])) + '<i style="--p:' + (pr || 0) + '%"></i><em>' + (pr >= 10 ? pr + '%' : '') + '</em></div>'; }).join('');
+        return '<button type="button" class="wxs-h' + (i ? '' : ' now on') + '" data-wx-h="' + i + '" aria-pressed="' + !i + '"><span>' + (i ? (h % 12 || 12) + (h < 12 ? 'a' : 'p') : 'Now') + '</span>' + icon(H.is_day && !H.is_day[k] && wxIcon(H.weather_code[k]) === 'wx-clear' ? 'wx-moon' : wxIcon(H.weather_code[k])) + '<i style="--p:' + (pr || 0) + '%"></i><em>' + (pr >= 10 ? pr + '%' : '') + '</em></button>'; }).join('');
       /* the week: each day's range on one shared scale, colored by temperature */
       var lo = Math.min.apply(null, D.temperature_2m_min), hi = Math.max.apply(null, D.temperature_2m_max), span = Math.max(1, hi - lo);
       var days = D.time.map(function (t, i) { var d = new Date(t + 'T12:00:00'), mn = D.temperature_2m_min[i], mx = D.temperature_2m_max[i];
-        return '<div class="wxs-d" style="--i:' + i + '"><b>' + (i ? DOW3[d.getDay()] : 'Today') + '</b>' + icon(wxIcon(D.weather_code[i])) + '<em>' + (D.precipitation_probability_max[i] >= 20 ? D.precipitation_probability_max[i] + '%' : '') + '</em><span class="wxs-lo">' + Math.round(mn) + '°</span>' +
-          '<span class="wxs-bar"><i style="left:' + ((mn - lo) / span * 100).toFixed(1) + '%;right:' + ((hi - mx) / span * 100).toFixed(1) + '%;background:linear-gradient(90deg,' + wxTone(mn) + ',' + wxTone(mx) + ')"></i>' + (i ? '' : '<u style="left:' + Math.min(100, Math.max(0, (c.temperature_2m - lo) / span * 100)).toFixed(1) + '%"></u>') + '</span><span class="wxs-hi">' + Math.round(mx) + '°</span></div>'; }).join('');
+        return '<button type="button" class="wxs-d" data-wx-d="' + i + '" aria-expanded="false" style="--i:' + i + '"><b>' + (i ? DOW3[d.getDay()] : 'Today') + '</b>' + icon(wxIcon(D.weather_code[i])) + '<em>' + (D.precipitation_probability_max[i] >= 20 ? D.precipitation_probability_max[i] + '%' : '') + '</em><span class="wxs-lo">' + Math.round(mn) + '°</span>' +
+          '<span class="wxs-bar"><i style="left:' + ((mn - lo) / span * 100).toFixed(1) + '%;right:' + ((hi - mx) / span * 100).toFixed(1) + '%;background:linear-gradient(90deg,' + wxTone(mn) + ',' + wxTone(mx) + ')"></i>' + (i ? '' : '<u style="left:' + Math.min(100, Math.max(0, (c.temperature_2m - lo) / span * 100)).toFixed(1) + '%"></u>') + '</span><span class="wxs-hi">' + Math.round(mx) + '°</span>' + icon('i-chev') + '</button><div class="wxs-dd" hidden></div>'; }).join('');
       /* the sun's path today */
       var ts = function (x) { var h = +x.slice(11, 13), m = +x.slice(14, 16); return h * 60 + m; }, tm = function (x) { var h = +x.slice(11, 13), m = x.slice(14, 16); return (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); };
       var sr = ts(D.sunrise[0]), ss = ts(D.sunset[0]), nw = ts(c.time), f = Math.min(1, Math.max(0, (nw - sr) / Math.max(1, ss - sr))), ang = Math.PI * (1 - f), sx = 160 + 130 * Math.cos(ang), sy = 96 - 80 * Math.sin(ang);
@@ -6123,14 +6144,39 @@ function wxSheet() {
           '<div class="wxs-big"><b data-wx-count="' + Math.round(c.temperature_2m) + '">' + Math.round(c.temperature_2m) + '</b><sup>°F</sup></div>' +
           '<div class="wxs-say"><b>' + esc(wxWord(c.weather_code)) + '</b><span>Feels like ' + Math.round(c.apparent_temperature) + '° • H ' + Math.round(D.temperature_2m_max[0]) + '° L ' + Math.round(D.temperature_2m_min[0]) + '°</span></div>' +
           '<div class="wxs-facts"><span>' + icon('wx-wind') + '<b>' + Math.round(c.wind_speed_10m) + ' mph</b>Wind</span><span>' + icon('wx-drop') + '<b>' + Math.round(c.relative_humidity_2m) + '%</b>Humidity</span>' + (uv !== null ? '<span>' + icon('wx-clear') + '<b>' + uv + '</b>UV Index</span>' : '') + '</div></div></section>' +
-        '<div class="d-h">Next 24 Hours</div><div class="wxs-hours"><div class="wxs-hscroll" style="--w:' + w + 'px">' + graph + '<div class="wxs-hrs">' + hrs + '</div></div></div>' +
+        '<div class="d-h wxs-dh">Next 24 Hours<span>Tap an hour or a day for details</span></div><div class="wxs-hours"><div class="wxs-hscroll" style="--w:' + w + 'px">' + graph + '<div class="wxs-hrs">' + hrs + '</div></div></div><div class="wxs-hd" aria-live="polite">' + wxHour(j, idx[0], true) + '</div>' +
         '<div class="d-h">This Week</div><div class="wxs-days">' + days + '</div>' +
         '<div class="wxs-sunbox">' + arc + '<div class="wxs-sunt"><span><b>' + tm(D.sunrise[0]) + '</b>Sunrise</span><span><b>' + tm(D.sunset[0]) + '</b>Sunset</span></div></div>' +
         '<p class="wxs-fine">Forecast from Open-Meteo.</p>';
+      /* Jonna, Nov 28, 2026: tap an hour for its details, or a day to open that day's details */
+      box.addEventListener('click', function (e) {
+        var hb = e.target.closest('[data-wx-h]'), db = e.target.closest('[data-wx-d]');
+        if (hb) { var n = +hb.getAttribute('data-wx-h'); box.querySelectorAll('[data-wx-h]').forEach(function (b) { var on = b === hb; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+          box.querySelector('.wxs-hd').innerHTML = wxHour(j, idx[n], !n); return; }
+        if (db) { var d = +db.getAttribute('data-wx-d'), dd = db.nextElementSibling, open = db.getAttribute('aria-expanded') !== 'true';
+          box.querySelectorAll('[data-wx-d]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.hidden = true; });
+          if (open) { dd.innerHTML = wxDay(j, d); dd.hidden = false; db.setAttribute('aria-expanded', 'true'); } }
+      });
       /* the big number counts up */
       var big = box.querySelector('[data-wx-count]'), to = +big.getAttribute('data-wx-count');
       if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { var t0 = null, from = to - Math.min(20, Math.max(8, Math.abs(to))); (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); big.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); })(performance.now()); }
     }, fail);
+}
+/* the details for one hour, and for one day */
+function wxHM(x) { var h = +x.slice(11, 13), m = x.slice(14, 16); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? ' AM' : ' PM'); }
+function wxV(a, k) { return a && a[k] != null ? a[k] : null; }
+function wxHour(j, k, now) {
+  var H = j.hourly, t = H.time[k], d = new Date(t + ':00'), f = wxV(H.apparent_temperature, k), pr = wxV(H.precipitation_probability, k), wd = wxV(H.wind_speed_10m, k), hm = wxV(H.relative_humidity_2m, k);
+  var night = H.is_day && !H.is_day[k] && wxIcon(H.weather_code[k]) === 'wx-clear';
+  return '<div class="wxs-det"><span class="wxs-dic">' + icon(night ? 'wx-moon' : wxIcon(H.weather_code[k])) + '</span><div class="wxs-dtx"><b>' + (now ? 'Now' : esc(DOW3[d.getDay()] + ' ' + wxHM(t))) + ': ' + Math.round(H.temperature_2m[k]) + '°, ' + esc(wxWord(H.weather_code[k])) + '</b>' +
+    '<span>' + [f != null ? 'Feels like ' + Math.round(f) + '°' : '', pr != null ? 'Rain ' + pr + '%' : '', wd != null ? 'Wind ' + Math.round(wd) + ' mph' : '', hm != null ? 'Humidity ' + Math.round(hm) + '%' : ''].filter(Boolean).join(' • ') + '</span></div></div>';
+}
+function wxDay(j, i) {
+  var D = j.daily, d = new Date(D.time[i] + 'T12:00:00'), cell = function (ic, v, l) { return v == null ? '' : '<span>' + icon(ic) + '<b>' + v + '</b>' + l + '</span>'; };
+  var fx = wxV(D.apparent_temperature_max, i), fn = wxV(D.apparent_temperature_min, i), uv = wxV(D.uv_index_max, i), wd = wxV(D.wind_speed_10m_max, i), pr = wxV(D.precipitation_probability_max, i);
+  return '<p class="wxs-dsay"><b>' + esc((i ? DOW[d.getDay()] : 'Today') + ', ' + MONTH[d.getMonth()] + ' ' + d.getDate()) + '</b>' + esc(wxWord(D.weather_code[i])) + ', high ' + Math.round(D.temperature_2m_max[i]) + '°, low ' + Math.round(D.temperature_2m_min[i]) + '°' + (fx != null && fn != null ? ' (feels like ' + Math.round(fn) + '° to ' + Math.round(fx) + '°)' : '') + '.</p>' +
+    '<div class="wxs-dgrid">' + cell('wx-drop', pr != null ? pr + '%' : null, 'Rain Chance') + cell('wx-wind', wd != null ? Math.round(wd) + ' mph' : null, 'Wind') + cell('wx-clear', uv != null ? Math.round(uv) : null, 'UV Index') +
+    cell('wx-moon', D.sunrise && D.sunrise[i] && D.sunset && D.sunset[i] ? wxHM(D.sunrise[i]) + ' \u2013 ' + wxHM(D.sunset[i]) : null, 'Sunrise to Sunset') + '</div>';
 }
 /* the date line is on My Dashboard and the summit Home: refresh every copy */
 function wxPaint() { document.querySelectorAll('[data-wx-slot], [data-wx-ask]').forEach(function (el) { el.outerHTML = wxChip(); }); }
@@ -7471,7 +7517,7 @@ function widget(id) {
   var d = DASH.filter(function (x) { return x.id === id; })[0], h;
   var head = function (lbl) { return '<span class="w-head">' + icon(d.icon) + '<span>' + esc(lbl || d.name) + '</span></span>'; };
   if (id === 'summit') {
-    if (!S.summit) return '<div class="wd w-summit wide"><span class="w-head">' + icon('i-s') + '<span>MISMO Summit</span></span><span class="w-big">' + (S.loadErr ? 'Couldn\'t Load' : 'Coming Soon') + '</span><span class="w-sub">' + (S.loadErr ? esc(S.loadErr) : 'The next summit\'s agenda will be here once it\'s posted.') + '</span></div>';
+    if (!S.summit) return '<div class="wd w-summit wide"><span class="w-head">' + icon('i-lines') + '<span>MISMO Summit</span></span><span class="w-big">' + (S.loadErr ? 'Couldn\'t Load' : 'Coming Soon') + '</span><span class="w-sub">' + (S.loadErr ? esc(S.loadErr) : 'The next summit\'s agenda will be here once it\'s posted.') + '</span></div>';
     var n = nowAt(), until = daysBetween(n.date, S.first), during = n.date >= S.first && n.date <= S.last, big, sub;
     if (until > 0) { big = '<b>' + until + '</b><i>' + (until === 1 ? 'Day' : 'Days') + ' to Go</i>'; sub = esc(S.summit.dates || ''); }
     else if (during) {
@@ -7485,7 +7531,7 @@ function widget(id) {
     /* Jonna, Nov 27, 2026: the sponsors live on the Summit tile now, in a strip along its foot, instead of a tile of their own.
        The tile is a card with a button over it, so the strip can be a button of its own. */
     var sl = summitSponsorLogos();
-    return '<div class="wd w-summit wide' + (sl.length ? ' has-spon' : '') + '"><button type="button" class="w-hit" data-go="home" aria-label="' + esc(S.summit.name) + '"></button>' + summitArt() + '<span class="w-head">' + icon('i-s') + '<span>MISMO Summit</span>' + icon('i-chev', 'go') + '</span>' +
+    return '<div class="wd w-summit wide' + (sl.length ? ' has-spon' : '') + '"><button type="button" class="w-hit" data-go="home" aria-label="' + esc(S.summit.name) + '"></button>' + summitArt() + '<span class="w-head">' + icon('i-lines') + '<span>MISMO Summit</span>' + icon('i-chev', 'go') + '</span>' +
       '<span class="w-city">' + esc(S.place) + '</span><span class="w-name">' + esc(S.summit.name) + '</span>' +
       '<span class="w-count">' + big + '</span><span class="w-sub">' + sub + '</span>' +
       (sl.length ? '<button type="button" class="ws-spon" data-sponsors aria-label="See all the sponsors"><span class="ws-lbl"><b>' + esc(topTierLabel()).replace(/ (Sponsors)$/, '<br>$1') + '</b></span>' +
@@ -8603,7 +8649,7 @@ var NT_KIND = {
   summit: { lbl: 'Summit Alert', ic: 'i-bell', tone: ['#f6a77c', '#eb6834', '#b8471a'] },
   matters: { lbl: 'MISMO Matters', ic: 'i-mail', wm: 'i-mail', tone: ['#74bfeb', '#2477b8', '#0d314c'] },
   micdup: { lbl: 'Mic\'d Up', ic: 'i-mic', wm: 'i-mic', tone: ['#ee9bbb', '#d55181', '#7a2347'] },
-  update: { lbl: 'From the MISMO Team', ic: 'i-s', wm: 'i-s', tone: ['#5fe0b4', '#1baf7a', '#0b5e43'] } };   /* Jonna, Nov 28, 2026: each kind its own icon and header */
+  update: { lbl: 'From the MISMO Team', ic: 'i-lines', wm: 'i-lines', tone: ['#5fe0b4', '#1baf7a', '#0b5e43'] } };   /* Jonna, Nov 28, 2026: each kind its own icon and header; the MISMO Team's is the three lines from the MyMISMO mark */
 function ntKind(x, summitAlert) { return summitAlert || x.summit ? 'summit' : NT_KIND[x.kind] ? x.kind : 'update'; }
 function ntAgo(at) {
   if (!at) return ''; var d = Date.now() - at, m = Math.round(d / 6e4);
