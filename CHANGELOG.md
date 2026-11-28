@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-06d): No holidays in MyMISMO, December included (CN-104): the santa hat on the logo, the snow and the extra room above the header in December are gone, so the header, the loading screen and the day switcher look the same in December as in November.
 - 2026-11-28 (mymismo-2026-12-06c): MyMISMO is navy from the very first moment it opens, so nothing flashes white before the opening or install screen. (The white "Opening Your Link" page after scanning a code is the QR Code Manager's; CN-101 asks it for the same navy.)
 - 2026-11-28 (mymismo-2026-12-06b): Who gets what: only MISMO staff (MyMISMO and Summit HQ at Edit or Admin) and facilitators (MyMISMO and Meeting Trackers at Edit or Admin) check people in; only staff log touchpoints; everyone else has Who I Met like any attendee, plus helper links. An @mba.org sign-in is treated as a member in MyMISMO and only shows the account chip, when they have another tool, to reach it and change their password. Everyone installs the app: the testers' web link is gone. Relay request 22 matches it (MBA sign-ins don't scan as staff).
 - 2026-11-28 (mymismo-2026-12-06a): Webinars header: the pulsing rings are centered on the screen icon (now level with the On Air tag, clear of the title), and a big see-through screen sits behind it all to break up the orange.
