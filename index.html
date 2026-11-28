@@ -8680,7 +8680,19 @@ document.addEventListener('click', function (e) {
     var on = toggleSpot(t.getAttribute('data-spot'));
     document.querySelectorAll('[data-spot="' + t.getAttribute('data-spot') + '"]').forEach(function (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); var sp = b.querySelector('span'); if (sp) sp.textContent = on ? 'In My Spots' : 'Save to My Spots'; });
     mxToast(on ? 'Saved to My Spots' : 'Removed from My Spots');
-    if (S.page === 'explore' && !stack.length) { var y0 = window.scrollY; renderPage('explore'); window.scrollTo(0, y0); } else if (S.page === 'explore') S.redrawExplore = true;
+    if (S.page === 'explore' && !stack.length) {
+      /* keep the star you tapped right where it was, even when My Spots appears or disappears above it */
+      var sid = t.getAttribute('data-spot'), rail = t.closest('.prail'), sec = rail && rail.previousElementSibling, lbl = '';
+      while (sec && !sec.classList.contains('section-h')) sec = sec.previousElementSibling;
+      lbl = sec ? sec.textContent : ''; var top0 = t.getBoundingClientRect().top, rx = rail ? rail.scrollLeft : 0;
+      renderPage('explore');
+      var match = null;
+      document.querySelectorAll('#pg-explore [data-spot="' + sid + '"]').forEach(function (b) {
+        var r = b.closest('.prail'), h = r && r.previousElementSibling; while (h && !h.classList.contains('section-h')) h = h.previousElementSibling;
+        if (!match && h && h.textContent === lbl) match = b;
+      });
+      if (match) { var r2 = match.closest('.prail'); if (r2) r2.scrollLeft = rx; window.scrollBy(0, match.getBoundingClientRect().top - top0); }
+    } else if (S.page === 'explore') S.redrawExplore = true;
     return;
   }
   if (t.hasAttribute('data-place')) { placeSheet(t.getAttribute('data-place')); return; }

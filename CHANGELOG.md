@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Nov 28, 2026: Starring a place keeps it right where it was on the screen (the first star no longer jumps the page when My Spots appears).
 - Nov 28, 2026: Favorite places: a star on every restaurant and thing to do (and Save to My Spots on its page) puts it in My Spots at the top of Around the Hotel. Kept on the phone.
 - Nov 28, 2026: Webinars tile: the orange band shows a pulsing on-air signal and how many days until the next webinar (Today, Tomorrow or 9 days away).
 - Nov 28, 2026: My Dashboard in sections: Summit; MISMO Matters, News and Mic'd Up; Join a Workgroup, Certifications, Webinars (full width), Submit an Idea and mismo.org; MISMO Trivia; the two Membership tiles and Sponsor a Summit; MISMO Merch last.
