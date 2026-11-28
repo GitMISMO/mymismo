@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-04o): Tapping the summit header on Summit Home opens the agenda (today during the summit, the first day before it; Your Summit Recap after), with a See the Agenda cue. My Spots is easier to find: a tip says where saved places go, saving shows a See My Spots button that jumps there, and the place window's Save to My Spots is a full-width gold button.
 - 2026-11-28 (mymismo-2026-12-04n): Share MyMISMO: no moving scan line over the QR code, and the "y" in MyMISMO no longer runs into the M.
 - 2026-11-28 (mymismo-2026-12-04m): Meet Our Sponsors is a slim bar with no scrolling logos or tag line and opens the Sponsors page; the Thank You to Our Sponsors band gets the sweeping spotlights, with See All Sponsors and Sponsor a Summit as buttons under it.
 - Nov 28, 2026: Summit Home: the four boxes under the header (they repeated the tab bar) are replaced by Meet Our Sponsors, a stage with sweeping spotlights and the sponsors' logos gliding past, the same size as Snap the Summit.

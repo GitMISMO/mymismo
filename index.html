@@ -217,6 +217,12 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 .pass:after{content:""; position:absolute; inset:0; z-index:-1; opacity:.16;
   background-image:linear-gradient(rgba(116,191,235,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(116,191,235,.55) 1px, transparent 1px);
   background-size:28px 28px; mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 60%, transparent 100%); -webkit-mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 60%, transparent 100%)}
+.pass > .pass-hit.pass-hit{position:absolute; inset:0; z-index:4; border:0; padding:0; margin:0; background:transparent; cursor:pointer; border-radius:inherit}
+.pass-hit:focus-visible{outline:3px solid #74bfeb; outline-offset:-3px}
+.pass-go{display:inline-flex; align-items:center; gap:2px; margin-top:12px; padding:6px 8px 6px 11px; border-radius:7px; background:rgba(116,191,235,.16); border:1px solid rgba(116,191,235,.45); color:#fff; font-size:13.5px; font-weight:700; transition:background .2s}
+.pass-go svg{width:16px; height:16px; color:#74bfeb; transition:transform .2s}
+.pass:hover .pass-go{background:rgba(116,191,235,.28)} .pass:hover .pass-go svg{transform:translateX(2px)}
+.pass:has(.pass-hit:active){transform:scale(.995)}
 .pass .summit{font-weight:600; color:var(--sky-soft); font-size:15px}
 .pass .city{font-family:var(--cond); font-weight:700; font-size:clamp(54px, 15.5vw, 132px); line-height:.86; letter-spacing:-.025em; margin:4px 0 0 -3px; color:#fff; text-wrap:balance}
 .pass .when{display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:12px; color:rgba(255,255,255,.88); font-size:14.5px}
@@ -848,6 +854,14 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .plc-w{position:relative; display:flex; scroll-snap-align:start} .plc-w > .plc{flex:1}
 .spot-star{position:absolute; z-index:2; right:10px; bottom:12px; width:36px; height:36px; display:grid; place-items:center; border-radius:50%; border:1.5px solid rgba(255,255,255,.55); background:rgba(6,32,47,.28); color:#fff; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
 .spot-star svg{width:18px; height:18px} .spot-star.on{background:#f2c14e; border-color:#f2c14e; color:#0d314c; --star-fill:#0d314c}
+#x-spots{scroll-margin-top:84px} #x-spots h2{display:flex; align-items:center; gap:8px} #x-spots h2 svg{width:22px; height:22px; color:#c98500; --star-fill:#f2c14e}
+.spot-tip{display:flex; align-items:center; gap:10px; margin:14px 0 4px; padding:11px 13px; border-radius:10px; border:1px dashed color-mix(in srgb, #f2c14e 70%, var(--border)); background:color-mix(in srgb, #f2c14e 9%, var(--surface)); color:var(--ink-2); font-size:14px; line-height:1.4}
+.spot-tip b{color:var(--ink)} .spot-tip-star{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:rgba(6,32,47,.75); color:#fff} .spot-tip-star svg{width:16px; height:16px}
+.prail.spot-glow .plc{animation:spot-glow 1.8s ease-out}
+@keyframes spot-glow{0%{box-shadow:0 0 0 0 rgba(242,193,78,0)} 25%{box-shadow:0 0 0 4px rgba(242,193,78,.55)} 100%{box-shadow:0 0 0 0 rgba(242,193,78,0)}}
+.place-acts .spot-star.big{width:100%; justify-content:center; margin-top:10px; padding:12px 14px; border:1.5px solid #f2c14e; background:color-mix(in srgb, #f2c14e 12%, var(--surface))}
+.place-acts .spot-star.big.on{background:#f2c14e; color:#0d314c} .place-acts .spot-star.big.on svg{color:#0d314c; --star-fill:#0d314c}
+.place-acts .spot-hint{margin:6px 0 0; text-align:center; font-size:12.5px; color:var(--ink-3)}
 .spot-star.big{position:static; width:auto; height:auto; display:flex; gap:8px; margin-top:12px; padding:11px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font:inherit; font-weight:700; font-size:14.5px}
 .spot-star.big svg{color:#c98500} .spot-star.big.on{background:color-mix(in srgb, #f2c14e 22%, var(--surface)); border-color:#f2c14e; color:var(--ink); --star-fill:#c98500}
 .plc{scroll-snap-align:start; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:8px; text-align:left; min-height:230px; padding:16px; border-radius:18px; border:0; cursor:pointer; color:#fff; font:inherit;
@@ -1069,7 +1083,9 @@ html[data-theme="dark"] .w-merch{background:linear-gradient(115deg, #123143 0%, 
 .mx-fly{position:fixed; z-index:90; pointer-events:none; border-radius:14px; overflow:hidden; transition:transform .7s cubic-bezier(.5,-0.2,.7,1), opacity .7s ease}
 .mx-fly svg{width:100%; height:100%}
 .mx-toast{position:fixed; z-index:91; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:8px; align-items:center; background:#0d314c; color:#fff; padding:11px 16px; border-radius:10px; font-weight:700; font-size:14px; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); animation:tbx-up .35s cubic-bezier(.2,.8,.2,1); transition:opacity .4s, transform .4s}
-.mx-toast svg{width:18px; height:18px; color:#5fe0a8} .mx-toast.out{opacity:0; transform:translateX(-50%) translateY(10px)}
+.mx-toast svg{width:18px; height:18px; color:#5fe0a8} body:not(.dash) .mx-toast.act{bottom:calc(86px + env(safe-area-inset-bottom))} body.sheet-open .mx-toast.act, .sheet.on ~ .mx-toast.act{bottom:calc(24px + env(safe-area-inset-bottom))}
+.mx-toast.act{padding:8px 8px 8px 14px; z-index:200; white-space:nowrap; max-width:calc(100vw - 24px)} .mx-toast.act > span{white-space:nowrap} .mx-toast button{display:inline-flex; align-items:center; gap:2px; margin-left:6px; padding:7px 8px 7px 12px; border:0; border-radius:7px; background:#f2c14e; color:#0d314c; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer} .mx-toast button svg{width:15px; height:15px; color:#0d314c}
+.mx-toast.out{opacity:0; transform:translateX(-50%) translateY(10px)}
 .mx-big{position:relative; background:radial-gradient(120% 100% at 50% 30%, #f6fbff, #d6e6f2)}
 .mx-big-art{max-width:440px; margin:0 auto} .mx-big-art svg{display:block; width:100%; height:auto}
 .mx-detail{display:grid; gap:12px; padding-bottom:110px}
@@ -3560,9 +3576,15 @@ function renderHome() {
   } else {
     flip = '<div class="unit"><div class="state">Thank You</div><div class="lbl">for joining us in ' + esc(S.place) + '</div></div>';
   }
-  var h = greetHead() + '<div class="pass">' + summitArt({ moon: [1132, 82, .95] }) +
+  /* Jonna, Nov 28, 2026: tapping the header opens the agenda (today's day during the summit, the first day before it);
+     once it's over, Your Summit Recap */
+  var after = n.date > S.last, goDay = during ? n.date : ((ds[0] || {}).date || '');
+  var hit = after ? '<button type="button" class="pass-hit" data-recap aria-label="See Your Summit Recap"></button>'
+    : '<button type="button" class="pass-hit" data-go-agenda data-day="' + esc(goDay) + '" aria-label="See the Agenda"></button>';
+  var cue = '<span class="pass-go">' + (after ? 'See Your Summit Recap' : 'See the Agenda') + icon('i-chev') + '</span>';
+  var h = greetHead() + '<div class="pass">' + summitArt({ moon: [1132, 82, .95] }) + hit +
     '<div><div class="summit">' + esc(s.name) + '</div><div class="city">' + esc(S.place) + '</div>' +
-      '<div class="when"><span>' + icon('i-agenda') + esc(s.dates || '') + '</span>' + (s.city ? '<span>' + icon('i-pin') + esc(s.city) + '</span>' : '') + '</div></div>' +
+      '<div class="when"><span>' + icon('i-agenda') + esc(s.dates || '') + '</span>' + (s.city ? '<span>' + icon('i-pin') + esc(s.city) + '</span>' : '') + '</div>' + cue + '</div>' +
     '<div class="flip" id="flip">' + flip + '</div></div>' +
     /* Jonna, Nov 28, 2026: the four boxes repeated the tab bar; Sponsors (the one place the tabs don't go) gets its own stage */
     sponsorsCard() +
@@ -5536,6 +5558,18 @@ function spotId(p) { return p.cat + ':' + slug(p.c.name); }
 function spots() { return load('spots', []); }
 function isSpot(id) { return spots().indexOf(id) >= 0; }
 function toggleSpot(id) { var s = spots(), i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else s.push(id); save('spots', s); return i < 0; }
+/* show My Spots: close any window, open Explore and bring the list into view with a short glow */
+function seeSpots() {
+  closeSheet(true); S.redrawExplore = false;
+  var all = places('all'), mine = all.filter(function (p) { return isSpot(spotId(p)); });
+  if (S.xcat && S.xcat !== 'all' && !mine.some(function (p) { return p.cat === S.xcat; })) S.xcat = 'all';
+  if (S.page === 'explore') renderPage('explore'); else show('explore');
+  setTimeout(function () {
+    var h = document.getElementById('x-spots'); if (!h) return;
+    h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var r = h.nextElementSibling; if (r) { r.classList.remove('spot-glow'); void r.offsetWidth; r.classList.add('spot-glow'); }
+  }, 320);
+}
 function spotStar(p, big) { var id = spotId(p), on = isSpot(id); return '<button type="button" class="spot-star' + (big ? ' big' : '') + (on ? ' on' : '') + '" data-spot="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + esc((on ? 'Remove ' : 'Save ') + p.c.name + (on ? ' from My Spots' : ' to My Spots')) + '">' + icon('i-star') + (big ? '<span>' + (on ? 'In My Spots' : 'Save to My Spots') + '</span>' : '') + '</button>'; }
 function placeByKey(k) { return places('all').filter(function (p) { return p.key === k; })[0] || null; }
 /* The radar: the hotel in the middle, each place on the ring for how far it is, dining to the left, things to do to the right. */
@@ -5604,8 +5638,8 @@ function placeSheet(k) {
   var h = '<div class="cover place-cover" style="--pc:' + PL_COLORS[p.cat] + '"><div class="cv-in"><span class="tag dark">' + esc(c.kind || '') + '</span><div class="d-title">' + esc(c.name) + '</div>' +
     '<div class="d-meta"><span>' + icon('i-walk') + esc(c.distance || '') + '</span>' + (c.address ? '<span>' + icon('i-pin') + esc(c.address) + '</span>' : '') + '</div></div></div>' +
     '<div class="sheet-pad">' + (c.text ? '<p class="lede">' + esc(c.text) + '</p>' : '') +
-    '<div class="d-actions"><a class="btn primary" href="' + esc(mapUrl(c.name, c.address)) + '" target="_blank" rel="noopener">' + icon('i-pin') + 'Directions</a>' +
-    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + '</div>' + spotStar(p, true) + (c.url ? placePeek(c.url) : '') + '</div>';
+    '<div class="place-acts"><div class="d-actions"><a class="btn primary" href="' + esc(mapUrl(c.name, c.address)) + '" target="_blank" rel="noopener">' + icon('i-pin') + 'Directions</a>' +
+    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + '</div>' + spotStar(p, true) + '<p class="spot-hint">Saved places show up in Explore under My Spots.</p></div>' + (c.url ? placePeek(c.url) : '') + '</div>';
   watchPeeks(openSheet(c.name, h));
 }
 function cutoff() {
@@ -5677,8 +5711,10 @@ function renderExplore() {
       h += '<div class="section-h" id="x-around"><h2>Around the Hotel</h2></div><div class="seg">' + [['all', 'Everything'], ['eat', 'Eat and Drink'], ['see', 'Things to Do']].map(function (o) {
         return '<button type="button" data-xcat="' + o[0] + '" aria-pressed="' + (cat === o[0]) + '"' + (o[0] !== 'all' ? ' style="--pc:' + PL_COLORS[o[0]] + '"' : '') + '>' + (o[0] !== 'all' ? '<i></i>' : '') + o[1] + '</button>';
       }).join('') + '</div>' + radar();
+      /* Jonna, Nov 28, 2026: until something is saved, say where saved places go */
+      if (!spots().length) h += '<p class="spot-tip"><span class="spot-tip-star">' + icon('i-star') + '</span><span>Tap the star on any place to save it. Your saved places show up right here as <b>My Spots</b>.</span></p>';
       var mine = all.filter(function (p) { return isSpot(spotId(p)) && (cat === 'all' || cat === p.cat); }).sort(function (a, b) { return a.min - b.min; });
-      if (mine.length) h += '<div class="section-h"><h2>My Spots</h2><span class="count">' + mine.length + '</span></div><div class="prail">' + mine.map(pcard).join('') + '</div>';
+      if (mine.length) h += '<div class="section-h" id="x-spots"><h2>' + icon('i-star') + 'My Spots</h2><span class="count">' + mine.length + '</span></div><div class="prail">' + mine.map(pcard).join('') + '</div>';
       [['eat', 'where-to-eat'], ['see', 'what-to-see']].forEach(function (pair) {
         if (cat !== 'all' && cat !== pair[0]) return;
         var sec = gsec(pair[1]); if (!sec || !sec.cards.length) return;
@@ -7026,9 +7062,11 @@ function mxFly(fromEl) {
   f.style.transform = 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top + b.height / 2 - a.top - a.height / 2) + 'px) scale(.12) rotate(18deg)'; f.style.opacity = '.4';
   setTimeout(function () { f.remove(); }, 720);
 }
-function mxToast(msg) {
-  var t = document.createElement('div'); t.className = 'mx-toast'; t.innerHTML = icon('i-check') + '<span>' + esc(msg) + '</span>'; document.body.appendChild(t);
-  setTimeout(function () { t.classList.add('out'); }, 1800); setTimeout(function () { t.remove(); }, 2300);
+function mxToast(msg, act) {
+  document.querySelectorAll('.mx-toast.act').forEach(function (o) { o.remove(); });
+  var t = document.createElement('div'); t.className = 'mx-toast' + (act ? ' act' : ''); t.innerHTML = icon('i-check') + '<span>' + esc(msg) + '</span>' + (act ? '<button type="button">' + esc(act.label) + icon('i-chev') + '</button>' : ''); document.body.appendChild(t);
+  if (act) t.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); t.remove(); act.fn(); });
+  var ms = act ? 4200 : 1800; setTimeout(function () { t.classList.add('out'); }, ms); setTimeout(function () { t.remove(); }, ms + 500);
 }
 function mxBagBtn() { return '<button type="button" class="mx-bagbtn" data-mx-bag aria-label="Your bag">' + icon('i-tag') + '<b>' + bagCount() + '</b></button>'; }
 function mxCard(p, i) {
@@ -8740,7 +8778,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-spot')) {
     var on = toggleSpot(t.getAttribute('data-spot'));
     document.querySelectorAll('[data-spot="' + t.getAttribute('data-spot') + '"]').forEach(function (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); var sp = b.querySelector('span'); if (sp) sp.textContent = on ? 'In My Spots' : 'Save to My Spots'; });
-    mxToast(on ? 'Saved to My Spots' : 'Removed from My Spots');
+    mxToast(on ? 'Saved to My Spots' : 'Removed from My Spots', on && !(S.page === 'explore' && !stack.length && document.getElementById('x-spots') && document.getElementById('x-spots').getBoundingClientRect().top > 60) ? { label: 'See My Spots', fn: seeSpots } : null);
     if (S.page === 'explore' && !stack.length) {
       /* keep the star you tapped right where it was, even when My Spots appears or disappears above it */
       var sid = t.getAttribute('data-spot'), rail = t.closest('.prail'), sec = rail && rail.previousElementSibling, lbl = '';
