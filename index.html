@@ -9325,6 +9325,7 @@ function installHint() {
   if (ios) { txt.innerHTML = '<b>Put MyMISMO on your Home Screen.</b> Tap <svg width="16" height="16" style="vertical-align:-3px" aria-label="Share"><use href="#i-share"/></svg> Share, then Add to Home Screen.'; box.classList.add('on'); }
   else if (deferred) { txt.innerHTML = '<b>Install MyMISMO</b> to open it like an app.'; go.hidden = false; box.classList.add('on'); }
 }
+var INSTALL_ASKING = false;
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; installHint(); });
 
 /* ---------- events ---------- */
@@ -9456,7 +9457,7 @@ document.addEventListener('click', function (e) {
   if (t.id === 'acct-btn') { if (A.token) profileSheet(false); else signInSheet(); return; }
   if (t.id === 'msg-btn') { inboxSheet(); return; }
   if (t.id === 'install-x') { save('install-dismissed', true); $('#install').classList.remove('on'); return; }
-  if (t.id === 'install-go' && deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $('#install').classList.remove('on'); }); return; }
+  if (t.id === 'install-go' && deferred) { INSTALL_ASKING = true; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; INSTALL_ASKING = false; $('#install').classList.remove('on'); }, function () { INSTALL_ASKING = false; }); return; }
 });
 $('#sheet-back').addEventListener('click', function () { closeSheet(true); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && stack.length) closeSheet(false); });
@@ -9509,8 +9510,12 @@ start();
 setInterval(function () { if (S.summit && (S.page === 'home' || S.page === 'agenda' || S.page === 'dash') && !stack.length && !(document.activeElement && document.activeElement.matches('input,textarea'))) renderPage(S.page); }, 60000);
 /* Keep the installed app current: check for a new version whenever it's opened or brought back, and when one
    arrives, reload (right away if nothing is open, otherwise as soon as the open panels are closed). */
-var RELOAD_WAITING = false;
-function reloadWhenFree() { if (!stack.length) location.reload(); else RELOAD_WAITING = true; }
+var RELOAD_WAITING = false, OPENED_AT = Date.now();
+/* Jonna, Nov 28, 2026 (scanned the QR code, tapped Install, and the page refreshed out from under it): a page opened in the
+   last two minutes already came straight from the website, so the new version is the one showing and there's nothing
+   to reload; and while the install offer is up, the reload waits until a pop-up is next closed */
+function installUp() { var b = document.getElementById('install'); return !!(b && b.classList.contains('on')) || INSTALL_ASKING; }
+function reloadWhenFree() { if (Date.now() - OPENED_AT < 120000) return; if (!stack.length && !installUp()) location.reload(); else RELOAD_WAITING = true; }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   var hadSW = !!navigator.serviceWorker.controller;
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
