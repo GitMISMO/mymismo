@@ -1,0 +1,99 @@
+--- a/_dev/aws/index.mjs	2026-11-28 13:25:27.069619253 -0700
++++ b/_dev/aws/index.mjs	2026-11-28 13:25:27.071845331 -0700
+@@ -3270,6 +3270,84 @@
+ }
+ export const __mm20Remind = mm20Remind;
+ 
++/* --- relay request 21: the summit survey in MyMISMO (Jonna, Nov 28, 2026) -----------------------------------------
++ * Replaces the SurveyMonkey surveys. Two surveys a summit, the questions MISMO has asked since 2026 (MyMISMO shows them):
++ * 'sessions' (Tuesday's General Sessions, Top 3) and 'experience' (the summit overall, in person or virtual).
++ * Switched on with "survey": true on the mymismo project.
++ *   POST /mymismo/survey/answer { summit, survey, device, answers, drawing? }   (no sign-in) -> { ok }
++ *        device: a random id the phone keeps, so one phone has one answer per survey (sending again replaces it).
++ *        answers: { <question id>: text (2,000) | choice (120) | [up to 3 choices] | { <row>: 1-5 or 'NA' } }, 30 at most.
++ *        drawing: an email, only if the person ticked the $50 gift card drawing; kept apart from the answers.
++ *        Open from the summit's first day to 14 days after its last day.
++ *   GET  /mymismo/staff/survey?summit=<id>   (STAFF, alertSenders) -> { summit, sessions: { count, responses },
++ *        experience: { count, responses }, drawing: [emails] }   for MISMO Media's results.
++ * Answers name no one: no email, name or IP is kept with them. */
++const MM21_SURVEYS = ['sessions', 'experience'], MM21_DEVICE = /^[A-Za-z0-9_-]{16,40}$/, MM21_QID = /^[a-z][a-z0-9_]{0,30}$/;
++const mm21Path = (s, v) => `survey/${s}/${v}.json`, mm21Draw = s => `survey/${s}/drawing.json`;
++export function mm21clean(a) {
++  if (!a || typeof a !== 'object' || Array.isArray(a)) return { error: 'Answers must be a list of questions.' };
++  const out = {}, keys = Object.keys(a);
++  if (!keys.length || keys.length > 30) return { error: 'An answer needs 1 to 30 questions.' };
++  for (const k of keys) {
++    if (!MM21_QID.test(k)) return { error: 'Unknown question.' };
++    const v = a[k];
++    if (typeof v === 'string') { const x = mmStr(v, 2000); if (x) out[k] = x; }
++    else if (Array.isArray(v)) { if (v.length > 3 || v.some(x => typeof x !== 'string')) return { error: 'Pick up to 3.' }; const x = v.map(y => mmStr(y, 200)).filter(Boolean); if (x.length) out[k] = x; }
++    else if (v && typeof v === 'object') {
++      const rows = Object.keys(v); if (rows.length > 12) return { error: 'Too many ratings.' };
++      const r = {}; for (const row of rows) { const n = v[row]; if (!(n === 'NA' || (Number.isInteger(n) && n >= 1 && n <= 5))) return { error: 'Ratings are 1 to 5 or NA.' }; r[mmStr(row, 80)] = n; }
++      if (Object.keys(r).length) out[k] = r;
++    } else if (v != null) return { error: 'Unknown answer.' };
++  }
++  return Object.keys(out).length ? { answers: out } : { error: 'The survey is empty.' };
++}
++async function mm21Answer(event, proj, headers) {
++  const raw = (await projects())[MM_PROJECT]; if (!raw || raw.survey !== true) return respond(404, { error: 'NOT_FOUND' });
++  const pre = mmPre(event, proj, headers); if (pre.error) return pre.error;
++  const b = pre.body, now = Date.now();
++  if (!mmAllowed('survey', mmIp(event), 120, now)) return respond(429, { error: 'TOO_MANY', message: 'Please wait a few minutes.' });
++  const summit = mmStr(b.summit, 31), survey = MM21_SURVEYS.includes(b.survey) ? b.survey : '', device = String(b.device || '');
++  if (!MM_SUMMIT.test(summit) || !survey || !MM21_DEVICE.test(device)) return respond(400, { error: 'INVALID' });
++  const feed = await mmFeed(proj); if (feed.error) return respond(502, { error: 'UNAVAILABLE' });
++  const s = feed.summits[summit]; if (!s) return respond(404, { error: 'NO_SUMMIT' });
++  const first = Date.parse(s.first + 'T00:00:00Z'), last = Date.parse(s.last + 'T00:00:00Z');
++  if ((Number.isFinite(first) && now < first - 86_400_000) || (Number.isFinite(last) && now > last + 15 * 86_400_000)) return respond(409, { error: 'CLOSED', message: 'This survey is closed.' });
++  const c = mm21clean(b.answers); if (c.error) return respond(400, { error: 'INVALID', problems: [c.error] });
++  const draw = b.drawing == null || b.drawing === '' ? '' : mmStr(b.drawing, 254).toLowerCase();
++  if (draw && !mmEmailOk(draw)) return respond(400, { error: 'INVALID', problems: ['That email doesn’t look right.'] });
++  const key = createHash('sha256').update('mymismo-survey:' + summit + ':' + device).digest('hex').slice(0, 20), branch = proj.branch || 'main';
++  const w = await updateRepoJson(proj.repo, branch, mm21Path(summit, survey), d => {
++    d.docs = d.docs && typeof d.docs === 'object' && !Array.isArray(d.docs) ? d.docs : {};
++    if (!d.docs[key] && Object.keys(d.docs).length >= 5000) throw new Error('full');
++    d.docs[key] = { answers: c.answers, at: now }; return d;
++  }, 'MyMISMO: a summit survey answer').catch(() => ({ error: 'THROWN' }));
++  if (!w || w.error) return respond(502, { error: 'NOT_SAVED', message: 'That couldn’t be sent just now. Please try again.' });
++  if (draw) await updateRepoJson(proj.repo, branch, mm21Draw(summit), d => {
++    d.docs = d.docs && typeof d.docs === 'object' && !Array.isArray(d.docs) ? d.docs : {}; d.docs[key] = { email: draw, at: now }; return d;
++  }, 'MyMISMO: a gift card drawing entry').catch(() => null);
++  return respond(200, { ok: true });
++}
++async function mm21Results(event, proj, headers) {
++  const raw = (await projects().catch(() => ({})))[MM_PROJECT]; if (!raw || raw.survey !== true) return respond(404, { error: 'NOT_FOUND' });
++  if (headers['origin'] !== proj.origin) return respond(403, { error: 'ORIGIN' });
++  const auth = headers['authorization'] || headers['Authorization'] || '';
++  const t = auth.startsWith('Bearer ') && process.env.AUTH_SECRET ? verifyToken(auth.slice(7).trim(), process.env.AUTH_SECRET) : { error: 'NO' };
++  const staff = (Array.isArray(raw.alertSenders) ? raw.alertSenders : []).map(x => String(x).toLowerCase());
++  if (t.error || !t.sub || t.kind || !staff.includes(String(t.sub).toLowerCase())) return respond(403, { error: 'NOT_ALLOWED' });
++  const dir = await loadAccess();
++  if (dir.error || !personByEmail(dir.people, t.sub) || tokenIsStale(t, personByEmail(dir.people, t.sub))) return respond(401, { error: 'SIGN_IN' });
++  const summit = mmStr((event.queryStringParameters || {}).summit, 31); if (!MM_SUMMIT.test(summit)) return respond(400, { error: 'INVALID' });
++  const branch = proj.branch || 'main', out = { summit };
++  for (const v of MM21_SURVEYS) {
++    const r = await readFile(proj.repo, branch, mm21Path(summit, v)); if (r.status !== 200 && r.status !== 404) return respond(502, { error: 'UNAVAILABLE' });
++    const docs = Object.values((r.data && r.data.docs) || {}).sort((a, b) => a.at - b.at);
++    out[v] = { count: docs.length, responses: docs.map(d => ({ answers: d.answers, at: d.at })) };
++  }
++  const dr = await readFile(proj.repo, branch, mm21Draw(summit));
++  out.drawing = Object.values((dr.data && dr.data.docs) || {}).map(d => d.email).filter(Boolean);
++  return respond(200, out);
++}
++
+ /* --- relay request 17: name tag scanning and Summit Photos (Jonna, Nov 27, 2026) ------------------------------------
+  * Switched on in the mymismo entry of projects.json: scan: true for /scan/*, photos: true for /photos/*. Both need the
+  * attendee list (attendeeFeed) carrying each person's registration numbers (reg, CN-055).
+@@ -4643,6 +4721,11 @@
+     if (method !== 'GET') return respond(405, { error: 'METHOD' });
+     return mm17Stats(event, proj, headers);
+   }
++  if (subPath === '/survey/answer' || subPath === '/staff/survey') {   /* relay request 21: the summit survey */
++    const mm = await mmConfig(proj).catch(() => null); if (!mm) return respond(404, { error: 'NOT_FOUND' });
++    if (subPath === '/survey/answer') { if (method !== 'POST') return respond(405, { error: 'METHOD' }); return mm21Answer(event, mm, headers); }
++    if (method !== 'GET') return respond(405, { error: 'METHOD' }); return mm21Results(event, mm, headers);
++  }
+   if (subPath === '/staff/reports') {   /* relay request 15: attendee reports for the MISMO team */
+     const mm = await mmConfig(proj).catch(() => null); if (!mm) return respond(404, { error: 'NOT_FOUND' });
+     if (method !== 'GET' && method !== 'POST') return respond(405, { error: 'METHOD' });

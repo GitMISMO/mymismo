@@ -21,6 +21,9 @@ you and doesn't track what you do in the app. Your schedule, settings and the na
   address your phone's notification service gives the app (it doesn't name you), and for Workgroup Meeting Reminders,
   the workgroups you follow so the reminders go to the right meetings. Turning them off removes it. Notifications are
   always your choice, are off until you turn them on, and the app works the same without them.
+- **Summit surveys:** your answers to the General Sessions and Summit Experience surveys, kept without your name or
+  email. If you choose to enter the gift card drawing, the email you give for it, kept apart from your answers and used
+  only for the drawing.
 - **MISMO Trivia ranked play and Head to Head:** the name you give (shown as first name and last initial), your scores,
   which questions you've had, your Trivia contacts and your Head to Head games.
 - **Summit photos you send:** the photos you choose to send to MISMO from Summit Photos, with your name, so MISMO can
