@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-05{): Webinars header: the pulsing rings are centered on the screen icon (now level with the On Air tag, clear of the title), and a big see-through screen sits behind it all to break up the orange.
 - 2026-11-28 (mymismo-2026-12-05z): The Mic'd Up window got a glow up: a studio backdrop in Mic'd Up's pink and sky, the mic in a glass badge with on-air rings, an On Air light, a sound meter across the header, a glowing frame around the video, and Now Playing with a small sound meter on the episode that's playing.
 - 2026-11-28 (mymismo-2026-12-05y): MyMISMO is app only. In a computer's browser it shows a big QR code and three steps to get the app on a phone; in a phone's browser it shows the install screen (Install on Android, Share then Add to Home Screen on iPhone, or open-in-your-browser for in-app browsers like LinkedIn's). The installed app opens as usual. People given MyMISMO in People & Access keep a link to the web version for testing.
 - 2026-11-28 (mymismo-2026-12-05x): Anyone given MyMISMO in People & Access, at any level (MBA staff included), gets the name tag scanner for Check-In and Who I Met, with no Meeting Trackers access needed; Log a Touchpoint stays with Summit HQ at admin or staff. Relay request 22 makes the relay match.

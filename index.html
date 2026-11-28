@@ -728,11 +728,16 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 .wbh-air{display:inline-flex; align-items:center; gap:8px; padding:5px 11px 5px 9px; border-radius:6px; background:rgba(60,14,0,.32); border:1px solid rgba(255,243,236,.45); font-size:12.5px; font-weight:800; letter-spacing:.06em; color:#fff}
 .wbh-air i{width:9px; height:9px; border-radius:50%; background:#ff4d3d; box-shadow:0 0 0 3px rgba(255,77,61,.25), 0 0 12px #ff4d3d; animation:wbh-blink 2s ease-in-out infinite}
 @keyframes wbh-blink{0%,100%{opacity:1} 50%{opacity:.35}}
-.wbh-rings{position:absolute; right:-70px; top:-70px; width:280px; height:280px; z-index:-1}
+.wbh-rings{position:absolute; right:-95px; top:-101px; width:280px; height:280px; z-index:-1}   /* centered on the screen icon (Jonna, Nov 28, 2026) */
 .wbh-rings i{position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,243,236,.5); transform:scale(.25); opacity:0; animation:wbh-ring 4.5s ease-out infinite}
 .wbh-rings i:nth-child(2){animation-delay:1.5s} .wbh-rings i:nth-child(3){animation-delay:3s}
 @keyframes wbh-ring{0%{transform:scale(.25); opacity:.7} 100%{transform:scale(1); opacity:0}}
-.wbh-wm{position:absolute; right:22px; top:24px; z-index:-1; width:64px; height:64px; display:grid; place-items:center; border-radius:50%; background:rgba(255,243,236,.16)} .wbh-wm svg{width:34px; height:34px; color:#fff}
+.wbh-wm{position:absolute; right:20px; top:14px; z-index:-1; width:50px; height:50px; display:grid; place-items:center; border-radius:50%; background:rgba(255,243,236,.16)} .wbh-wm svg{width:27px; height:27px; color:#fff}
+/* a big see-through screen behind it all, to break up the orange */
+.wbh-screen{position:absolute; z-index:-2; right:-46px; top:58px; width:250px; height:auto; transform:rotate(8deg); pointer-events:none}
+.wbh-screen rect{fill:rgba(255,255,255,.1); stroke:rgba(255,255,255,.28); stroke-width:5}
+.wbh-screen .pl{fill:rgba(255,255,255,.22)}
+.wbh-screen .st{fill:none; stroke:rgba(255,255,255,.28); stroke-width:7; stroke-linecap:round}
 .wbh-next{display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"k c" "t c" "w c"; align-items:center; column-gap:12px; margin-top:16px; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.96); color:#0d314c; box-shadow:0 12px 24px -14px rgba(60,14,0,.6)}
 .wbh-k{grid-area:k; font-size:12px; font-weight:800; color:#b8471a} .wbh-next > b{grid-area:t; font-size:15.5px; line-height:1.25; margin-top:2px} .wbh-when{grid-area:w; font-size:13px; color:#456179; margin-top:3px}
 .wbh-next .wt-count{grid-area:c; color:#eb6834} .wbh-next .wt-air circle{fill:#eb6834} .wbh-next .wt-air path{stroke:#eb6834} .wbh-next .wt-n i{color:#b8471a}
@@ -7806,7 +7811,8 @@ function webinarsSheet() {
   var up = upcomingWebinars(), w = up[0];
   /* Jonna, Nov 28, 2026: a header like the other windows: the tile's orange, an on-air sign and broadcast rings, and
      the next webinar with how far off it is */
-  var hero = '<section class="wbh"><span class="wbh-rings" aria-hidden="true"><i></i><i></i><i></i></span><span class="wbh-wm" aria-hidden="true">' + icon('i-webinar') + '</span>' +
+  var hero = '<section class="wbh"><svg class="wbh-screen" viewBox="0 0 240 190" aria-hidden="true"><rect x="8" y="8" width="224" height="140" rx="12"/><path class="pl" d="M104 54v48l40-24z"/><path class="st" d="M120 148v26M80 180h80"/></svg>' +
+    '<span class="wbh-rings" aria-hidden="true"><i></i><i></i><i></i></span><span class="wbh-wm" aria-hidden="true">' + icon('i-webinar') + '</span>' +
     '<span class="wbh-air"><i></i>' + (w && daysBetween(nowAt().date, w.date) <= 0 ? 'On Air Today' : 'On Air') + '</span><h2>MISMO Webinars</h2>' +
     '<p>' + (up.length ? up.length + ' coming up' : 'New ones show up here as soon as they\'re announced') + '</p>' +
     (w ? '<div class="wbh-next"><span class="wbh-k">Next Up</span><b>' + esc(w.title) + '</b><span class="wbh-when">' + esc(longDate(w.date)) + (w.start ? ', ' + esc(w.start) + ' ET' : '') + '</span>' + wtCount(w.date) + '</div>' : '') + '</section>';
