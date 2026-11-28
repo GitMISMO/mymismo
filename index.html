@@ -223,6 +223,9 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 .pass-go svg{width:16px; height:16px; color:#74bfeb; transition:transform .2s}
 .pass:hover .pass-go{background:rgba(116,191,235,.28)} .pass:hover .pass-go svg{transform:translateX(2px)}
 .pass:has(.pass-hit:active){transform:scale(.995)}
+/* the words flow around the moon (whatever the font or width), so they never run under it */
+.pass-room{float:right; width:calc(clamp(88px, 25vw, 136px) * .73 - 6px); height:calc(clamp(88px, 25vw, 136px) * .73 - 12px); shape-outside:margin-box}
+@media (min-width:700px) and (min-height:541px){ .pass-room{display:none} }
 .pass > svg.pass-moon.pass-moon{position:absolute; top:4px; right:4px; width:clamp(88px, 25vw, 136px); height:auto; z-index:0; pointer-events:none}
 .pass .summit{font-weight:600; color:var(--sky-soft); font-size:15px}
 .pass .city{font-family:var(--cond); font-weight:700; font-size:clamp(54px, 15.5vw, 132px); line-height:.86; letter-spacing:-.025em; margin:4px 0 0 -3px; color:#fff; text-wrap:balance}
@@ -3711,7 +3714,7 @@ function renderHome() {
   /* Jonna, Nov 28, 2026: the moon sits in the header's own top-right corner at every width, never touching the words */
   var moon = cityArt(S.place, {}) ? '<svg class="pass-moon" viewBox="1000 -14 220 220" aria-hidden="true" focusable="false"><defs><radialGradient id="pmh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#cfeafb" stop-opacity=".35"/><stop offset="100%" stop-color="#cfeafb" stop-opacity="0"/></radialGradient></defs><circle cx="1110" cy="96" r="100" fill="url(#pmh)"/><path d="M1098,50 a50,50 0 1,0 50,74 a40,40 0 1,1 -50,-74 Z" fill="#d9eefa"/></svg>' : '';
   var h = greetHead() + '<div class="pass">' + summitArt(moon ? { noMoon: true } : { moon: [1132, 82, .95] }) + moon + hit +
-    '<div><div class="summit">' + esc(s.name) + '</div><div class="city">' + esc(S.place) + '</div>' +
+    '<div>' + (moon ? '<span class="pass-room" aria-hidden="true"></span>' : '') + '<div class="summit">' + esc(s.name) + '</div><div class="city">' + esc(S.place) + '</div>' +
       '<div class="when"><span>' + icon('i-agenda') + esc(s.dates || '') + '</span>' + (s.city ? '<span>' + icon('i-pin') + esc(s.city) + '</span>' : '') + '</div>' + cue + '</div>' +
     '<div class="flip" id="flip">' + flip + '</div></div>' +
     /* Jonna, Nov 28, 2026: the four boxes repeated the tab bar; Sponsors (the one place the tabs don't go) gets its own stage */
