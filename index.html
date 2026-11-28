@@ -845,6 +845,11 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 @keyframes fade-in{to{opacity:.92}}
 .sec-intro{color:var(--ink-2); margin:-4px 0 12px}
 .prail{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(230px, 70%); gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -14px; padding:4px 14px 10px; scrollbar-width:none}
+.plc-w{position:relative; display:flex; scroll-snap-align:start} .plc-w > .plc{flex:1}
+.spot-star{position:absolute; z-index:2; right:10px; bottom:12px; width:36px; height:36px; display:grid; place-items:center; border-radius:50%; border:1.5px solid rgba(255,255,255,.55); background:rgba(6,32,47,.28); color:#fff; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.spot-star svg{width:18px; height:18px} .spot-star.on{background:#f2c14e; border-color:#f2c14e; color:#0d314c; --star-fill:#0d314c}
+.spot-star.big{position:static; width:auto; height:auto; display:flex; gap:8px; margin-top:12px; padding:11px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font:inherit; font-weight:700; font-size:14.5px}
+.spot-star.big svg{color:#c98500} .spot-star.big.on{background:color-mix(in srgb, #f2c14e 22%, var(--surface)); border-color:#f2c14e; color:var(--ink); --star-fill:#c98500}
 .plc{scroll-snap-align:start; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:8px; text-align:left; min-height:230px; padding:16px; border-radius:18px; border:0; cursor:pointer; color:#fff; font:inherit;
   background:linear-gradient(155deg, color-mix(in srgb, var(--pc) 85%, #fff 0%), color-mix(in srgb, var(--pc) 35%, #06202f) 70%)}
 .plc:after{content:""; position:absolute; right:-40px; bottom:-40px; width:160px; height:160px; border-radius:50%; border:22px solid rgba(255,255,255,.1)}
@@ -5487,6 +5492,12 @@ function places(which) {
   });
   return out;
 }
+/* Jonna, Nov 28, 2026: favorite places, kept on the phone by name (the website's list order can change) */
+function spotId(p) { return p.cat + ':' + slug(p.c.name); }
+function spots() { return load('spots', []); }
+function isSpot(id) { return spots().indexOf(id) >= 0; }
+function toggleSpot(id) { var s = spots(), i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else s.push(id); save('spots', s); return i < 0; }
+function spotStar(p, big) { var id = spotId(p), on = isSpot(id); return '<button type="button" class="spot-star' + (big ? ' big' : '') + (on ? ' on' : '') + '" data-spot="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + esc((on ? 'Remove ' : 'Save ') + p.c.name + (on ? ' from My Spots' : ' to My Spots')) + '">' + icon('i-star') + (big ? '<span>' + (on ? 'In My Spots' : 'Save to My Spots') + '</span>' : '') + '</button>'; }
 function placeByKey(k) { return places('all').filter(function (p) { return p.key === k; })[0] || null; }
 /* The radar: the hotel in the middle, each place on the ring for how far it is, dining to the left, things to do to the right. */
 function radar(big) {
@@ -5544,10 +5555,10 @@ function radarSheet() {
 }
 function pcard(p) {
   var c = p.c;
-  return '<button type="button" class="plc" data-place="' + esc(p.key) + '" style="--pc:' + PL_COLORS[p.cat] + '">' +
+  return '<div class="plc-w">' + spotStar(p) + '<button type="button" class="plc" data-place="' + esc(p.key) + '" style="--pc:' + PL_COLORS[p.cat] + '">' +
     '<span class="pc-top"><span class="pc-kind">' + esc(c.kind || (p.cat === 'eat' ? 'Dining' : 'Things to Do')) + '</span><span class="pc-min"><b>' + (p.min === 0 ? icon('i-hotel') : p.min) + '</b>' + (p.min === 0 ? '' : '<i>min</i>') + '</span></span>' +
     '<span class="pc-name">' + esc(c.name) + '</span>' + (c.text ? '<span class="pc-text">' + esc(c.text) + '</span>' : '') +
-    '<span class="pc-foot">' + icon('i-walk') + esc(c.distance || '') + '</span></button>';
+    '<span class="pc-foot">' + icon('i-walk') + esc(c.distance || '') + '</span></button></div>';
 }
 function placeSheet(k) {
   var p = placeByKey(k); if (!p) return; var c = p.c;
@@ -5555,7 +5566,7 @@ function placeSheet(k) {
     '<div class="d-meta"><span>' + icon('i-walk') + esc(c.distance || '') + '</span>' + (c.address ? '<span>' + icon('i-pin') + esc(c.address) + '</span>' : '') + '</div></div></div>' +
     '<div class="sheet-pad">' + (c.text ? '<p class="lede">' + esc(c.text) + '</p>' : '') +
     '<div class="d-actions"><a class="btn primary" href="' + esc(mapUrl(c.name, c.address)) + '" target="_blank" rel="noopener">' + icon('i-pin') + 'Directions</a>' +
-    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + '</div>' + (c.url ? placePeek(c.url) : '') + '</div>';
+    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + '</div>' + spotStar(p, true) + (c.url ? placePeek(c.url) : '') + '</div>';
   watchPeeks(openSheet(c.name, h));
 }
 function cutoff() {
@@ -5627,6 +5638,8 @@ function renderExplore() {
       h += '<div class="section-h" id="x-around"><h2>Around the Hotel</h2></div><div class="seg">' + [['all', 'Everything'], ['eat', 'Eat and Drink'], ['see', 'Things to Do']].map(function (o) {
         return '<button type="button" data-xcat="' + o[0] + '" aria-pressed="' + (cat === o[0]) + '"' + (o[0] !== 'all' ? ' style="--pc:' + PL_COLORS[o[0]] + '"' : '') + '>' + (o[0] !== 'all' ? '<i></i>' : '') + o[1] + '</button>';
       }).join('') + '</div>' + radar();
+      var mine = all.filter(function (p) { return isSpot(spotId(p)) && (cat === 'all' || cat === p.cat); }).sort(function (a, b) { return a.min - b.min; });
+      if (mine.length) h += '<div class="section-h"><h2>My Spots</h2><span class="count">' + mine.length + '</span></div><div class="prail">' + mine.map(pcard).join('') + '</div>';
       [['eat', 'where-to-eat'], ['see', 'what-to-see']].forEach(function (pair) {
         if (cat !== 'all' && cat !== pair[0]) return;
         var sec = gsec(pair[1]); if (!sec || !sec.cards.length) return;
@@ -7730,6 +7743,7 @@ function closeSheet(all) {
   if (!stack.length) { var back = $('#sheet-back'); back.classList.remove('on'); setTimeout(function () { if (!stack.length) back.hidden = true; }, 220); document.body.style.overflow = ''; }
   if (window.MismoBack) MismoBack.check();
   if (!stack.length && RELOAD_WAITING) setTimeout(function () { location.reload(); }, 300);
+  if (!stack.length && S.redrawExplore) { S.redrawExplore = false; if (S.page === 'explore') { var y = window.scrollY; renderPage('explore'); window.scrollTo(0, y); } }
 }
 function topSheet() { return stack[stack.length - 1] || null; }
 /* Jonna, Nov 27, 2026 (does it get around like other apps?): a pop-up can be pulled down to close it, the way the bar at
@@ -8662,6 +8676,13 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-walk-next')) { var nx = walkNextMine(); if (nx) walkSheet(nx.room); return; }
   if (t.hasAttribute('data-play')) { playIn(t.closest('.player'), t.getAttribute('data-play')); return; }
   if (t.hasAttribute('data-live')) { liveSheet(); return; }
+  if (t.hasAttribute('data-spot')) {
+    var on = toggleSpot(t.getAttribute('data-spot'));
+    document.querySelectorAll('[data-spot="' + t.getAttribute('data-spot') + '"]').forEach(function (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); var sp = b.querySelector('span'); if (sp) sp.textContent = on ? 'In My Spots' : 'Save to My Spots'; });
+    mxToast(on ? 'Saved to My Spots' : 'Removed from My Spots');
+    if (S.page === 'explore' && !stack.length) { var y0 = window.scrollY; renderPage('explore'); window.scrollTo(0, y0); } else if (S.page === 'explore') S.redrawExplore = true;
+    return;
+  }
   if (t.hasAttribute('data-place')) { placeSheet(t.getAttribute('data-place')); return; }
   if (t.hasAttribute('data-xcat')) { S.xcat = t.getAttribute('data-xcat'); renderPage('explore'); return; }
   if (t.hasAttribute('data-webinars')) { webinarsSheet(); return; }
