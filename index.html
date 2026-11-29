@@ -7935,6 +7935,9 @@ function renderDash() {
       if (mixed++ % 2) r.unshift(wide); else r.push(wide);
     });
     ws = [].concat.apply([], rows);
+    /* Jonna, Nov 28, 2026: four across, LinkedIn comes before Merch (on a phone held upright, Merch is first) */
+    var mi = -1, li = -1; ws.forEach(function (w, k) { if (/class="wd [^"]*\bw-merch\b/.test(w)) mi = k; if (/class="wd [^"]*\bw-li\b/.test(w)) li = k; });
+    if (mi >= 0 && li === mi + 1) { var tmp = ws[mi]; ws[mi] = ws[li]; ws[li] = tmp; }
   }
   h += '<div class="dash-grid">' + ws.join('') + '</div>';
   return h;
