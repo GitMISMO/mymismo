@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-06u): The Certifications window has its own certificate header instead of the website's skyline: the tile's seal and ribbon, a thin gold frame, the fine wavy certificate lines and a faint seal in the corner.
 - 2026-11-28 (mymismo-2026-12-06t): Four across (a phone turned sideways, tablets, computers), MISMO on LinkedIn comes before MISMO Merch; on a phone held upright Merch stays first.
 - 2026-11-28 (mymismo-2026-12-06s): On the MISMO Merch tile, "and more" stays together on one line.
 - 2026-11-28 (mymismo-2026-12-06r): On the MISMO Merch square (phone held upright), Wear the Standard sits a little lower.
