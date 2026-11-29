@@ -526,7 +526,8 @@ body.dash{padding-left:0; padding-bottom:env(safe-area-inset-bottom)}
 .dh-wx{display:inline-flex; align-items:center; gap:5px; color:var(--ink-2); font:inherit; font-size:13px}
 .dh-wx svg{width:17px; height:17px; color:var(--link)} .dh-wx b{font-weight:800; color:var(--ink)} .dh-wx > span{color:var(--ink-3); font-weight:600}
 .dh-wx.go{padding:2px 4px 2px 6px; border-radius:6px; border:1px solid transparent; background:none; cursor:pointer}
-.dh-wx.go:hover{border-color:var(--border); background:var(--surface)} .dh-wx.go > svg:last-child{width:13px; height:13px; color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){ .dh-wx.go:hover{border-color:var(--border); background:var(--surface)} }   /* Jonna, Nov 29, 2026: on touch screens the outline stuck after a tap */
+.dh-wx.go:focus-visible{border-color:var(--link); background:var(--surface)} .dh-wx.go > svg:last-child{width:13px; height:13px; color:var(--ink-3)}
 .wxs{display:grid; grid-template-columns:minmax(0, 1fr); gap:8px; padding:14px 14px 20px}
 .wxs-load{display:flex; gap:10px; align-items:center; padding:30px 10px; color:var(--ink-2)} .wxs-load svg{width:26px; height:26px; color:var(--link)}
 .wxs-now{position:relative; overflow:hidden; isolation:isolate; border-radius:22px; min-height:300px; color:#fff; background:linear-gradient(175deg, #5bb6ec 0%, #2f8fd0 55%, #1d6aa6 100%); box-shadow:0 24px 40px -26px rgba(13,49,76,.8)}
