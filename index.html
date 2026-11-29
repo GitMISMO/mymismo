@@ -3134,6 +3134,9 @@ html.gated #install{display:none}
 .li-tip > span{flex:none; width:38px; height:38px; border-radius:10px; display:grid; place-items:center; background:rgba(10,102,194,.12)} .li-tip > span svg{width:20px; height:20px; color:#0a66c2}
 .li-tip b{font-size:15px} .li-tip p{margin:2px 0 0; font-size:13px; color:var(--ink-2); line-height:1.4}
 .li-all{justify-content:center; margin-top:4px; min-height:48px} .li-all .li-bug{width:18px; height:18px; color:#0a66c2}
+/* Jonna, Nov 28, 2026: LinkedIn's post view only comes in white, so in dark mode it sits in a dark frame, dimmed a little */
+:root[data-theme="dark"] .li-embed{background:#0b2233; border-color:#1f4a63} :root[data-theme="dark"] .li-embed iframe{filter:brightness(.86); background:#0b2233}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .li-embed{background:#0b2233; border-color:#1f4a63} :root:not([data-theme="light"]) .li-embed iframe{filter:brightness(.86); background:#0b2233} }
 :root[data-theme="dark"] .li-tip > span svg, :root[data-theme="dark"] .li-foot b, :root[data-theme="dark"] .li-open{color:#70b5f9}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .li-tip > span svg, :root:not([data-theme="light"]) .li-foot b, :root:not([data-theme="light"]) .li-open{color:#70b5f9} }
 @media (prefers-reduced-motion: reduce){ .li-net line, .li-net circle, .li-dot, .li-hbadge, .li-rings i, .li-embed{animation:none} }
