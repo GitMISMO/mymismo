@@ -2346,6 +2346,20 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .nws-it{display:grid; grid-template-columns:62px 1fr 16px; gap:10px; align-items:center; padding:12px; border-radius:14px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none}
 .nws-it > svg{width:16px; height:16px; color:var(--ink-3)}
 .nws-tx b{display:block; font-size:14.5px; line-height:1.3} .nws-tx span{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:3px; font-size:12.5px; line-height:1.4; color:var(--ink-2)}
+.itn{position:relative; overflow:hidden; border-radius:16px; padding:14px 14px 16px; border:1px solid var(--border); background:var(--surface)}
+.itn::before{content:"\201C"; position:absolute; right:10px; top:-26px; font-family:Georgia, serif; font-size:150px; line-height:1; color:var(--nw); opacity:.12; pointer-events:none}
+.itn-h{position:relative; display:grid; gap:2px; padding-bottom:10px; margin-bottom:10px; border-bottom:3px double var(--border-strong)}
+.itn-h b{font-family:var(--cond); font-size:24px; line-height:1.05} .itn-h span{font-size:12.5px; color:var(--ink-3); font-weight:600}
+.itn-list, .itn-more{display:grid; gap:8px} .itn-more[hidden]{display:none}
+.itn-it{position:relative; display:grid; gap:4px; padding:11px 12px 10px 14px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); color:var(--ink); text-decoration:none}
+.itn-it::before{content:""; position:absolute; left:0; top:10px; bottom:10px; width:3px; border-radius:0 3px 3px 0; background:var(--nw)}
+.itn-o{font-family:var(--cond); font-size:13.5px; font-weight:800; color:var(--nw)}
+.itn-it b{font-size:14.5px; line-height:1.32}
+.itn-d{display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:600; color:var(--ink-3)} .itn-d svg{width:14px; height:14px}
+.itn-show{justify-self:start; margin-top:2px; padding:9px 14px; border-radius:9px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font:inherit; font-size:13.5px; font-weight:700; cursor:pointer}
+.nws-pr{margin-top:6px} .nws-pr b{font-size:24px}
+@media (min-width:760px){ .itn-list{grid-template-columns:1fr 1fr} .itn-more{grid-column:1/-1; grid-template-columns:1fr 1fr} .itn-show{grid-column:1/-1} }
+@media (hover:hover) and (pointer:fine){ .itn-it:hover{border-color:var(--nw)} }
 .nws-all{display:grid; grid-template-columns:22px 1fr 16px; gap:12px; align-items:center; margin-top:6px; padding:14px; border-radius:14px; background:color-mix(in srgb, var(--nw) 10%, var(--surface)); border:1px solid var(--border); color:var(--ink); text-decoration:none; font-size:12.5px; color:var(--ink-2)}
 .nws-all b{display:block; font-size:15px; color:var(--ink)} .nws-all > svg{width:20px; height:20px; color:var(--nw)} .nws-all > svg:last-child{width:16px; height:16px}
 
@@ -3438,6 +3452,13 @@ function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (
    upcoming.announceAt from the agenda feed are used as before. Read with the agenda feed and on the two-minute check. */
 var FEED_NEXT = '/media/next-summit.json';
 function getLI() { return getJSON('/media/linkedin.json').then(function (j) { LI = j && typeof j === 'object' && Array.isArray(j.posts) ? j : null; }).catch(function () { LI = null; }); }
+/* In the News (Jonna, Nov 29, 2026): stories other outlets wrote about MISMO, from MISMO Media's In the News list,
+   published at /media/inthenews.json (CN-106). Until it exists the News window simply has no In the News section. */
+var ITN = null;
+function getITN() { return getJSON('/media/inthenews.json').then(function (j) {
+  var ok = j && Array.isArray(j.items) ? j.items.filter(function (x) { return x && x.headline && /^https:\/\//.test(x.url || '') && /^\d{4}-\d{2}-\d{2}$/.test(x.date || ''); }) : [];
+  ok.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  ITN = ok.length ? ok.slice(0, 24) : null; }).catch(function () { ITN = null; }); }
 function getNext() { return getJSON(FEED_NEXT).then(function (j) { return j && typeof j === 'object' && j.summit ? j : null; }).catch(function () { return null; }); }
 function nextAnn(u) {
   var m = S.nextAnn;
@@ -6027,6 +6048,7 @@ function loadExtras() {
   getJSON('data/programs.json').then(function (p) { PRG = p; again(['dash']); }).catch(function () {});
   getJSON('data/connect.json').then(function (c) { CONNECT = c; }).catch(function () {});
   getJSON('data/news.json').then(function (n) { if (n && n.items && n.items.length) { NEWS = n; again(['dash']); } }).catch(function () {});
+  getITN();   /* In the News (CN-106) */
   getJSON('data/faces.json').then(function (f) { FACES = f; FACE_IX = null; again(['people']); }).catch(function () {});
 }
 function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
@@ -6242,7 +6264,7 @@ function renderExplore() {
 var DASH = [
   { id: 'summit', name: 'MISMO Summit', desc: 'The agenda, your schedule, speakers, the hotel and more', icon: 'i-s' },
   { id: 'matters', name: 'MISMO Matters', desc: 'The monthly newsletter and The Vieaux Point', icon: 'i-mail' },
-  { id: 'news', name: 'News', desc: 'MISMO press releases', icon: 'i-news' },
+  { id: 'news', name: 'News', desc: 'MISMO press releases and MISMO in the news', icon: 'i-news' },
   { id: 'micdup', name: 'MISMO Mic\'d Up', desc: 'The video show, played right in the app', icon: 'i-mic' },
   { id: 'groups', name: 'Join a Workgroup', desc: 'Every workgroup, when it meets and how to join', icon: 'i-people' },
   { id: 'certs', name: 'Certifications', desc: 'Newly certified products and MISMO professionals', icon: 'i-cert' },
@@ -8128,6 +8150,14 @@ function newsSheet() {
       '<a class="nws-lead" href="' + esc(lead.url) + '" target="_blank" rel="noopener"><span class="nws-cal"><b>' + d.d + '</b><i>' + d.m + '</i><em>' + d.y + '</em></span>' +
       '<span class="nws-lt">' + (newsFresh(lead.date) ? '<em class="nw-new">New</em>' : '<em class="nws-k">Latest</em>') + '<b>' + esc(lead.title) + '</b>' + (lead.summary ? '<span>' + esc(lead.summary) + '</span>' : '') +
       '<i class="nws-go">Read the Release' + icon('i-chev') + '</i></span></a></section>';
+  if (ITN) {
+    var few = ITN.slice(0, 6), more = ITN.slice(6);
+    var clip = function (x, i) { var dd = newsDate(x.date);
+      return '<a class="itn-it" href="' + esc(x.url) + '" target="_blank" rel="noopener" style="--i:' + i + '"><span class="itn-o">' + esc(x.outlet || 'In the News') + '</span><b>' + esc(x.headline) + '</b><span class="itn-d">' + esc(dd.m + ' ' + dd.d + ', ' + dd.y) + icon('i-chev') + '</span></a>'; };
+    h += '<section class="itn"><div class="itn-h"><b>In the News</b><span>What others are writing about MISMO</span></div><div class="itn-list">' + few.map(clip).join('') +
+      (more.length ? '<div class="itn-more" hidden>' + more.map(clip).join('') + '</div><button type="button" class="itn-show" data-itn-more>Show ' + more.length + ' More</button>' : '') + '</div></section>' +
+      '<div class="nws-mh nws-pr"><b>More Press Releases</b><span>From MISMO</span></div>';
+  }
   rest.forEach(function (x) { var k = x.date.slice(0, 7); (months[k] = months[k] || []).push(x); });
   Object.keys(months).sort().reverse().forEach(function (k) {
     var p = k.split('-');
@@ -9734,6 +9764,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-prov')) { providerSheet(t.getAttribute('data-prov')); return; }
   if (t.hasAttribute('data-map')) { mapSheet(t.getAttribute('data-map')); return; }
   if (t.hasAttribute('data-lounge')) { loungeSheet(t.getAttribute('data-lounge'), t.getAttribute('data-lounge-day')); return; }
+  if (t.hasAttribute('data-itn-more')) { var mo = t.previousElementSibling; if (mo) mo.hidden = false; t.remove(); return; }
   if (t.hasAttribute('data-news')) { newsSheet(); return; }
   if (t.hasAttribute('data-wx-ask')) { wxAsk(t); return; }
   if (t.hasAttribute('data-wx-open')) { wxSheet(); return; }

@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-29 (mymismo-2026-12-06x): The News window has an In the News section with stories other outlets wrote about MISMO, from MISMO Media's In the News list (CN-114). It appears once MISMO Media publishes the list.
 - 2026-11-29 (mymismo-2026-12-06w): The browser tab icon is now the MyMISMO three lines instead of the MISMO website icon.
 - 2026-11-29 (mymismo-2026-12-06v): The outline around the weather on My Dashboard no longer sticks after a tap on a touch screen; it only shows when a mouse is over it (or when moving through with the keyboard).
 - 2026-11-28 (mymismo-2026-12-06u): The Certifications window has its own certificate header instead of the website's skyline: the tile's seal and ribbon, a thin gold frame, the fine wavy certificate lines and a faint seal in the corner.
