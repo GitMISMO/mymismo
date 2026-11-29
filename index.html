@@ -2346,6 +2346,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .nws-it{display:grid; grid-template-columns:62px 1fr 16px; gap:10px; align-items:center; padding:12px; border-radius:14px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none}
 .nws-it > svg{width:16px; height:16px; color:var(--ink-3)}
 .nws-tx b{display:block; font-size:14.5px; line-height:1.3} .nws-tx span{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:3px; font-size:12.5px; line-height:1.4; color:var(--ink-2)}
+.nw-out{font-style:normal; font-weight:600; opacity:.8; margin-right:5px} .nw-out::after{content:":"}
 .itn{position:relative; overflow:hidden; border-radius:16px; padding:14px 14px 16px; border:1px solid var(--border); background:var(--surface)}
 .itn::before{content:"\201C"; position:absolute; right:10px; top:-26px; font-family:Georgia, serif; font-size:150px; line-height:1; color:var(--nw); opacity:.12; pointer-events:none}
 .itn-h{position:relative; display:grid; gap:2px; padding-bottom:10px; margin-bottom:10px; border-bottom:3px double var(--border-strong)}
@@ -3453,7 +3454,7 @@ function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (
 var FEED_NEXT = '/media/next-summit.json';
 function getLI() { return getJSON('/media/linkedin.json').then(function (j) { LI = j && typeof j === 'object' && Array.isArray(j.posts) ? j : null; }).catch(function () { LI = null; }); }
 /* In the News (Jonna, Nov 29, 2026): stories other outlets wrote about MISMO, from MISMO Media's In the News list,
-   published at /media/inthenews.json (CN-106). Until it exists the News window simply has no In the News section. */
+   published at /media/inthenews.json (CN-114). Until it exists the News window simply has no In the News section. */
 var ITN = null;
 function getITN() { return getJSON('/media/inthenews.json').then(function (j) {
   var ok = j && Array.isArray(j.items) ? j.items.filter(function (x) { return x && x.headline && /^https:\/\//.test(x.url || '') && /^\d{4}-\d{2}-\d{2}$/.test(x.date || ''); }) : [];
@@ -6048,7 +6049,7 @@ function loadExtras() {
   getJSON('data/programs.json').then(function (p) { PRG = p; again(['dash']); }).catch(function () {});
   getJSON('data/connect.json').then(function (c) { CONNECT = c; }).catch(function () {});
   getJSON('data/news.json').then(function (n) { if (n && n.items && n.items.length) { NEWS = n; again(['dash']); } }).catch(function () {});
-  getITN();   /* In the News (CN-106) */
+  getITN().then(function () { if (ITN && NEWS) again(['dash']); });   /* In the News (CN-114) */
   getJSON('data/faces.json').then(function (f) { FACES = f; FACE_IX = null; again(['people']); }).catch(function () {});
 }
 function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
@@ -8130,22 +8131,29 @@ function liOpen() {
 var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function newsDate(iso) { var p = String(iso).split('-'); return { d: +p[2], m: MON3[+p[1] - 1], y: p[0], long: MONTH[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] }; }
 function newsFresh(iso) { return (Date.now() - new Date(iso + 'T12:00:00').getTime()) < 14 * 864e5; }
+/* Jonna, Nov 29, 2026: the tickers crawl press releases and In the News stories together, newest first */
+function newsCrawl(n) {
+  var all = NEWS.items.map(function (x) { return { d: x.date, t: x.title }; });
+  if (ITN) ITN.forEach(function (x) { all.push({ d: x.date, t: x.headline, o: x.outlet }); });
+  all.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+  return all.slice(0, n).map(function (x) { return '<span>' + (x.o ? '<i class="nw-out">' + esc(x.o) + '</i>' : '') + esc(x.t) + '</span>'; }).join('');
+}
 function newsTile() {
   if (!NEWS || !NEWS.items || !NEWS.items.length) return '';
   /* Jonna, Nov 28, 2026: a press-room look all its own: a fanned stack of releases that deals the next one to the
      front, and a ticker crawling the headlines along the bottom */
-  var top = NEWS.items.slice(0, 3), n = top.length, crawl = NEWS.items.slice(0, 6).map(function (x) { return '<span>' + esc(x.title) + '</span>'; }).join('');
+  var top = NEWS.items.slice(0, 3), n = top.length, crawl = newsCrawl(8);
   return '<button type="button" class="wd w-news' + (n < 3 ? ' still' : '') + '" data-news><span class="w-head">' + icon('i-news') + '<span>News</span>' + (newsFresh(top[0].date) ? '<em class="nw-live">New</em>' : '') + '</span>' +
     '<span class="nw-stack">' + top.map(function (x, i) { var d = newsDate(x.date);
       return '<span class="nw-sh" style="--i:' + i + '"><span class="nw-stamp"><b>' + d.d + '</b>' + d.m + '</span><span class="nw-t">' + esc(x.title) + '</span></span>'; }).join('') + '</span>' +
-    '<span class="nw-tick" aria-hidden="true"><b class="nw-tl"><i></i>Press</b><span class="nw-tw"><span class="nw-crawl">' + crawl + crawl + '</span></span></span></button>';
+    '<span class="nw-tick" aria-hidden="true"><b class="nw-tl"><i></i>Press</b><span class="nw-tw"><span class="nw-crawl" style="animation-duration:93s">' + crawl + crawl + '</span></span></span></button>';
 }
 function newsSheet() {
   if (!NEWS) return;
   var it = NEWS.items, lead = it[0], d = newsDate(lead.date), rest = it.slice(1), months = {};
   var today = new Date(), stamp = DOW[today.getDay()] + ', ' + MONTH[today.getMonth()] + ' ' + today.getDate() + ', ' + today.getFullYear();
   var h = '<div class="nws">' +
-    '<div class="nw-tick nws-tick" aria-hidden="true"><b class="nw-tl"><i></i>Latest</b><span class="nw-tw"><span class="nw-crawl">' + it.slice(0, 8).map(function (x) { return '<span>' + esc(x.title) + '</span>'; }).join('').repeat(2) + '</span></span></div>' +
+    '<div class="nw-tick nws-tick" aria-hidden="true"><b class="nw-tl"><i></i>Latest</b><span class="nw-tw"><span class="nw-crawl" style="animation-duration:88s">' + newsCrawl(10).repeat(2) + '</span></span></div>' +
     '<section class="nws-front"><div class="nws-mast"><span>' + esc(stamp) + '</span><b>MISMO News</b><span>Press Releases</span></div>' +
       '<a class="nws-lead" href="' + esc(lead.url) + '" target="_blank" rel="noopener"><span class="nws-cal"><b>' + d.d + '</b><i>' + d.m + '</i><em>' + d.y + '</em></span>' +
       '<span class="nws-lt">' + (newsFresh(lead.date) ? '<em class="nw-new">New</em>' : '<em class="nws-k">Latest</em>') + '<b>' + esc(lead.title) + '</b>' + (lead.summary ? '<span>' + esc(lead.summary) + '</span>' : '') +
