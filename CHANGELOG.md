@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-28 (mymismo-2026-12-06s): On the MISMO Merch tile, "and more" stays together on one line.
 - 2026-11-28 (mymismo-2026-12-06r): On the MISMO Merch square (phone held upright), Wear the Standard sits a little lower.
 - 2026-11-28 (mymismo-2026-12-06q): On the mismo.org tile, "and more" always stays together on one line.
 - 2026-11-28 (mymismo-2026-12-06p): In dark mode, LinkedIn's (always white) posts sit in a dark frame and are dimmed a little, so they don't glare.

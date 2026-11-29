@@ -1332,7 +1332,7 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){ .wg-slot{animation:none} .wg-tk i, .wg-nx.live i{animation:none} }
 .w-trivia .tv-orbit{position:absolute; right:-6%; top:50%; width:58%; max-width:300px; transform:translateY(-50%); z-index:-1}
 .tv-wt{display:block; font-family:var(--cond); font-weight:700; font-size:clamp(24px, 6.6vw, 34px); line-height:1.02; margin-top:8px; letter-spacing:-.01em}
-.w-trivia .tv-wt .nw, .w-site .w-t .nw{white-space:nowrap}
+.w-trivia .tv-wt .nw, .w-site .w-t .nw, .mx-ws .nw{white-space:nowrap}
 .w-trivia .tv-wt{font-size:20px; line-height:1.15; letter-spacing:0}   /* Jonna, Nov 28, 2026: the same size as the Mic'd Up and Summit Sponsors titles */
 .tv-ws{display:block; color:rgba(255,255,255,.75); font-size:13.5px; margin-top:6px}
 .tv-top{display:flex; align-items:center; gap:9px; margin-top:12px; align-self:flex-start; text-align:left}
@@ -7888,7 +7888,7 @@ function widget(id) {
   if (id === 'merch') {   /* a mock-up, for testers only (dashPicks leaves it out for everyone else) */
     var show = ['hoodie', 'mug', 'cap'].map(function (k) { return MERCH.filter(function (p) { return p.id === k; })[0]; });
     return '<button type="button" class="wd w-merch" data-merch>' + '<span class="w-head">' + icon('i-tag') + '<span>MISMO Merch</span><em class="mx-mock">Mock-up</em></span>' +
-      '<span class="mx-wt">Wear the Standard</span><span class="mx-ws">Hoodies, mugs, caps and more</span>' +
+      '<span class="mx-wt">Wear the Standard</span><span class="mx-ws">Hoodies, mugs, caps <span class="nw">and more</span></span>' +
       '<span class="mx-shelf" aria-hidden="true">' + show.map(function (p, i) { return '<span class="mx-sh" style="--i:' + i + '">' + merchArt(p) + '</span>'; }).join('') + '</span>' +
       '<span class="mx-go">Shop Now' + icon('i-chev') + '</span></button>';
   }
