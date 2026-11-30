@@ -1,6 +1,6 @@
 {
  "status": "draft",
- "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026).",
+ "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be.",
  "questions": [
   {
    "id": "q01",
@@ -2962,6 +2962,1150 @@
     "What is Section 306(g)?",
     "What is Section 502?"
    ]
+  },
+  {
+   "id": "q200",
+   "cat": "How MISMO Works",
+   "q": "What is read at the start of every MISMO meeting?",
+   "choices": [
+    "The IPR and Antitrust Policy statement",
+    "The MISMO mission statement",
+    "The last meeting’s minutes",
+    "The Board roster"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 1,
+   "clue": "Every MISMO meeting opens with this statement.",
+   "responses": [
+    "What is the IPR and Antitrust Policy statement?",
+    "What is the MISMO mission statement?",
+    "What is the last meeting’s minutes?",
+    "What is the Board roster?"
+   ],
+   "basis": "Boot Camp Lesson 1 exam, Q15"
+  },
+  {
+   "id": "q201",
+   "cat": "How MISMO Works",
+   "q": "Who can become a MISMO member?",
+   "choices": [
+    "Only mortgage lenders",
+    "Only technology companies",
+    "Anyone, even a government agency",
+    "Only MBA members"
+   ],
+   "answer": 2,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "Per Boot Camp, this is who can become a MISMO member.",
+   "responses": [
+    "Who are only mortgage lenders?",
+    "Who are only technology companies?",
+    "Who is anyone, even a government agency?",
+    "Who are only MBA members?"
+   ],
+   "basis": "Boot Camp Lesson 1 exam, Q03"
+  },
+  {
+   "id": "q202",
+   "cat": "How MISMO Works",
+   "q": "When people say “MISMO,” what can they mean?",
+   "choices": [
+    "The data standard",
+    "The organization",
+    "Both the standard and the organization",
+    "Neither one"
+   ],
+   "answer": 2,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 1,
+   "clue": "The name MISMO can mean this.",
+   "responses": [
+    "What is the data standard?",
+    "What is the organization?",
+    "What is both the standard and the organization?",
+    "What is neither one?"
+   ],
+   "basis": "CMSP exam bank, Objective 1 #2"
+  },
+  {
+   "id": "q203",
+   "cat": "MISMO Standards",
+   "q": "MISMO has data standards for which kinds of real estate finance?",
+   "choices": [
+    "Residential only",
+    "Commercial only",
+    "Residential and commercial",
+    "Auto and student loans"
+   ],
+   "answer": 2,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 1,
+   "clue": "MISMO’s standards cover these kinds of real estate finance.",
+   "responses": [
+    "What is residential only?",
+    "What is commercial only?",
+    "What is residential and commercial?",
+    "What is auto and student loans?"
+   ],
+   "basis": "CMSP exam bank, Objective 1 #9"
+  },
+  {
+   "id": "q204",
+   "cat": "How MISMO Works",
+   "q": "A voluntary consensus process includes openness, balance of interest, due process, an appeals process and what?",
+   "choices": [
+    "Consensus",
+    "Unanimity",
+    "Government approval",
+    "A paid license"
+   ],
+   "answer": 0,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "Openness, balance of interest, due process, appeals and this make a voluntary consensus process.",
+   "responses": [
+    "What is consensus?",
+    "What is unanimity?",
+    "What is government approval?",
+    "What is a paid license?"
+   ],
+   "basis": "CMSP exam bank, Objective 1 #12"
+  },
+  {
+   "id": "q205",
+   "cat": "MISMO Standards",
+   "q": "Which modeling language represents MISMO’s Logical Data Model (LDM)?",
+   "choices": [
+    "BPMN",
+    "DMN",
+    "UML",
+    "HTML"
+   ],
+   "answer": 2,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "MISMO’s Logical Data Model is represented in this modeling language.",
+   "responses": [
+    "What is BPMN?",
+    "What is DMN?",
+    "What is UML?",
+    "What is HTML?"
+   ],
+   "basis": "Boot Camp Lesson 2 exam, Q02"
+  },
+  {
+   "id": "q206",
+   "cat": "MISMO Standards",
+   "q": "Which UML diagram type is used to view the Logical Data Model?",
+   "choices": [
+    "Package diagram",
+    "Class model",
+    "Deployment diagram",
+    "Sequence diagram"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This UML diagram type is used to view the Logical Data Model.",
+   "responses": [
+    "What is a package diagram?",
+    "What is a class model?",
+    "What is a deployment diagram?",
+    "What is a sequence diagram?"
+   ],
+   "basis": "Boot Camp Lesson 2 exam, Q03"
+  },
+  {
+   "id": "q207",
+   "cat": "MISMO Standards",
+   "q": "The MISMO XML Schema is published from what?",
+   "choices": [
+    "The Business Glossary",
+    "The Logical Data Model",
+    "Life of Loan",
+    "The Implementation Guides"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "The MISMO XML Schema is published from this.",
+   "responses": [
+    "What is the Business Glossary?",
+    "What is the Logical Data Model?",
+    "What is Life of Loan?",
+    "What is the Implementation Guides?"
+   ],
+   "basis": "Boot Camp Lesson 2 exam, Q04"
+  },
+  {
+   "id": "q208",
+   "cat": "Life of Loan",
+   "q": "Which of these is NOT something MISMO Life of Loan does?",
+   "choices": [
+    "Points readers to MISMO products",
+    "Ties to the Business Glossary",
+    "Sets one required process for lending and servicing",
+    "Points readers to standards MISMO is working on"
+   ],
+   "answer": 2,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "Life of Loan does NOT do this.",
+   "responses": [
+    "What is pointing readers to MISMO products?",
+    "What is tying to the Business Glossary?",
+    "What is setting one required process for lending and servicing?",
+    "What is pointing readers to standards MISMO is working on?"
+   ],
+   "basis": "Boot Camp Lesson 2 exam, Q08"
+  },
+  {
+   "id": "q209",
+   "cat": "MISMO Standards",
+   "q": "Which of these is NOT a core part of DMN?",
+   "choices": [
+    "Decision",
+    "Process",
+    "Business knowledge model",
+    "Information requirement"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This is NOT a core part of DMN.",
+   "responses": [
+    "What is a decision?",
+    "What is a process?",
+    "What is a business knowledge model?",
+    "What is an information requirement?"
+   ],
+   "basis": "Boot Camp Lesson 2 exam, Q13"
+  },
+  {
+   "id": "q210",
+   "cat": "MISMO Standards",
+   "q": "In a DMN decision table, what does each row represent?",
+   "choices": [
+    "A rule",
+    "A data point",
+    "A borrower",
+    "A process step"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "Each row of a DMN decision table is one of these.",
+   "responses": [
+    "What is a rule?",
+    "What is a data point?",
+    "What is a borrower?",
+    "What is a process step?"
+   ],
+   "basis": "Boot Camp Lesson 2 exam, Q14"
+  },
+  {
+   "id": "q211",
+   "cat": "Business Glossary",
+   "q": "In MISMO’s data model, what does UML stand for?",
+   "choices": [
+    "Unified Modeling Language",
+    "Uniform Mortgage Lexicon",
+    "Universal Markup Language",
+    "Uniform Mapping Layer"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "The UML behind MISMO’s Logical Data Model stands for this.",
+   "responses": [
+    "What is Unified Modeling Language?",
+    "What is Uniform Mortgage Lexicon?",
+    "What is Universal Markup Language?",
+    "What is Uniform Mapping Layer?"
+   ],
+   "basis": "Boot Camp Lesson 2 exam, Q02"
+  },
+  {
+   "id": "q212",
+   "cat": "Business Glossary",
+   "q": "What does XML stand for?",
+   "choices": [
+    "Extended Model Language",
+    "Extensible Markup Language",
+    "Enclosed Method Language",
+    "Exchange Mortgage Language"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 1,
+   "clue": "XML stands for this.",
+   "responses": [
+    "What is Extended Model Language?",
+    "What is Extensible Markup Language?",
+    "What is Enclosed Method Language?",
+    "What is Exchange Mortgage Language?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q06"
+  },
+  {
+   "id": "q213",
+   "cat": "MISMO Standards",
+   "q": "In MISMO’s API development process, what is the first step?",
+   "choices": [
+    "Build the API definition from the API Objects",
+    "Generate the code stubs",
+    "Identify the data points needed, using the MISMO Logical Data Dictionary",
+    "Publish the OpenAPI file"
+   ],
+   "answer": 2,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This is the first step in MISMO’s API development process.",
+   "responses": [
+    "What is building the API definition?",
+    "What is generating the code stubs?",
+    "What is identifying the data points needed in the Logical Data Dictionary?",
+    "What is publishing the OpenAPI file?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q04"
+  },
+  {
+   "id": "q214",
+   "cat": "MISMO Standards",
+   "q": "Why does every MISMO data point name end with a class word?",
+   "choices": [
+    "To put the data point in a group",
+    "To give context to what the data point holds",
+    "To set its display color",
+    "To make names harder to guess"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "This is why every MISMO data point name ends with a class word.",
+   "responses": [
+    "What is grouping it?",
+    "What is giving context to what it holds?",
+    "What is setting its display color?",
+    "What is making names harder to guess?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q08; CMSP Objective 3 #15"
+  },
+  {
+   "id": "q215",
+   "cat": "MISMO Standards",
+   "q": "Which of these characters is NOT reserved in an XML document?",
+   "choices": [
+    "&",
+    "/",
+    "<",
+    ">"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This character is NOT reserved in an XML document.",
+   "responses": [
+    "What is the ampersand (&)?",
+    "What is the slash (/)?",
+    "What is the less-than sign (<)?",
+    "What is the greater-than sign (>)?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q09"
+  },
+  {
+   "id": "q216",
+   "cat": "MISMO Standards",
+   "q": "How can a reserved character appear in an XML document?",
+   "choices": [
+    "When trading partners agree to it",
+    "When it is escaped",
+    "Inside parentheses",
+    "Never"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "A reserved character can appear in an XML document only this way.",
+   "responses": [
+    "What is when trading partners agree?",
+    "What is escaping it?",
+    "What is inside parentheses?",
+    "What is never?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q15"
+  },
+  {
+   "id": "q217",
+   "cat": "MISMO Standards",
+   "q": "What does iLAD stand for?",
+   "choices": [
+    "Industry Loan and Data",
+    "Industry Loan Application Dataset",
+    "Internet Loan Application Dataset",
+    "Inclusive Loan Application Dataset"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "The MISMO iLAD specification’s name stands for this.",
+   "responses": [
+    "What is Industry Loan and Data?",
+    "What is Industry Loan Application Dataset?",
+    "What is Internet Loan Application Dataset?",
+    "What is Inclusive Loan Application Dataset?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q11"
+  },
+  {
+   "id": "q218",
+   "cat": "MISMO Standards",
+   "q": "The iLAD specification was developed partly because which file was being retired?",
+   "choices": [
+    "The Fannie Mae 3.2 file",
+    "The FHA Connection file",
+    "The ULDD 1.0 file",
+    "The HMDA LAR file"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "iLAD was developed partly because this file was being retired.",
+   "responses": [
+    "What is the Fannie Mae 3.2 file?",
+    "What is the FHA Connection file?",
+    "What is the ULDD 1.0 file?",
+    "What is the HMDA LAR file?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q10"
+  },
+  {
+   "id": "q219",
+   "cat": "MISMO Standards",
+   "q": "Which of these is NOT part of a MISMO data point?",
+   "choices": [
+    "A unique name",
+    "A clear definition",
+    "A display color",
+    "A type definition"
+   ],
+   "answer": 2,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 1,
+   "clue": "A MISMO data point does NOT have this.",
+   "responses": [
+    "What is a unique name?",
+    "What is a clear definition?",
+    "What is a display color?",
+    "What is a type definition?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q13"
+  },
+  {
+   "id": "q220",
+   "cat": "MISMO Standards",
+   "q": "Which of these is NOT part of the MISMO Reference Model?",
+   "choices": [
+    "Containers",
+    "Data points",
+    "Relationships",
+    "Processes"
+   ],
+   "answer": 3,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "The MISMO Reference Model does NOT have these.",
+   "responses": [
+    "What are containers?",
+    "What are data points?",
+    "What are relationships?",
+    "What are processes?"
+   ],
+   "basis": "Boot Camp Lesson 3 exam, Q14"
+  },
+  {
+   "id": "q221",
+   "cat": "MISMO Standards",
+   "q": "In the MISMO Reference Model, what is a parent container?",
+   "choices": [
+    "A group of data points",
+    "A container that holds other containers",
+    "A container that holds only data points",
+    "The top of a loan file"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "In the Reference Model, this is a parent container.",
+   "responses": [
+    "What is a group of data points?",
+    "What is a container that holds other containers?",
+    "What is a container that holds only data points?",
+    "What is the top of a loan file?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q01; CMSP Objective 3 #9"
+  },
+  {
+   "id": "q222",
+   "cat": "MISMO Standards",
+   "q": "What can a single MISMO container hold?",
+   "choices": [
+    "Child containers only",
+    "Data points only",
+    "Child containers or data points, but not both",
+    "Any mix of containers and data points"
+   ],
+   "answer": 2,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "A single MISMO container can hold this.",
+   "responses": [
+    "What are child containers only?",
+    "What are data points only?",
+    "What are child containers or data points, but not both?",
+    "What is any mix of containers and data points?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q15; CMSP Objective 3 #10"
+  },
+  {
+   "id": "q223",
+   "cat": "MISMO Standards",
+   "q": "How many child containers from a Choice group can appear in one instance?",
+   "choices": [
+    "Just one",
+    "Two",
+    "Any number",
+    "At least three"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This many child containers from a Choice group can appear in one instance.",
+   "responses": [
+    "What is one?",
+    "What is two?",
+    "What is any number?",
+    "What is at least three?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q02"
+  },
+  {
+   "id": "q224",
+   "cat": "MISMO Standards",
+   "q": "Under PARTY, which child container says what kind of person or company it is?",
+   "choices": [
+    "SUB_PARTY",
+    "ROLE",
+    "PARTY_TYPE",
+    "CONTACT"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "Under PARTY, this child container says what kind of person or company it is.",
+   "responses": [
+    "What is SUB_PARTY?",
+    "What is ROLE?",
+    "What is PARTY_TYPE?",
+    "What is CONTACT?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q03"
+  },
+  {
+   "id": "q225",
+   "cat": "MISMO Standards",
+   "q": "Which of these is NOT a Choice container?",
+   "choices": [
+    "LOAN",
+    "LEGAL_ENTITY",
+    "INDIVIDUAL",
+    "All of these are Choice containers"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This is NOT a Choice container.",
+   "responses": [
+    "What is LOAN?",
+    "What is LEGAL_ENTITY?",
+    "What is INDIVIDUAL?",
+    "What is none of them?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q05"
+  },
+  {
+   "id": "q226",
+   "cat": "MISMO Standards",
+   "q": "A container holds four conditionally required data points and one required one. What is its minimum cardinality?",
+   "choices": [
+    "0",
+    "1",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "A container with four conditionally required data points and one required one has this minimum cardinality.",
+   "responses": [
+    "What is 0?",
+    "What is 1?",
+    "What is 4?",
+    "What is 5?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q06"
+  },
+  {
+   "id": "q227",
+   "cat": "MISMO Standards",
+   "q": "Which container lets an organization add its own proprietary data?",
+   "choices": [
+    "CHOICE",
+    "EXTENSION",
+    "ROLE",
+    "THIRD_PARTY"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 2,
+   "clue": "This container lets an organization add its own proprietary data.",
+   "responses": [
+    "What is CHOICE?",
+    "What is EXTENSION?",
+    "What is ROLE?",
+    "What is THIRD_PARTY?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q08"
+  },
+  {
+   "id": "q228",
+   "cat": "MISMO Standards",
+   "q": "What sets the sort order of repeating MISMO containers?",
+   "choices": [
+    "An attribute (SequenceNumber)",
+    "A data point",
+    "A container",
+    "The file name"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This sets the sort order of repeating MISMO containers.",
+   "responses": [
+    "What is an attribute (SequenceNumber)?",
+    "What is a data point?",
+    "What is a container?",
+    "What is the file name?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q09; CMSP Objective 3 #18"
+  },
+  {
+   "id": "q229",
+   "cat": "MISMO Standards",
+   "q": "When is an Arc Role used?",
+   "choices": [
+    "To repeat a container that doesn’t repeat",
+    "To use data from outside MISMO",
+    "To show a relationship between containers with no clear parent and child",
+    "To sort containers"
+   ],
+   "answer": 2,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "An Arc Role is used for this.",
+   "responses": [
+    "What is repeating a container that doesn’t repeat?",
+    "What is using data from outside MISMO?",
+    "What is showing a relationship with no clear parent and child?",
+    "What is sorting containers?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q10"
+  },
+  {
+   "id": "q230",
+   "cat": "MISMO Standards",
+   "q": "If a container holds a required data point, what is the container’s conditionality?",
+   "choices": [
+    "O (Optional)",
+    "R (Required)",
+    "CR (Conditionally Required)",
+    "None"
+   ],
+   "answer": 1,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "A container holding a required data point has this conditionality.",
+   "responses": [
+    "What is O (Optional)?",
+    "What is R (Required)?",
+    "What is CR (Conditionally Required)?",
+    "What is None?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q11"
+  },
+  {
+   "id": "q231",
+   "cat": "MISMO Standards",
+   "q": "If a conditionally required data point doesn’t apply, what should you do?",
+   "choices": [
+    "Leave it out",
+    "Send it blank",
+    "Send a zero",
+    "Send “N/A”"
+   ],
+   "answer": 0,
+   "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
+   "level": 3,
+   "clue": "This is what to do with a conditionally required data point that doesn’t apply.",
+   "responses": [
+    "What is leaving it out?",
+    "What is sending it blank?",
+    "What is sending a zero?",
+    "What is sending “N/A”?"
+   ],
+   "basis": "Boot Camp Lesson 4 exam, Q13"
+  },
+  {
+   "id": "q232",
+   "cat": "MISMO Standards",
+   "q": "How are MISMO data point names written?",
+   "choices": [
+    "ALL_CAPS with underscores",
+    "Upper camel case",
+    "lowercase with hyphens",
+    "Any style"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "MISMO data point names are written in this style.",
+   "responses": [
+    "What is ALL_CAPS with underscores?",
+    "What is upper camel case?",
+    "What is lowercase with hyphens?",
+    "What is any style?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #13–14"
+  },
+  {
+   "id": "q233",
+   "cat": "MISMO Standards",
+   "q": "Which class word ends an enumerated MISMO data point, one with a set list of values?",
+   "choices": [
+    "Code",
+    "Type",
+    "Indicator",
+    "Identifier"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "An enumerated MISMO data point ends with this class word.",
+   "responses": [
+    "What is Code?",
+    "What is Type?",
+    "What is Indicator?",
+    "What is Identifier?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #23"
+  },
+  {
+   "id": "q234",
+   "cat": "Business Glossary",
+   "q": "In the MISMO Reference Model, what does “deprecated” mean?",
+   "choices": [
+    "Deleted",
+    "Marked obsolete, to be removed later",
+    "Forbidden right away",
+    "Saved for a later version"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 2,
+   "clue": "In the Reference Model, “deprecated” means this.",
+   "responses": [
+    "What is deleted?",
+    "What is marked obsolete, to be removed later?",
+    "What is forbidden right away?",
+    "What is saved for a later version?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #28"
+  },
+  {
+   "id": "q235",
+   "cat": "MISMO Standards",
+   "q": "Which of these is NOT a root element in the MISMO Reference Model?",
+   "choices": [
+    "MESSAGE",
+    "SYSTEM_SIGNATURE",
+    "DEAL",
+    "DOCUMENT"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "This is NOT a root element in the MISMO Reference Model.",
+   "responses": [
+    "What is MESSAGE?",
+    "What is SYSTEM_SIGNATURE?",
+    "What is DEAL?",
+    "What is DOCUMENT?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #35"
+  },
+  {
+   "id": "q236",
+   "cat": "MISMO Standards",
+   "q": "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+   "choices": [
+    "FOREIGN_OBJECT",
+    "MISMO",
+    "OTHER",
+    "FOREIGN_DATA"
+   ],
+   "answer": 2,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "Inside EXTENSION, this container holds trading-partner data that isn’t part of the standard.",
+   "responses": [
+    "What is FOREIGN_OBJECT?",
+    "What is MISMO?",
+    "What is OTHER?",
+    "What is FOREIGN_DATA?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #42"
+  },
+  {
+   "id": "q237",
+   "cat": "MISMO Standards",
+   "q": "Every MISMO container has which child container?",
+   "choices": [
+    "EXTENSION",
+    "ROLE",
+    "RELATIONSHIP",
+    "MESSAGE"
+   ],
+   "answer": 0,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "Every MISMO container has this child container.",
+   "responses": [
+    "What is EXTENSION?",
+    "What is ROLE?",
+    "What is RELATIONSHIP?",
+    "What is MESSAGE?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #41"
+  },
+  {
+   "id": "q238",
+   "cat": "MISMO Standards",
+   "q": "Will a MISMO 3.3.0 file validate against the 3.3.1 schema?",
+   "choices": [
+    "Yes, and a 3.3.1 file validates against 3.3.0 too",
+    "Only the 3.3.0 file does",
+    "No, neither does",
+    "Only with an extension"
+   ],
+   "answer": 0,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "This is how MISMO 3.3.0 and 3.3.1 files validate against each other’s schemas.",
+   "responses": [
+    "What is both ways?",
+    "What is only the 3.3.0 file?",
+    "What is neither way?",
+    "What is only with an extension?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #43"
+  },
+  {
+   "id": "q239",
+   "cat": "MISMO Standards",
+   "q": "What does the SYSTEM_SIGNATURES container do?",
+   "choices": [
+    "Holds legally binding signatures",
+    "Puts a tamper-evident seal on all or part of a message",
+    "Stores system IDs",
+    "Lists who signed in"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "The SYSTEM_SIGNATURES container does this.",
+   "responses": [
+    "What is holding legally binding signatures?",
+    "What is sealing a message so tampering shows?",
+    "What is storing system IDs?",
+    "What is listing who signed in?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 #5"
+  },
+  {
+   "id": "q240",
+   "cat": "MISMO Standards",
+   "q": "In a MISMO document, what does the MAP element do?",
+   "choices": [
+    "Holds property coordinates",
+    "Stores map documents",
+    "Matches data to document fields",
+    "Gives shortcuts in the model"
+   ],
+   "answer": 2,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "In a MISMO document, the MAP element does this.",
+   "responses": [
+    "What is holding property coordinates?",
+    "What is storing map documents?",
+    "What is matching data to document fields?",
+    "What is giving shortcuts in the model?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 #6"
+  },
+  {
+   "id": "q241",
+   "cat": "MISMO Standards",
+   "q": "Which container holds information about the property being financed?",
+   "choices": [
+    "LOAN",
+    "LIABILITY",
+    "COLLATERAL",
+    "ASSET"
+   ],
+   "answer": 2,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 2,
+   "clue": "This container holds information about the property being financed.",
+   "responses": [
+    "What is LOAN?",
+    "What is LIABILITY?",
+    "What is COLLATERAL?",
+    "What is ASSET?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 #13"
+  },
+  {
+   "id": "q242",
+   "cat": "MISMO Standards",
+   "q": "What does the LEGAL_ENTITY container represent?",
+   "choices": [
+    "A person",
+    "Something other than a person, like a company",
+    "A court",
+    "A loan"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 2,
+   "clue": "The LEGAL_ENTITY container represents this.",
+   "responses": [
+    "What is a person?",
+    "What is something other than a person, like a company?",
+    "What is a court?",
+    "What is a loan?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 #14"
+  },
+  {
+   "id": "q243",
+   "cat": "MISMO Standards",
+   "q": "Which container groups several loans that are part of one transaction?",
+   "choices": [
+    "DEAL_SET",
+    "DEAL",
+    "LOANS",
+    "LIABILITIES"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "This container groups several loans that are part of one transaction.",
+   "responses": [
+    "What is DEAL_SET?",
+    "What is DEAL?",
+    "What is LOANS?",
+    "What is LIABILITIES?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 (DEAL and DEAL_SET)"
+  },
+  {
+   "id": "q244",
+   "cat": "MISMO Standards",
+   "q": "Which container packages a group of unrelated loans?",
+   "choices": [
+    "DEAL_SET",
+    "DEAL",
+    "LOANS",
+    "LIABILITIES"
+   ],
+   "answer": 0,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "This container packages a group of unrelated loans.",
+   "responses": [
+    "What is DEAL_SET?",
+    "What is DEAL?",
+    "What is LOANS?",
+    "What is LIABILITIES?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 (DEAL and DEAL_SET)"
+  },
+  {
+   "id": "q245",
+   "cat": "MISMO Standards",
+   "q": "What do XML namespaces prevent?",
+   "choices": [
+    "Element name conflicts",
+    "Viruses",
+    "Large files",
+    "Missing data"
+   ],
+   "answer": 0,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 2,
+   "clue": "XML namespaces prevent this.",
+   "responses": [
+    "What are element name conflicts?",
+    "What are viruses?",
+    "What are large files?",
+    "What is missing data?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 #20"
+  },
+  {
+   "id": "q246",
+   "cat": "MISMO Standards",
+   "q": "MISMO Version 2 was based on a DTD. What is Version 3 based on?",
+   "choices": [
+    "XML Schema",
+    "JSON",
+    "A DTD as well",
+    "CSV"
+   ],
+   "answer": 0,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "MISMO Version 3 is based on this.",
+   "responses": [
+    "What is XML Schema?",
+    "What is JSON?",
+    "What is a DTD?",
+    "What is CSV?"
+   ],
+   "basis": "CMSP exam bank, Objective 4 (Version 2 differences)"
+  },
+  {
+   "id": "q247",
+   "cat": "MISMO Standards",
+   "q": "The Uniform Loan Delivery Dataset (ULDD) was originally based on which MISMO version?",
+   "choices": [
+    "2.6",
+    "3.0",
+    "3.3",
+    "3.4"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "ULDD was originally based on this MISMO version.",
+   "responses": [
+    "What is Version 2.6?",
+    "What is Version 3.0?",
+    "What is Version 3.3?",
+    "What is Version 3.4?"
+   ],
+   "basis": "CMSP exam bank, Objective 5 #9"
+  },
+  {
+   "id": "q248",
+   "cat": "MISMO Standards",
+   "q": "The Uniform Closing Dataset (UCD) is based on which MISMO version?",
+   "choices": [
+    "2.6",
+    "3.0",
+    "3.3",
+    "3.6"
+   ],
+   "answer": 2,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 3,
+   "clue": "UCD is based on this MISMO version.",
+   "responses": [
+    "What is Version 2.6?",
+    "What is Version 3.0?",
+    "What is Version 3.3?",
+    "What is Version 3.6?"
+   ],
+   "basis": "CMSP exam bank, Objective 5 #10"
+  },
+  {
+   "id": "q249",
+   "cat": "Mortgage Industry",
+   "q": "Which effort was a big push behind wider adoption of MISMO standards?",
+   "choices": [
+    "The Uniform Mortgage Data Program (UMDP)",
+    "FHA electronic reporting",
+    "SEC Regulation AB",
+    "FDIC guidelines"
+   ],
+   "answer": 0,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 2,
+   "clue": "This effort was a big push behind wider adoption of MISMO standards.",
+   "responses": [
+    "What is the Uniform Mortgage Data Program (UMDP)?",
+    "What is FHA electronic reporting?",
+    "What is SEC Regulation AB?",
+    "What is FDIC guidelines?"
+   ],
+   "basis": "CMSP exam bank, Objective 5 #13"
+  },
+  {
+   "id": "q250",
+   "cat": "MISMO Standards",
+   "q": "Which of these have adopted MISMO standards?",
+   "choices": [
+    "Only Fannie Mae",
+    "Fannie Mae, Freddie Mac, Ginnie Mae and FHA",
+    "Only private lenders",
+    "None yet"
+   ],
+   "answer": 1,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 1,
+   "clue": "These have adopted MISMO standards.",
+   "responses": [
+    "Who is only Fannie Mae?",
+    "Who are Fannie Mae, Freddie Mac, Ginnie Mae and FHA?",
+    "Who are only private lenders?",
+    "Who is no one yet?"
+   ],
+   "basis": "CMSP exam bank, Objective 5 #11"
+  },
+  {
+   "id": "q251",
+   "cat": "MISMO Standards",
+   "q": "The MISMO Reference Model is made up of the Logical Data Dictionary and what?",
+   "choices": [
+    "A star schema",
+    "A relational database",
+    "The XML Schema",
+    "Life of Loan"
+   ],
+   "answer": 2,
+   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
+   "level": 2,
+   "clue": "With the Logical Data Dictionary, this makes up the MISMO Reference Model.",
+   "responses": [
+    "What is a star schema?",
+    "What is a relational database?",
+    "What is the XML Schema?",
+    "What is Life of Loan?"
+   ],
+   "basis": "CMSP exam bank, Objective 3 #1 and #5"
   }
  ],
  "finals": [
