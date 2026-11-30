@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-29 (mymismo-2026-12-06z): The News tile starts its stack at a different release each time the app opens, and both News tickers start at a random point instead of always the first headline.
 - 2026-11-29 (mymismo-2026-12-06y): The News tickers on the tile and in the window crawl In the News stories (with the outlet's name) along with the press releases, newest first.
 - 2026-11-29 (mymismo-2026-12-06x): The News window has an In the News section with stories other outlets wrote about MISMO, from MISMO Media's In the News list (CN-114). It appears once MISMO Media publishes the list.
 - 2026-11-29 (mymismo-2026-12-06w): The browser tab icon is now the MyMISMO three lines instead of the MISMO website icon.

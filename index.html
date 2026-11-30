@@ -8138,22 +8138,29 @@ function newsCrawl(n) {
   all.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
   return all.slice(0, n).map(function (x) { return '<span>' + (x.o ? '<i class="nw-out">' + esc(x.o) + '</i>' : '') + esc(x.t) + '</span>'; }).join('');
 }
+/* Jonna, Nov 29, 2026: she rarely got past the first story, so each time the app opens the tile's stack starts at the
+   next release (of the newest 6) and both tickers start at a random point instead of the beginning */
+var NW_OPEN = (function () { var k = load('nw-open', 0) + 1; save('nw-open', k); return k; })();
+var NW_START = Math.random();
+function nwDelay(sec) { return 'animation-duration:' + sec + 's; animation-delay:-' + Math.round(NW_START * sec) + 's'; }
 function newsTile() {
   if (!NEWS || !NEWS.items || !NEWS.items.length) return '';
   /* Jonna, Nov 28, 2026: a press-room look all its own: a fanned stack of releases that deals the next one to the
      front, and a ticker crawling the headlines along the bottom */
-  var top = NEWS.items.slice(0, 3), n = top.length, crawl = newsCrawl(8);
-  return '<button type="button" class="wd w-news' + (n < 3 ? ' still' : '') + '" data-news><span class="w-head">' + icon('i-news') + '<span>News</span>' + (newsFresh(top[0].date) ? '<em class="nw-live">New</em>' : '') + '</span>' +
+  var pool = NEWS.items.slice(0, 6), off = pool.length > 3 ? (NW_OPEN - 1) % pool.length : 0, top = [];
+  for (var t = 0; t < Math.min(3, pool.length); t++) top.push(pool[(off + t) % pool.length]);
+  var n = top.length, crawl = newsCrawl(8);
+  return '<button type="button" class="wd w-news' + (n < 3 ? ' still' : '') + '" data-news><span class="w-head">' + icon('i-news') + '<span>News</span>' + (newsFresh(NEWS.items[0].date) ? '<em class="nw-live">New</em>' : '') + '</span>' +
     '<span class="nw-stack">' + top.map(function (x, i) { var d = newsDate(x.date);
       return '<span class="nw-sh" style="--i:' + i + '"><span class="nw-stamp"><b>' + d.d + '</b>' + d.m + '</span><span class="nw-t">' + esc(x.title) + '</span></span>'; }).join('') + '</span>' +
-    '<span class="nw-tick" aria-hidden="true"><b class="nw-tl"><i></i>Press</b><span class="nw-tw"><span class="nw-crawl" style="animation-duration:93s">' + crawl + crawl + '</span></span></span></button>';
+    '<span class="nw-tick" aria-hidden="true"><b class="nw-tl"><i></i>Press</b><span class="nw-tw"><span class="nw-crawl" style="' + nwDelay(93) + '">' + crawl + crawl + '</span></span></span></button>';
 }
 function newsSheet() {
   if (!NEWS) return;
   var it = NEWS.items, lead = it[0], d = newsDate(lead.date), rest = it.slice(1), months = {};
   var today = new Date(), stamp = DOW[today.getDay()] + ', ' + MONTH[today.getMonth()] + ' ' + today.getDate() + ', ' + today.getFullYear();
   var h = '<div class="nws">' +
-    '<div class="nw-tick nws-tick" aria-hidden="true"><b class="nw-tl"><i></i>Latest</b><span class="nw-tw"><span class="nw-crawl" style="animation-duration:88s">' + newsCrawl(10).repeat(2) + '</span></span></div>' +
+    '<div class="nw-tick nws-tick" aria-hidden="true"><b class="nw-tl"><i></i>Latest</b><span class="nw-tw"><span class="nw-crawl" style="' + nwDelay(88) + '">' + newsCrawl(10).repeat(2) + '</span></span></div>' +
     '<section class="nws-front"><div class="nws-mast"><span>' + esc(stamp) + '</span><b>MISMO News</b><span>Press Releases</span></div>' +
       '<a class="nws-lead" href="' + esc(lead.url) + '" target="_blank" rel="noopener"><span class="nws-cal"><b>' + d.d + '</b><i>' + d.m + '</i><em>' + d.y + '</em></span>' +
       '<span class="nws-lt">' + (newsFresh(lead.date) ? '<em class="nw-new">New</em>' : '<em class="nws-k">Latest</em>') + '<b>' + esc(lead.title) + '</b>' + (lead.summary ? '<span>' + esc(lead.summary) + '</span>' : '') +
