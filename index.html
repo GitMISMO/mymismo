@@ -3056,37 +3056,39 @@ html.gated #install{display:none}
 @keyframes gate-bob{0%,100%{transform:translateX(-50%) rotate(90deg) translateX(0)} 50%{transform:translateX(-50%) rotate(90deg) translateX(8px)}}
 @media (prefers-reduced-motion: reduce){ .gate-point{animation:none} }
 
-/* Mic'd Up window glow up (Jonna, Nov 28, 2026) */
-.mic-studio{background:radial-gradient(120% 80% at 100% 0%, rgba(213,81,129,.42), transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(116,191,235,.28), transparent 60%), linear-gradient(160deg, #0b2a44 0%, #071d2e 55%, #050f19 100%); padding-top:18px}
+/* Mic'd Up window glow up (Jonna, Nov 28, 2026); in blues instead of pink (Nov 30, 2026) */
+.mic-studio{background:radial-gradient(120% 80% at 100% 0%, rgba(47,116,214,.42), transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(116,191,235,.28), transparent 60%), linear-gradient(160deg, #0b2a44 0%, #071d2e 55%, #050f19 100%); padding-top:18px}
 .mic-glow{position:absolute; z-index:-1; border-radius:50%; filter:blur(40px); opacity:.5; pointer-events:none; animation:mg-drift 9s ease-in-out infinite alternate}
-.mic-glow.g1{width:240px; height:240px; right:-60px; top:-70px; background:#d55181}
+.mic-glow.g1{width:240px; height:240px; right:-60px; top:-70px; background:#2f74d6}
 .mic-glow.g2{width:220px; height:220px; left:-80px; bottom:-60px; background:#2477b8; animation-delay:-4s}
 .mic-spk{position:absolute; inset:0; z-index:-1; pointer-events:none}
 .mic-spk i{position:absolute; width:4px; height:4px; border-radius:50%; background:#fff; animation:mg-tw 3s ease-in-out infinite; animation-delay:var(--d)}
 .mic-wm{position:absolute; right:-40px; top:150px; z-index:-1; opacity:.05; transform:rotate(-14deg); pointer-events:none}
 .mic-wm svg{width:230px; height:230px; color:#fff}
 .mic-studio .mic-brand{justify-content:flex-start; align-items:center; gap:14px; margin:4px 0 12px 4px}
-.mic-med{position:relative; flex:none; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(145deg, rgba(238,155,187,.5), rgba(213,81,129,.35)); border:1px solid rgba(255,255,255,.45); box-shadow:0 10px 26px -10px rgba(213,81,129,.9), inset 0 1px 0 rgba(255,255,255,.45); animation:mg-float 5s ease-in-out infinite}
+.mic-med{position:relative; flex:none; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(145deg, rgba(169,216,243,.5), rgba(47,116,214,.35)); border:1px solid rgba(255,255,255,.45); box-shadow:0 10px 26px -10px rgba(47,116,214,.9), inset 0 1px 0 rgba(255,255,255,.45); animation:mg-float 5s ease-in-out infinite}
 .mic-med > svg{position:relative; width:28px; height:28px; color:#fff}
-.mic-med .mic-rings i{border-color:rgba(238,155,187,.75); animation-name:mic-ring-s}
+.mic-med .mic-rings i{border-color:rgba(169,216,243,.75); animation-name:mic-ring-s}
 @keyframes mic-ring-s{0%{transform:scale(1); opacity:.7} 100%{transform:scale(1.55); opacity:0}}
 .mic-bt{display:grid; gap:3px; min-width:0}
 .mic-bt b{font-family:var(--cond); font-size:26px; line-height:1.05; letter-spacing:.01em; color:#fff}
 .mic-bt > span{display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:600; color:var(--sky-soft)}
-.mic-air{display:inline-flex; align-items:center; gap:6px; font-style:normal; font-size:11px; font-weight:800; letter-spacing:.04em; color:#fff; padding:3px 8px 3px 7px; border-radius:4px; background:rgba(213,81,129,.32); border:1px solid rgba(238,155,187,.6)}
-.mic-air::before{content:''; width:7px; height:7px; border-radius:50%; background:#ff5c8a; box-shadow:0 0 8px #ff5c8a; animation:mic-blink 1.6s ease-in-out infinite}
+.mic-air{display:inline-flex; align-items:center; gap:6px; font-style:normal; font-size:11px; font-weight:800; letter-spacing:.04em; color:#fff; padding:3px 8px 3px 7px; border-radius:4px; background:rgba(47,116,214,.32); border:1px solid rgba(169,216,243,.6)}
+.mic-air::before{content:''; width:7px; height:7px; border-radius:50%; background:#ff4d3d; box-shadow:0 0 8px #ff4d3d; animation:mic-blink 1.6s ease-in-out infinite}
 @keyframes mic-blink{0%,100%{opacity:1} 50%{opacity:.3}}
 .mic-bars{display:flex; align-items:flex-end; gap:3px; height:26px; margin:0 0 12px; opacity:.55}
-.mic-bars i{flex:1; height:var(--h); border-radius:2px 2px 0 0; background:linear-gradient(to top, #74bfeb, #ee9bbb); animation:mic-bar 1.3s ease-in-out infinite alternate; animation-delay:var(--d)}
+.mic-bars i{flex:1; height:var(--h); border-radius:2px 2px 0 0; background:linear-gradient(to top, #74bfeb, #a9d8f3); animation:mic-bar 1.3s ease-in-out infinite alternate; animation-delay:var(--d)}
 @keyframes mic-bar{from{height:12%} to{height:var(--h)}}
-.mic-studio .mic-stage{position:relative; border-radius:14px; padding:2px; background:linear-gradient(135deg, #ee9bbb, #74bfeb 55%, #d55181); box-shadow:0 18px 40px -16px rgba(213,81,129,.75), 0 0 0 1px rgba(255,255,255,.08)}
+.mic-studio .mic-stage{position:relative; border-radius:14px; padding:2px; background:linear-gradient(135deg, #a9d8f3, #74bfeb 55%, #2f74d6); box-shadow:0 18px 40px -16px rgba(47,116,214,.75), 0 0 0 1px rgba(255,255,255,.08)}
 .mic-studio .mic-stage .player{border-radius:12px}
 .mic-studio .mic-k{background:linear-gradient(90deg, #74bfeb, #a9d8f3)}
-.ep-tx .ep-on{display:none; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#d55181; margin-bottom:3px}
-.ep-on .mic-eq i{background:#d55181}
+.ep-tx .ep-on{display:none; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#2f74d6; margin-bottom:3px}
+.ep-on .mic-eq i{background:#2f74d6}
+:root[data-theme="dark"] .ep-tx .ep-on{color:#6aa6f0} :root[data-theme="dark"] .ep-on .mic-eq i{background:#6aa6f0}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ep-tx .ep-on{color:#6aa6f0} :root:not([data-theme="light"]) .ep-on .mic-eq i{background:#6aa6f0} }
 .ep.on .ep-tx .ep-on{display:inline-flex}
-.ep.on{border-color:#d55181; box-shadow:0 0 0 1px #d55181, 0 10px 24px -14px rgba(213,81,129,.8)}
-.ep.on .th i{background:rgba(213,81,129,.4)}
+.ep.on{border-color:#2f74d6; box-shadow:0 0 0 1px #2f74d6, 0 10px 24px -14px rgba(47,116,214,.8)}
+.ep.on .th i{background:rgba(47,116,214,.4)}
 @media (prefers-reduced-motion: reduce){ .mic-glow, .mic-spk i, .mic-med, .mic-air::before, .mic-bars i{animation:none} }
 
 /* the MISMO Connect heads-up */

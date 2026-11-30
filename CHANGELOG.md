@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-11-30 (mymismo-2026-12-07e): The Mic'd Up window's header glow, On Air badge, mic badge, sound bars, video frame and Now Playing are in blues instead of pink.
 - 2026-11-30 (mymismo-2026-12-07d): News is now a cerulean blue (was magenta) and Webinars a royal blue (was orange), on the tiles and in their windows, so every main color is a MISMO blue.
 - 2026-11-30 (mymismo-2026-12-07c): Trivia's draft bank grows from 150 to 202 questions: 52 rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank, mostly Reference Model, XML and DMN. Governance and workgroup questions from those exams were left out as out of date.
 - 2026-11-30 (mymismo-2026-12-07b): Refreshing keeps you on the page you were on (Summit, Agenda, My Schedule and the rest) instead of jumping back to the home page. Opening the app from its icon still starts at home.
