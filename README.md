@@ -42,6 +42,7 @@ The app shows the next summit whose last day hasn't passed. A person's starred s
 - Add `?page=agenda` (or `mine`, `people`, `explore`) to open on a page.
 - No holidays: MyMISMO is left out of the holidays entirely, December included (no santa hat, snow or Santa; Jonna, Nov 28, 2026, CN-104). The app keeps no holiday code of its own, and the shared `/assets/holiday.js` (which `/assets/session.js` still loads) does nothing on /mymismo/, even with `?holiday=`.
 - Touchpoint pictures (CN-106): `node tests/test-touchpic.mjs` runs 28 checks on sending them (sent once after the touchpoint, 409 tried again, 404 kept on the phone, remove, staff only, the shrink). A staff touchpoint's picture is kept twice on the phone: the small square with the scan (localStorage) and the copy to send in IndexedDB `mymismo-touchpics`.
+- GitHub's hourly limit (CN-014, CN-117): every call to the save relay goes through `relayFetch` in `index.html`. Messages, Attendance Now and Summit Photo Submissions re-read every 2 minutes (3 when no one has touched the app for 5 minutes), nothing in a hidden tab, one catch-up read when it shows again; names for scanned tags that can't be found are asked for at most every 15 minutes. A rate-limit answer (HTTP 429, error RATE_LIMITED, or "rate limit exceeded") pauses all relay reads for 5 minutes or until the reset time it gives, and a save that hits it (or is made in the pause) is kept on the page, with a quiet line saying it will save shortly, and sent once the pause is over. `node tests/test-ratelimit.mjs` runs 36 checks, including a forced 429 that keeps the change and saves it after. MyMISMO has no GitHub jobs that use a MISMOGH key.
 - Offline: open it once with a connection; after that it opens and shows the last agenda without one (`sw.js`).
 
 ## Files
@@ -53,6 +54,7 @@ The app shows the next summit whose last day hasn't passed. A person's starred s
 | `sw.js` | Offline support: keeps the app and the last copy of the feeds on the phone |
 | `icons/` | The app icon (the MISMO S on navy, matching mismo.org's icon) |
 | `_internal/relay-request-13/` | The relay request for attendees (for Perry): REQUEST.md, the patch and its 58 checks |
+| `tests/test-ratelimit.mjs` | Checks for waiting out GitHub's hourly limit (CN-117): `node tests/test-ratelimit.mjs`, no browser needed |
 | `tests/test-touchpic.mjs` | Checks for touchpoint pictures going to Member 360 (CN-106): `node tests/test-touchpic.mjs`, no browser needed |
 | `CHANGELOG.md` | One line per change people would notice, newest first |
 

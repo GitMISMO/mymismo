@@ -10,7 +10,7 @@ function fn(name) {
   let d = 0, j = html.indexOf('{', i);
   for (let k = j; k < html.length; k++) { if (html[k] === '{') d++; else if (html[k] === '}' && --d === 0) return html.slice(i, k + 1); }
 }
-const names = ['tpShrink', 'tpId', 'tpLive', 'tpTodo', 'tpSync', 'tpSend', 'scanKind'];
+const names = ['tpShrink', 'tpId', 'tpLive', 'tpTodo', 'tpSync', 'tpSend', 'scanKind', 'relayFetch', 'relayPaused', 'relayAfter', 'ghlIsLimit', 'ghlResetAt', 'ghlHit', 'ghlResume', 'ghlLine', 'ghlAnswer'];
 let pass = 0; const ok = (c, m) => { assert.ok(c, m); pass++; };
 
 function world({ role = 'staff', status = () => 200 } = {}) {
@@ -21,7 +21,8 @@ function world({ role = 'staff', status = () => 200 } = {}) {
     scanRole: () => role, scanTok: () => 'tok', scanEvents: () => [{ id: 'ev-mba-annual' }],
     myScans: ev => ctx.load('scans:' + ev, []), saveScans: (l, ev) => ctx.save('scans:' + ev, l),
     tpGet: (id, cb) => cb(big[id] || ''),
-    fetch: async (url, o) => { const b = JSON.parse(o.body); calls.push({ url, b, auth: o.headers.Authorization }); return { status: status(b) }; },
+    fetch: async (url, o) => { const b = JSON.parse(o.body); calls.push({ url, b, auth: o.headers.Authorization }); const st = status(b), r = { status: st, ok: st >= 200 && st < 300, text: async () => '{}', clone: () => r }; return r; },
+    GHL: { until: 0, t: 0, wait: [], held: 0 }, setTimeout: () => 0, clearTimeout: () => {},
     Promise, Date, Number, JSON, String, Math, document: null,
   };
   vm.createContext(ctx); vm.runInContext(names.map(fn).join('\n'), ctx);

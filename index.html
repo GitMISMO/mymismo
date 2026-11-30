@@ -1166,6 +1166,7 @@ html[data-theme="dark"] .w-merch{background:linear-gradient(115deg, #123143 0%, 
 .mx-toast{position:fixed; z-index:91; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:8px; align-items:center; background:#0d314c; color:#fff; padding:11px 16px; border-radius:10px; font-weight:700; font-size:14px; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); animation:mx-toast-in .35s cubic-bezier(.2,.8,.2,1); transition:opacity .4s, transform .4s}
 @keyframes mx-toast-in{from{opacity:0; transform:translate(-50%, 16px) scale(.98)} to{opacity:1; transform:translate(-50%, 0)}}
 .mx-toast svg{width:18px; height:18px; color:#5fe0a8}
+.ghl-line{position:fixed; z-index:92; left:50%; top:calc(8px + env(safe-area-inset-top)); transform:translateX(-50%); width:max-content; max-width:min(440px, calc(100vw - 32px)); box-sizing:border-box; background:#0d314c; color:#fff; border-left:4px solid #5aa7e6; padding:8px 14px; border-radius:4px; font-size:13px; line-height:1.35; box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
 /* Jonna, Nov 28, 2026: the toast sizes to its words (it used to get only half the screen, so it wrapped early and the check sat apart), the check sits in a small circle, and long names wrap evenly */
 @media (max-width:899px){ .sheet-head{touch-action:none} .sheet-head :is(button, a, input){touch-action:manipulation} }
 /* small phones: the top bar fits even with the staff tools and the site's Sign in button showing together */
@@ -3371,6 +3372,71 @@ var PROSP = null, PROSP_URL = 'https://resources.mismo.org/Sponsorship-Prospectu
 function prospOn() { if (!PROSP || !PROSP.pages) return true; return Object.keys(PROSP.pages).some(function (k) { return PROSP.pages[k] === true; }); }
 var FEED_SPONSORS = function (slug) { return '/sponsors/' + slug + '.json'; };
 var RELAY = 'https://rgvdi67cg27o5kcmiytcqbqnrm0hmztx.lambda-url.us-east-1.on.aws';   /* the same save relay as /assets/session.js */
+/* GitHub's hourly limit (CN-014, CN-117, Jonna, Nov 29, 2026). Every app on the save relay shares one GitHub account and its
+   5,000 calls an hour. Every call to the relay goes through relayFetch. A rate-limit answer (HTTP 429, error RATE_LIMITED,
+   or a message with "rate limit exceeded") pauses all relay reads for 5 minutes, or until the reset time it gives; reads
+   asked for in the pause answer 429 at once without going out. A save (anything but GET) that hits the limit, or is made
+   during the pause, is kept on the page and sent once the pause is over, never taken back or lost, with a quiet line saying
+   it will save shortly; its caller just waits for the real answer. Timed re-reads: busy files every 2 minutes (3 when no
+   one has touched the app for 5 minutes), nothing in a hidden tab, one catch-up read when it shows again (relayEvery). */
+var GHL = { until: 0, t: 0, wait: [], held: 0, input: Date.now() };
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function () { GHL.input = Date.now(); }, { passive: true, capture: true }); });
+function relayEvery() { return Date.now() - GHL.input > 300000 ? 180000 : 120000; }
+function relayPaused() { return Date.now() < GHL.until; }
+function relayAfter(f) { if (GHL.wait.indexOf(f) < 0) GHL.wait.push(f); }
+function ghlIsLimit(status, j, text) {
+  return status === 429 || !!(j && (j.error === 'RATE_LIMITED' || j.code === 'RATE_LIMITED')) || /rate limit exceeded/i.test(String(text || '') + ' ' + String((j && j.message) || ''));
+}
+function ghlResetAt(r, j) {   /* the reset time the answer gives, in ms (0 if none) */
+  var h = function (k) { try { return r && r.headers && r.headers.get ? r.headers.get(k) : null; } catch (e) { return null; } };
+  var abs = function (x) { if (x == null || x === '') return 0; var n = Number(x); if (isNaN(n)) { var d = Date.parse(x); return isNaN(d) ? 0 : d; } return n > 1e12 ? n : n > 1e9 ? n * 1000 : Date.now() + n * 1000; };
+  var rel = function (x) { var n = Number(x); return x != null && x !== '' && !isNaN(n) ? Date.now() + n * 1000 : abs(x); };
+  j = j || {};
+  return abs(j.resetAt) || abs(j.reset) || rel(j.retryAfter) || rel(h('Retry-After')) || abs(h('X-RateLimit-Reset'));
+}
+function ghlHit(r, j) {
+  var reset = ghlResetAt(r, j), until = Math.max(Date.now() + 300000, Math.min(reset || 0, Date.now() + 3900000));   /* never more than 65 minutes */
+  GHL.until = Math.max(GHL.until, until);
+  clearTimeout(GHL.t); GHL.t = setTimeout(ghlResume, GHL.until - Date.now() + 1000);
+}
+function ghlResume() {
+  if (relayPaused()) { clearTimeout(GHL.t); GHL.t = setTimeout(ghlResume, GHL.until - Date.now() + 1000); return; }
+  var w = GHL.wait; GHL.wait = []; w.forEach(function (f) { try { f(); } catch (e) {} });
+}
+function ghlLine() {
+  var el = document.getElementById('ghl-line');
+  if (!GHL.held) { if (el) el.remove(); return; }
+  if (el) return;
+  el = document.createElement('div'); el.id = 'ghl-line'; el.className = 'ghl-line'; el.setAttribute('role', 'status');
+  el.textContent = 'Your change will save shortly. MISMO\'s server is catching its breath; it\'s kept here and goes through on its own in a few minutes.';
+  document.body.appendChild(el);
+}
+function ghlAnswer() {
+  return new Response(JSON.stringify({ error: 'RATE_LIMITED', message: 'MISMO\'s server is busy for a few minutes. Try again shortly.' }), { status: 429, headers: { 'Content-Type': 'application/json' } });
+}
+function relayFetch(url, opts) {
+  var o = {}, k; opts = opts || {}; for (k in opts) if (k !== 'read') o[k] = opts[k];
+  var read = !!opts.read || !o.method || String(o.method).toUpperCase() === 'GET';
+  function check(r) {   /* resolves [response, hit the limit?] */
+    if (r.ok) return [r, false];
+    return r.clone().text().catch(function () { return ''; }).then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {}
+      if (!ghlIsLimit(r.status, j, t)) return [r, false]; ghlHit(r, j); return [r, true]; });
+  }
+  if (read) {
+    if (relayPaused()) return Promise.resolve(ghlAnswer());
+    return fetch(url, o).then(check).then(function (x) { return x[0]; });
+  }
+  return new Promise(function (done, fail) {
+    var held = false;
+    function hold() { if (!held) { held = true; GHL.held++; ghlLine(); } relayAfter(go); }
+    function free() { if (held) { held = false; GHL.held--; ghlLine(); } }
+    function go() {
+      if (relayPaused()) { hold(); return; }
+      fetch(url, o).then(check).then(function (x) { if (x[1]) { hold(); return; } free(); done(x[0]); }, function (e) { free(); fail(e); });
+    }
+    go();
+  });
+}
 var STORE = 'tools:mymismo:';
 var APP_VERSION = '2026.11.25';
 /* Each summit's city and time zone, by its venue, so "now" and calendar entries use the summit's clock. */
@@ -4440,7 +4506,7 @@ function canPreviewAttendees() {
 function loadPreviewAttendees() {
   if (PV.state) return; PV.state = 'loading';
   var tok = ResourcesSession.token && ResourcesSession.token();
-  fetch(RELAY + '/summit-hq/file/data/feed-mymismo-attendees.json', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
+  relayFetch(RELAY + '/summit-hq/file/data/feed-mymismo-attendees.json', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (j) {
       var bytes = Uint8Array.from(atob(j.content), function (c) { return c.charCodeAt(0); });
@@ -4474,10 +4540,12 @@ function loadPreviewAttendees() {
       PV.people = Object.keys(keep).map(function (k) { return keep[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
       PV.state = 'ready';
     })
-    .catch(function (e) { PV.state = 'error'; PV.why = !navigator.onLine || typeof e !== 'number' ? 'offline' : (e === 401 || e === 403) ? 'access' : 'server'; })
+    .catch(function (e) { PV.state = 'error'; PV.why = !navigator.onLine || typeof e !== 'number' ? 'offline' : (e === 401 || e === 403) ? 'access' : 'server';
+      if (e === 429) relayAfter(pvRetry); })
     .then(function () { if (S.page === 'people') renderPage('people'); });
 }
-window.addEventListener('online', function () { if (PV.state === 'error') { PV.state = ''; if (S.page === 'people') renderPage('people'); } });
+function pvRetry() { if (PV.state === 'error') { PV.state = ''; if (S.page === 'people') renderPage('people'); } }
+window.addEventListener('online', pvRetry);
 function renderPreviewAttendees() {
   var h = '<div class="note pv-note"><b>Staff Preview.</b> The real attendee list from registration, shown only to MISMO staff until attendee sign-in goes live. Then attendees sign in, add headshots and contact details, and message each other. <button type="button" class="linkbtn" data-pv-profile>Try My Profile&nbsp;→</button></div>';
   if (!PV.state || PV.state === 'loading') { loadPreviewAttendees(); return h + '<div class="note">Loading the attendee list…</div>'; }
@@ -5157,7 +5225,7 @@ function metThumb(s, cls) { return s && s.pic ? '<img class="' + (cls || 'met-th
    themselves from the directory), kept with the names this phone already knows */
 function attLookup(reg, cb) {
   if (!A || !A.token || !reg || !S.sid || navigator.onLine === false) return cb(null);
-  fetch(RELAY + '/mymismo/scan/lookup', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + A.token }, body: JSON.stringify({ summit: S.sid, regs: [reg] }) })
+  relayFetch(RELAY + '/mymismo/scan/lookup', { read: true, method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + A.token }, body: JSON.stringify({ summit: S.sid, regs: [reg] }) })
     .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { var p = j && j.people && j.people[reg]; if (p) { var m = load('scan-names:' + S.sid, {}); m[reg] = p; save('scan-names:' + S.sid, m); } cb(p || null); })
     .catch(function () { cb(null); });
 }
@@ -5302,14 +5370,14 @@ var CIS = { state: '', list: [] };
 function loadCheckinSessions() {
   if (CIS.state) return; CIS.state = 'loading';
   var tok = ResourcesSession.token && ResourcesSession.token();
-  fetch(RELAY + '/summit-hq/file/data/feed-mymismo-checkin.json', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
+  relayFetch(RELAY + '/summit-hq/file/data/feed-mymismo-checkin.json', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (j) {
       var d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content), function (c) { return c.charCodeAt(0); }))), sm = d.summits && d.summits[S.sid];
       CIS.list = (sm && sm.sessions || []).filter(function (x) { return x.code && x.date && x.start != null; })
         .map(function (x) { return { id: 'tp:' + x.code, code: x.code, name: x.name, room: x.room || '', fac: x.facilitator || '', date: x.date, a: x.start, b: x.end }; });
       CIS.state = 'ready';
-    }).catch(function () { CIS.state = 'none'; });
+    }).catch(function (e) { CIS.state = e === 429 ? '' : 'none'; });   /* CN-117: after a rate limit, read again next time */
 }
 function ciSessions() {
   if (CIS.list.length) return CIS.list;
@@ -5850,7 +5918,11 @@ function phReview() {
     thumbs();
   }); }
   pull(paint);
-  var rt = setInterval(function () { if (!el.isConnected) { clearInterval(rt); return; } if (remote) pull(paint); }, 30000);
+  /* CN-117: every 2 minutes (3 when idle), nothing while hidden, a catch-up read when it shows again */
+  var prAt = Date.now();
+  function prVis() { if (!el.isConnected) { document.removeEventListener('visibilitychange', prVis); return; } if (!document.hidden && remote && Date.now() - prAt > 30000) { prAt = Date.now(); pull(paint); } }
+  document.addEventListener('visibilitychange', prVis);
+  var rt = setInterval(function () { if (!el.isConnected) { clearInterval(rt); document.removeEventListener('visibilitychange', prVis); return; } if (remote && !document.hidden && Date.now() - prAt >= relayEvery() - 1000) { prAt = Date.now(); pull(paint); } }, 15000);
   function onCh() { if (!el.isConnected) { window.removeEventListener('ph-changed', onCh); return; } if (remote) setTimeout(function () { pull(paint); }, 4000); else paint(); } window.addEventListener('ph-changed', onCh);
   function setStatus(id, st, note) {
     if (remote) { var p = RL.filter(function (x) { return x.id === id; })[0]; if (p) { p.status = st; if (note !== undefined) p.note = note; } paint();
@@ -5883,13 +5955,19 @@ var SYNC = { live: null, t: 0, busy: false, all: null };
 function scanTok() { var t = null; try { t = window.ResourcesSession && ResourcesSession.token && ResourcesSession.token(); } catch (e) {} if (t && (scanRole() === 'staff' || scanRole() === 'facilitator')) return t; var h = helperPass(); return h && !h.test ? h.token : t; }
 function scanApi(method, path, body, tok) {
   tok = tok || scanTok(); if (!tok) return Promise.reject(new Error('NO_SIGN_IN'));
-  return fetch(RELAY + '/mymismo' + path, { method: method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined })
+  return relayFetch(RELAY + '/mymismo' + path, { read: /^\/scan\/lookup/.test(path), method: method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined })
     .then(function (r) { if (r.status === 404) { SYNC.live = false; SYNC.t = Date.now(); throw new Error('OFF'); } return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); });
 }
 function ciId(c) { return 'c-' + Number(c.at || 0).toString(36) + '-' + (c.reg || String(c.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12) || 'x'); }
+/* CN-117: a name that couldn't be found is asked for again only every 15 minutes, never from a hidden tab, and nothing goes
+   during a rate-limit pause (saves wait in the queue on the phone and go after it) */
+var LOOKED = {};
+function lookupDue(reg) { return !LOOKED[reg] || Date.now() - LOOKED[reg] > 900000; }
 function scanSync() {
+  if (relayPaused()) return;
   if (scanRole() === 'attendee' && S.sid && navigator.onLine !== false) {   /* attendees: names for tags scanned offline, a few at a time; nothing is sent */
-    myScans(S.sid).filter(function (x) { return x.reg && !x.name && !regLookup(x.reg); }).slice(0, 5).forEach(function (x) { attLookup(x.reg, function (p) { if (!p) return; var l = myScans(S.sid); l.forEach(function (y) { if (y.at === x.at && !y.name) { y.name = p.name; y.title = p.title; y.company = p.company; } }); saveScans(l, S.sid); }); });
+    if (document.hidden) return;
+    myScans(S.sid).filter(function (x) { return x.reg && !x.name && !regLookup(x.reg) && lookupDue(x.reg); }).slice(0, 5).map(function (x) { LOOKED[x.reg] = Date.now(); return x; }).forEach(function (x) { attLookup(x.reg, function (p) { if (!p) return; var l = myScans(S.sid); l.forEach(function (y) { if (y.at === x.at && !y.name) { y.name = p.name; y.title = p.title; y.company = p.company; } }); saveScans(l, S.sid); }); });
     return;
   }
   if (SYNC.busy || !canScan() || !S.sid || navigator.onLine === false || !scanTok()) return;
@@ -5912,8 +5990,9 @@ function scanSync() {
     }); }, Promise.resolve());
   })
   .then(function () {   /* names for registration numbers this phone can't look up itself (facilitators) */
-    var regs = {}; myCheckins().concat(myScans(S.sid)).forEach(function (c) { if (c.reg && !regLookup(c.reg)) regs[c.reg] = 1; });
-    var list = Object.keys(regs).slice(0, 50); if (!list.length) return;
+    if (document.hidden) return;
+    var regs = {}; myCheckins().concat(myScans(S.sid)).forEach(function (c) { if (c.reg && !regLookup(c.reg) && lookupDue(c.reg)) regs[c.reg] = 1; });
+    var list = Object.keys(regs).slice(0, 50); if (!list.length) return; list.forEach(function (g) { LOOKED[g] = Date.now(); });
     return scanApi('POST', '/scan/lookup', { summit: S.sid, regs: list }).then(function (r) { if (r.status !== 200 || !r.j.people) return; var m = load('scan-names:' + S.sid, {}); Object.keys(r.j.people).forEach(function (k) { m[k] = r.j.people[k]; }); save('scan-names:' + S.sid, m); });
   })
   .then(phSync)
@@ -5937,7 +6016,7 @@ function tpSend(ev, x, tok) {
   var v = x.picV || 1, id = tpId(x), remove = !x.pic;
   return new Promise(function (done) { if (remove) done(''); else tpGet(id, done); }).then(function (big) {
     var body = remove ? { summit: ev, id: id, remove: true } : { summit: ev, id: id, data: big || x.pic };
-    return fetch(RELAY + '/mymismo/scan/touchpic', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body) }).then(function (r) {
+    return relayFetch(RELAY + '/mymismo/scan/touchpic', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body) }).then(function (r) {
       if (r.status === 404) { TPS.off = Date.now(); if (tpLive()) save('touchpic-live', false); throw new Error('OFF'); }
       TPS.off = 0; if (!tpLive()) save('touchpic-live', true);
       if (r.status !== 200 && r.status !== 400 && r.status !== 413) return;   /* 409 NOT_YET and the rest: again on the next sync (a picture the relay can't use isn't retried) */
@@ -5968,7 +6047,7 @@ function attendanceSheet() {
   var el = openSheet('Attendance Now', '<div class="sheet-pad an"></div>', { plain: true }), box = el.querySelector('.an'), t = null;
   function paint() {
     if (!el.isConnected) { clearInterval(t); return; }
-    var all = SYNC.all ? SYNC.all.concat(myCheckins().filter(function (c) { return !c.sent; })) : myCheckins(), n = nowAt(), byS = {}, people = {}, cos = {};
+    var all = SYNC.all ? SYNC.all.concat(myCheckins()) : myCheckins(), n = nowAt(), byS = {}, people = {}, cos = {};
     var pk = function (c) { return c.reg || 'n:' + (c.name + '|' + (c.company || '')).toLowerCase(); };
     all.forEach(function (c) { var k = pk(c); (byS[c.ses] = byS[c.ses] || {})[k] = 1; people[k] = c; });
     Object.keys(people).forEach(function (r) { var c = people[r], w = c.reg ? regLookup(c.reg) : null; var k = w && w.company ? w.company : c.company || ''; if (k) cos[k] = (cos[k] || 0) + 1; });
@@ -5977,7 +6056,7 @@ function attendanceSheet() {
     var max = Math.max.apply(null, ses.map(function (s) { return s.n; }).concat([1]));
     var live = ses.filter(function (s) { return s.x.date === n.date && s.x.a <= n.min && s.x.b > n.min; });
     var topCo = Object.keys(cos).sort(function (a, b) { return cos[b] - cos[a] || a.localeCompare(b); }).slice(0, 5);
-    box.innerHTML = (SYNC.all ? '<div class="an-note">' + icon('i-info') + '<span><b>Live.</b> Everyone\'s check-ins, as they\'re scanned.</span></div>' : '<div class="an-note">' + icon('i-info') + '<span><b>Staff test.</b> These are this phone\'s check-ins. When check-in goes live, everyone\'s show here the moment they\'re scanned.</span></div>') +
+    box.innerHTML = (SYNC.all ? '<div class="an-note">' + icon('i-info') + '<span><b>Live.</b> Everyone\'s check-ins, updated every couple of minutes; this phone\'s show right away.</span></div>' : '<div class="an-note">' + icon('i-info') + '<span><b>Staff test.</b> These are this phone\'s check-ins. When check-in goes live, everyone\'s show here the moment they\'re scanned.</span></div>') +
       '<div class="an-kpis"><div><b>' + Object.keys(people).length + '</b><span>People Checked In</span></div><div><b>' + ses.length + '</b><span>Sessions Scanned</span></div><div><b>' + live.reduce(function (t, s) { return t + s.n; }, 0) + '</b><span>In Sessions Now</span></div></div>' +
       (ses.length ? '<h3 class="wg-h">By Session</h3><div class="an-ses">' + ses.map(function (s) {
         var on = live.indexOf(s) >= 0;
@@ -5986,8 +6065,13 @@ function attendanceSheet() {
       '<button type="button" class="btn primary scl-new" data-ci-go>' + icon('i-scan') + 'Session Check-In</button>';
   }
   /* everyone's check-ins when the relay part is live (relay request 17) */
-  function pull() { if (!el.isConnected || !scanTok()) return; scanApi('GET', '/scan/checkins?summit=' + encodeURIComponent(S.sid)).then(function (r) { if (r.status === 200 && Array.isArray(r.j.items)) { SYNC.all = r.j.items; SYNC.live = true; paint(); } }).catch(function () {}); }
-  pull(); var tp = setInterval(function () { if (!el.isConnected) { clearInterval(tp); return; } pull(); }, 10000);
+  /* CN-117: everyone's check-ins every 2 minutes (3 when idle), nothing while hidden, a catch-up read when it shows again;
+     this phone's own show at once */
+  var anAt = 0;
+  function pull() { if (!el.isConnected || !scanTok() || document.hidden) return; anAt = Date.now(); scanApi('GET', '/scan/checkins?summit=' + encodeURIComponent(S.sid)).then(function (r) { if (r.status === 200 && Array.isArray(r.j.items)) { SYNC.all = r.j.items; SYNC.live = true; paint(); } }).catch(function () {}); }
+  function anVis() { if (!el.isConnected) { document.removeEventListener('visibilitychange', anVis); return; } if (!document.hidden && Date.now() - anAt > 30000) pull(); }
+  document.addEventListener('visibilitychange', anVis);
+  pull(); var tp = setInterval(function () { if (!el.isConnected) { clearInterval(tp); document.removeEventListener('visibilitychange', anVis); return; } if (Date.now() - anAt >= relayEvery() - 1000) pull(); }, 15000);
   paint(); t = setInterval(paint, 5000);
   el.addEventListener('click', function (e) { var b = e.target.closest('[data-ci-open]'); if (b) { checkinSheet(b.getAttribute('data-ci-open')); return; } if (e.target.closest('[data-ci-go]')) checkinSheet(); });
 }
@@ -6868,13 +6952,13 @@ function tvTopLine() { var n = tvTopName(); return n ? '<span class="tv-top"><b 
 function tvsPlayer() { var p = load('trivia-player', null); return p && p.token && Date.parse(p.exp) > Date.now() ? p : null; }
 function tvsApi(method, path, body) {
   var p = tvsPlayer(), h = { 'Content-Type': 'application/json' }; if (p) h.Authorization = 'Bearer ' + p.token;
-  return fetch(RELAY + '/mymismo/trivia/' + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+  return relayFetch(RELAY + '/mymismo/trivia/' + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (r.status === 401 && p) drop('trivia-player'); return { ok: r.ok, status: r.status, j: j }; }); })
     .catch(function () { return { ok: false, status: 0, j: { message: navigator.onLine === false ? 'You\'re offline. This needs a connection.' : 'MISMO\'s server didn\'t answer. Try again in a minute.' } }; });
 }
 function tvsReady(cb) {
   if (TVS.ready !== null && Date.now() - TVS.at < 60000) return cb(TVS.ready);
-  tvsApi('GET', 'ready').then(function (r) { TVS.ready = r.ok && r.j && r.j.ok ? r.j : false; TVS.at = Date.now(); cb(TVS.ready); });
+  tvsApi('GET', 'ready').then(function (r) { if (r.status === 429) return cb(false); TVS.ready = r.ok && r.j && r.j.ok ? r.j : false; TVS.at = Date.now(); cb(TVS.ready); });
 }
 function tvsSignIn(done) {
   var started = Date.now(), em = (A && A.me && A.me.email) || '';
@@ -8801,7 +8885,7 @@ function sponsorSheet(key) {
 function rq(method, path, body) {
   var headers = { 'Content-Type': 'application/json' };
   if (A.token && path !== 'code' && path !== 'verify' && path !== 'ready') headers.Authorization = 'Bearer ' + A.token;
-  return fetch(RELAY + '/mymismo/att/' + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined })
+  return relayFetch(RELAY + '/mymismo/att/' + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
       if (r.status === 401 && headers.Authorization) signOutLocal(true);
       return { status: r.status, ok: r.ok, j: j };
@@ -8998,7 +9082,7 @@ function svSend(k, D, a, el, btn) {
   });
 }
 function rp(method, path, body) {
-  return fetch(RELAY + '/mymismo/' + path, { method: method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+  return relayFetch(RELAY + '/mymismo/' + path, { method: method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
     .catch(function () { return { ok: false, status: 0, j: {} }; });
 }
@@ -9387,7 +9471,7 @@ paintStaff(false);
 
 /* ---------- Presentation slides (relay request 14): signed-in attendees only ---------- */
 var SLIDES = {};
-function checkSlides() { if (!S.sid) return; rp('GET', 'slides/have?summit=' + encodeURIComponent(S.sid)).then(function (r) { if (r.ok && r.j.sessions) { SLIDES = r.j.sessions; if (!stack.length && (S.page === 'agenda' || S.page === 'home' || S.page === 'mine')) renderPage(S.page); } }); }
+function checkSlides() { if (!S.sid) return; rp('GET', 'slides/have?summit=' + encodeURIComponent(S.sid)).then(function (r) { if (r.status === 429) { relayAfter(checkSlides); return; } if (r.ok && r.j.sessions) { SLIDES = r.j.sessions; if (!stack.length && (S.page === 'agenda' || S.page === 'home' || S.page === 'mine')) renderPage(S.page); } }); }
 function slidesBlock(x) {
   var n = SLIDES[x.id]; if (!n) return '';
   if (!A.token) return '<div class="d-h">Presentation Slides</div><div class="slides-lock">' + icon('i-file') + '<div><b>' + n + (n === 1 ? ' file' : ' files') + ' for this session</b><span>Sign in with your registration email to download the slides.</span></div><button type="button" class="btn primary" data-signin>Sign In</button></div>';
@@ -9426,6 +9510,7 @@ function downloadSlide(btn) {
 
 function checkReady() {
   return rq('GET', 'ready').then(function (r) {
+    if (r.status === 429) { relayAfter(checkReady); return; }   /* CN-117: asked again once the pause is over */
     A.ready = !!(r.ok && r.j && Array.isArray(r.j.summits) && r.j.summits.some(function (s) { return s.id === S.sid; }));
     var saved = load('att:' + S.sid, null);
     if (A.ready && saved && saved.token && Date.parse(saved.exp) > Date.now()) { A.token = saved.token; A.me = saved.me; A.exp = saved.exp; }
@@ -9660,9 +9745,12 @@ function threadWith(id) { return A.threads.filter(function (t) { return t.with &
 function seen() { return load('seen:' + S.sid, {}); }
 function isUnread(t) { var last = t.m[t.m.length - 1]; return last && !last.mine && last.at > (seen()[t.id] || 0); }
 function unreadDot() { var n = A.threads.filter(isUnread).length, d = $('#msg-dot'); d.textContent = n; d.classList.toggle('on', n > 0); }
+/* CN-117: every 2 minutes (3 when idle), nothing while the tab is hidden, one catch-up read when it shows again */
+var msgReadAt = 0;
 function pollMessages() {
-  clearTimeout(pollTimer);
-  if (!A.token) return;
+  clearTimeout(pollTimer); pollTimer = null;
+  if (!A.token || document.hidden) return;
+  msgReadAt = Date.now();
   rq('GET', 'messages').then(function (r) {
     if (r.ok) {
       A.threads = r.j.threads || []; unreadDot();
@@ -9670,10 +9758,14 @@ function pollMessages() {
       if (top && top.getAttribute('data-key') === 'inbox') paintInbox(top);
       if (top && /^chat:/.test(top.getAttribute('data-key') || '')) paintChat(top, top.getAttribute('data-key').slice(5));
     }
-    pollTimer = setTimeout(pollMessages, document.hidden ? 180000 : 45000);
+    clearTimeout(pollTimer); pollTimer = document.hidden ? null : setTimeout(pollMessages, relayEvery());
   });
 }
-document.addEventListener('visibilitychange', function () { if (!document.hidden && A.token) pollMessages(); });
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden || !A.token) { clearTimeout(pollTimer); pollTimer = null; return; }
+  var ago = Date.now() - msgReadAt;
+  if (ago > 30000) pollMessages(); else if (!pollTimer) pollTimer = setTimeout(pollMessages, Math.max(5000, relayEvery() - ago));
+});
 function inboxSheet() {
   var el = openSheet('Messages', '<div class="sheet-pad"><div id="inbox"></div></div>', { plain: true, key: 'inbox' });
   paintInbox(el); pollMessages();
