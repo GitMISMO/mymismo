@@ -8620,6 +8620,8 @@ function show(p, opts) {
   var db = $('#dash-btn'); if (p === 'dash') db.setAttribute('aria-current', 'page'); else db.removeAttribute('aria-current');
   $$('.page').forEach(function (el) { el.classList.toggle('on', el.id === 'pg-' + p); });
   $$('nav.tabbar button[data-hq]').forEach(function (b) { if (b.getAttribute('data-hq') === p) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  /* Jonna, Nov 30, 2026: a refresh keeps you on the page you were on (opening the app from its icon still starts at home) */
+  try { var qs = location.search.replace(/([?&])page=\w*&?/, '$1').replace(/[?&]$/, ''); qs = p === 'dash' ? qs : (qs ? qs + '&' : '?') + 'page=' + p; history.replaceState(history.state, '', location.pathname + qs + location.hash); } catch (e) {}
   renderPage(p);
   if (!(opts && opts.keepScroll)) window.scrollTo(0, 0);
   if (window.MismoBack) MismoBack.check();
