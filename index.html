@@ -1637,7 +1637,7 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .tb-clue-wrap{display:grid; gap:14px}
 @media (prefers-reduced-motion:reduce){ .tb-next .tg-top,.tb-next .tb-ask,.tb-next .tg-a{opacity:1; animation:none} .tb.first .tb-c,.tb.first .tb-c span,.tb.first .tb-h,.tb-c.just,.tb-dd,.tb-clue,.tb.back .tb-wall{animation:none} .tb-zoom{transition:none} }
 @media (orientation:portrait){ .tb-c{aspect-ratio:auto; height:clamp(56px, calc((100dvh - 380px) / 5), 96px)} }
-@media (orientation:landscape) and (max-height:560px){ .tb-c{aspect-ratio:auto; height:calc((100vh - 200px) / 5); min-height:34px} .tb-h{min-height:30px; padding-top:3px} .tb-note{display:none} }
+@media (orientation:landscape) and (max-height:560px) and (min-width:600px){ .tb-c{aspect-ratio:auto; height:calc((100vh - 200px) / 5); min-height:34px} .tb-h{min-height:30px; padding-top:3px} .tb-note{display:none} }
 .tb-c:not(:disabled):hover,.tb-c:not(:disabled):focus-visible{filter:brightness(1.18); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px rgba(243,198,79,.7); outline:0}
 .tb-c:disabled{background:#0a2440; box-shadow:inset 0 0 0 1px rgba(255,255,255,.05); color:transparent; text-shadow:none; cursor:default}
 .tb-c.ok:disabled{box-shadow:inset 0 -3px 0 rgba(27,175,122,.7)} .tb-c.no:disabled{box-shadow:inset 0 -3px 0 rgba(235,104,52,.6)}
@@ -3017,7 +3017,9 @@ nav.tabbar .badge.on{display:grid}
 /* Jonna, Nov 28, 2026 ("more like the computer, like any good app"): a phone on its side gets the computer's grid (four
    tiles across at their usual sizes, nothing stretched), a slim top bar, the summit tabs in a rail down the left side, and
    pop-ups that open as a side panel */
-@media (orientation:landscape) and (max-height:540px){
+/* Jonna, Dec 2, 2026 (Erin): needs min-width too, or a phone held upright with the keyboard open (signing in, typing a
+   name tag number) counts as "on its side" for a moment and the page slides right, off the screen */
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px){
   :root{--rail-w:calc(78px + env(safe-area-inset-left))}
   .mast-in{padding-top:6px; padding-bottom:6px; max-width:none}
   main{padding-top:12px}
@@ -8023,7 +8025,7 @@ function widget(id) {
   return '';
 }
 /* turning the phone or resizing the window changes how many tiles fit across */
-if (window.matchMedia) ['(min-width:760px) and (min-height:541px)', '(orientation:landscape) and (max-height:540px)'].forEach(function (q) { var m = window.matchMedia(q), f = function () { if (S.page === 'dash' && !stack.length) renderPage('dash'); }; if (m.addEventListener) m.addEventListener('change', f); else if (m.addListener) m.addListener(f); });
+if (window.matchMedia) ['(min-width:760px) and (min-height:541px)', '(orientation:landscape) and (max-height:540px) and (min-width:600px)'].forEach(function (q) { var m = window.matchMedia(q), f = function () { if (S.page === 'dash' && !stack.length) renderPage('dash'); }; if (m.addEventListener) m.addEventListener('change', f); else if (m.addListener) m.addListener(f); });
 function renderDash() {
   var picks = dashPicks() || [];
   var h = greetHead(true) + wgSoonBanner();
