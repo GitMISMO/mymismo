@@ -5071,7 +5071,7 @@ function scanEventSheet(done) {
    anyone else uses Who I Met like any attendee, and can check in for a session through a helper link */
 function scanRole() {
   var st = staffSession(), acc = (st && st.access) || {};
-  if (st && appTester() && (editLevel(acc['summit-hq']) || st.platformAdmin)) return 'staff';   /* MISMO staff: Summit HQ at Edit or Admin */
+  if (st && appTester() && st.platformAdmin) return 'staff';   /* MISMO staff: the seven are all platform administrators (Dec 2, 2026) */
   if (st && appTester()) return 'facilitator';   /* Jonna, Dec 2, 2026: everyone else given MyMISMO (the facilitators) gets the same scanner, attendee list and trivia as staff; only Log a Touchpoint stays staff-only */
   if (helperPass()) return 'helper';
   var nd = S.summit ? nowAt().date : ''; return S.summit && ((A && A.token) || (nd >= S.first && nd <= S.last)) ? 'attendee' : '';   /* Jonna, Nov 27, 2026: everyone at a summit gets Who I Met (scan, picture or both), kept on their phone; signed-in attendees also get names from tags */
@@ -5251,7 +5251,8 @@ function leadSheet(sc, fresh) {
     '<div class="met-picrow">' + (sc.pic ? '<button type="button" class="btn" data-ld-pic>' + icon('i-camera') + 'Retake the Picture</button><button type="button" class="btn quiet" data-ld-nopic>Remove the Picture</button>' : '<button type="button" class="btn" data-ld-pic>' + icon('i-camera') + 'Add a Picture Together</button>') + '</div>' +
     '<div class="sheet-pad ld">' +
     (kinds.length > 1 ? '<div class="ld-h">This Is</div><div class="seg ld-kind">' + kinds.map(function (k) { return '<button type="button" data-ld-kind="' + esc(k) + '" aria-pressed="' + (sc.kind === k) + '">' + esc(k === 'Touchpoint' ? 'A Touchpoint' : k) + '</button>'; }).join('') + '</div>' : '') +
-    (att ? '' : '<div class="ld-h">How Warm</div><div class="ld-rate">' + ['Hot', 'Warm', 'Cold'].map(function (r) { return '<button type="button" class="r-' + r.toLowerCase() + '" data-ld-rate="' + r + '" aria-pressed="' + (sc.rate === r) + '">' + r + '</button>'; }).join('') + '</div>') +
+    /* Jonna, Dec 2, 2026: How Warm is only for a touchpoint, never for Who I Met */
+    (kinds.indexOf('Touchpoint') < 0 ? '' : '<div class="ld-warm"' + (sc.kind === 'Touchpoint' ? '' : ' hidden') + '><div class="ld-h">How Warm</div><div class="ld-rate">' + ['Hot', 'Warm', 'Cold'].map(function (r) { return '<button type="button" class="r-' + r.toLowerCase() + '" data-ld-rate="' + r + '" aria-pressed="' + (sc.rate === r) + '">' + r + '</button>'; }).join('') + '</div></div>') +
     '<div class="ld-h">Their Details <span>Fix anything that\'s wrong</span></div><div class="ld-who"><div class="field"><label for="ld-name">Name</label><input id="ld-name" maxlength="120" value="' + esc(sc.name || (who && who.name) || '') + '"></div>' +
     '<div class="field"><label for="ld-title">Title</label><input id="ld-title" maxlength="120" value="' + esc(sc.title || (who && who.title) || '') + '"></div><div class="field"><label for="ld-co">Company</label><input id="ld-co" maxlength="120" value="' + esc(sc.company || (who && who.company) || '') + '"></div></div>' +
     '<div class="field"><label for="ld-note">Note</label><textarea id="ld-note" rows="3" maxlength="600" placeholder="What you talked about, what to follow up on">' + esc(sc.note || '') + '</textarea></div>' +
@@ -5266,6 +5267,7 @@ function leadSheet(sc, fresh) {
     var b = el.querySelector('.ld-top b'); if (b) b.textContent = p.name; var sp = el.querySelector('.ld-top div span'); if (sp) sp.textContent = [p.title, p.company].filter(Boolean).join(', ');
   });
   function keep() {
+    if (scanKind(sc) !== 'Touchpoint') sc.rate = '';   /* How Warm belongs to touchpoints only */
     sc.note = el.querySelector('#ld-note').value.trim(); sc.email = el.querySelector('#ld-email').value.trim();
     sc.name = el.querySelector('#ld-name').value.trim(); sc.title = el.querySelector('#ld-title').value.trim(); sc.company = el.querySelector('#ld-co').value.trim();
     var orig = sc.reg ? scanLookup(sc.reg) : null; sc.edited = !!(orig && (orig.name !== sc.name || orig.title !== sc.title || orig.company !== sc.company)); sc.synced = false; setTimeout(scanSync, 300);
@@ -5279,7 +5281,7 @@ function leadSheet(sc, fresh) {
     var t;
     if (e.target.closest('[data-ld-pic]')) { metPicture(function (pic, big) { sc.pic = pic; sc._big = big || ''; sc._newpic = true; delete sc._nopic; var nm = el.querySelector('#ld-name').value, ti = el.querySelector('#ld-title').value, co = el.querySelector('#ld-co').value, no = el.querySelector('#ld-note').value, em = el.querySelector('#ld-email').value; sc.name = nm; sc.title = ti; sc.company = co; sc.note = no; sc.email = em; closeSheet(); leadSheet(sc, fresh); }, scanRole() === 'staff'); return; }
     if (e.target.closest('[data-ld-nopic]')) { delete sc.pic; delete sc._big; delete sc._newpic; sc._nopic = true; sc.name = el.querySelector('#ld-name').value; sc.note = el.querySelector('#ld-note').value; closeSheet(); leadSheet(sc, fresh); return; }
-    if ((t = e.target.closest('[data-ld-kind]'))) { sc.kind = t.getAttribute('data-ld-kind'); el.querySelectorAll('[data-ld-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); }); var tl = el.querySelector('.tp-m360'); if (tl) tl.hidden = sc.kind !== 'Touchpoint'; return; }
+    if ((t = e.target.closest('[data-ld-kind]'))) { sc.kind = t.getAttribute('data-ld-kind'); el.querySelectorAll('[data-ld-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); }); var tl = el.querySelector('.tp-m360'); if (tl) tl.hidden = sc.kind !== 'Touchpoint'; var wm = el.querySelector('.ld-warm'); if (wm) wm.hidden = sc.kind !== 'Touchpoint'; return; }
     if ((t = e.target.closest('[data-ld-rate]'))) { sc.rate = sc.rate === t.getAttribute('data-ld-rate') ? '' : t.getAttribute('data-ld-rate'); el.querySelectorAll('[data-ld-rate]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ld-rate') === sc.rate)); }); return; }
     if (e.target.closest('[data-ld-save]')) { keep(); closeSheet(); mxToast('Scan saved'); return; }
     if (e.target.closest('[data-ld-again]')) { keep(); closeSheet(); mxToast('Scan saved'); if (!sc.hub) scanHub(null, sc.kind === 'Someone I Met' ? 'met' : 'touch'); return; }
@@ -6379,9 +6381,9 @@ function staffSession() { var st = rawSession(); return mbaPerson(st) ? null : s
    them when MyMISMO is added for them. */
 /* Jonna, Nov 28, 2026: MBA colleagues (an @mba.org sign-in) are treated like any member in MyMISMO; their sign-in only
    gives them the account chip, to reach their other tools and change their password */
-function mbaPerson(st) { return !!(st && /@mba\.org$/i.test(String(st.email || '').trim())); }
+function mbaPerson(st) { return !!(st && !st.platformAdmin && /@mba\.org$/i.test(String(st.email || '').trim())); }   /* Dec 2, 2026: a platform administrator (Perry) is MISMO staff whatever the address */
 function editLevel(v) { return v === 'admin' || v === 'staff' || v === 'facilitator'; }
-function appTester() { var st = staffSession(); return !!(st && !mbaPerson(st) && ((st.access || {}).mymismo || st.platformAdmin)); }
+function appTester() { var st = staffSession(), acc = (st && st.access) || {}; return !!(st && !mbaPerson(st) && (acc.mymismo || st.platformAdmin || editLevel(acc['meeting-trackers']))); }   /* Dec 2, 2026: facilitators (Meeting Trackers at Edit) get the app's staff view too */
 function firstName() {
   var st = staffSession(); if (st && st.name) return String(st.name).split(/\s+/)[0];
   if (A.me && A.me.first) return A.me.first;

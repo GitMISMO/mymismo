@@ -1,6 +1,6 @@
-# Relay Request 22: MBA Colleagues Don't Scan as Staff (for Perry)
+# Relay Request 22: Who Scans as Staff or a Facilitator (for Perry)
 
-Requested by Jonna, Nov 28, 2026. Apply after relay requests 13 to 21:
+Requested by Jonna, Nov 28, 2026; updated Dec 2, 2026. Apply after relay requests 13 to 21:
 `relay-request-22-mymismo-scan-mba.patch` (against index.mjs with 13 to 21 on; from the initiative-hub folder,
 `patch -p1 < relay-request-22-mymismo-scan-mba.patch`), put `test-mymismo22.mjs` beside the other tests, and deploy.
 Nothing to set up in projects.json.
@@ -23,3 +23,13 @@ unchanged.
 One function, `mm17Staff` (who may scan, and as what): it now also refuses an @mba.org sign-in. Who counts as staff
 (MyMISMO and Summit HQ at admin or staff, or a platform administrator) and as a facilitator (MyMISMO and Meeting
 Trackers at admin or staff) is unchanged. Helper links are unchanged. No routes, files or data shapes change.
+
+## Updated Dec 2, 2026
+
+- MISMO staff are the platform administrators (all seven are). They scan as staff (check-in, Who I Met, Log a
+  Touchpoint), including Perry, whose address is @mba.org.
+- Everyone else with MyMISMO or Meeting Trackers at admin or staff level scans as a facilitator (check-in and Who I
+  Met). Facilitators no longer need both. Summit HQ no longer decides staff.
+- Other @mba.org sign-ins (the meetings team) are still members in MyMISMO and check people in only through a helper
+  link.
+- `test-mymismo22.mjs` covers each case (62 checks); requests 19 to 21's tests and the S3 run still pass.
