@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-02 (mymismo-2026-12-07g): The computer's get-the-app page spells out the install for iPhone (Safari, Share, Add to Home Screen, Add) and Android (Install, or the Chrome menu) separately.
 - 2026-11-30 (mymismo-2026-12-07f): Webinars switched from royal blue to MISMO navy, on the tile and in its window, so it stands out among the lighter tiles around it.
 - 2026-11-30 (mymismo-2026-12-07e): The Mic'd Up window's header glow, On Air badge, mic badge, sound bars, video frame and Now Playing are in blues instead of pink.
 - 2026-11-30 (mymismo-2026-12-07d): News is now a cerulean blue (was magenta) and Webinars a royal blue (was orange), on the tiles and in their windows, so every main color is a MISMO blue.
