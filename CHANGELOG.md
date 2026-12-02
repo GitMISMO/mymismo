@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-02 (mymismo-2026-12-07h): Facilitators given MyMISMO get the same app as staff: the scanner (Check-In and Who I Met, with names filling in from the attendee list), the attendee list, and Solo and Head to Head trivia. They no longer need Meeting Trackers at Edit. Log a Touchpoint stays staff-only.
 - 2026-12-02 (mymismo-2026-12-07g): The computer's get-the-app page spells out the install for iPhone (Safari, Share, Add to Home Screen, Add) and Android (Install, or the Chrome menu) separately.
 - 2026-11-30 (mymismo-2026-12-07f): Webinars switched from royal blue to MISMO navy, on the tile and in its window, so it stands out among the lighter tiles around it.
 - 2026-11-30 (mymismo-2026-12-07e): The Mic'd Up window's header glow, On Air badge, mic badge, sound bars, video frame and Now Playing are in blues instead of pink.

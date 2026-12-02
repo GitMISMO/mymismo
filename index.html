@@ -5072,7 +5072,7 @@ function scanEventSheet(done) {
 function scanRole() {
   var st = staffSession(), acc = (st && st.access) || {};
   if (st && appTester() && (editLevel(acc['summit-hq']) || st.platformAdmin)) return 'staff';   /* MISMO staff: Summit HQ at Edit or Admin */
-  if (st && appTester() && editLevel(acc['meeting-trackers'])) return 'facilitator';   /* facilitators: Meeting Trackers at Edit or Admin */
+  if (st && appTester()) return 'facilitator';   /* Jonna, Dec 2, 2026: everyone else given MyMISMO (the facilitators) gets the same scanner, attendee list and trivia as staff; only Log a Touchpoint stays staff-only */
   if (helperPass()) return 'helper';
   var nd = S.summit ? nowAt().date : ''; return S.summit && ((A && A.token) || (nd >= S.first && nd <= S.last)) ? 'attendee' : '';   /* Jonna, Nov 27, 2026: everyone at a summit gets Who I Met (scan, picture or both), kept on their phone; signed-in attendees also get names from tags */
 }
@@ -5144,7 +5144,7 @@ function c39Svg(v) {
 function findPerson(cb, other) {
   /* at another event (other: true and an event picked), the people on that event's registration report */
   var ev = other ? scanEvent() : '', evm = ev ? load('ev-list:' + ev, {}) : null, evp = evm ? Object.keys(evm).map(function (k) { return { reg: k, name: evm[k][0], title: evm[k][1], company: evm[k][2] }; }) : null;
-  if (!ev && !canPreviewAttendees()) evp = [];   /* facilitators and helpers can't search the list: add by hand */
+  if (!ev && !canPreviewAttendees()) evp = [];   /* helpers can't search the list: add by hand */
   if (!ev && !evp && !PV.state) loadPreviewAttendees();
   var el = openSheet('Find by Name', '<div class="sheet-pad fp"><label class="mx-search">' + icon('i-search') + '<input type="search" placeholder="Type a name or company" aria-label="Find by name" autocomplete="off"></label><div class="fp-list"></div>' +
     '<details class="fp-add"><summary>' + icon('i-plus') + 'Add Someone Not on the List</summary><div class="field"><label for="fp-n">Name</label><input id="fp-n" maxlength="120" autocomplete="off"></div><div class="field"><label for="fp-t">Title</label><input id="fp-t" maxlength="120" autocomplete="off"></div><div class="field"><label for="fp-c">Company</label><input id="fp-c" maxlength="120" autocomplete="off"></div><button type="button" class="btn primary" data-fp-add>Add</button></details></div>', { plain: true });
@@ -5243,7 +5243,7 @@ function leadSheet(sc, fresh) {
   sc.kind = sc.kind || kinds[0]; sc.rate = sc.rate || '';
   var att = scanRole() === 'attendee';
   var unknown = att ? (sc.reg ? (A && A.token ? 'Their name fills in from their name tag when you\'re online. You can type it below too.' : 'Type their name below. Sign in to MyMISMO and names fill in from name tags.') : 'Add their name below so you remember.')
-    : scanRole() === 'facilitator' ? 'Type their name below for now. Names fill in once scanning goes live.' : PV.state === 'ready' && !PV.hasReg ? 'Names show here once Summit HQ adds registration numbers to the attendee list.' : 'Not on the ' + esc(S.summit ? S.summit.name : 'summit') + ' list yet. It\'s kept, and the name fills in when the list catches up (onsite registrations do).';
+    : PV.state === 'ready' && !PV.hasReg ? 'Names show here once Summit HQ adds registration numbers to the attendee list.' : 'Not on the ' + esc(S.summit ? S.summit.name : 'summit') + ' list yet. It\'s kept, and the name fills in when the list catches up (onsite registrations do).';
   var h = '<div class="ld-top">' + (sc.pic ? metThumb(sc, 'met-big') : who ? avatarHtml({ id: 'reg:' + sc.reg, name: who.name, photo: 0 }, 'big') : '<span class="ld-q">?</span>') +
     (who ? '<div><b>' + esc(who.name) + '</b><span>' + esc([who.title, who.company].filter(Boolean).join(', ')) + '</span>' + (sc.reg ? '<i>Registration ' + esc(sc.reg) + '</i>' : '') + '</div>'
       : '<div><b>' + (sc.reg ? 'Registration ' + esc(sc.reg) : att ? 'Who Is This?' : 'New Person') + '</b><span>' + unknown + '</span></div>') + '</div>' +
@@ -5402,7 +5402,7 @@ function scanModes() { var r = scanRole(); return r === 'staff' ? ['checkin', 'm
 function scanHub(sid, mode0) {
   var modes = scanModes(); if (!modes.length) return;
   var att = scanRole() === 'attendee';
-  if (scanRole() === 'staff' && !PV.state) loadPreviewAttendees();
+  if (canPreviewAttendees() && !PV.state) loadPreviewAttendees();   /* staff and facilitators: names fill in from the attendee list */
   if (!CIS.state) loadCheckinSessions();
   var mode = modes.indexOf(mode0) >= 0 ? mode0 : modes.indexOf(load('scan-mode', '')) >= 0 ? load('scan-mode', '') : modes[0];
   var x = (sid && ciById(sid)) || checkinDefault();
