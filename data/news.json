@@ -1,12 +1,18 @@
 {
  "source": "https://www.mismo.org/about-mismo/news",
- "updated": "2026-12-02T11:51:24Z",
+ "updated": "2026-12-03T15:57:58Z",
  "items": [
   {
    "date": "2026-12-02",
    "title": "Meet MISMO’s 8 New Business Domains: Leadership Positions Available",
    "summary": "MISMO is introducing eight permanent Business Domains built around the mortgage lifecycle. Nominations for each domain’s Chair and Vice Chair are open December 2–11.",
    "url": "#a20261202mismobusinessdomains"
+  },
+  {
+   "date": "2026-11-25",
+   "title": "Alabama Banking Department’s Bureau of Loans Will Begin Using the Mortgage Compliance Dataset in 2027",
+   "summary": "The Alabama State Banking Department will begin using the Mortgage Compliance Dataset (MCD), developed with MISMO, CSBS and other states, in its mortgage examinations in 2027.",
+   "url": "#a20261125alabamabankingmcd"
   },
   {
    "date": "2026-10-13",
@@ -139,12 +145,6 @@
    "title": "MISMO Housing Counseling Dataset Advances Standardization to Improve Borrower Outcomes and Industry Insights",
    "summary": "MISMO announced that the new Housing Counseling Dataset has reached “Candidate Recommendation” status. This milestone recognizes that the standard has been…",
    "url": "#a20260326mismohousingcounselingdatasetadvancesstandardizationtoimproveborroweroutcomesandindustryinsights"
-  },
-  {
-   "date": "2026-03-24",
-   "title": "MISMO Advances Title and Closing Modernization with Publication of Two New ALTA Dataset Standards",
-   "summary": "MISMO announced the publication of two new standards in Candidate Recommendation status: the ALTA Title Policy DatasetALTA Settlement Statement DatasetDeveloped in…",
-   "url": "#a20260324mismoadvancestitleandclosingmodernizationwithpublicationoftwonewaltadatasetstandards"
   }
  ]
 }
