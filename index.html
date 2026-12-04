@@ -7011,7 +7011,7 @@ function tvSoloSheet() {
   var test = triviaTester();
   /* Jonna, Nov 27, 2026: laid out like Head to Head: a picture card, the big button, Warm Up, then How It Works */
   var steps = [['i-grid', 'Pick Any Square', 'Six categories, thirty squares. A 200 is an easy question; a 1,000 is a tough one.'],
-    ['i-clock', 'Beat the Clock', 'Three minutes to play as many squares as you can. Each question has its own timer too.'],
+    ['i-clock', 'Beat the Clock', 'Two minutes to play as many squares as you can. Each question has its own timer too.'],
     ['i-check', 'Right Adds, Wrong Subtracts', 'Get it right and the points are yours; get it wrong and they come off. Running out of time on a square costs nothing.'],
     ['i-star', 'Find the Double Square', 'One square on the Board is worth double. It could be anywhere.'],
     ['i-cert', 'Finish With the Final Square', 'See its category, wager up to your score, then answer to win or lose your wager.']];
@@ -7416,8 +7416,8 @@ function triviaBoard(all, srv) {
     live = []; cells.forEach(function (col) { col.forEach(function (x) { live.push(x); }); });
   }
   var st = { score: srv ? (srv.view.total || 0) : 0, right: srv ? (srv.view.right || 0) : 0, played: srv ? Object.keys(srv.view.played || {}).length : 0, log: [] }, timer = null, t0 = 0, locked = false, cur = null, firstPaint = true, lastDone = null, lastSec = 0;
-  /* Jonna, Nov 26, 2026: a 3-minute round clock (was 6, then 4), then the Final Square */
-  var ROUND_MS = 3 * 60 * 1000, roundEnd = 0, roundOver = false, roundT = null, inFinal = false;
+  /* Jonna, Dec 3, 2026: a 2-minute round clock (was 6, then 4, then 3), then the Final Square */
+  var ROUND_MS = 2 * 60 * 1000, roundEnd = 0, roundOver = false, roundT = null, inFinal = false;
   function mmss(ms) { var t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
   function roundChip() { return '<span class="tb-round" title="Time left on the board"><b id="tb-rt">' + mmss(roundEnd ? roundEnd - Date.now() : ROUND_MS) + '</b><i>left</i></span>'; }
   function roundTick() {
@@ -7443,7 +7443,7 @@ function triviaBoard(all, srv) {
       '<div class="tb-wall"><div class="tb-grid" role="grid" aria-label="The Board">' + cats.map(function (c, i) { return '<div class="tb-h" style="--cc:' + catColor(c) + ';--i:' + i + '">' + esc(TB_SHORT[c] || c) + '</div>'; }).join('') +
       TB_VALUES.map(function (v, r) { return cats.map(function (c, k) { var x = cells[k][r];
         return '<button type="button" class="tb-c' + (x && x.done ? (x.ok ? ' ok' : ' no') + (x === lastDone ? ' just' : '') : '') + '" data-tb="' + k + '-' + r + '" style="--rd:' + Math.round(250 + Math.random() * 900) + 'ms"' + (!x || x.done ? ' disabled' : '') + ' aria-label="' + esc((TB_SHORT[c] || c) + ' for ' + v) + '"><span>' + (x ? v : '') + '</span></button>'; }).join(''); }).join('') + '</div></div>' +
-      '<p class="tb-note">Three minutes to play as many squares as you can, then the Final Square. Right adds the points, wrong takes them away, and running out of time on a square costs nothing. One square is worth double.</p></div>';
+      '<p class="tb-note">Two minutes to play as many squares as you can, then the Final Square. Right adds the points, wrong takes them away, and running out of time on a square costs nothing. One square is worth double.</p></div>';
     if (!back) {   /* the board lighting up: a blip per square, as it flips on */
       var ms = []; box.querySelectorAll('.tb-c').forEach(function (c) { ms.push(parseInt(c.style.getPropertyValue('--rd'), 10) || 0); });
       cats.forEach(function (c, i) { TVSFX.head(i); }); TVSFX.fill(ms.sort(function (a, b) { return a - b; }));

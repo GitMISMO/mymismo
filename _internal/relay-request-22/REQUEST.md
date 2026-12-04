@@ -33,3 +33,10 @@ Trackers at admin or staff) is unchanged. Helper links are unchanged. No routes,
 - Other @mba.org sign-ins (the meetings team) are still members in MyMISMO and check people in only through a helper
   link.
 - `test-mymismo22.mjs` covers each case (62 checks); requests 19 to 21's tests and the S3 run still pass.
+
+## Updated Dec 3, 2026
+
+- Jonna set the Board's round clock to 2 minutes (it was 3). One constant: `MM16_ROUND_MS = 2 * 60_000 + 3_000`.
+  The app's clock and wording match.
+- `test-mymismo-final.mjs` (in this folder) now expects the 2-minute clock; 20 checks pass. `test-mymismo22.mjs`,
+  `test-mymismo16.mjs`, `test-mymismo-h2h.mjs` and the S3 run still pass.
