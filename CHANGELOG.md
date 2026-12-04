@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 3, 2026: Trivia, the Board (Hard): the round clock is back to 3 minutes (Jonna kept it at 3). Relay request 22 back as it was.
 - Dec 3, 2026: Trivia, the Board (Hard): the round clock is 2 minutes (was 3). Relay request 22 updated to match.
 - 2026-12-03 (mymismo-2026-12-07l): Trivia Board back to real Jeopardy style: the detailed clue on the square, short "What is ...?" replies to pick from. The clue about who has adopted MISMO standards is more specific.
 - 2026-12-03 (mymismo-2026-12-07k): Trivia Board: each square now shows the answer ("Ginnie Mae") and the four choices are specific questions ("Which organization issued the first mortgage-backed security, in 1970?"), not vague ones like "What is Freddie Mac?". The decoys are real questions from other squares with different answers, never a NOT question or one the answer could also fit.
