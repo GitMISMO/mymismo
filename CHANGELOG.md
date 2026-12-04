@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-03 (mymismo-2026-12-07k): Trivia Board: each square now shows the answer ("Ginnie Mae") and the four choices are specific questions ("Which organization issued the first mortgage-backed security, in 1970?"), not vague ones like "What is Freddie Mac?". The decoys are real questions from other squares with different answers, never a NOT question or one the answer could also fit.
 - 2026-12-02 (mymismo-2026-12-07j): Fixed pages sliding right, off the screen, for a moment while the phone's keyboard was open (signing in, typing a name tag number): an upright phone with the keyboard up was being treated as a phone on its side.
 - 2026-12-02 (mymismo-2026-12-07i): Staff are the platform administrators (Perry included, though his address is @mba.org) and get Log a Touchpoint; facilitators are anyone with Meeting Trackers at Edit (no MyMISMO key needed) and get the scanner, attendee list and trivia. How Warm (Hot, Warm, Cold) shows only for a touchpoint, never for Who I Met. Relay request 22 updated to match.
 - 2026-12-02 (mymismo-2026-12-07h): Facilitators given MyMISMO get the same app as staff: the scanner (Check-In and Who I Met, with names filling in from the attendee list), the attendee list, and Solo and Head to Head trivia. They no longer need Meeting Trackers at Edit. Log a Touchpoint stays staff-only.

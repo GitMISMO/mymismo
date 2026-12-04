@@ -1,6 +1,6 @@
 {
  "status": "draft",
- "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be.",
+ "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be. Dec 3, 2026: on the Board each square now shows the answer and players pick the specific question (the real question plus three from other squares with different answers, matched by kind of answer), not \"What is ...?\" (Jonna: too vague).",
  "questions": [
   {
    "id": "q01",
@@ -14,7 +14,14 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/emortgage-standards-and-specifications",
-   "level": 1
+   "level": 1,
+   "clue": "An electronic document that locks together data and presentation to ensure integrity",
+   "responses": [
+    "What does the SYSTEM_SIGNATURES container do?",
+    "What is a MISMO SMART Doc?",
+    "In a MISMO document, what does the MAP element do?",
+    "What can a single MISMO container hold?"
+   ]
   },
   {
    "id": "q02",
@@ -29,12 +36,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/standards-resources/mismo-product/smart-doc-components",
    "level": 2,
-   "clue": "In \"SMART Doc,\" the S stands for this word.",
+   "clue": "Securable",
    "responses": [
-    "What is Searchable?",
-    "What is Signed?",
-    "What is Securable?",
-    "What is Standard?"
+    "What does HPA, the 1998 law on PMI cancellation, stand for?",
+    "In the LADE DWG, what does LADE stand for?",
+    "In \"SMART Doc,\" what does the S stand for?",
+    "In MISMO’s data model, what does UML stand for?"
    ]
   },
   {
@@ -50,12 +57,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/mismo-product/smart-doc-components",
    "level": 2,
-   "clue": "This word is NOT one of the five behind SMART.",
+   "clue": "Readable",
    "responses": [
-    "What is Manageable?",
-    "What is Readable?",
-    "What is Archivable?",
-    "What is Transferable?"
+    "The Uniform Loan Delivery Dataset (ULDD) was originally based on which MISMO version?",
+    "Which is NOT one of the five words behind SMART?",
+    "How are MISMO data point names written?",
+    "Which SMART Doc has the industry done the most work on?"
    ]
   },
   {
@@ -71,12 +78,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/media/22241/display",
    "level": 2,
-   "clue": "The industry has done the most work on this SMART Doc.",
+   "clue": "The eNote",
    "responses": [
-    "What is the eNote?",
-    "What is the appraisal report?",
-    "What is the Loan Estimate?",
-    "What is the flood certificate?"
+    "Which SMART Doc has the industry done the most work on?",
+    "The iLAD specification was developed partly because which file was being retired?",
+    "Fannie Mae and Freddie Mac require every eNote to be registered where?",
+    "What do XML namespaces prevent?"
    ]
   },
   {
@@ -92,12 +99,12 @@
    "answer": 2,
    "source": "https://singlefamily.fanniemae.com/media/6536/display",
    "level": 2,
-   "clue": "Fannie Mae and Freddie Mac require every eNote to be registered here.",
+   "clue": "On the MERS eRegistry",
    "responses": [
-    "What is the county recorder?",
-    "What is the CFPB?",
-    "What is the MERS eRegistry?",
-    "What is MISMO Link?"
+    "In MISMO’s API development process, what is the first step?",
+    "What can a single MISMO container hold?",
+    "Fannie Mae and Freddie Mac require every eNote to be registered where?",
+    "When is an Arc Role used?"
    ]
   },
   {
@@ -113,12 +120,12 @@
    "answer": 1,
    "source": "https://sf.freddiemac.com/faqs/umdp-faq",
    "level": 2,
-   "clue": "The GSEs' Uniform Closing Dataset (UCD) supports this CFPB form.",
+   "clue": "The Closing Disclosure",
    "responses": [
-    "What is the Loan Estimate?",
-    "What is the Closing Disclosure?",
-    "What is the Uniform Residential Loan Application?",
-    "What is the HMDA register?"
+    "What is a MISMO SMART Doc?",
+    "The GSEs' Uniform Closing Dataset (UCD) supports which CFPB form?",
+    "How can a reserved character appear in an XML document?",
+    "Fannie Mae and Freddie Mac require every eNote to be registered where?"
    ]
   },
   {
@@ -134,12 +141,12 @@
    "answer": 3,
    "source": "https://www.fhfa.gov/blog/insights/standardizing-mortgage-data-through-the-umdp",
    "level": 3,
-   "clue": "This is NOT one of the Uniform Mortgage Data Program datasets.",
+   "clue": "Uniform Credit Dataset (UCRD)",
    "responses": [
-    "What is the Uniform Appraisal Dataset (UAD)?",
-    "What is the Uniform Closing Dataset (UCD)?",
-    "What is the Uniform Loan Delivery Dataset (ULDD)?",
-    "What is the Uniform Credit Dataset (UCRD)?"
+    "In a MISMO document, what does the MAP element do?",
+    "Under PARTY, which child container says what kind of person or company it is?",
+    "MISMO built its Remote Online Notarization (RON) standards together with which association?",
+    "Which is NOT a Uniform Mortgage Data Program dataset?"
    ]
   },
   {
@@ -155,12 +162,12 @@
    "answer": 0,
    "source": "https://sf.freddiemac.com/faqs/umdp-faq",
    "level": 3,
-   "clue": "Lenders deliver appraisal data that conforms to the UAD through this portal.",
+   "clue": "The Uniform Collateral Data Portal (UCDP)",
    "responses": [
-    "What is the Uniform Collateral Data Portal (UCDP)?",
-    "What is MISMO Connect?",
-    "What is the MERS eRegistry?",
-    "What is Loan Closing Advisor?"
+    "Lenders deliver appraisal data that conforms to the UAD through which portal?",
+    "MISMO built its Remote Online Notarization (RON) standards together with which association?",
+    "Which MISMO group developed the SMART Doc 1.02 Implementation Guide?",
+    "Under E-SIGN or UETA, what kind of record is an eNote?"
    ]
   },
   {
@@ -176,12 +183,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 2,
-   "clue": "The Life of Loan Business Process Model is built with this notation.",
+   "clue": "BPMN (Business Process Model and Notation)",
    "responses": [
-    "What is UML?",
-    "What is BPMN (Business Process Model and Notation)?",
-    "What is DMN (Decision Model and Notation)?",
-    "What is JSON?"
+    "In Version 2026.01, \"Consider Flood Risk\" became what?",
+    "The Life of Loan Business Process Model is built with which notation?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "Which extra Life of Loan resource do MISMO members get?"
    ]
   },
   {
@@ -197,12 +204,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "BPMN, the notation behind Life of Loan, is a standard from this organization.",
+   "clue": "The Object Management Group",
    "responses": [
-    "What is the Object Management Group?",
-    "What is the CFPB?",
-    "What is the W3C?",
-    "What is the Appraisal Institute?"
+    "BPMN, the notation behind Life of Loan, is a standard from which organization?",
+    "In Life of Loan Version 2026.01, \"Perform ESG Activities\" was renamed what?",
+    "In Version 2026.01, Order Credit Report was copied into which process?",
+    "Which extra Life of Loan resource do MISMO members get?"
    ]
   },
   {
@@ -218,12 +225,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/get-involved/workgroup/business-process-model-cop",
    "level": 3,
-   "clue": "This MISMO group maintains Life of Loan.",
+   "clue": "The Business Process Model Community of Practice",
    "responses": [
-    "What is Information Management?",
-    "What is the Origination Community of Practice?",
-    "What is the Business Process Model Community of Practice?",
-    "What is the Board of Directors?"
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "Which MISMO group maintains Life of Loan?",
+    "In Version 2026.01, Order Credit Report was copied into which process?"
    ]
   },
   {
@@ -238,7 +245,14 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
-   "level": 1
+   "level": 1,
+   "clue": "The MISMO Business Glossary",
+   "responses": [
+    "Each process in Life of Loan links to its definition where?",
+    "Which new page did Version 2026.01 add to Life of Loan?",
+    "In Version 2026.01, \"Consider Flood Risk\" became what?",
+    "What must non-members do before downloading Life of Loan materials?"
+   ]
   },
   {
    "id": "q13",
@@ -253,12 +267,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "In Life of Loan Version 2026.01, \"Perform ESG Activities\" was renamed this.",
+   "clue": "Address Housing Emerging Risks and Opportunities",
    "responses": [
-    "What is Manage Climate Risk?",
-    "What is Address Housing Emerging Risks and Opportunities?",
-    "What is Perform Sustainability Review?",
-    "What is Assess Environmental Factors?"
+    "What must non-members do before downloading Life of Loan materials?",
+    "In Life of Loan Version 2026.01, \"Perform ESG Activities\" was renamed what?",
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "The Business Process Model CoP describes Life of Loan as a directory of what?"
    ]
   },
   {
@@ -274,12 +288,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 2,
-   "clue": "In Version 2026.01, \"Consider Flood Risk\" became this.",
+   "clue": "Consider Hazard Risk",
    "responses": [
-    "What is Consider Hazard Risk?",
-    "What is Consider Property Risk?",
-    "What is Evaluate Flood Zone?",
-    "What is Order Flood Certificate?"
+    "In Version 2026.01, \"Consider Flood Risk\" became what?",
+    "What does Life of Loan show?",
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "The MISMO XML Schema is published from what?"
    ]
   },
   {
@@ -295,12 +309,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "This process was added to Life of Loan in Version 2026.01.",
+   "clue": "Evaluate Loss Mitigation Waterfall",
    "responses": [
-    "What is Order Credit Report?",
-    "What is Utilize SMART Docs?",
-    "What is Evaluate Loss Mitigation Waterfall?",
-    "What is Open Title and Closing Order?"
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "BPMN, the notation behind Life of Loan, is a standard from which organization?",
+    "Which process was added to Life of Loan in Version 2026.01?",
+    "Which extra Life of Loan resource do MISMO members get?"
    ]
   },
   {
@@ -316,12 +330,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "Version 2026.01 added this new page to Life of Loan.",
+   "clue": "Secondary Marketing / Capital Markets",
    "responses": [
-    "What is Servicing Transfers?",
-    "What is Secondary Marketing / Capital Markets?",
-    "What is Default Management?",
-    "What is Home Equity?"
+    "In Version 2026.01, Order Credit Report was copied into which process?",
+    "Which new page did Version 2026.01 add to Life of Loan?",
+    "What must non-members do before downloading Life of Loan materials?",
+    "The Life of Loan Business Process Model is built with which notation?"
    ]
   },
   {
@@ -337,12 +351,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 2,
-   "clue": "The MISMO Business Glossary holds about this many terms.",
+   "clue": "Over 8,000",
    "responses": [
-    "What is about 800?",
-    "What is about 2,000?",
-    "What is over 8,000?",
-    "What is over 50,000?"
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?",
+    "How many pages long is the Loan Estimate?",
+    "About how many terms are in the MISMO Business Glossary?",
+    "How many questions are on the Boot Camp exam?"
    ]
   },
   {
@@ -358,12 +372,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "Each Business Glossary term belongs to this many Term Types.",
+   "clue": "Exactly one",
    "responses": [
-    "What is exactly one?",
-    "What is two?",
-    "What is up to five?",
-    "What is none (terms are grouped only by Focus Area)?"
+    "Each Business Glossary term belongs to how many Term Types?",
+    "How many CMSP education points does completing Boot Camp earn?",
+    "How many child containers from a Choice group can appear in one instance?",
+    "How many questions are on the Boot Camp exam?"
    ]
   },
   {
@@ -378,7 +392,14 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "The MBA Glossary",
+   "responses": [
+    "After a refinance, what is the \"original value\" used for PMI?",
+    "Which is one of the Business Glossary's sources?",
+    "In the MISMO Reference Model, what does “deprecated” mean?",
+    "For PMI rules, \"original value\" usually means what?"
+   ]
   },
   {
    "id": "q20",
@@ -393,12 +414,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 2,
-   "clue": "This is something non-members can do with the Business Glossary.",
+   "clue": "Search the term list on mismo.org",
    "responses": [
-    "What is nothing (it's members only)?",
-    "What is downloading the full version?",
-    "What is searching the term list on mismo.org?",
-    "What is editing the definitions?"
+    "In the MISMO Reference Model, what does “deprecated” mean?",
+    "After a refinance, what is the \"original value\" used for PMI?",
+    "What can non-members do with the Business Glossary?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?"
    ]
   },
   {
@@ -413,7 +434,14 @@
    ],
    "answer": 0,
    "source": "https://mismo.org/get-involved/workgroup/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "The Business Glossary Community of Practice",
+   "responses": [
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?",
+    "What can non-members do with the Business Glossary?",
+    "After a refinance, what is the \"original value\" used for PMI?",
+    "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?"
+   ]
   },
   {
    "id": "q22",
@@ -427,7 +455,14 @@
    ],
    "answer": 1,
    "source": "https://files-prod.consumerfinance.gov/f/documents/201508_cfpb_compliance-bulletin_private-mortgage-insurance-cancellation-and-te_jpbfQUl.pdf",
-   "level": 1
+   "level": 1,
+   "clue": "Loan-to-Value",
+   "responses": [
+    "What can non-members do with the Business Glossary?",
+    "What does LTV stand for?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?",
+    "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?"
+   ]
   },
   {
    "id": "q23",
@@ -441,7 +476,14 @@
    ],
    "answer": 2,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
-   "level": 1
+   "level": 1,
+   "clue": "Private Mortgage Insurance",
+   "responses": [
+    "Besides its one Term Type, a glossary term can also have one or more what?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?",
+    "What does PMI stand for?",
+    "Each Business Glossary term belongs to how many Term Types?"
+   ]
   },
   {
    "id": "q24",
@@ -456,12 +498,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/media/document/pdf/umdp-fact-sheet",
    "level": 2,
-   "clue": "ULDD stands for this.",
+   "clue": "Uniform Loan Delivery Dataset",
    "responses": [
-    "What is the Uniform Loan Delivery Dataset?",
-    "What is the Universal Lender Data Dictionary?",
-    "What is the Uniform Lien Document Directory?",
-    "What is Unified Loan Disclosure Data?"
+    "What does ULDD stand for?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?",
+    "For PMI rules, \"original value\" usually means what?",
+    "Where can MISMO members download the full Business Glossary?"
    ]
   },
   {
@@ -476,7 +518,14 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "Mortgage Industry Standards Maintenance Organization",
+   "responses": [
+    "The Origination CoP focuses on which three key process areas?",
+    "What does MISMO stand for?",
+    "Which group keeps the Reference Model's data structures consistent and reviews each community's completed work?",
+    "What is a DWG?"
+   ]
   },
   {
    "id": "q26",
@@ -490,7 +539,14 @@
    ],
    "answer": 2,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "The Mortgage Bankers Association",
+   "responses": [
+    "What is read at the start of every MISMO meeting?",
+    "At its 1999 announcement, MISMO's name was slightly different. What was it?",
+    "MISMO is a wholly owned subsidiary of which organization?",
+    "The Origination CoP focuses on which three key process areas?"
+   ]
   },
   {
    "id": "q27",
@@ -505,12 +561,12 @@
    "answer": 1,
    "source": "https://nationalmortgageprofessional.com/news/mismo-25-honoring-past-building-foundation-future",
    "level": 2,
-   "clue": "The Mortgage Bankers Association created MISMO in this year.",
+   "clue": "1999",
    "responses": [
-    "What is 1989?",
-    "What is 1999?",
-    "What is 2008?",
-    "What is 2015?"
+    "In what year did MISMO become a not-for-profit subsidiary of MBA?",
+    "In what year did the Mortgage Bankers Association create MISMO?",
+    "In what year was Fannie Mae created?",
+    "In what year was the Federal Housing Administration (FHA) created?"
    ]
   },
   {
@@ -525,7 +581,14 @@
    ],
    "answer": 2,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "Through a voluntary, consensus-based, open process",
+   "responses": [
+    "The Origination CoP focuses on which three key process areas?",
+    "What is read at the start of every MISMO meeting?",
+    "How are MISMO standards developed?",
+    "Which company ran MISMO's day-to-day operations from February 2009 until MBA took them back in December 2010?"
+   ]
   },
   {
    "id": "q29",
@@ -539,7 +602,14 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
-   "level": 1
+   "level": 1,
+   "clue": "A Community of Practice: a permanent group",
+   "responses": [
+    "A workgroup with \"CoP\" in its name is what?",
+    "Which members-only exchange tells you how \"E\" your loan can be with each of your counterparties?",
+    "MISMO is a wholly owned subsidiary of which organization?",
+    "Who may take part in a MISMO workgroup?"
+   ]
   },
   {
    "id": "q30",
@@ -554,12 +624,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
    "level": 2,
-   "clue": "This kind of MISMO workgroup is created for a discrete mission and overseen by its aligned Community of Practice.",
+   "clue": "A Development Workgroup created for a discrete mission, overseen by its aligned CoP",
    "responses": [
-    "What is a Data Warehouse Group?",
-    "What is a Development Workgroup (DWG)?",
-    "What is a Document Writing Guild?",
-    "What is a permanent governance board?"
+    "Who may take part in a MISMO workgroup?",
+    "What is a DWG?",
+    "Who is MISMO's President?",
+    "Who may serve on MISMO's Standards Governance Committees?"
    ]
   },
   {
@@ -574,7 +644,14 @@
    ],
    "answer": 3,
    "source": "https://www.mismo.org/get-involved/workgroup/data-governance-and-management",
-   "level": 1
+   "level": 1,
+   "clue": "Anyone, member or not",
+   "responses": [
+    "A voluntary consensus process includes openness, balance of interest, due process, an appeals process and what?",
+    "Which group keeps the Reference Model's data structures consistent and reviews each community's completed work?",
+    "Which company ran MISMO's day-to-day operations from February 2009 until MBA took them back in December 2010?",
+    "Who may take part in a MISMO workgroup?"
+   ]
   },
   {
    "id": "q32",
@@ -589,12 +666,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/about-MISMO/mismo-leadership/information-management",
    "level": 3,
-   "clue": "This group keeps the Reference Model's data structures consistent and reviews each community's completed work.",
+   "clue": "Information Management",
    "responses": [
-    "What is Information Management?",
-    "What is the Board of Directors?",
-    "What is the Business Glossary CoP?",
-    "What is the Secondary CoP?"
+    "Which group keeps the Reference Model's data structures consistent and reviews each community's completed work?",
+    "Who may serve on MISMO's Standards Governance Committees?",
+    "In what city is MISMO's office?",
+    "A voluntary consensus process includes openness, balance of interest, due process, an appeals process and what?"
    ]
   },
   {
@@ -609,7 +686,14 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 1
+   "level": 1,
+   "clue": "AMSP",
+   "responses": [
+    "Which modeling language represents MISMO’s Logical Data Model (LDM)?",
+    "Completing Boot Camp and passing its exam makes you eligible for which certification?",
+    "Which container groups several loans that are part of one transaction?",
+    "Which container packages a group of unrelated loans?"
+   ]
   },
   {
    "id": "q34",
@@ -624,12 +708,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "MISMO Boot Camp is taught this way.",
+   "clue": "Four 90-minute lessons",
    "responses": [
-    "What is one eight-hour day?",
-    "What are ten weekly webinars?",
-    "What are four 90-minute lessons?",
-    "What is a self-paced video course?"
+    "A CMSP candidate needs a reference from whom?",
+    "If an AMSP doesn't renew within a year after expiring, what happens?",
+    "How is MISMO Boot Camp taught?",
+    "What kind of exam is the CMSP exam?"
    ]
   },
   {
@@ -645,12 +729,12 @@
    "answer": 2,
    "source": "https://www.mba.org/conferences-and-education/event/2026/11/16/default-calendar/mismo-boot-camp-november-2026-online-82058",
    "level": 3,
-   "clue": "Completing Boot Camp earns this many CMSP education points.",
+   "clue": "50",
    "responses": [
-    "What is 10?",
-    "What is 25?",
-    "What is 50?",
-    "What is 100?"
+    "How many AMSP participation points does serving as a Board member, or Chair or Vice Chair of a workgroup, earn?",
+    "How many AMSP participation points does attending a workgroup earn per year (at least 33% of its meetings)?",
+    "How many CMSP education points does completing Boot Camp earn?",
+    "About how many terms are in the MISMO Business Glossary?"
    ]
   },
   {
@@ -666,12 +750,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "The CMSP exam lasts this long.",
+   "clue": "150 minutes",
    "responses": [
-    "What is 60 minutes?",
-    "What is 90 minutes?",
-    "What is 150 minutes?",
-    "What is four hours?"
+    "How often must an AMSP renew?",
+    "How many AMSP participation points does attending a MISMO Summit earn?",
+    "How long is the CMSP exam?",
+    "A borrower must receive the Closing Disclosure at least how long before closing?"
    ]
   },
   {
@@ -687,12 +771,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "This score passes the CMSP exam.",
+   "clue": "75%",
    "responses": [
-    "What is 65%?",
-    "What is 70%?",
-    "What is 75%?",
-    "What is 85%?"
+    "Under federal law, PMI generally ends automatically when the balance is scheduled to reach what share of the home's original value?",
+    "How many CMSP education points does completing Boot Camp earn?",
+    "What score passes the CMSP exam?",
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?"
    ]
   },
   {
@@ -708,12 +792,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "The CMSP exam is this kind of exam.",
+   "clue": "Open book",
    "responses": [
-    "What is a closed-book exam, proctored in person?",
-    "What is an open-book exam?",
-    "What is an oral interview?",
-    "What is a take-home essay?"
+    "Besides online classes, where was MISMO's August 2026 in-person Boot Camp held?",
+    "What kind of exam is the CMSP exam?",
+    "If an AMSP doesn't renew within a year after expiring, what happens?",
+    "In Version 2026.01, Order Credit Report was copied into which process?"
    ]
   },
   {
@@ -729,12 +813,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 2,
-   "clue": "An AMSP must renew this often.",
+   "clue": "Every two years",
    "responses": [
-    "What is every year?",
-    "What is every two years?",
-    "What is every five years?",
-    "What is never?"
+    "How many AMSP participation points does attending a MISMO Summit earn?",
+    "How often must an AMSP renew?",
+    "How long do you have to finish the Boot Camp exam once you start?",
+    "After a second unsuccessful CMSP exam attempt, how long must a candidate wait?"
    ]
   },
   {
@@ -750,12 +834,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 3,
-   "clue": "Attending a MISMO Summit earns this many AMSP participation points.",
+   "clue": "1 point per day",
    "responses": [
-    "What is one point per day?",
-    "What is five points per Summit?",
-    "What is ten points per Summit?",
-    "What is none?"
+    "How many AMSP participation points does attending a MISMO Summit earn?",
+    "How long is the CMSP exam?",
+    "How often must an AMSP renew?",
+    "A borrower must receive the Closing Disclosure at least how long before closing?"
    ]
   },
   {
@@ -770,7 +854,14 @@
    ],
    "answer": 1,
    "source": "https://www.consumerfinance.gov/ask-cfpb/slug-en-181",
-   "level": 1
+   "level": 1,
+   "clue": "Within three business days",
+   "responses": [
+    "How long is the CMSP exam?",
+    "How soon after an application must a lender send the Loan Estimate?",
+    "How long was the public comment period for the 2024 version of the Life of Loan Process Model?",
+    "How many AMSP participation points does attending a MISMO Summit earn?"
+   ]
   },
   {
    "id": "q42",
@@ -784,7 +875,14 @@
    ],
    "answer": 1,
    "source": "https://consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-do-not-get-a-closing-disclosure-three-days-before-my-mortgage-closing-en-1911",
-   "level": 1
+   "level": 1,
+   "clue": "Three business days",
+   "responses": [
+    "How long do you have to finish the Boot Camp exam once you start?",
+    "A borrower must receive the Closing Disclosure at least how long before closing?",
+    "How long was the public comment period for the 2024 version of the Life of Loan Process Model?",
+    "How often must an AMSP renew?"
+   ]
   },
   {
    "id": "q43",
@@ -799,12 +897,12 @@
    "answer": 1,
    "source": "https://www.consumerfinance.gov/about-us/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans",
    "level": 2,
-   "clue": "The Loan Estimate is this many pages long.",
+   "clue": "Three",
    "responses": [
-    "What is one?",
-    "What is three?",
-    "What is five?",
-    "What is seven?"
+    "In Ginnie Mae's model, the Ginnie Mae guaranty sits in which loss position, behind the borrower, the federal insurer and the issuer?",
+    "How many pages long is the Loan Estimate?",
+    "Since 1970, Ginnie Mae has guaranteed about how much in mortgage-backed securities overall?",
+    "How many AMSP participation points does serving as a Board member, or Chair or Vice Chair of a workgroup, earn?"
    ]
   },
   {
@@ -820,12 +918,12 @@
    "answer": 1,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
    "level": 3,
-   "clue": "Under federal law, PMI generally ends automatically when the balance is scheduled to reach this share of the home's original value.",
+   "clue": "78%",
    "responses": [
-    "What is 50%?",
-    "What is 78%?",
-    "What is 80%?",
-    "What is 90%?"
+    "What score passes the CMSP exam?",
+    "Under federal law, PMI generally ends automatically when the balance is scheduled to reach what share of the home's original value?",
+    "In what year was the Federal Housing Administration (FHA) created?",
+    "Who does private mortgage insurance (PMI) protect?"
    ]
   },
   {
@@ -841,12 +939,12 @@
    "answer": 1,
    "source": "https://www.britannica.com/topic/Fannie-Mae",
    "level": 2,
-   "clue": "Fannie Mae was created in this year.",
+   "clue": "1938",
    "responses": [
-    "What is 1934?",
-    "What is 1938?",
-    "What is 1968?",
-    "What is 1970?"
+    "In what year did Freddie Mac issue the first conventional loan mortgage-backed security?",
+    "In what year was Fannie Mae created?",
+    "In what year did the Mortgage Bankers Association create MISMO?",
+    "In what year did MISMO become a not-for-profit subsidiary of MBA?"
    ]
   },
   {
@@ -862,12 +960,12 @@
    "answer": 2,
    "source": "https://www.britannica.com/topic/Fannie-Mae",
    "level": 3,
-   "clue": "Freddie Mac was created in this year.",
+   "clue": "1970",
    "responses": [
-    "What is 1938?",
-    "What is 1968?",
-    "What is 1970?",
-    "What is 1989?"
+    "In what year did the GSEs begin phasing in the Uniform Loan Delivery Dataset (ULDD)?",
+    "In what year did the Mortgage Bankers Association create MISMO?",
+    "In what year was Freddie Mac created?",
+    "In what year did MISMO become a not-for-profit subsidiary of MBA?"
    ]
   },
   {
@@ -883,12 +981,12 @@
    "answer": 2,
    "source": "https://www.ginniemae.gov/about_us/who_we_are/pages/our_history.aspx",
    "level": 2,
-   "clue": "This organization issued the first mortgage-backed security, in 1970.",
+   "clue": "Ginnie Mae",
    "responses": [
-    "What is Fannie Mae?",
-    "What is Freddie Mac?",
-    "What is Ginnie Mae?",
-    "What is the FHA?"
+    "Before the Loan Estimate (applications before October 3, 2015), what did borrowers get?",
+    "Ginnie Mae is part of which federal department?",
+    "Which organization issued the first mortgage-backed security, in 1970?",
+    "Fannie Mae and Freddie Mac run the Uniform Mortgage Data Program at the direction of which agency?"
    ]
   },
   {
@@ -904,12 +1002,12 @@
    "answer": 2,
    "source": "https://singlefamily.fanniemae.com/delivering/uniform-mortgage-data-program",
    "level": 2,
-   "clue": "Fannie Mae and Freddie Mac run the Uniform Mortgage Data Program at the direction of this agency.",
+   "clue": "The Federal Housing Finance Agency (FHFA)",
    "responses": [
-    "What is the CFPB?",
-    "What is HUD?",
-    "What is the Federal Housing Finance Agency (FHFA)?",
-    "What is the Federal Reserve?"
+    "Before the Loan Estimate (applications before October 3, 2015), what did borrowers get?",
+    "Besides the 78% mark, PMI must also end when the loan reaches what point?",
+    "Fannie Mae and Freddie Mac run the Uniform Mortgage Data Program at the direction of which agency?",
+    "Which effort was a big push behind wider adoption of MISMO standards?"
    ]
   },
   {
@@ -925,12 +1023,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/emortgage-standards-and-specifications",
    "level": 3,
-   "clue": "The SMART Doc V3 Verifiable Profile lets a document's data do this.",
+   "clue": "Travel with the PDF and be checked automatically against the document image",
    "responses": [
-    "What is traveling with the PDF and being checked automatically against the document image?",
-    "What is printing on paper without a PDF?",
-    "What is staying only in the loan origination system?",
-    "What is skipping the eVault?"
+    "What does the SMART Doc V3 Verifiable Profile let a document's data do?",
+    "What does the LEGAL_ENTITY container represent?",
+    "Which MISMO group developed the SMART Doc 1.02 Implementation Guide?",
+    "Freddie Mac receives the Uniform Closing Dataset (UCD) file through which tool?"
    ]
   },
   {
@@ -946,12 +1044,12 @@
    "answer": 2,
    "source": "https://singlefamily.fanniemae.com/media/6536/display",
    "level": 3,
-   "clue": "Under E-SIGN or UETA, an eNote is this kind of record.",
+   "clue": "A transferable record",
    "responses": [
-    "What is a public record?",
-    "What is a recorded deed?",
-    "What is a transferable record?",
-    "What is a paper original?"
+    "Why does every MISMO data point name end with a class word?",
+    "The redesigned Uniform Appraisal Dataset brings a new appraisal form. What is it called?",
+    "Under E-SIGN or UETA, what kind of record is an eNote?",
+    "The MISMO XML Schema is published from what?"
    ]
   },
   {
@@ -967,12 +1065,12 @@
    "answer": 0,
    "source": "https://www.mba.org/news-and-research/newsroom/news/2026/07/16/mismo-enhances-smart-doc--implementation-guide-to-support-secure--digital-mortgage-processes",
    "level": 2,
-   "clue": "This MISMO group developed the SMART Doc 1.02 Implementation Guide.",
+   "clue": "The eMortgage Community of Practice",
    "responses": [
-    "What is the eMortgage Community of Practice?",
-    "What is Information Management?",
-    "What is the Business Glossary CoP?",
-    "What is the Board of Directors?"
+    "Which MISMO group developed the SMART Doc 1.02 Implementation Guide?",
+    "Why does every MISMO data point name end with a class word?",
+    "In July 2026, MISMO updated its mortgage insurance data standards to support which credit scores?",
+    "Fannie Mae receives the Uniform Closing Dataset (UCD) through which tool?"
    ]
   },
   {
@@ -988,12 +1086,12 @@
    "answer": 1,
    "source": "https://mba.org/news-and-research/newsroom/news/2023/11/28/mismo-publishes-evault-standards-and-smart-doc-validation-rules",
    "level": 2,
-   "clue": "MISMO's SMART Doc Validation Rules lay out these.",
+   "clue": "The components and fields expected in an eNote",
    "responses": [
-    "What are interest rate limits?",
-    "What are the components and fields expected in an eNote?",
-    "What are appraiser license rules?",
-    "What are closing cost caps?"
+    "What does the SYSTEM_SIGNATURES container do?",
+    "What do MISMO's SMART Doc Validation Rules lay out?",
+    "The GSEs' Uniform Closing Dataset (UCD) supports which CFPB form?",
+    "MISMO Version 2 was based on a DTD. What is Version 3 based on?"
    ]
   },
   {
@@ -1009,12 +1107,12 @@
    "answer": 2,
    "source": "https://newslink.mba.org/mba-newslinks/2020/january/mba-newslink-monday-february-3-2020/amid-rapid-change-mismo-adapts/",
    "level": 2,
-   "clue": "MISMO built its Remote Online Notarization (RON) standards together with this association.",
+   "clue": "The American Land Title Association",
    "responses": [
-    "What is the National Association of Realtors?",
-    "What is the American Bar Association?",
-    "What is the American Land Title Association?",
-    "What is AARP?"
+    "What can a single MISMO container hold?",
+    "Which SMART Doc has the industry done the most work on?",
+    "MISMO built its Remote Online Notarization (RON) standards together with which association?",
+    "MISMO Version 2 was based on a DTD. What is Version 3 based on?"
    ]
   },
   {
@@ -1030,12 +1128,12 @@
    "answer": 1,
    "source": "https://nationalmortgageprofessional.com/news/mismo-updates-enote-standard-digital-mortgage-adoption-tops-32m-registered-loans",
    "level": 2,
-   "clue": "In July 2026, about this many loans were registered as eMortgages.",
+   "clue": "More than 3.2 million",
    "responses": [
-    "What is about 320,000?",
-    "What is more than 3.2 million?",
-    "What is about 32 million?",
-    "What is about 320 million?"
+    "How many child containers from a Choice group can appear in one instance?",
+    "In July 2026, about how many loans were registered as eMortgages?",
+    "A container holds four conditionally required data points and one required one. What is its minimum cardinality?",
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?"
    ]
   },
   {
@@ -1051,12 +1149,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/media/document/pdf/umdp-fact-sheet",
    "level": 3,
-   "clue": "Freddie Mac receives the Uniform Closing Dataset (UCD) file through this tool.",
+   "clue": "Loan Closing Advisor",
    "responses": [
-    "What is Loan Closing Advisor?",
-    "What is MISMO Link?",
-    "What is the MERS eRegistry?",
-    "What is Desktop Underwriter?"
+    "Freddie Mac receives the Uniform Closing Dataset (UCD) file through which tool?",
+    "In a MISMO document, what does the MAP element do?",
+    "What sets the sort order of repeating MISMO containers?",
+    "The MISMO Reference Model is made up of the Logical Data Dictionary and what?"
    ]
   },
   {
@@ -1071,7 +1169,14 @@
    ],
    "answer": 0,
    "source": "https://newslink.mba.org/mba-newslinks/2020/january/mba-newslink-monday-february-3-2020/amid-rapid-change-mismo-adapts/",
-   "level": 1
+   "level": 1,
+   "clue": "Remote Online Notarization",
+   "responses": [
+    "What does RON stand for?",
+    "MISMO has data standards for which kinds of real estate finance?",
+    "What does the LEGAL_ENTITY container represent?",
+    "Which class word ends an enumerated MISMO data point, one with a set list of values?"
+   ]
   },
   {
    "id": "q57",
@@ -1086,12 +1191,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "In Version 2026.01, this process was taken out of Perform Delivery.",
+   "clue": "Trade MBS",
    "responses": [
-    "What is Order Credit Report?",
-    "What is Trade MBS?",
-    "What is Validate Title/Settlement Agent(s)?",
-    "What is Utilize SMART Docs?"
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "What must non-members do before downloading Life of Loan materials?",
+    "Which extra Life of Loan resource do MISMO members get?"
    ]
   },
   {
@@ -1107,12 +1212,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "In Version 2026.01, Order Credit Report was copied into this process.",
+   "clue": "Complete Loan Application",
    "responses": [
-    "What is Complete Loan Application?",
-    "What is Perform Delivery?",
-    "What is Open Title and Closing Order?",
-    "What is Evaluate Loss Mitigation Waterfall?"
+    "In Version 2026.01, Order Credit Report was copied into which process?",
+    "Which MISMO group maintains Life of Loan?",
+    "The Business Process Model CoP describes Life of Loan as a directory of what?",
+    "What must non-members do before downloading Life of Loan materials?"
    ]
   },
   {
@@ -1127,7 +1232,14 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
-   "level": 1
+   "level": 1,
+   "clue": "A typical mortgage life cycle, and where MISMO standards and resources are used",
+   "responses": [
+    "What does Life of Loan show?",
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "In Version 2026.01, \"Consider Flood Risk\" became what?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?"
+   ]
   },
   {
    "id": "q60",
@@ -1142,12 +1254,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 2,
-   "clue": "Non-members must do this before downloading Life of Loan materials.",
+   "clue": "Accept a license",
    "responses": [
-    "What is paying a fee?",
-    "What is accepting a license?",
-    "What is passing Boot Camp?",
-    "What is joining a workgroup?"
+    "BPMN, the notation behind Life of Loan, is a standard from which organization?",
+    "What must non-members do before downloading Life of Loan materials?",
+    "Each process in Life of Loan links to its definition where?",
+    "Which process was added to Life of Loan in Version 2026.01?"
    ]
   },
   {
@@ -1163,12 +1275,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "MISMO members get this extra Life of Loan resource.",
+   "clue": "A Quick Reference Guide",
    "responses": [
-    "What is a Quick Reference Guide?",
-    "What is a rate sheet?",
-    "What is a printed poster?",
-    "What is a pricing engine?"
+    "Which extra Life of Loan resource do MISMO members get?",
+    "Each process in Life of Loan links to its definition where?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "In Version 2026.01, Order Credit Report was copied into which process?"
    ]
   },
   {
@@ -1184,12 +1296,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 2,
-   "clue": "This is one of Life of Loan's supporting materials.",
+   "clue": "A Workgroup Cross Reference",
    "responses": [
-    "What is an investor matrix?",
-    "What is a Workgroup Cross Reference?",
-    "What is a credit report?",
-    "What is a loan pricing grid?"
+    "In Version 2026.01, Order Credit Report was copied into which process?",
+    "Which is one of Life of Loan's supporting materials?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?"
    ]
   },
   {
@@ -1205,12 +1317,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/get-involved/workgroup/business-process-model-cop",
    "level": 2,
-   "clue": "The Business Process Model CoP describes Life of Loan as a directory of these.",
+   "clue": "MISMO-published and in-flight products, organized as a typical mortgage life cycle",
    "responses": [
-    "What are MISMO members' contact details?",
-    "What are MISMO-published and in-flight products, organized as a typical mortgage life cycle?",
-    "What are certified providers?",
-    "What are Summit sessions?"
+    "Which extra Life of Loan resource do MISMO members get?",
+    "The Business Process Model CoP describes Life of Loan as a directory of what?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "BPMN, the notation behind Life of Loan, is a standard from which organization?"
    ]
   },
   {
@@ -1225,7 +1337,14 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
-   "level": 1
+   "level": 1,
+   "clue": "Validate Title/Settlement Agent(s)",
+   "responses": [
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "Which is a process in Life of Loan?",
+    "In Version 2026.01, Order Credit Report was copied into which process?",
+    "In Version 2026.01, \"Consider Flood Risk\" became what?"
+   ]
   },
   {
    "id": "q65",
@@ -1240,12 +1359,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "The latest Business Glossary version was published as Final in this month.",
+   "clue": "September 2026",
    "responses": [
-    "What is January 2024?",
-    "What is September 2026?",
-    "What is March 2025?",
-    "What is never (it has never been final)?"
+    "When did MISMO publish its eVault Standards and SMART Doc Validation Rules?",
+    "When was the latest Business Glossary version published as Final?",
+    "Fannie Mae and Freddie Mac have been working on data standardization under UMDP since when?",
+    "On what date did the Loan Estimate and Closing Disclosure (Know Before You Owe) rule take effect for most mortgages?"
    ]
   },
   {
@@ -1261,12 +1380,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 2,
-   "clue": "Besides its one Term Type, a glossary term can also have one or more of these.",
+   "clue": "Focus Areas",
    "responses": [
-    "What are Focus Areas?",
-    "What are owners?",
-    "What are prices?",
-    "What are version numbers?"
+    "Besides its one Term Type, a glossary term can also have one or more what?",
+    "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?",
+    "For PMI rules, \"original value\" usually means what?",
+    "After a refinance, what is the \"original value\" used for PMI?"
    ]
   },
   {
@@ -1282,12 +1401,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "The Business Glossary lists this many sources.",
+   "clue": "11",
    "responses": [
-    "What is 3?",
-    "What is 7?",
-    "What is 11?",
-    "What is 25?"
+    "How many pieces of information does a lender need before it must send a Loan Estimate?",
+    "A CMSP candidate who scores below 75% can retest within how many days?",
+    "How many sources does the Business Glossary list?",
+    "How many pages long is the Closing Disclosure?"
    ]
   },
   {
@@ -1303,12 +1422,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 2,
-   "clue": "This is one of the Business Glossary's sources.",
+   "clue": "The MISMO Logical Data Dictionary",
    "responses": [
-    "What is the MISMO Logical Data Dictionary?",
-    "What is the Oxford English Dictionary?",
-    "What is the IRS tax code?",
-    "What is a thesaurus?"
+    "Which is one of the Business Glossary's sources?",
+    "For PMI rules, \"original value\" usually means what?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?",
+    "After a refinance, what is the \"original value\" used for PMI?"
    ]
   },
   {
@@ -1323,7 +1442,14 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "MISMO Connect",
+   "responses": [
+    "Where can MISMO members download the full Business Glossary?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?",
+    "In the MISMO Reference Model, what does “deprecated” mean?"
+   ]
   },
   {
    "id": "q70",
@@ -1337,7 +1463,14 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "Calculations",
+   "responses": [
+    "Besides its one Term Type, a glossary term can also have one or more what?",
+    "Which does the Business Glossary cover?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?",
+    "After a refinance, what is the \"original value\" used for PMI?"
+   ]
   },
   {
    "id": "q71",
@@ -1351,7 +1484,14 @@
    ],
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/media/document/pdf/umdp-fact-sheet",
-   "level": 1
+   "level": 1,
+   "clue": "Uniform Closing Dataset",
+   "responses": [
+    "What does UCD stand for?",
+    "Each Business Glossary term belongs to how many Term Types?",
+    "How many sources does the Business Glossary list?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?"
+   ]
   },
   {
    "id": "q72",
@@ -1365,7 +1505,14 @@
    ],
    "answer": 1,
    "source": "https://www.fhfa.gov/blog/insights/standardizing-mortgage-data-through-the-umdp",
-   "level": 1
+   "level": 1,
+   "clue": "Uniform Appraisal Dataset",
+   "responses": [
+    "After a refinance, what is the \"original value\" used for PMI?",
+    "What does UAD stand for?",
+    "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?",
+    "When was the latest Business Glossary version published as Final?"
+   ]
   },
   {
    "id": "q73",
@@ -1379,7 +1526,14 @@
    ],
    "answer": 2,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "Washington, DC",
+   "responses": [
+    "Who may serve on MISMO's Standards Governance Committees?",
+    "Which members-only exchange tells you how \"E\" your loan can be with each of your counterparties?",
+    "In what city is MISMO's office?",
+    "A voluntary consensus process includes openness, balance of interest, due process, an appeals process and what?"
+   ]
   },
   {
    "id": "q74",
@@ -1393,7 +1547,14 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "Brian Vieaux",
+   "responses": [
+    "Who is MISMO's President?",
+    "Which members-only exchange tells you how \"E\" your loan can be with each of your counterparties?",
+    "Which group keeps the Reference Model's data structures consistent and reviews each community's completed work?",
+    "The Origination CoP focuses on which three key process areas?"
+   ]
   },
   {
    "id": "q75",
@@ -1408,12 +1569,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/about-mismo",
    "level": 2,
-   "clue": "This body guides MISMO's strategy and oversees the standards.",
+   "clue": "The Board of Directors",
    "responses": [
-    "What is the Board of Directors?",
-    "What is the CFPB?",
-    "What are the GSEs?",
-    "What is the Business Glossary CoP?"
+    "Which body guides MISMO's strategy and oversees the standards?",
+    "At its 1999 announcement, MISMO's name was slightly different. What was it?",
+    "In what city is MISMO's office?",
+    "Who may serve on MISMO's Standards Governance Committees?"
    ]
   },
   {
@@ -1429,12 +1590,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/membership/join-mismo",
    "level": 2,
-   "clue": "This is a benefit of MISMO membership.",
+   "clue": "The ability to vote within MISMO's 30+ workgroups",
    "responses": [
-    "What is a seat on the CFPB board?",
-    "What is the ability to vote within MISMO's 30+ workgroups?",
-    "What is a discount on mortgage rates?",
-    "What is an automatic CMSP certification?"
+    "Which company powers MISMO's Artificial Intelligence (AI) Community of Practice?",
+    "Which is a benefit of MISMO membership?",
+    "Who can become a MISMO member?",
+    "Which members-only exchange tells you how \"E\" your loan can be with each of your counterparties?"
    ]
   },
   {
@@ -1450,12 +1611,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
    "level": 2,
-   "clue": "MISMO has about this many workgroups across the mortgage life cycle and data domains.",
+   "clue": "30+",
    "responses": [
-    "What is 5?",
-    "What is 12?",
-    "What is 30+?",
-    "What is 100+?"
+    "How many pages long is the Loan Estimate?",
+    "How many AMSP participation points does attending a workgroup earn per year (at least 33% of its meetings)?",
+    "About how many MISMO workgroups are there across the mortgage life cycle and data domains?",
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?"
    ]
   },
   {
@@ -1471,12 +1632,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
    "level": 3,
-   "clue": "In the LADE DWG, LADE stands for this.",
+   "clue": "Loan Application Data Exchange",
    "responses": [
-    "What is Lender Audit and Data Exchange?",
-    "What is Loan Application Data Exchange?",
-    "What is Lien and Deed Entry?",
-    "What is Loan Accounting Data Engine?"
+    "What does HPA, the 1998 law on PMI cancellation, stand for?",
+    "In the LADE DWG, what does LADE stand for?",
+    "In MISMO’s data model, what does UML stand for?",
+    "In \"SMART Doc,\" what does the S stand for?"
    ]
   },
   {
@@ -1492,12 +1653,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/get-involved/workgroup/decision-modeling",
    "level": 3,
-   "clue": "The Decision Modeling CoP advocates this standard alongside the MISMO Reference Model.",
+   "clue": "DMN (Decision Model and Notation)",
    "responses": [
-    "What is BPMN?",
-    "What is DMN (Decision Model and Notation)?",
-    "What is UML?",
-    "What is HTML?"
+    "How are MISMO standards developed?",
+    "The Decision Modeling CoP advocates which standard alongside the MISMO Reference Model?",
+    "Where did MBA announce MISMO in October 1999?",
+    "A voluntary consensus process includes openness, balance of interest, due process, an appeals process and what?"
    ]
   },
   {
@@ -1513,12 +1674,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/about-MISMO/mismo-leadership/information-management",
    "level": 3,
-   "clue": "Membership in Information Management is limited to these people.",
+   "clue": "Designated representatives of the Communities of Practice and DWGs",
    "responses": [
-    "Who are MISMO staff?",
-    "Who are Board members?",
-    "Who are designated representatives of the Communities of Practice and DWGs?",
-    "Who is anyone who signs up?"
+    "Which group keeps the Reference Model's data structures consistent and reviews each community's completed work?",
+    "The Decision Modeling CoP advocates which standard alongside the MISMO Reference Model?",
+    "Membership in Information Management is limited to whom?",
+    "MISMO is a wholly owned subsidiary of which organization?"
    ]
   },
   {
@@ -1534,12 +1695,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The Boot Camp exam has this many questions.",
+   "clue": "52",
    "responses": [
-    "What is 25?",
-    "What is 52?",
-    "What is 100?",
-    "What is 150?"
+    "A CMSP candidate who scores below 75% can retest within how many days?",
+    "How many questions are on the Boot Camp exam?",
+    "How many AMSP participation points does attending a workgroup earn per year (at least 33% of its meetings)?",
+    "Since 1970, Ginnie Mae has guaranteed about how much in mortgage-backed securities overall?"
    ]
   },
   {
@@ -1554,7 +1715,14 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 1
+   "level": 1,
+   "clue": "Associate MISMO Standards Professional",
+   "responses": [
+    "What does AMSP stand for?",
+    "How many questions are on the Boot Camp exam?",
+    "A CMSP candidate needs a reference from whom?",
+    "Which federal document on voluntary consensus standards is CMSP preparation material?"
+   ]
   },
   {
    "id": "q83",
@@ -1569,12 +1737,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "A CMSP candidate who scores below 75% can retest within this many days.",
+   "clue": "10",
    "responses": [
-    "What is 5?",
-    "What is 10?",
-    "What is 30?",
-    "What is 90?"
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?",
+    "A CMSP candidate who scores below 75% can retest within how many days?",
+    "How many AMSP participation points does attending a workgroup earn per year (at least 33% of its meetings)?",
+    "How many CMSP education points does completing Boot Camp earn?"
    ]
   },
   {
@@ -1589,7 +1757,14 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/education-and-certification/individual-certification",
-   "level": 1
+   "level": 1,
+   "clue": "Certified MISMO Standards Professional",
+   "responses": [
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?",
+    "What does CMSP stand for?",
+    "Besides online classes, where was MISMO's August 2026 in-person Boot Camp held?",
+    "How many AMSP participation points does attending a workgroup earn per year (at least 33% of its meetings)?"
+   ]
   },
   {
    "id": "q85",
@@ -1604,12 +1779,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "A CMSP candidate needs a reference from this person.",
+   "clue": "A member of the MISMO Leadership Team",
    "responses": [
-    "Who is any coworker?",
-    "Who is a member of the MISMO Leadership Team?",
-    "Who is their lender?",
-    "Who is a CFPB examiner?"
+    "Which federal document on voluntary consensus standards is CMSP preparation material?",
+    "A CMSP candidate needs a reference from whom?",
+    "Besides online classes, where was MISMO's August 2026 in-person Boot Camp held?",
+    "If an AMSP doesn't renew within a year after expiring, what happens?"
    ]
   },
   {
@@ -1625,12 +1800,12 @@
    "answer": 3,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 2,
-   "clue": "Serving as a Board member, or Chair or Vice Chair of a workgroup, earns this many AMSP participation points.",
+   "clue": "10",
    "responses": [
-    "What is 1?",
-    "What is 3?",
-    "What is 5?",
-    "What is 10?"
+    "How many CMSP education points does completing Boot Camp earn?",
+    "How many questions are on the Boot Camp exam?",
+    "Each Business Glossary term belongs to how many Term Types?",
+    "How many AMSP participation points does serving as a Board member, or Chair or Vice Chair of a workgroup, earn?"
    ]
   },
   {
@@ -1646,12 +1821,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 3,
-   "clue": "This happens if an AMSP doesn't renew within a year after expiring.",
+   "clue": "They start the AMSP process over, including Boot Camp",
    "responses": [
-    "What is nothing (it renews itself)?",
-    "What is a late fee only?",
-    "What is starting the AMSP process over, including Boot Camp?",
-    "What is becoming a CMSP?"
+    "What kind of exam is the CMSP exam?",
+    "Which federal document on voluntary consensus standards is CMSP preparation material?",
+    "If an AMSP doesn't renew within a year after expiring, what happens?",
+    "Besides online classes, where was MISMO's August 2026 in-person Boot Camp held?"
    ]
   },
   {
@@ -1667,12 +1842,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 2,
-   "clue": "Young professionals under 35 get this AMSP enrollment discount.",
+   "clue": "$50",
    "responses": [
-    "What is $25?",
-    "What is $50?",
-    "What is $100?",
-    "What is half off?"
+    "What is the AMSP renewal fee for MISMO members?",
+    "What AMSP enrollment discount do young professionals under 35 get?",
+    "What do the CMSP exam fees cost for MISMO members and non-members?",
+    "How many AMSP participation points does serving as a Board member, or Chair or Vice Chair of a workgroup, earn?"
    ]
   },
   {
@@ -1688,12 +1863,12 @@
    "answer": 1,
    "source": "https://www.consumerfinance.gov/about-us/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans",
    "level": 2,
-   "clue": "A lender needs this many pieces of information before it must send a Loan Estimate.",
+   "clue": "Six",
    "responses": [
-    "What is three?",
-    "What is six?",
-    "What is ten?",
-    "What is fifteen?"
+    "Since 1970, Ginnie Mae has guaranteed about how much in mortgage-backed securities overall?",
+    "How many pieces of information does a lender need before it must send a Loan Estimate?",
+    "How many pages long is the Closing Disclosure?",
+    "In Ginnie Mae's model, the Ginnie Mae guaranty sits in which loss position, behind the borrower, the federal insurer and the issuer?"
    ]
   },
   {
@@ -1708,7 +1883,14 @@
    ],
    "answer": 2,
    "source": "https://www.consumerfinance.gov/archive/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans/",
-   "level": 1
+   "level": 1,
+   "clue": "Five",
+   "responses": [
+    "In Ginnie Mae's model, the Ginnie Mae guaranty sits in which loss position, behind the borrower, the federal insurer and the issuer?",
+    "Since 1970, Ginnie Mae has guaranteed about how much in mortgage-backed securities overall?",
+    "How many pages long is the Closing Disclosure?",
+    "How many pieces of information does a lender need before it must send a Loan Estimate?"
+   ]
   },
   {
    "id": "q91",
@@ -1723,12 +1905,12 @@
    "answer": 1,
    "source": "https://www.consumerfinance.gov/ask-cfpb/slug-en-181",
    "level": 3,
-   "clue": "Before the Loan Estimate (applications before October 3, 2015), borrowers got this.",
+   "clue": "A Good Faith Estimate and a Truth-in-Lending disclosure",
    "responses": [
-    "What is a HUD-1 only?",
-    "What are a Good Faith Estimate and a Truth-in-Lending disclosure?",
-    "What is nothing in writing?",
-    "What is a credit report?"
+    "Which law created Freddie Mac in July 1970?",
+    "Before the Loan Estimate (applications before October 3, 2015), what did borrowers get?",
+    "Which section of the National Housing Act pledges the full faith and credit of the United States to Ginnie Mae's guaranty?",
+    "Which organization issued the first mortgage-backed security, in 1970?"
    ]
   },
   {
@@ -1744,12 +1926,12 @@
    "answer": 1,
    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-foreclosure-en-202/",
    "level": 3,
-   "clue": "Besides the 78% mark, PMI must also end when the loan reaches this point.",
+   "clue": "The midpoint of its amortization schedule",
    "responses": [
-    "What is its fifth anniversary?",
-    "What is the midpoint of its amortization schedule?",
-    "What is the first refinance?",
-    "What is the borrower's 65th birthday?"
+    "Whose mortgage-backed securities are the only ones backed by the full faith and credit of the U.S. government?",
+    "Besides the 78% mark, PMI must also end when the loan reaches what point?",
+    "Fannie Mae and Freddie Mac run the Uniform Mortgage Data Program at the direction of which agency?",
+    "Ginnie Mae is part of which federal department?"
    ]
   },
   {
@@ -1764,7 +1946,14 @@
    ],
    "answer": 1,
    "source": "https://www.medicaleconomics.com/view/how-does-private-mortgage-insurance-work",
-   "level": 1
+   "level": 1,
+   "clue": "The lender",
+   "responses": [
+    "Which organization issued the first mortgage-backed security, in 1970?",
+    "Who does private mortgage insurance (PMI) protect?",
+    "Which effort was a big push behind wider adoption of MISMO standards?",
+    "Which section of the National Housing Act pledges the full faith and credit of the United States to Ginnie Mae's guaranty?"
+   ]
   },
   {
    "id": "q94",
@@ -1779,12 +1968,12 @@
    "answer": 1,
    "source": "https://www.ginniemae.gov/newsroom/HAPS/Pages/Post.aspx?PostID=68",
    "level": 2,
-   "clue": "Ginnie Mae is part of this federal department.",
+   "clue": "Housing and Urban Development (HUD)",
    "responses": [
-    "What is the Treasury?",
-    "What is Housing and Urban Development (HUD)?",
-    "What is Commerce?",
-    "What is Veterans Affairs?"
+    "Which effort was a big push behind wider adoption of MISMO standards?",
+    "Ginnie Mae is part of which federal department?",
+    "Which law created Freddie Mac in July 1970?",
+    "Besides the 78% mark, PMI must also end when the loan reaches what point?"
    ]
   },
   {
@@ -1800,12 +1989,12 @@
    "answer": 2,
    "source": "https://ginniemae.gov/about_us/who_we_are",
    "level": 3,
-   "clue": "These are the only mortgage-backed securities backed by the full faith and credit of the U.S. government.",
+   "clue": "Ginnie Mae's",
    "responses": [
-    "What are Fannie Mae's?",
-    "What are Freddie Mac's?",
-    "What are Ginnie Mae's?",
-    "What are any bank's?"
+    "Who does private mortgage insurance (PMI) protect?",
+    "To have PMI canceled at 80%, which must a borrower be able to certify?",
+    "Whose mortgage-backed securities are the only ones backed by the full faith and credit of the U.S. government?",
+    "Before the Loan Estimate (applications before October 3, 2015), what did borrowers get?"
    ]
   },
   {
@@ -1821,12 +2010,12 @@
    "answer": 1,
    "source": "https://chicagoagentmagazine.com/?p=108854",
    "level": 2,
-   "clue": "The Federal Housing Administration (FHA) was created in this year.",
+   "clue": "1934",
    "responses": [
-    "What is 1913?",
-    "What is 1934?",
-    "What is 1968?",
-    "What is 1990?"
+    "In what year did Freddie Mac issue the first conventional loan mortgage-backed security?",
+    "In what year was the Federal Housing Administration (FHA) created?",
+    "In what year did MISMO become a not-for-profit subsidiary of MBA?",
+    "In what year did the GSEs begin phasing in the Uniform Loan Delivery Dataset (ULDD)?"
    ]
   },
   {
@@ -1842,12 +2031,12 @@
    "answer": 1,
    "source": "https://singlefamily.fanniemae.com/media/6536/display",
    "level": 3,
-   "clue": "When Fannie Mae and Freddie Mac updated their eNote requirements, this was the original eNote specification version they had mandated.",
+   "clue": "1.02",
    "responses": [
-    "What is 1.0?",
-    "What is 1.02?",
-    "What is 2.1?",
-    "What is 3.0?"
+    "In September 2026, the GSEs offered a policy exception for sellers needing more time to implement which dataset version?",
+    "When Fannie Mae and Freddie Mac updated their eNote requirements, what was the original eNote specification version they had mandated?",
+    "The Uniform Loan Delivery Dataset (ULDD) was originally based on which MISMO version?",
+    "Which MISMO group developed the SMART Doc 1.02 Implementation Guide?"
    ]
   },
   {
@@ -1863,12 +2052,12 @@
    "answer": 0,
    "source": "https://mba.org/news-and-research/newsroom/news/2023/08/24/MISMO-releases-the-consumer-home-equity-smart-doc-standardized-mapping-and-updated-implementation-guide",
    "level": 3,
-   "clue": "In Aug. 2023, MISMO's consumer home equity first-lien eNote mapping was based on this standard note.",
+   "clue": "The 3200 Standard Fixed Rate Note",
    "responses": [
-    "What is the 3200 Standard Fixed Rate Note?",
-    "What is the 1003 Loan Application?",
-    "What is the HUD-1 Note?",
-    "What is the 4506-C Note?"
+    "In Aug. 2023, MISMO's consumer home equity first-lien eNote mapping was based on which standard note?",
+    "Under E-SIGN or UETA, what kind of record is an eNote?",
+    "Which UML diagram type is used to view the Logical Data Model?",
+    "The iLAD specification was developed partly because which file was being retired?"
    ]
   },
   {
@@ -1884,12 +2073,12 @@
    "answer": 0,
    "source": "https://mba.org/news-and-research/newsroom/news/2023/11/28/mismo-publishes-evault-standards-and-smart-doc-validation-rules",
    "level": 3,
-   "clue": "MISMO published its eVault Standards and SMART Doc Validation Rules in this month.",
+   "clue": "November 2023",
    "responses": [
-    "What is November 2023?",
-    "What is March 2019?",
-    "What is June 2021?",
-    "What is January 2026?"
+    "When did MISMO publish its eVault Standards and SMART Doc Validation Rules?",
+    "Fannie Mae and Freddie Mac have been working on data standardization under UMDP since when?",
+    "On what date was the Housing and Urban Development Act signed, creating Ginnie Mae?",
+    "The federal PMI cancellation rights described by the CFPB apply to single-family principal residences closed on or after what date?"
    ]
   },
   {
@@ -1905,12 +2094,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/media/document/pdf/umdp-fact-sheet",
    "level": 3,
-   "clue": "Fannie Mae receives the Uniform Closing Dataset (UCD) through this tool.",
+   "clue": "The UCD Collection Solution",
    "responses": [
-    "What is the UCD Collection Solution?",
-    "What is Loan Closing Advisor?",
-    "What is Desktop Originator?",
-    "What is the MERS eRegistry?"
+    "Fannie Mae receives the Uniform Closing Dataset (UCD) through which tool?",
+    "Which MISMO group developed the SMART Doc 1.02 Implementation Guide?",
+    "The iLAD specification was developed partly because which file was being retired?",
+    "How are MISMO data point names written?"
    ]
   },
   {
@@ -1926,12 +2115,12 @@
    "answer": 1,
    "source": "https://singlefamily.fanniemae.com/media/document/pdf/umdp-fact-sheet",
    "level": 3,
-   "clue": "The GSEs began phasing in the Uniform Loan Delivery Dataset (ULDD) in this year.",
+   "clue": "2012",
    "responses": [
-    "What is 2004?",
-    "What is 2012?",
-    "What is 2019?",
-    "What is 2024?"
+    "In what year did the Mortgage Bankers Association create MISMO?",
+    "In what year did the GSEs begin phasing in the Uniform Loan Delivery Dataset (ULDD)?",
+    "In what year was Fannie Mae created?",
+    "In what year did MISMO become a not-for-profit subsidiary of MBA?"
    ]
   },
   {
@@ -1947,12 +2136,12 @@
    "answer": 0,
    "source": "https://www.fhfa.gov/Media/Blog/Pages/standardizing-mortgage-data-through-the-UMDP.aspx",
    "level": 3,
-   "clue": "Fannie Mae and Freddie Mac have been working on data standardization under UMDP since this month.",
+   "clue": "May 2010",
    "responses": [
-    "What is May 2010?",
-    "What is January 2001?",
-    "What is October 2015?",
-    "What is March 2020?"
+    "Fannie Mae and Freddie Mac have been working on data standardization under UMDP since when?",
+    "When did MISMO publish its eVault Standards and SMART Doc Validation Rules?",
+    "On what date was the Housing and Urban Development Act signed, creating Ginnie Mae?",
+    "When was the latest Business Glossary version published as Final?"
    ]
   },
   {
@@ -1968,12 +2157,12 @@
    "answer": 1,
    "source": "https://www.housingwire.com/tag/mismo/",
    "level": 3,
-   "clue": "In July 2026, MISMO updated its mortgage insurance data standards to support these credit scores.",
+   "clue": "VantageScore 4.0 and FICO 10T",
    "responses": [
-    "What are FICO 8 and VantageScore 3.0?",
-    "What are VantageScore 4.0 and FICO 10T?",
-    "What are FICO 5 and FICO 2?",
-    "What is only FICO 9?"
+    "In Aug. 2023, MISMO's consumer home equity first-lien eNote mapping was based on which standard note?",
+    "In July 2026, MISMO updated its mortgage insurance data standards to support which credit scores?",
+    "What does the SMART Doc V3 Verifiable Profile let a document's data do?",
+    "The iLAD specification was developed partly because which file was being retired?"
    ]
   },
   {
@@ -1989,12 +2178,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/delivering/uniform-mortgage-data-program/umdp-announcements",
    "level": 3,
-   "clue": "In September 2026, the GSEs offered a policy exception for sellers needing more time to implement this dataset version.",
+   "clue": "UAD 3.6",
    "responses": [
-    "What is UAD 3.6?",
-    "What is ULDD 1.0?",
-    "What is UCD 1.0?",
-    "What is URLA 2.0?"
+    "In September 2026, the GSEs offered a policy exception for sellers needing more time to implement which dataset version?",
+    "The Uniform Loan Delivery Dataset (ULDD) was originally based on which MISMO version?",
+    "When Fannie Mae and Freddie Mac updated their eNote requirements, what was the original eNote specification version they had mandated?",
+    "Which UML diagram type is used to view the Logical Data Model?"
    ]
   },
   {
@@ -2010,12 +2199,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/delivering/uniform-mortgage-data-program/umdp-announcements?page=2",
    "level": 3,
-   "clue": "The redesigned Uniform Appraisal Dataset brings this new appraisal form.",
+   "clue": "The Uniform Residential Appraisal Report (URAR)",
    "responses": [
-    "What is the Uniform Residential Appraisal Report (URAR)?",
-    "What is the Closing Disclosure?",
-    "What is the Uniform Loan Application?",
-    "What is the Property Data Report?"
+    "The redesigned Uniform Appraisal Dataset brings a new appraisal form. What is it called?",
+    "If a container holds a required data point, what is the container’s conditionality?",
+    "MISMO Version 2 was based on a DTD. What is Version 3 based on?",
+    "The GSEs' Uniform Closing Dataset (UCD) supports which CFPB form?"
    ]
   },
   {
@@ -2031,12 +2220,12 @@
    "answer": 1,
    "source": "https://mismo.org/about-MISMO/news-and-accomplishments/news/3",
    "level": 3,
-   "clue": "The public comment period for the 2024 version of the Life of Loan Process Model ran this long.",
+   "clue": "60 days",
    "responses": [
-    "What is 30 days?",
-    "What is 60 days?",
-    "What is 90 days?",
-    "What is one year?"
+    "How long do you have to finish the Boot Camp exam once you start?",
+    "How long was the public comment period for the 2024 version of the Life of Loan Process Model?",
+    "How many AMSP participation points does attending a MISMO Summit earn?",
+    "How soon after an application must a lender send the Loan Estimate?"
    ]
   },
   {
@@ -2052,12 +2241,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/get-involved/workgroup/business-reference-model",
    "level": 3,
-   "clue": "The Business Process Model CoP works with this group to provide new terms and definitions.",
+   "clue": "The Business Glossary Community of Practice",
    "responses": [
-    "What is the Business Glossary Community of Practice?",
-    "What is Information Management?",
-    "What is the Board of Directors?",
-    "What is the API CoP?"
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "Which MISMO group maintains Life of Loan?",
+    "BPMN, the notation behind Life of Loan, is a standard from which organization?",
+    "In Life of Loan Version 2026.01, \"Perform ESG Activities\" was renamed what?"
    ]
   },
   {
@@ -2073,12 +2262,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "This Life of Loan process changed in Version 2026.01.",
+   "clue": "Perform AVM Model Due Diligence",
    "responses": [
-    "What is Perform AVM Model Due Diligence?",
-    "What is Run Payroll?",
-    "What is File Quarterly Taxes?",
-    "What is Renew Office Lease?"
+    "Which is a Life of Loan process that changed in Version 2026.01?",
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "Which extra Life of Loan resource do MISMO members get?",
+    "BPMN, the notation behind Life of Loan, is a standard from which organization?"
    ]
   },
   {
@@ -2094,12 +2283,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "Anyone can download this Life of Loan supporting material.",
+   "clue": "Narratives",
    "responses": [
-    "What are Narratives?",
-    "What is a rate lock form?",
-    "What is a servicing transfer letter?",
-    "What is an escrow analysis?"
+    "Which is one of Life of Loan's supporting materials anyone can download?",
+    "Each process in Life of Loan links to its definition where?",
+    "Which group does the Business Process Model CoP work with to provide new terms and definitions?",
+    "In Version 2026.01, \"Consider Flood Risk\" became what?"
    ]
   },
   {
@@ -2115,12 +2304,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "This Life of Loan process covers title work.",
+   "clue": "Open Title and Closing Order",
    "responses": [
-    "What is Open Title and Closing Order?",
-    "What is Order Credit Report?",
-    "What is Trade MBS?",
-    "What is Perform AVM Model Due Diligence?"
+    "Which Life of Loan processes covers title work?",
+    "BPMN, the notation behind Life of Loan, is a standard from which organization?",
+    "The Business Process Model CoP describes Life of Loan as a directory of what?",
+    "Which process was added to Life of Loan in Version 2026.01?"
    ]
   },
   {
@@ -2136,12 +2325,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 3,
-   "clue": "This Life of Loan process mentions MISMO's SMART Doc standard.",
+   "clue": "Utilize SMART Docs",
    "responses": [
-    "What is Utilize SMART Docs?",
-    "What is Consider Hazard Risk?",
-    "What is Order Credit Report?",
-    "What is Perform Delivery?"
+    "Which process mentions MISMO's SMART Doc standard in Life of Loan?",
+    "In Version 2026.01, Order Credit Report was copied into which process?",
+    "In Version 2026.01, \"Consider Flood Risk\" became what?",
+    "In Version 2026.01, which process was taken out of Perform Delivery?"
    ]
   },
   {
@@ -2157,12 +2346,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "This is one of the Business Glossary's eleven listed sources.",
+   "clue": "The Artificial Intelligence Glossary",
    "responses": [
-    "What is the Artificial Intelligence Glossary?",
-    "What is the Federal Register index?",
-    "What is a banking textbook?",
-    "What is the FDIC call report?"
+    "Which is one of the Business Glossary's eleven listed sources?",
+    "For PMI rules, \"original value\" usually means what?",
+    "After a refinance, what is the \"original value\" used for PMI?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?"
    ]
   },
   {
@@ -2178,12 +2367,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "The Business Glossary covers business processes, events, terms, calculations, documents and these.",
+   "clue": "Forms",
    "responses": [
-    "What are forms?",
-    "What are salaries?",
-    "What are stock symbols?",
-    "What are weather events?"
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?",
+    "After a refinance, what is the \"original value\" used for PMI?",
+    "In the MISMO Reference Model, what does “deprecated” mean?",
+    "For PMI rules, \"original value\" usually means what?"
    ]
   },
   {
@@ -2199,12 +2388,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "MISMO invites these people to send comments, edits and suggestions on the Business Glossary.",
+   "clue": "Its users",
    "responses": [
-    "Who are its users?",
-    "Who are only Board members?",
-    "Who are only the GSEs?",
-    "Who are only regulators?"
+    "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?",
+    "After a refinance, what is the \"original value\" used for PMI?"
    ]
   },
   {
@@ -2220,12 +2409,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/media/document/pdf/umdp-fact-sheet",
    "level": 3,
-   "clue": "UMDP stands for this.",
+   "clue": "Uniform Mortgage Data Program",
    "responses": [
-    "What is the Uniform Mortgage Data Program?",
-    "What is the Universal Mortgage Delivery Process?",
-    "What is the Uniform Market Disclosure Policy?",
-    "What is the Unified Mortgage Document Portal?"
+    "What does UMDP stand for?",
+    "Each Business Glossary term belongs to how many Term Types?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?",
+    "After a refinance, what is the \"original value\" used for PMI?"
    ]
   },
   {
@@ -2241,12 +2430,12 @@
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/node/2811",
    "level": 3,
-   "clue": "UCDP stands for this.",
+   "clue": "Uniform Collateral Data Portal",
    "responses": [
-    "What is the Uniform Collateral Data Portal?",
-    "What is the Universal Closing Document Program?",
-    "What is the Uniform Credit Disclosure Process?",
-    "What is the Unified Collateral Delivery Platform?"
+    "What does UCDP stand for?",
+    "What can non-members do with the Business Glossary?",
+    "How many sources does the Business Glossary list?",
+    "When was the latest Business Glossary version published as Final?"
    ]
   },
   {
@@ -2262,12 +2451,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
    "level": 3,
-   "clue": "In MISMO's workgroup names, DWG stands for this.",
+   "clue": "Development Workgroup",
    "responses": [
-    "What is Data Warehouse Group?",
-    "What is Development Workgroup?",
-    "What is Document Writing Guild?",
-    "What is Digital Workflow Gateway?"
+    "What does HPA, the 1998 law on PMI cancellation, stand for?",
+    "In MISMO's workgroup names, what does DWG stand for?",
+    "In \"SMART Doc,\" what does the S stand for?",
+    "After a refinance, what is the \"original value\" used for PMI?"
    ]
   },
   {
@@ -2283,12 +2472,12 @@
    "answer": 1,
    "source": "https://files-prod.consumerfinance.gov/f/documents/201508_cfpb_compliance-bulletin_private-mortgage-insurance-cancellation-and-te_jpbfQUl.pdf",
    "level": 3,
-   "clue": "HPA, the 1998 law on PMI cancellation, stands for this.",
+   "clue": "Homeowners Protection Act",
    "responses": [
-    "What is the Housing Price Act?",
-    "What is the Homeowners Protection Act?",
-    "What is Home Purchase Assistance?",
-    "What is the Housing Policy Amendment?"
+    "In MISMO’s data model, what does UML stand for?",
+    "What does HPA, the 1998 law on PMI cancellation, stand for?",
+    "In MISMO's workgroup names, what does DWG stand for?",
+    "In \"SMART Doc,\" what does the S stand for?"
    ]
   },
   {
@@ -2304,12 +2493,12 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
    "level": 3,
-   "clue": "For PMI rules, \"original value\" usually means this.",
+   "clue": "The lower of the sales price or the appraised value at purchase",
    "responses": [
-    "What is the lower of the sales price or the appraised value at purchase?",
-    "What is the current market value?",
-    "What is the tax-assessed value?",
-    "What is the loan amount?"
+    "For PMI rules, \"original value\" usually means what?",
+    "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?",
+    "Besides its one Term Type, a glossary term can also have one or more what?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?"
    ]
   },
   {
@@ -2325,12 +2514,12 @@
    "answer": 1,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
    "level": 3,
-   "clue": "After a refinance, this is the \"original value\" used for PMI.",
+   "clue": "The appraised value at the time of the refinance",
    "responses": [
-    "What is the original purchase price?",
-    "What is the appraised value at the time of the refinance?",
-    "What is the tax-assessed value?",
-    "What is the loan amount?"
+    "Where can MISMO members download the full Business Glossary?",
+    "After a refinance, what is the \"original value\" used for PMI?",
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?",
+    "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?"
    ]
   },
   {
@@ -2346,12 +2535,12 @@
    "answer": 0,
    "source": "https://www.coverpages.org/mbaaXMLWG19991012.html",
    "level": 3,
-   "clue": "At its 1999 announcement, MISMO had this slightly different name.",
+   "clue": "Mortgage Industry Data Standards Maintenance Organization",
    "responses": [
-    "What is the Mortgage Industry Data Standards Maintenance Organization?",
-    "What is the Mortgage Internet Standards Organization?",
-    "What is the Mortgage Information Systems Management Office?",
-    "What is the Mortgage Industry Software Messaging Organization?"
+    "At its 1999 announcement, MISMO's name was slightly different. What was it?",
+    "Which group keeps the Reference Model's data structures consistent and reviews each community's completed work?",
+    "MISMO is a wholly owned subsidiary of which organization?",
+    "What is read at the start of every MISMO meeting?"
    ]
   },
   {
@@ -2367,12 +2556,12 @@
    "answer": 0,
    "source": "https://www.coverpages.org/mbaaXMLWG19991012.html",
    "level": 3,
-   "clue": "MBA announced MISMO here in October 1999.",
+   "clue": "At its 86th Annual Convention in Boston",
    "responses": [
-    "What is MBA's 86th Annual Convention in Boston?",
-    "What is a Senate hearing?",
-    "What is the White House?",
-    "What is a GSE board meeting?"
+    "Where did MBA announce MISMO in October 1999?",
+    "The Secondary CoP works on secondary market topics such as loan acquisition and delivery and which kind of reporting?",
+    "A workgroup with \"CoP\" in its name is what?",
+    "Who may take part in a MISMO workgroup?"
    ]
   },
   {
@@ -2388,12 +2577,12 @@
    "answer": 0,
    "source": "https://www.nationalmortgagenews.com/dailybriefing/2010_437/mba-mismo-mers-1026675-1.html?site=default_tech",
    "level": 3,
-   "clue": "This company ran MISMO's day-to-day operations from February 2009 until MBA took them back in December 2010.",
+   "clue": "Merscorp",
    "responses": [
-    "What is Merscorp?",
-    "What is Fannie Mae?",
-    "What is Freddie Mac?",
-    "What is Ellie Mae?"
+    "Which company ran MISMO's day-to-day operations from February 2009 until MBA took them back in December 2010?",
+    "Who may take part in a MISMO workgroup?",
+    "Which committees oversee MISMO's standards development process, as noted in the Bylaws?",
+    "MISMO is a wholly owned subsidiary of which organization?"
    ]
   },
   {
@@ -2409,12 +2598,12 @@
    "answer": 1,
    "source": "https://www.guidestar.org/profile/51-0502943",
    "level": 3,
-   "clue": "MISMO became a not-for-profit subsidiary of MBA in this year.",
+   "clue": "2004",
    "responses": [
-    "What is 1999?",
-    "What is 2004?",
-    "What is 2010?",
-    "What is 2015?"
+    "In what year did the Mortgage Bankers Association create MISMO?",
+    "In what year did MISMO become a not-for-profit subsidiary of MBA?",
+    "In what year was Fannie Mae created?",
+    "In what year did the GSEs begin phasing in the Uniform Loan Delivery Dataset (ULDD)?"
    ]
   },
   {
@@ -2430,12 +2619,12 @@
    "answer": 0,
    "source": "https://newslink.mba.org/mba-newslinks/2024/october/mba-newslink-monday-oct-7-2024/mismo-seeks-nominations-for-standards-governance-committee-members-deadline-oct-7",
    "level": 3,
-   "clue": "These committees oversee MISMO's standards development process, as noted in the Bylaws.",
+   "clue": "The Residential and Commercial Standards Governance Committees",
    "responses": [
-    "What are the Residential and Commercial Standards Governance Committees?",
-    "What are the CFPB and FHFA?",
-    "What is the Business Glossary CoP?",
-    "What is the API CoP?"
+    "Which committees oversee MISMO's standards development process, as noted in the Bylaws?",
+    "The Decision Modeling CoP advocates which standard alongside the MISMO Reference Model?",
+    "What is a DWG?",
+    "In what city is MISMO's office?"
    ]
   },
   {
@@ -2451,12 +2640,12 @@
    "answer": 1,
    "source": "https://newslink.mba.org/mba-newslinks/2024/october/mba-newslink-monday-oct-7-2024/mismo-seeks-nominations-for-standards-governance-committee-members-deadline-oct-7",
    "level": 3,
-   "clue": "These people may serve on MISMO's Standards Governance Committees.",
+   "clue": "Only MISMO members",
    "responses": [
-    "Who is anyone?",
-    "Who are only MISMO members?",
-    "Who are only MBA staff?",
-    "Who are only regulators?"
+    "MISMO is a wholly owned subsidiary of which organization?",
+    "Who may serve on MISMO's Standards Governance Committees?",
+    "In what city is MISMO's office?",
+    "The Decision Modeling CoP advocates which standard alongside the MISMO Reference Model?"
    ]
   },
   {
@@ -2472,12 +2661,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/membership/join-mismo",
    "level": 3,
-   "clue": "This members-only exchange tells you how \"E\" your loan can be with each of your counterparties.",
+   "clue": "The E-Eligibility Exchange",
    "responses": [
-    "What is the E-Eligibility Exchange?",
-    "What is MISMO Link?",
-    "What is the MERS eRegistry?",
-    "What is the UCD Collection Solution?"
+    "Which members-only exchange tells you how \"E\" your loan can be with each of your counterparties?",
+    "How are MISMO standards developed?",
+    "Who may take part in a MISMO workgroup?",
+    "Membership in Information Management is limited to whom?"
    ]
   },
   {
@@ -2493,12 +2682,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/get-involved/workgroup/artificial-intelligence-(ai)-community-of-practice-(cop)",
    "level": 3,
-   "clue": "This company powers MISMO's Artificial Intelligence (AI) Community of Practice.",
+   "clue": "Cotality",
    "responses": [
-    "What is Cotality?",
-    "What is Fannie Mae?",
-    "What is Viant Eye?",
-    "What is Experian?"
+    "Which company powers MISMO's Artificial Intelligence (AI) Community of Practice?",
+    "Who may serve on MISMO's Standards Governance Committees?",
+    "Who may take part in a MISMO workgroup?",
+    "The Origination CoP focuses on which three key process areas?"
    ]
   },
   {
@@ -2514,12 +2703,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/get-involved/workgroup/secondary",
    "level": 3,
-   "clue": "Besides loan acquisition and delivery, the Secondary CoP works on this kind of reporting.",
+   "clue": "Regulatory reporting (HMDA, etc.)",
    "responses": [
-    "What is regulatory reporting (HMDA, etc.)?",
-    "What is payroll reporting?",
-    "What is tax reporting?",
-    "What is sales reporting?"
+    "The Secondary CoP works on secondary market topics such as loan acquisition and delivery and which kind of reporting?",
+    "When people say “MISMO,” what can they mean?",
+    "How are MISMO standards developed?",
+    "At its 1999 announcement, MISMO's name was slightly different. What was it?"
    ]
   },
   {
@@ -2535,12 +2724,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/get-involved/workgroup/origination",
    "level": 3,
-   "clue": "The Origination CoP focuses on these three key process areas.",
+   "clue": "Application, Underwriting and Closing",
    "responses": [
-    "What are Application, Underwriting and Closing?",
-    "What are Servicing, Default and REO?",
-    "What are Marketing, Sales and Billing?",
-    "What are Appraisal, Title and Flood?"
+    "The Origination CoP focuses on which three key process areas?",
+    "MISMO is a wholly owned subsidiary of which organization?",
+    "What is a DWG?",
+    "In what city is MISMO's office?"
    ]
   },
   {
@@ -2556,12 +2745,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "You have this long to finish the Boot Camp exam once you start.",
+   "clue": "90 minutes",
    "responses": [
-    "What is 30 minutes?",
-    "What is 60 minutes?",
-    "What is 90 minutes?",
-    "What is three hours?"
+    "After a second unsuccessful CMSP exam attempt, how long must a candidate wait?",
+    "How many AMSP participation points does attending a MISMO Summit earn?",
+    "How long do you have to finish the Boot Camp exam once you start?",
+    "How often must an AMSP renew?"
    ]
   },
   {
@@ -2577,12 +2766,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "These are the CMSP exam fees for MISMO members and non-members.",
+   "clue": "$200 and $400",
    "responses": [
-    "What are $100 and $200?",
-    "What are $200 and $400?",
-    "What are $400 and $800?",
-    "What are $500 and $1,000?"
+    "What AMSP enrollment discount do young professionals under 35 get?",
+    "What do the CMSP exam fees cost for MISMO members and non-members?",
+    "How many AMSP participation points does serving as a Board member, or Chair or Vice Chair of a workgroup, earn?",
+    "How many questions are on the Boot Camp exam?"
    ]
   },
   {
@@ -2598,12 +2787,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "After a second unsuccessful CMSP exam attempt, a candidate must wait this long.",
+   "clue": "Six months",
    "responses": [
-    "What is 30 days?",
-    "What is 90 days?",
-    "What is six months?",
-    "What is two years?"
+    "How often must an AMSP renew?",
+    "How many AMSP participation points does attending a MISMO Summit earn?",
+    "After a second unsuccessful CMSP exam attempt, how long must a candidate wait?",
+    "How long do you have to finish the Boot Camp exam once you start?"
    ]
   },
   {
@@ -2619,12 +2808,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "It costs MISMO members this much to retest for the CMSP exam.",
+   "clue": "$100",
    "responses": [
-    "What is $50?",
-    "What is $100?",
-    "What is $200?",
-    "What is nothing?"
+    "What AMSP enrollment discount do young professionals under 35 get?",
+    "What does it cost MISMO members to retest for the CMSP exam?",
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?",
+    "If an AMSP doesn't renew within a year after expiring, what happens?"
    ]
   },
   {
@@ -2640,12 +2829,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "This federal document on voluntary consensus standards is CMSP preparation material.",
+   "clue": "OMB Circular A-119",
    "responses": [
-    "What is OMB Circular A-119?",
-    "What is Regulation Z?",
-    "What is the Dodd-Frank Act?",
-    "What is FHA Handbook 4000.1?"
+    "Which federal document on voluntary consensus standards is CMSP preparation material?",
+    "How is MISMO Boot Camp taught?",
+    "If an AMSP doesn't renew within a year after expiring, what happens?",
+    "A CMSP candidate needs a reference from whom?"
    ]
   },
   {
@@ -2661,12 +2850,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 3,
-   "clue": "Attending a workgroup (at least 33% of its meetings) earns this many AMSP participation points a year.",
+   "clue": "3",
    "responses": [
-    "What is 1?",
-    "What is 3?",
-    "What is 5?",
-    "What is 10?"
+    "A CMSP candidate who scores below 75% can retest within how many days?",
+    "How many AMSP participation points does attending a workgroup earn per year (at least 33% of its meetings)?",
+    "How many CMSP education points does completing Boot Camp earn?",
+    "How many questions are on the Boot Camp exam?"
    ]
   },
   {
@@ -2682,12 +2871,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 3,
-   "clue": "Serving as a MISMO Boot Camp instructor earns this many AMSP participation points.",
+   "clue": "5",
    "responses": [
-    "What is 1?",
-    "What is 2?",
-    "What is 5?",
-    "What is 10?"
+    "How many complimentary Boot Camp enrollments a year do MISMO Chair Champion members receive?",
+    "Each Business Glossary term belongs to how many Term Types?",
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?",
+    "In July 2026, about how many loans were registered as eMortgages?"
    ]
   },
   {
@@ -2703,12 +2892,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 3,
-   "clue": "This is the AMSP renewal fee for MISMO members.",
+   "clue": "$75",
    "responses": [
-    "What is $25?",
-    "What is $75?",
-    "What is $150?",
-    "What is $200?"
+    "What AMSP enrollment discount do young professionals under 35 get?",
+    "What is the AMSP renewal fee for MISMO members?",
+    "How many AMSP participation points does serving as a Board member, or Chair or Vice Chair of a workgroup, earn?",
+    "Besides online classes, where was MISMO's August 2026 in-person Boot Camp held?"
    ]
   },
   {
@@ -2724,12 +2913,12 @@
    "answer": 3,
    "source": "https://newslink.mba.org/mba-newslinks/2026/february/mismo-boot-camp-online-feb-23-24/",
    "level": 3,
-   "clue": "MISMO Chair Champion members receive this many complimentary Boot Camp enrollments a year.",
+   "clue": "10",
    "responses": [
-    "What is 1?",
-    "What is 3?",
-    "What is 5?",
-    "What is 10?"
+    "How many AMSP participation points does attending a workgroup earn per year (at least 33% of its meetings)?",
+    "How many CMSP education points does completing Boot Camp earn?",
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?",
+    "How many complimentary Boot Camp enrollments a year do MISMO Chair Champion members receive?"
    ]
   },
   {
@@ -2745,12 +2934,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/detail-pages/event/2026/08/26/default-calendar/mismo-boot-camp-august-2026-reston-va-82057",
    "level": 3,
-   "clue": "Besides online classes, MISMO's August 2026 in-person Boot Camp was held in this city.",
+   "clue": "Reston, VA",
    "responses": [
-    "What is Reston, VA?",
-    "What is Dallas, TX?",
-    "What is New Orleans, LA?",
-    "What is Chicago, IL?"
+    "Besides online classes, where was MISMO's August 2026 in-person Boot Camp held?",
+    "A CMSP candidate needs a reference from whom?",
+    "What kind of exam is the CMSP exam?",
+    "If an AMSP doesn't renew within a year after expiring, what happens?"
    ]
   },
   {
@@ -2766,12 +2955,12 @@
    "answer": 1,
    "source": "https://www.consumerfinance.gov/archive/blog/know-before-you-owe-new-mortgage-disclosures-new-rule/",
    "level": 3,
-   "clue": "The Loan Estimate and Closing Disclosure (Know Before You Owe) rule took effect for most mortgages on this date.",
+   "clue": "October 3, 2015",
    "responses": [
-    "What is January 1, 2014?",
-    "What is October 3, 2015?",
-    "What is July 21, 2011?",
-    "What is March 15, 2020?"
+    "On what date was the Housing and Urban Development Act signed, creating Ginnie Mae?",
+    "On what date did the Loan Estimate and Closing Disclosure (Know Before You Owe) rule take effect for most mortgages?",
+    "The federal PMI cancellation rights described by the CFPB apply to single-family principal residences closed on or after what date?",
+    "When did MISMO publish its eVault Standards and SMART Doc Validation Rules?"
    ]
   },
   {
@@ -2787,12 +2976,12 @@
    "answer": 2,
    "source": "https://www.consumerfinance.gov/archive/blog/know-before-you-owe-making-the-mortgage-process-easier-for-you/",
    "level": 3,
-   "clue": "The Loan Estimate and Closing Disclosure replaced this many overlapping disclosure forms.",
+   "clue": "Four",
    "responses": [
-    "What is two?",
-    "What is three?",
-    "What is four?",
-    "What is six?"
+    "Since 1970, Ginnie Mae has guaranteed about how much in mortgage-backed securities overall?",
+    "How many pieces of information does a lender need before it must send a Loan Estimate?",
+    "How many overlapping disclosure forms did the Loan Estimate and Closing Disclosure replace?",
+    "About how many terms are in the MISMO Business Glossary?"
    ]
   },
   {
@@ -2808,12 +2997,12 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
    "level": 3,
-   "clue": "The federal PMI cancellation rights described by the CFPB apply to single-family principal residences closed on or after this date.",
+   "clue": "July 29, 1999",
    "responses": [
-    "What is July 29, 1999?",
-    "What is January 1, 2008?",
-    "What is October 3, 2015?",
-    "What is July 21, 2010?"
+    "The federal PMI cancellation rights described by the CFPB apply to single-family principal residences closed on or after what date?",
+    "On what date did the Loan Estimate and Closing Disclosure (Know Before You Owe) rule take effect for most mortgages?",
+    "On what date was the Housing and Urban Development Act signed, creating Ginnie Mae?",
+    "When did MISMO publish its eVault Standards and SMART Doc Validation Rules?"
    ]
   },
   {
@@ -2829,12 +3018,12 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
    "level": 3,
-   "clue": "To have PMI canceled at 80%, a borrower must be able to certify this.",
+   "clue": "There are no junior liens on the home",
    "responses": [
-    "What is having no junior liens on the home?",
-    "What is owning a second home?",
-    "What is having refinanced in the last year?",
-    "What is having no other loans of any kind?"
+    "To have PMI canceled at 80%, which must a borrower be able to certify?",
+    "Before the Loan Estimate (applications before October 3, 2015), what did borrowers get?",
+    "Which law created Freddie Mac in July 1970?",
+    "Fannie Mae and Freddie Mac run the Uniform Mortgage Data Program at the direction of which agency?"
    ]
   },
   {
@@ -2850,12 +3039,12 @@
    "answer": 0,
    "source": "https://www.ginniemae.gov/newsroom/HAPS/Pages/Post.aspx?PostID=68",
    "level": 3,
-   "clue": "The Housing and Urban Development Act, creating Ginnie Mae, was signed on this date.",
+   "clue": "August 1, 1968",
    "responses": [
-    "What is August 1, 1968?",
-    "What is July 4, 1970?",
-    "What is October 1, 1938?",
-    "What is December 1, 1971?"
+    "On what date was the Housing and Urban Development Act signed, creating Ginnie Mae?",
+    "The federal PMI cancellation rights described by the CFPB apply to single-family principal residences closed on or after what date?",
+    "On what date did the Loan Estimate and Closing Disclosure (Know Before You Owe) rule take effect for most mortgages?",
+    "Fannie Mae and Freddie Mac have been working on data standardization under UMDP since when?"
    ]
   },
   {
@@ -2871,12 +3060,12 @@
    "answer": 2,
    "source": "https://www.ginniemae.gov/newsroom/HAPS/Pages/Post.aspx?PostID=68",
    "level": 3,
-   "clue": "Since 1970, Ginnie Mae has guaranteed about this much in mortgage-backed securities overall.",
+   "clue": "More than $9.7 trillion",
    "responses": [
-    "What is $97 billion?",
-    "What is $970 billion?",
-    "What is more than $9.7 trillion?",
-    "What is $97 trillion?"
+    "How many overlapping disclosure forms did the Loan Estimate and Closing Disclosure replace?",
+    "How many pages long is the Closing Disclosure?",
+    "Since 1970, Ginnie Mae has guaranteed about how much in mortgage-backed securities overall?",
+    "How many pieces of information does a lender need before it must send a Loan Estimate?"
    ]
   },
   {
@@ -2892,12 +3081,12 @@
    "answer": 1,
    "source": "https://www.mortgagecalculator.org/resources/history-of-the-government-sponsored-enterprises.pdf",
    "level": 3,
-   "clue": "Freddie Mac issued the first conventional loan mortgage-backed security in this year.",
+   "clue": "1971",
    "responses": [
-    "What is 1968?",
-    "What is 1971?",
-    "What is 1981?",
-    "What is 1992?"
+    "In what year was the Federal Housing Administration (FHA) created?",
+    "In what year did Freddie Mac issue the first conventional loan mortgage-backed security?",
+    "In what year was Fannie Mae created?",
+    "In what year did MISMO become a not-for-profit subsidiary of MBA?"
    ]
   },
   {
@@ -2913,12 +3102,12 @@
    "answer": 0,
    "source": "https://www.heritage.org/node/11578",
    "level": 3,
-   "clue": "This law created Freddie Mac in July 1970.",
+   "clue": "The Emergency Home Finance Act of 1970",
    "responses": [
-    "What is the Emergency Home Finance Act of 1970?",
-    "What is the National Housing Act?",
-    "What is the Dodd-Frank Act?",
-    "What is the Fair Housing Act?"
+    "Which law created Freddie Mac in July 1970?",
+    "Which organization issued the first mortgage-backed security, in 1970?",
+    "Besides the 78% mark, PMI must also end when the loan reaches what point?",
+    "Before the Loan Estimate (applications before October 3, 2015), what did borrowers get?"
    ]
   },
   {
@@ -2934,12 +3123,12 @@
    "answer": 3,
    "source": "https://ginniemae.gov/about_us/what_we_do/Annual_Reports/annual_report11.pdf",
    "level": 3,
-   "clue": "In Ginnie Mae's model, the Ginnie Mae guaranty sits in this loss position, behind the borrower, the federal insurer and the issuer.",
+   "clue": "Fourth",
    "responses": [
-    "What is the first loss position?",
-    "What is the second loss position?",
-    "What is the third loss position?",
-    "What is the fourth loss position?"
+    "How many pieces of information does a lender need before it must send a Loan Estimate?",
+    "How many pages long is the Loan Estimate?",
+    "Since 1970, Ginnie Mae has guaranteed about how much in mortgage-backed securities overall?",
+    "In Ginnie Mae's model, the Ginnie Mae guaranty sits in which loss position, behind the borrower, the federal insurer and the issuer?"
    ]
   },
   {
@@ -2955,12 +3144,12 @@
    "answer": 2,
    "source": "https://www.ginniemae.gov/issuers/program_guidelines/Lists/MBSGuideAPMsLib/Attachments/173/App%20IV-04%2011717.pdf",
    "level": 3,
-   "clue": "This section of the National Housing Act pledges the full faith and credit of the United States to Ginnie Mae's guaranty.",
+   "clue": "Section 306(g)",
    "responses": [
-    "What is Section 8?",
-    "What is Section 203(b)?",
-    "What is Section 306(g)?",
-    "What is Section 502?"
+    "Which effort was a big push behind wider adoption of MISMO standards?",
+    "Who does private mortgage insurance (PMI) protect?",
+    "Which section of the National Housing Act pledges the full faith and credit of the United States to Ginnie Mae's guaranty?",
+    "Fannie Mae and Freddie Mac run the Uniform Mortgage Data Program at the direction of which agency?"
    ]
   },
   {
@@ -2976,12 +3165,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "Every MISMO meeting opens with this statement.",
+   "clue": "The IPR and Antitrust Policy statement",
    "responses": [
-    "What is the IPR and Antitrust Policy statement?",
-    "What is the MISMO mission statement?",
-    "What is the last meeting’s minutes?",
-    "What is the Board roster?"
+    "What is read at the start of every MISMO meeting?",
+    "The Secondary CoP works on secondary market topics such as loan acquisition and delivery and which kind of reporting?",
+    "What is a DWG?",
+    "Which company ran MISMO's day-to-day operations from February 2009 until MBA took them back in December 2010?"
    ],
    "basis": "Boot Camp Lesson 1 exam, Q15"
   },
@@ -2998,12 +3187,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "Per Boot Camp, this is who can become a MISMO member.",
+   "clue": "Anyone, even a government agency",
    "responses": [
-    "Who are only mortgage lenders?",
-    "Who are only technology companies?",
-    "Who is anyone, even a government agency?",
-    "Who are only MBA members?"
+    "A workgroup with \"CoP\" in its name is what?",
+    "At its 1999 announcement, MISMO's name was slightly different. What was it?",
+    "Who can become a MISMO member?",
+    "Which members-only exchange tells you how \"E\" your loan can be with each of your counterparties?"
    ],
    "basis": "Boot Camp Lesson 1 exam, Q03"
   },
@@ -3020,12 +3209,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 1,
-   "clue": "The name MISMO can mean this.",
+   "clue": "Both the standard and the organization",
    "responses": [
-    "What is the data standard?",
-    "What is the organization?",
-    "What is both the standard and the organization?",
-    "What is neither one?"
+    "The Origination CoP focuses on which three key process areas?",
+    "Which body guides MISMO's strategy and oversees the standards?",
+    "When people say “MISMO,” what can they mean?",
+    "Where did MBA announce MISMO in October 1999?"
    ],
    "basis": "CMSP exam bank, Objective 1 #2"
   },
@@ -3042,12 +3231,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 1,
-   "clue": "MISMO’s standards cover these kinds of real estate finance.",
+   "clue": "Residential and commercial",
    "responses": [
-    "What is residential only?",
-    "What is commercial only?",
-    "What is residential and commercial?",
-    "What is auto and student loans?"
+    "The iLAD specification was developed partly because which file was being retired?",
+    "When is an Arc Role used?",
+    "MISMO has data standards for which kinds of real estate finance?",
+    "What is a MISMO SMART Doc?"
    ],
    "basis": "CMSP exam bank, Objective 1 #9"
   },
@@ -3064,12 +3253,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "Openness, balance of interest, due process, appeals and this make a voluntary consensus process.",
+   "clue": "Consensus",
    "responses": [
-    "What is consensus?",
-    "What is unanimity?",
-    "What is government approval?",
-    "What is a paid license?"
+    "A voluntary consensus process includes openness, balance of interest, due process, an appeals process and what?",
+    "Who can become a MISMO member?",
+    "What is read at the start of every MISMO meeting?",
+    "Which body guides MISMO's strategy and oversees the standards?"
    ],
    "basis": "CMSP exam bank, Objective 1 #12"
   },
@@ -3086,12 +3275,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "MISMO’s Logical Data Model is represented in this modeling language.",
+   "clue": "UML",
    "responses": [
-    "What is BPMN?",
-    "What is DMN?",
-    "What is UML?",
-    "What is HTML?"
+    "Which container holds information about the property being financed?",
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+    "Which modeling language represents MISMO’s Logical Data Model (LDM)?",
+    "Under PARTY, which child container says what kind of person or company it is?"
    ],
    "basis": "Boot Camp Lesson 2 exam, Q02"
   },
@@ -3108,12 +3297,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This UML diagram type is used to view the Logical Data Model.",
+   "clue": "Class model",
    "responses": [
-    "What is a package diagram?",
-    "What is a class model?",
-    "What is a deployment diagram?",
-    "What is a sequence diagram?"
+    "Will a MISMO 3.3.0 file validate against the 3.3.1 schema?",
+    "Which UML diagram type is used to view the Logical Data Model?",
+    "MISMO built its Remote Online Notarization (RON) standards together with which association?",
+    "Why does every MISMO data point name end with a class word?"
    ],
    "basis": "Boot Camp Lesson 2 exam, Q03"
   },
@@ -3130,12 +3319,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The MISMO XML Schema is published from this.",
+   "clue": "The Logical Data Model",
    "responses": [
-    "What is the Business Glossary?",
-    "What is the Logical Data Model?",
-    "What is Life of Loan?",
-    "What is the Implementation Guides?"
+    "Freddie Mac receives the Uniform Closing Dataset (UCD) file through which tool?",
+    "The MISMO XML Schema is published from what?",
+    "Who has adopted MISMO standards?",
+    "If a container holds a required data point, what is the container’s conditionality?"
    ],
    "basis": "Boot Camp Lesson 2 exam, Q04"
   },
@@ -3152,12 +3341,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "Life of Loan does NOT do this.",
+   "clue": "Sets one required process for lending and servicing",
    "responses": [
-    "What is pointing readers to MISMO products?",
-    "What is tying to the Business Glossary?",
-    "What is setting one required process for lending and servicing?",
-    "What is pointing readers to standards MISMO is working on?"
+    "In Version 2026.01, which process was taken out of Perform Delivery?",
+    "In Version 2026.01, Order Credit Report was copied into which process?",
+    "Which is NOT something MISMO Life of Loan does?",
+    "In Version 2026.01, \"Consider Flood Risk\" became what?"
    ],
    "basis": "Boot Camp Lesson 2 exam, Q08"
   },
@@ -3174,12 +3363,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is NOT a core part of DMN.",
+   "clue": "Process",
    "responses": [
-    "What is a decision?",
-    "What is a process?",
-    "What is a business knowledge model?",
-    "What is an information requirement?"
+    "A container holds four conditionally required data points and one required one. What is its minimum cardinality?",
+    "Which is NOT a core part of DMN?",
+    "When Fannie Mae and Freddie Mac updated their eNote requirements, what was the original eNote specification version they had mandated?",
+    "Who has adopted MISMO standards?"
    ],
    "basis": "Boot Camp Lesson 2 exam, Q13"
   },
@@ -3196,12 +3385,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "Each row of a DMN decision table is one of these.",
+   "clue": "A rule",
    "responses": [
-    "What is a rule?",
-    "What is a data point?",
-    "What is a borrower?",
-    "What is a process step?"
+    "In a DMN decision table, what does each row represent?",
+    "Under E-SIGN or UETA, what kind of record is an eNote?",
+    "Which class word ends an enumerated MISMO data point, one with a set list of values?",
+    "Fannie Mae receives the Uniform Closing Dataset (UCD) through which tool?"
    ],
    "basis": "Boot Camp Lesson 2 exam, Q14"
   },
@@ -3218,12 +3407,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The UML behind MISMO’s Logical Data Model stands for this.",
+   "clue": "Unified Modeling Language",
    "responses": [
-    "What is Unified Modeling Language?",
-    "What is Uniform Mortgage Lexicon?",
-    "What is Universal Markup Language?",
-    "What is Uniform Mapping Layer?"
+    "In MISMO’s data model, what does UML stand for?",
+    "What does HPA, the 1998 law on PMI cancellation, stand for?",
+    "In \"SMART Doc,\" what does the S stand for?",
+    "In the LADE DWG, what does LADE stand for?"
    ],
    "basis": "Boot Camp Lesson 2 exam, Q02"
   },
@@ -3240,12 +3429,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "XML stands for this.",
+   "clue": "Extensible Markup Language",
    "responses": [
-    "What is Extended Model Language?",
-    "What is Extensible Markup Language?",
-    "What is Enclosed Method Language?",
-    "What is Exchange Mortgage Language?"
+    "What can non-members do with the Business Glossary?",
+    "What does XML stand for?",
+    "For PMI rules, \"original value\" usually means what?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q06"
   },
@@ -3262,12 +3451,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is the first step in MISMO’s API development process.",
+   "clue": "Identify the data points needed, using the MISMO Logical Data Dictionary",
    "responses": [
-    "What is building the API definition?",
-    "What is generating the code stubs?",
-    "What is identifying the data points needed in the Logical Data Dictionary?",
-    "What is publishing the OpenAPI file?"
+    "Lenders deliver appraisal data that conforms to the UAD through which portal?",
+    "Who has adopted MISMO standards?",
+    "In MISMO’s API development process, what is the first step?",
+    "Will a MISMO 3.3.0 file validate against the 3.3.1 schema?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q04"
   },
@@ -3284,12 +3473,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "This is why every MISMO data point name ends with a class word.",
+   "clue": "To give context to what the data point holds",
    "responses": [
-    "What is grouping it?",
-    "What is giving context to what it holds?",
-    "What is setting its display color?",
-    "What is making names harder to guess?"
+    "The GSEs' Uniform Closing Dataset (UCD) supports which CFPB form?",
+    "Why does every MISMO data point name end with a class word?",
+    "In July 2026, MISMO updated its mortgage insurance data standards to support which credit scores?",
+    "The MISMO Reference Model is made up of the Logical Data Dictionary and what?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q08; CMSP Objective 3 #15"
   },
@@ -3306,12 +3495,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This character is NOT reserved in an XML document.",
+   "clue": "/",
    "responses": [
-    "What is the ampersand (&)?",
-    "What is the slash (/)?",
-    "What is the less-than sign (<)?",
-    "What is the greater-than sign (>)?"
+    "What does the SMART Doc V3 Verifiable Profile let a document's data do?",
+    "Which characters is NOT reserved in an XML document?",
+    "Which container holds information about the property being financed?",
+    "Fannie Mae and Freddie Mac require every eNote to be registered where?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q09"
   },
@@ -3328,12 +3517,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "A reserved character can appear in an XML document only this way.",
+   "clue": "When it is escaped",
    "responses": [
-    "What is when trading partners agree?",
-    "What is escaping it?",
-    "What is inside parentheses?",
-    "What is never?"
+    "What is a MISMO SMART Doc?",
+    "How can a reserved character appear in an XML document?",
+    "What can a single MISMO container hold?",
+    "In a DMN decision table, what does each row represent?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q15"
   },
@@ -3350,12 +3539,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The MISMO iLAD specification’s name stands for this.",
+   "clue": "Industry Loan Application Dataset",
    "responses": [
-    "What is Industry Loan and Data?",
-    "What is Industry Loan Application Dataset?",
-    "What is Internet Loan Application Dataset?",
-    "What is Inclusive Loan Application Dataset?"
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+    "What does iLAD stand for?",
+    "Will a MISMO 3.3.0 file validate against the 3.3.1 schema?",
+    "The Uniform Closing Dataset (UCD) is based on which MISMO version?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q11"
   },
@@ -3372,12 +3561,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "iLAD was developed partly because this file was being retired.",
+   "clue": "The Fannie Mae 3.2 file",
    "responses": [
-    "What is the Fannie Mae 3.2 file?",
-    "What is the FHA Connection file?",
-    "What is the ULDD 1.0 file?",
-    "What is the HMDA LAR file?"
+    "The iLAD specification was developed partly because which file was being retired?",
+    "Fannie Mae receives the Uniform Closing Dataset (UCD) through which tool?",
+    "In July 2026, MISMO updated its mortgage insurance data standards to support which credit scores?",
+    "When is an Arc Role used?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q10"
   },
@@ -3394,12 +3583,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "A MISMO data point does NOT have this.",
+   "clue": "A display color",
    "responses": [
-    "What is a unique name?",
-    "What is a clear definition?",
-    "What is a display color?",
-    "What is a type definition?"
+    "What does iLAD stand for?",
+    "In Aug. 2023, MISMO's consumer home equity first-lien eNote mapping was based on which standard note?",
+    "Which is NOT part of a MISMO data point?",
+    "The iLAD specification was developed partly because which file was being retired?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q13"
   },
@@ -3416,12 +3605,12 @@
    "answer": 3,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The MISMO Reference Model does NOT have these.",
+   "clue": "Processes",
    "responses": [
-    "What are containers?",
-    "What are data points?",
-    "What are relationships?",
-    "What are processes?"
+    "Lenders deliver appraisal data that conforms to the UAD through which portal?",
+    "The GSEs' Uniform Closing Dataset (UCD) supports which CFPB form?",
+    "What sets the sort order of repeating MISMO containers?",
+    "Which is NOT part of the MISMO Reference Model?"
    ],
    "basis": "Boot Camp Lesson 3 exam, Q14"
   },
@@ -3438,12 +3627,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "In the Reference Model, this is a parent container.",
+   "clue": "A container that holds other containers",
    "responses": [
-    "What is a group of data points?",
-    "What is a container that holds other containers?",
-    "What is a container that holds only data points?",
-    "What is the top of a loan file?"
+    "What do XML namespaces prevent?",
+    "In the MISMO Reference Model, what is a parent container?",
+    "What is a MISMO SMART Doc?",
+    "Which class word ends an enumerated MISMO data point, one with a set list of values?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q01; CMSP Objective 3 #9"
   },
@@ -3460,12 +3649,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "A single MISMO container can hold this.",
+   "clue": "Child containers or data points, but not both",
    "responses": [
-    "What are child containers only?",
-    "What are data points only?",
-    "What are child containers or data points, but not both?",
-    "What is any mix of containers and data points?"
+    "In a DMN decision table, what does each row represent?",
+    "The iLAD specification was developed partly because which file was being retired?",
+    "What can a single MISMO container hold?",
+    "The GSEs' Uniform Closing Dataset (UCD) supports which CFPB form?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q15; CMSP Objective 3 #10"
   },
@@ -3482,12 +3671,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This many child containers from a Choice group can appear in one instance.",
+   "clue": "Just one",
    "responses": [
-    "What is one?",
-    "What is two?",
-    "What is any number?",
-    "What is at least three?"
+    "How many child containers from a Choice group can appear in one instance?",
+    "A container holds four conditionally required data points and one required one. What is its minimum cardinality?",
+    "In July 2026, about how many loans were registered as eMortgages?",
+    "How many complimentary Boot Camp enrollments a year do MISMO Chair Champion members receive?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q02"
   },
@@ -3504,12 +3693,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "Under PARTY, this child container says what kind of person or company it is.",
+   "clue": "ROLE",
    "responses": [
-    "What is SUB_PARTY?",
-    "What is ROLE?",
-    "What is PARTY_TYPE?",
-    "What is CONTACT?"
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+    "Under PARTY, which child container says what kind of person or company it is?",
+    "Which container lets an organization add its own proprietary data?",
+    "Which container packages a group of unrelated loans?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q03"
   },
@@ -3526,12 +3715,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is NOT a Choice container.",
+   "clue": "LOAN",
    "responses": [
-    "What is LOAN?",
-    "What is LEGAL_ENTITY?",
-    "What is INDIVIDUAL?",
-    "What is none of them?"
+    "Which is NOT a Choice container?",
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+    "Every MISMO container has which child container?",
+    "Under PARTY, which child container says what kind of person or company it is?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q05"
   },
@@ -3548,12 +3737,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "A container with four conditionally required data points and one required one has this minimum cardinality.",
+   "clue": "1",
    "responses": [
-    "What is 0?",
-    "What is 1?",
-    "What is 4?",
-    "What is 5?"
+    "How many child containers from a Choice group can appear in one instance?",
+    "A container holds four conditionally required data points and one required one. What is its minimum cardinality?",
+    "In July 2026, about how many loans were registered as eMortgages?",
+    "How many AMSP participation points does serving as a MISMO Boot Camp instructor earn?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q06"
   },
@@ -3570,12 +3759,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "This container lets an organization add its own proprietary data.",
+   "clue": "EXTENSION",
    "responses": [
-    "What is CHOICE?",
-    "What is EXTENSION?",
-    "What is ROLE?",
-    "What is THIRD_PARTY?"
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+    "Which container lets an organization add its own proprietary data?",
+    "Which modeling language represents MISMO’s Logical Data Model (LDM)?",
+    "Under PARTY, which child container says what kind of person or company it is?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q08"
   },
@@ -3592,12 +3781,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This sets the sort order of repeating MISMO containers.",
+   "clue": "An attribute (SequenceNumber)",
    "responses": [
-    "What is an attribute (SequenceNumber)?",
-    "What is a data point?",
-    "What is a container?",
-    "What is the file name?"
+    "What sets the sort order of repeating MISMO containers?",
+    "The redesigned Uniform Appraisal Dataset brings a new appraisal form. What is it called?",
+    "Which SMART Doc has the industry done the most work on?",
+    "MISMO Version 2 was based on a DTD. What is Version 3 based on?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q09; CMSP Objective 3 #18"
   },
@@ -3614,12 +3803,12 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "An Arc Role is used for this.",
+   "clue": "To show a relationship between containers with no clear parent and child",
    "responses": [
-    "What is repeating a container that doesn’t repeat?",
-    "What is using data from outside MISMO?",
-    "What is showing a relationship with no clear parent and child?",
-    "What is sorting containers?"
+    "How can a reserved character appear in an XML document?",
+    "The redesigned Uniform Appraisal Dataset brings a new appraisal form. What is it called?",
+    "When is an Arc Role used?",
+    "In MISMO’s API development process, what is the first step?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q10"
   },
@@ -3636,12 +3825,12 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "A container holding a required data point has this conditionality.",
+   "clue": "R (Required)",
    "responses": [
-    "What is O (Optional)?",
-    "What is R (Required)?",
-    "What is CR (Conditionally Required)?",
-    "What is None?"
+    "Who has adopted MISMO standards?",
+    "If a container holds a required data point, what is the container’s conditionality?",
+    "In the MISMO Reference Model, what is a parent container?",
+    "What sets the sort order of repeating MISMO containers?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q11"
   },
@@ -3658,12 +3847,12 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is what to do with a conditionally required data point that doesn’t apply.",
+   "clue": "Leave it out",
    "responses": [
-    "What is leaving it out?",
-    "What is sending it blank?",
-    "What is sending a zero?",
-    "What is sending “N/A”?"
+    "If a conditionally required data point doesn’t apply, what should you do?",
+    "In July 2026, MISMO updated its mortgage insurance data standards to support which credit scores?",
+    "MISMO built its Remote Online Notarization (RON) standards together with which association?",
+    "Who has adopted MISMO standards?"
    ],
    "basis": "Boot Camp Lesson 4 exam, Q13"
   },
@@ -3680,12 +3869,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "MISMO data point names are written in this style.",
+   "clue": "Upper camel case",
    "responses": [
-    "What is ALL_CAPS with underscores?",
-    "What is upper camel case?",
-    "What is lowercase with hyphens?",
-    "What is any style?"
+    "Who has adopted MISMO standards?",
+    "How are MISMO data point names written?",
+    "In a DMN decision table, what does each row represent?",
+    "The iLAD specification was developed partly because which file was being retired?"
    ],
    "basis": "CMSP exam bank, Objective 3 #13–14"
   },
@@ -3702,12 +3891,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "An enumerated MISMO data point ends with this class word.",
+   "clue": "Type",
    "responses": [
-    "What is Code?",
-    "What is Type?",
-    "What is Indicator?",
-    "What is Identifier?"
+    "What is a MISMO SMART Doc?",
+    "Which class word ends an enumerated MISMO data point, one with a set list of values?",
+    "Who has adopted MISMO standards?",
+    "Lenders deliver appraisal data that conforms to the UAD through which portal?"
    ],
    "basis": "CMSP exam bank, Objective 3 #23"
   },
@@ -3724,12 +3913,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "In the Reference Model, “deprecated” means this.",
+   "clue": "Marked obsolete, to be removed later",
    "responses": [
-    "What is deleted?",
-    "What is marked obsolete, to be removed later?",
-    "What is forbidden right away?",
-    "What is saved for a later version?"
+    "Which group was created because a glossary would reduce complexity and widen the use of MISMO terms?",
+    "In the MISMO Reference Model, what does “deprecated” mean?",
+    "What can non-members do with the Business Glossary?",
+    "The Business Glossary covers business processes, events, terms, calculations, documents and what else?"
    ],
    "basis": "CMSP exam bank, Objective 3 #28"
   },
@@ -3746,12 +3935,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "This is NOT a root element in the MISMO Reference Model.",
+   "clue": "SYSTEM_SIGNATURE",
    "responses": [
-    "What is MESSAGE?",
-    "What is SYSTEM_SIGNATURE?",
-    "What is DEAL?",
-    "What is DOCUMENT?"
+    "Under PARTY, which child container says what kind of person or company it is?",
+    "Which is NOT a root element in the MISMO Reference Model?",
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+    "Every MISMO container has which child container?"
    ],
    "basis": "CMSP exam bank, Objective 3 #35"
   },
@@ -3768,12 +3957,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "Inside EXTENSION, this container holds trading-partner data that isn’t part of the standard.",
+   "clue": "OTHER",
    "responses": [
-    "What is FOREIGN_OBJECT?",
-    "What is MISMO?",
-    "What is OTHER?",
-    "What is FOREIGN_DATA?"
+    "Which container groups several loans that are part of one transaction?",
+    "Under PARTY, which child container says what kind of person or company it is?",
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?",
+    "Which container lets an organization add its own proprietary data?"
    ],
    "basis": "CMSP exam bank, Objective 3 #42"
   },
@@ -3790,12 +3979,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "Every MISMO container has this child container.",
+   "clue": "EXTENSION",
    "responses": [
-    "What is EXTENSION?",
-    "What is ROLE?",
-    "What is RELATIONSHIP?",
-    "What is MESSAGE?"
+    "Every MISMO container has which child container?",
+    "Which modeling language represents MISMO’s Logical Data Model (LDM)?",
+    "Which container groups several loans that are part of one transaction?",
+    "Which container packages a group of unrelated loans?"
    ],
    "basis": "CMSP exam bank, Objective 3 #41"
   },
@@ -3812,12 +4001,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "This is how MISMO 3.3.0 and 3.3.1 files validate against each other’s schemas.",
+   "clue": "Yes, and a 3.3.1 file validates against 3.3.0 too",
    "responses": [
-    "What is both ways?",
-    "What is only the 3.3.0 file?",
-    "What is neither way?",
-    "What is only with an extension?"
+    "Will a MISMO 3.3.0 file validate against the 3.3.1 schema?",
+    "In a MISMO document, what does the MAP element do?",
+    "The GSEs' Uniform Closing Dataset (UCD) supports which CFPB form?",
+    "MISMO built its Remote Online Notarization (RON) standards together with which association?"
    ],
    "basis": "CMSP exam bank, Objective 3 #43"
   },
@@ -3834,12 +4023,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "The SYSTEM_SIGNATURES container does this.",
+   "clue": "Puts a tamper-evident seal on all or part of a message",
    "responses": [
-    "What is holding legally binding signatures?",
-    "What is sealing a message so tampering shows?",
-    "What is storing system IDs?",
-    "What is listing who signed in?"
+    "In July 2026, MISMO updated its mortgage insurance data standards to support which credit scores?",
+    "What does the SYSTEM_SIGNATURES container do?",
+    "The iLAD specification was developed partly because which file was being retired?",
+    "Which MISMO group developed the SMART Doc 1.02 Implementation Guide?"
    ],
    "basis": "CMSP exam bank, Objective 4 #5"
   },
@@ -3856,12 +4045,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "In a MISMO document, the MAP element does this.",
+   "clue": "Matches data to document fields",
    "responses": [
-    "What is holding property coordinates?",
-    "What is storing map documents?",
-    "What is matching data to document fields?",
-    "What is giving shortcuts in the model?"
+    "Lenders deliver appraisal data that conforms to the UAD through which portal?",
+    "MISMO built its Remote Online Notarization (RON) standards together with which association?",
+    "In a MISMO document, what does the MAP element do?",
+    "Freddie Mac receives the Uniform Closing Dataset (UCD) file through which tool?"
    ],
    "basis": "CMSP exam bank, Objective 4 #6"
   },
@@ -3878,12 +4067,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "This container holds information about the property being financed.",
+   "clue": "COLLATERAL",
    "responses": [
-    "What is LOAN?",
-    "What is LIABILITY?",
-    "What is COLLATERAL?",
-    "What is ASSET?"
+    "Which container packages a group of unrelated loans?",
+    "Under PARTY, which child container says what kind of person or company it is?",
+    "Which container holds information about the property being financed?",
+    "Inside EXTENSION, which container holds trading-partner data that isn’t part of the standard?"
    ],
    "basis": "CMSP exam bank, Objective 4 #13"
   },
@@ -3900,12 +4089,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "The LEGAL_ENTITY container represents this.",
+   "clue": "Something other than a person, like a company",
    "responses": [
-    "What is a person?",
-    "What is something other than a person, like a company?",
-    "What is a court?",
-    "What is a loan?"
+    "Which UML diagram type is used to view the Logical Data Model?",
+    "What does the LEGAL_ENTITY container represent?",
+    "Which SMART Doc has the industry done the most work on?",
+    "What do MISMO's SMART Doc Validation Rules lay out?"
    ],
    "basis": "CMSP exam bank, Objective 4 #14"
   },
@@ -3922,12 +4111,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "This container groups several loans that are part of one transaction.",
+   "clue": "DEAL",
    "responses": [
-    "What is DEAL_SET?",
-    "What is DEAL?",
-    "What is LOANS?",
-    "What is LIABILITIES?"
+    "Which modeling language represents MISMO’s Logical Data Model (LDM)?",
+    "Which container groups several loans that are part of one transaction?",
+    "Which container holds information about the property being financed?",
+    "Under PARTY, which child container says what kind of person or company it is?"
    ],
    "basis": "CMSP exam bank, Objective 4 (DEAL and DEAL_SET)"
   },
@@ -3944,12 +4133,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "This container packages a group of unrelated loans.",
+   "clue": "DEAL_SET",
    "responses": [
-    "What is DEAL_SET?",
-    "What is DEAL?",
-    "What is LOANS?",
-    "What is LIABILITIES?"
+    "Which container packages a group of unrelated loans?",
+    "Every MISMO container has which child container?",
+    "Which modeling language represents MISMO’s Logical Data Model (LDM)?",
+    "Which container holds information about the property being financed?"
    ],
    "basis": "CMSP exam bank, Objective 4 (DEAL and DEAL_SET)"
   },
@@ -3966,12 +4155,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "XML namespaces prevent this.",
+   "clue": "Element name conflicts",
    "responses": [
-    "What are element name conflicts?",
-    "What are viruses?",
-    "What are large files?",
-    "What is missing data?"
+    "What do XML namespaces prevent?",
+    "When is an Arc Role used?",
+    "In Aug. 2023, MISMO's consumer home equity first-lien eNote mapping was based on which standard note?",
+    "What is a MISMO SMART Doc?"
    ],
    "basis": "CMSP exam bank, Objective 4 #20"
   },
@@ -3988,12 +4177,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "MISMO Version 3 is based on this.",
+   "clue": "XML Schema",
    "responses": [
-    "What is XML Schema?",
-    "What is JSON?",
-    "What is a DTD?",
-    "What is CSV?"
+    "MISMO Version 2 was based on a DTD. What is Version 3 based on?",
+    "What do MISMO's SMART Doc Validation Rules lay out?",
+    "When is an Arc Role used?",
+    "How are MISMO data point names written?"
    ],
    "basis": "CMSP exam bank, Objective 4 (Version 2 differences)"
   },
@@ -4010,12 +4199,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "ULDD was originally based on this MISMO version.",
+   "clue": "3.0",
    "responses": [
-    "What is Version 2.6?",
-    "What is Version 3.0?",
-    "What is Version 3.3?",
-    "What is Version 3.4?"
+    "When Fannie Mae and Freddie Mac updated their eNote requirements, what was the original eNote specification version they had mandated?",
+    "The Uniform Loan Delivery Dataset (ULDD) was originally based on which MISMO version?",
+    "In September 2026, the GSEs offered a policy exception for sellers needing more time to implement which dataset version?",
+    "What is a MISMO SMART Doc?"
    ],
    "basis": "CMSP exam bank, Objective 5 #9"
   },
@@ -4032,12 +4221,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "UCD is based on this MISMO version.",
+   "clue": "3.3",
    "responses": [
-    "What is Version 2.6?",
-    "What is Version 3.0?",
-    "What is Version 3.3?",
-    "What is Version 3.6?"
+    "In September 2026, the GSEs offered a policy exception for sellers needing more time to implement which dataset version?",
+    "When Fannie Mae and Freddie Mac updated their eNote requirements, what was the original eNote specification version they had mandated?",
+    "The Uniform Closing Dataset (UCD) is based on which MISMO version?",
+    "Which modeling language represents MISMO’s Logical Data Model (LDM)?"
    ],
    "basis": "CMSP exam bank, Objective 5 #10"
   },
@@ -4054,12 +4243,12 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "This effort was a big push behind wider adoption of MISMO standards.",
+   "clue": "The Uniform Mortgage Data Program (UMDP)",
    "responses": [
-    "What is the Uniform Mortgage Data Program (UMDP)?",
-    "What is FHA electronic reporting?",
-    "What is SEC Regulation AB?",
-    "What is FDIC guidelines?"
+    "Which effort was a big push behind wider adoption of MISMO standards?",
+    "Before the Loan Estimate (applications before October 3, 2015), what did borrowers get?",
+    "Ginnie Mae is part of which federal department?",
+    "Fannie Mae and Freddie Mac run the Uniform Mortgage Data Program at the direction of which agency?"
    ],
    "basis": "CMSP exam bank, Objective 5 #13"
   },
@@ -4076,12 +4265,12 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 1,
-   "clue": "These have adopted MISMO standards.",
+   "clue": "Fannie Mae, Freddie Mac, Ginnie Mae and FHA",
    "responses": [
-    "Who is only Fannie Mae?",
-    "Who are Fannie Mae, Freddie Mac, Ginnie Mae and FHA?",
-    "Who are only private lenders?",
-    "Who is no one yet?"
+    "What can a single MISMO container hold?",
+    "Who has adopted MISMO standards?",
+    "Why does every MISMO data point name end with a class word?",
+    "What do MISMO's SMART Doc Validation Rules lay out?"
    ],
    "basis": "CMSP exam bank, Objective 5 #11"
   },
@@ -4098,12 +4287,12 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "With the Logical Data Dictionary, this makes up the MISMO Reference Model.",
+   "clue": "The XML Schema",
    "responses": [
-    "What is a star schema?",
-    "What is a relational database?",
-    "What is the XML Schema?",
-    "What is Life of Loan?"
+    "Which class word ends an enumerated MISMO data point, one with a set list of values?",
+    "In Aug. 2023, MISMO's consumer home equity first-lien eNote mapping was based on which standard note?",
+    "The MISMO Reference Model is made up of the Logical Data Dictionary and what?",
+    "Will a MISMO 3.3.0 file validate against the 3.3.1 schema?"
    ],
    "basis": "CMSP exam bank, Objective 3 #1 and #5"
   }
