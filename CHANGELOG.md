@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 4, 2026: Peter Grace, Rick Hill and Marlon Dyer (MBA) test the app with the MISMO staff view: scanner with Check-In, Who I Met and Log a Touchpoint, the attendee list, trivia and photo review.
 - Dec 3, 2026: Trivia, the Board (Hard): the round clock is back to 3 minutes (Jonna kept it at 3). Relay request 22 back as it was.
 - Dec 3, 2026: Trivia, the Board (Hard): the round clock is 2 minutes (was 3). Relay request 22 updated to match.
 - 2026-12-03 (mymismo-2026-12-07l): Trivia Board back to real Jeopardy style: the detailed clue on the square, short "What is ...?" replies to pick from. The clue about who has adopted MISMO standards is more specific.

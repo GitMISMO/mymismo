@@ -4509,7 +4509,7 @@ var PV = { state: '', people: [] };
 function canPreviewAttendees() {
   var st = staffSession(); if (!st || !appTester()) return false;
   var acc = st.access || {};
-  return !!(acc['summit-hq'] || st.platformAdmin);   /* the list itself is read from Summit HQ */
+  return !!(acc['summit-hq'] || appStaff(st));   /* the list itself is read from Summit HQ */
 }
 function loadPreviewAttendees() {
   if (PV.state) return; PV.state = 'loading';
@@ -5073,7 +5073,7 @@ function scanEventSheet(done) {
    anyone else uses Who I Met like any attendee, and can check in for a session through a helper link */
 function scanRole() {
   var st = staffSession(), acc = (st && st.access) || {};
-  if (st && appTester() && st.platformAdmin) return 'staff';   /* MISMO staff: the seven are all platform administrators (Dec 2, 2026) */
+  if (st && appTester() && appStaff(st)) return 'staff';   /* MISMO staff: the seven are all platform administrators (Dec 2, 2026) */
   if (st && appTester()) return 'facilitator';   /* Jonna, Dec 2, 2026: everyone else given MyMISMO (the facilitators) gets the same scanner, attendee list and trivia as staff; only Log a Touchpoint stays staff-only */
   if (helperPass()) return 'helper';
   var nd = S.summit ? nowAt().date : ''; return S.summit && ((A && A.token) || (nd >= S.first && nd <= S.last)) ? 'attendee' : '';   /* Jonna, Nov 27, 2026: everyone at a summit gets Who I Met (scan, picture or both), kept on their phone; signed-in attendees also get names from tags */
@@ -5567,7 +5567,7 @@ function phPut(p, cb) { phDb(function (db) { if (!db) { mxToast('This phone can\
 function phDel(id, cb) { phDb(function (db) { if (!db) return; var t = db.transaction('p', 'readwrite'); t.objectStore('p').delete(id); t.oncomplete = function () { cb && cb(); }; }); }
 function phReviewer() {
   var st = staffSession(); if (!st || !appTester()) return false;
-  var acc = st.access || {}; return !!(acc['marketing-hq'] || acc.media || st.platformAdmin);
+  var acc = st.access || {}; return !!(acc['marketing-hq'] || acc.media || appStaff(st));
 }
 var PH_PROMPTS = ['A Selfie at the General Sessions', 'You and Someone You Just Met', 'Your Favorite Bite in Town'];   /* Jonna, Nov 27, 2026: the three people are most likely to do */
 var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -6383,9 +6383,13 @@ function staffSession() { var st = rawSession(); return mbaPerson(st) ? null : s
    them when MyMISMO is added for them. */
 /* Jonna, Nov 28, 2026: MBA colleagues (an @mba.org sign-in) are treated like any member in MyMISMO; their sign-in only
    gives them the account chip, to reach their other tools and change their password */
-function mbaPerson(st) { return !!(st && !st.platformAdmin && /@mba\.org$/i.test(String(st.email || '').trim())); }   /* Dec 2, 2026: a platform administrator (Perry) is MISMO staff whatever the address */
+/* Jonna, Dec 4, 2026: Peter Grace, Rick Hill and Marlon Dyer (MBA) test the app with her exact view, like MISMO staff */
+var MM_TESTERS = ['pgrace@mba.org', 'rhill@mba.org', 'mdyer@mba.org'];
+function mmTester(st) { return !!(st && MM_TESTERS.indexOf(String(st.email || '').trim().toLowerCase()) >= 0); }
+function appStaff(st) { return !!(st && (st.platformAdmin || mmTester(st))); }   /* the staff view: platform administrators and named testers */
+function mbaPerson(st) { return !!(st && !appStaff(st) && /@mba\.org$/i.test(String(st.email || '').trim())); }   /* Dec 2, 2026: a platform administrator (Perry) is MISMO staff whatever the address */
 function editLevel(v) { return v === 'admin' || v === 'staff' || v === 'facilitator'; }
-function appTester() { var st = staffSession(), acc = (st && st.access) || {}; return !!(st && !mbaPerson(st) && (acc.mymismo || st.platformAdmin || editLevel(acc['meeting-trackers']))); }   /* Dec 2, 2026: facilitators (Meeting Trackers at Edit) get the app's staff view too */
+function appTester() { var st = staffSession(), acc = (st && st.access) || {}; return !!(st && !mbaPerson(st) && (acc.mymismo || appStaff(st) || editLevel(acc['meeting-trackers']))); }   /* Dec 2, 2026: facilitators (Meeting Trackers at Edit) get the app's staff view too */
 function firstName() {
   var st = staffSession(); if (st && st.name) return String(st.name).split(/\s+/)[0];
   if (A.me && A.me.first) return A.me.first;
