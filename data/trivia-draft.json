@@ -717,27 +717,6 @@
    ]
   },
   {
-   "id": "q39",
-   "cat": "Bootcamp and Certification",
-   "q": "How often must an AMSP renew?",
-   "choices": [
-    "Every year",
-    "Every two years",
-    "Every five years",
-    "Never"
-   ],
-   "answer": 1,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 2,
-   "clue": "An AMSP must renew this often.",
-   "responses": [
-    "What is every year?",
-    "What is every two years?",
-    "What is every five years?",
-    "What is never?"
-   ]
-  },
-  {
    "id": "q40",
    "cat": "Bootcamp and Certification",
    "q": "How many AMSP participation points does attending a MISMO Summit earn?",
@@ -1557,27 +1536,6 @@
    "level": 1
   },
   {
-   "id": "q83",
-   "cat": "Bootcamp and Certification",
-   "q": "A CMSP candidate who scores below 75% can retest within how many days?",
-   "choices": [
-    "5",
-    "10",
-    "30",
-    "90"
-   ],
-   "answer": 1,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
-   "level": 3,
-   "clue": "A CMSP candidate who scores below 75% can retest within this many days.",
-   "responses": [
-    "What is 5?",
-    "What is 10?",
-    "What is 30?",
-    "What is 90?"
-   ]
-  },
-  {
    "id": "q84",
    "cat": "Bootcamp and Certification",
    "q": "What does CMSP stand for?",
@@ -1631,48 +1589,6 @@
     "What is 3?",
     "What is 5?",
     "What is 10?"
-   ]
-  },
-  {
-   "id": "q87",
-   "cat": "Bootcamp and Certification",
-   "q": "If an AMSP doesn't renew within a year after expiring, what happens?",
-   "choices": [
-    "Nothing; it renews itself",
-    "They pay a late fee only",
-    "They start the AMSP process over, including Boot Camp",
-    "They become a CMSP"
-   ],
-   "answer": 2,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 3,
-   "clue": "This happens if an AMSP doesn't renew within a year after expiring.",
-   "responses": [
-    "What is nothing (it renews itself)?",
-    "What is a late fee only?",
-    "What is starting the AMSP process over, including Boot Camp?",
-    "What is becoming a CMSP?"
-   ]
-  },
-  {
-   "id": "q88",
-   "cat": "Bootcamp and Certification",
-   "q": "What AMSP enrollment discount do young professionals under 35 get?",
-   "choices": [
-    "$25",
-    "$50",
-    "$100",
-    "Half off"
-   ],
-   "answer": 1,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 2,
-   "clue": "Young professionals under 35 get this AMSP enrollment discount.",
-   "responses": [
-    "What is $25?",
-    "What is $50?",
-    "What is $100?",
-    "What is half off?"
    ]
   },
   {
@@ -2565,69 +2481,6 @@
    ]
   },
   {
-   "id": "q137",
-   "cat": "Bootcamp and Certification",
-   "q": "What do the CMSP exam fees cost for MISMO members and non-members?",
-   "choices": [
-    "$100 and $200",
-    "$200 and $400",
-    "$400 and $800",
-    "$500 and $1,000"
-   ],
-   "answer": 1,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
-   "level": 3,
-   "clue": "These are the CMSP exam fees for MISMO members and non-members.",
-   "responses": [
-    "What are $100 and $200?",
-    "What are $200 and $400?",
-    "What are $400 and $800?",
-    "What are $500 and $1,000?"
-   ]
-  },
-  {
-   "id": "q138",
-   "cat": "Bootcamp and Certification",
-   "q": "After a second unsuccessful CMSP exam attempt, how long must a candidate wait?",
-   "choices": [
-    "30 days",
-    "90 days",
-    "Six months",
-    "Two years"
-   ],
-   "answer": 2,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
-   "level": 3,
-   "clue": "After a second unsuccessful CMSP exam attempt, a candidate must wait this long.",
-   "responses": [
-    "What is 30 days?",
-    "What is 90 days?",
-    "What is six months?",
-    "What is two years?"
-   ]
-  },
-  {
-   "id": "q139",
-   "cat": "Bootcamp and Certification",
-   "q": "What does it cost MISMO members to retest for the CMSP exam?",
-   "choices": [
-    "$50",
-    "$100",
-    "$200",
-    "Nothing"
-   ],
-   "answer": 1,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
-   "level": 3,
-   "clue": "It costs MISMO members this much to retest for the CMSP exam.",
-   "responses": [
-    "What is $50?",
-    "What is $100?",
-    "What is $200?",
-    "What is nothing?"
-   ]
-  },
-  {
    "id": "q140",
    "cat": "Bootcamp and Certification",
    "q": "Which federal document on voluntary consensus standards is CMSP preparation material?",
@@ -2686,48 +2539,6 @@
    "responses": [
     "What is 1?",
     "What is 2?",
-    "What is 5?",
-    "What is 10?"
-   ]
-  },
-  {
-   "id": "q143",
-   "cat": "Bootcamp and Certification",
-   "q": "What is the AMSP renewal fee for MISMO members?",
-   "choices": [
-    "$25",
-    "$75",
-    "$150",
-    "$200"
-   ],
-   "answer": 1,
-   "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 3,
-   "clue": "This is the AMSP renewal fee for MISMO members.",
-   "responses": [
-    "What is $25?",
-    "What is $75?",
-    "What is $150?",
-    "What is $200?"
-   ]
-  },
-  {
-   "id": "q144",
-   "cat": "Bootcamp and Certification",
-   "q": "How many complimentary Boot Camp enrollments a year do MISMO Chair Champion members receive?",
-   "choices": [
-    "1",
-    "3",
-    "5",
-    "10"
-   ],
-   "answer": 3,
-   "source": "https://newslink.mba.org/mba-newslinks/2026/february/mismo-boot-camp-online-feb-23-24/",
-   "level": 3,
-   "clue": "MISMO Chair Champion members receive this many complimentary Boot Camp enrollments a year.",
-   "responses": [
-    "What is 1?",
-    "What is 3?",
     "What is 5?",
     "What is 10?"
    ]

@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 4, 2026: News: press releases open on mismo.org again (the News page now links each release to a spot on itself, which opened the app's home); the nightly news update writes full links. Trivia: took out the 9 questions on AMSP and CMSP fees, discounts, renewal periods and retest waits (193 questions).
 - Dec 4, 2026: Peter Grace, Rick Hill and Marlon Dyer (MBA) test the app with the MISMO staff view: scanner with Check-In, Who I Met and Log a Touchpoint, the attendee list, trivia and photo review.
 - Dec 3, 2026: Trivia, the Board (Hard): the round clock is back to 3 minutes (Jonna kept it at 3). Relay request 22 back as it was.
 - Dec 3, 2026: Trivia, the Board (Hard): the round clock is 2 minutes (was 3). Relay request 22 updated to match.

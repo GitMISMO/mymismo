@@ -9,6 +9,7 @@ releases, nothing is written: the app keeps the last good list and the job fails
 Usage: python3 tools/build_news.py [--html saved.html] [--out data/news.json]
 """
 import json, re, sys, urllib.request
+from urllib.parse import urljoin
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 
@@ -60,7 +61,8 @@ def build(html):
         seen.add(it['url'])
         when = iso(it['date'])
         if not when: continue
-        out.append({'date': when, 'title': it['title'], 'summary': it['summary'][:260], 'url': it['url']})
+        # Dec 4, 2026: the News page links some releases to a spot on itself (#a2026...); make every link a full address
+        out.append({'date': when, 'title': it['title'], 'summary': it['summary'][:260], 'url': urljoin(URL, it['url'])})
     out.sort(key=lambda x: x['date'], reverse=True)
     return out[:KEEP]
 
