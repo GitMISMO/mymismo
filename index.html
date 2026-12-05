@@ -849,6 +849,28 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 .w-spon .w-head, .w-spon .w-head svg{color:#f2c14e} .w-spon .w-t{color:#fff; max-width:70%} .wsp-sub{font-size:13.5px; line-height:1.4; color:#cfe3f1; max-width:72%}
 .wsp-go{display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:8px 11px 8px 13px; border-radius:9px; background:#f2c14e; color:#0d314c; font-weight:800; font-size:14px} .wsp-go svg{width:15px; height:15px}
 .wsp-art{position:absolute; right:-14px; bottom:-20px; z-index:-1; color:#f2c14e; opacity:.22} .wsp-art svg{width:130px; height:130px}
+.w-cp{background:linear-gradient(160deg, color-mix(in srgb, #74bfeb 20%, var(--surface)), var(--surface) 62%)}
+.w-cp .w-head svg{color:#2477b8}
+.w-cp .cp-left{display:flex; align-items:baseline; gap:6px; margin:8px 0 4px}
+.w-cp .cp-left b{font-size:34px; line-height:1; font-weight:700; color:var(--ink); letter-spacing:-.02em}
+.w-cp .cp-left i{font-style:normal; font-size:12.5px; line-height:1.2; color:var(--ink-2)}
+.w-cp .w-t{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; line-height:1.3}
+.w-cp .w-sub{margin-top:auto; font-size:12.5px}
+.cp-meter{display:block; height:6px; border-radius:3px; background:color-mix(in srgb, #74bfeb 22%, var(--surface-3)); overflow:hidden; margin:8px 0 6px}
+.cp-meter i{display:block; height:100%; border-radius:3px; background:#2477b8}
+.cp-meter.soon i{background:#d55a2b}
+.cps{display:flex; flex-direction:column; gap:12px; margin-top:12px}
+.cp{border:1px solid var(--border); border-radius:10px; background:var(--surface); padding:14px 16px}
+.cp h3{margin:8px 0 2px; font-size:17px; line-height:1.3; color:var(--ink)}
+.cp p{margin:8px 0 0; font-size:14px; line-height:1.5; color:var(--ink-2)}
+.cp .cp-when{font-size:13px}
+.cp-wg{font-size:13px; color:var(--ink-3)}
+.cp-tags{display:flex; flex-wrap:wrap; gap:6px}
+.cp-tag{font-size:12px; font-weight:600; padding:3px 8px; border-radius:5px; background:color-mix(in srgb, #74bfeb 24%, var(--surface)); color:#14486e}
+.cp-tag.soon{background:color-mix(in srgb, #eb6834 18%, var(--surface)); color:#b3372c}
+.cp-tag.date{background:var(--surface-3); color:var(--ink-2)}
+html[data-theme="dark"] .cp-tag{color:#a9d8f3} html[data-theme="dark"] .cp-tag.soon{color:#f08579}
+@media (prefers-color-scheme: dark){ html:not([data-theme="light"]) .cp-tag{color:#a9d8f3} html:not([data-theme="light"]) .cp-tag.soon{color:#f08579} }
 .w-idea{background:linear-gradient(160deg, color-mix(in srgb, #f0b93a 18%, var(--surface)), var(--surface) 60%)}
 .w-idea .w-head svg{color:#c99a2e}
 .wd.solo{min-height:120px}
@@ -6161,6 +6183,7 @@ function loadExtras() {
   getJSON('/meeting-trackers/calendars/feeds.json').then(function (d) { WGS.feeds = d; }).catch(function () {});
   getJSON('data/wg-sponsors.json').then(function (d) { WGS.spon = d; again(['dash']); }).catch(function () {});
   getJSON('/webinars/webinars.json').then(function (w) { WEB = w; again(['dash']); }).catch(function () {});
+  getJSON('/mismo-standards/docs/standards.json').then(function (c) { CPD = c; again(['dash']); }).catch(function () {});   /* Open for Comment: what mismo.org's Standards & Resources page lists */
   getJSON('/certified/new-certifications.json').then(function (c) { CERT = c; again(['dash']); }).catch(function () {});
   getJSON('/certified/individuals.json').then(function (c) { PROS = c; again(['dash']); }).catch(function () {});
   getJSON('data/providers.json').then(function (p) { PRV = p; }).catch(function () {});
@@ -6396,6 +6419,7 @@ var DASH = [
   { id: 'lenders', name: 'Membership for Lenders', desc: 'The Innovation Investment Fund: $0.75 per loan', icon: 'i-handshake' },
   { id: 'industry', name: 'Membership for Industry', desc: 'Compare membership levels, from Corporate to Chair Champion', icon: 'i-people' },
   { id: 'sponsor', name: 'Sponsor a Summit', desc: 'Put your company in front of the people who build the standards', icon: 'i-banner' },
+  { id: 'comment', name: 'Open for Comment', desc: 'MISMO work products open for public comment, and how to respond', icon: 'i-edit' },
   { id: 'linkedin', name: 'MISMO on LinkedIn', desc: 'MISMO\'s latest posts on LinkedIn', icon: 'i-share' }
 ];
 function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch' && (STORE_RELEASE || !appTester())); }).map(function (d) { return d.id; }); }
@@ -8086,6 +8110,7 @@ function widget(id) {
       '<span class="mx-shelf" aria-hidden="true">' + show.map(function (p, i) { return '<span class="mx-sh" style="--i:' + i + '">' + merchArt(p) + '</span>'; }).join('') + '</span>' +
       '<span class="mx-go">Shop Now' + icon('i-chev') + '</span></button>';
   }
+  if (id === 'comment') return cpTile(head);
   if (id === 'linkedin') return liTile();
   if (id === 'news') return newsTile();
   if (id === 'site') return '<button type="button" class="wd w-site" data-sitelinks>' + head() + '<span class="w-t">MISMO FRAME, Standards, <span class="nw">and more</span></span><span class="w-more">' + SITE_LINKS.slice(0, 5).map(function (l) { return '<span class="wm-li">' + esc(l[0]) + '</span>'; }).join('') + '</span><span class="w-sub">' + SITE_LINKS.length + ' places to go</span></button>';
@@ -8182,6 +8207,46 @@ function webinarsSheet() {
     }).join('') + '</div>' : '<div class="note">No MISMO webinars are scheduled right now. New ones show up here as soon as they\'re announced.</div>') +
     '<div class="d-actions" style="margin-top:16px"><a class="btn" href="' + SITE + '/events/education" target="_blank" rel="noopener">' + icon('i-link') + 'Education and Past Webinars</a></div></div>';
   openSheet('Webinars', h, { plain: true });
+}
+/* ==== Open for Comment: Jonna, Dec 5, 2026 (in place of MISMO Merch) ====
+   MISMO work products open for public comment, read live from the same list mismo.org's Standards & Resources page shows
+   (/mismo-standards/docs/standards.json, commentPeriods), so the app and the website always agree. A period shows from
+   the day it opens through its closing day. Comment opens MISMO's comment form; the files themselves stay on mismo.org,
+   behind its license, so See the Details goes there. */
+var CPD = null;
+function cpOpen() {
+  var t = nowAt().date;
+  return ((CPD && CPD.commentPeriods) || []).filter(function (x) { return x && x.name && x.closes && x.closes >= t && (!x.opens || x.opens <= t); })
+    .sort(function (a, b) { return a.closes < b.closes ? -1 : a.closes > b.closes ? 1 : 0; });
+}
+function cpDate(iso) { var p = dparts(iso); return MON[p.m - 1] + ' ' + p.d + ', ' + p.y; }
+function cpLeft(x) { var n = daysBetween(nowAt().date, x.closes); return n <= 0 ? 'Closes today' : n === 1 ? '1 day left' : n + ' days left'; }
+function cpMeter(x) {   /* how much of the comment period has gone by */
+  var all = x.opens ? daysBetween(x.opens, x.closes) : 0, gone = x.opens ? daysBetween(x.opens, nowAt().date) : 0;
+  var pct = all > 0 ? Math.max(4, Math.min(100, Math.round(gone / all * 100))) : 50;
+  return '<span class="cp-meter' + (daysBetween(nowAt().date, x.closes) < 7 ? ' soon' : '') + '" aria-hidden="true"><i style="width:' + pct + '%"></i></span>';
+}
+function cpTile(head) {
+  var open = cpOpen(), x = open[0];
+  if (!x) return '<button type="button" class="wd w-cp" data-comments>' + head() + '<span class="w-t">Nothing open for comment right now</span><span class="w-sub">When a MISMO work product opens for public comment, it shows here with its closing date.</span></button>';
+  return '<button type="button" class="wd w-cp" data-comments>' + head() +
+    (function () { var n = daysBetween(nowAt().date, x.closes); return '<span class="cp-left"><b>' + (n <= 0 ? 'Today' : n) + '</b><i>' + (n <= 0 ? 'Last day to comment' : (n === 1 ? 'Day' : 'Days') + ' left to comment') + '</i></span>'; })() +
+    '<span class="w-t">' + esc(x.name) + '</span>' +
+    '<span class="w-sub">Closes ' + esc(cpDate(x.closes)) + (open.length > 1 ? ', and ' + (open.length - 1) + ' more open' : '') + '</span></button>';
+}
+function cpSheet() {
+  var open = cpOpen();
+  var h = '<div class="sheet-pad"><p class="lede">These are open to the whole industry. Anyone with an interest in the subject can respond before the closing date.</p>' +
+    (open.length ? '<div class="cps">' + open.map(function (x) {
+      return '<article class="cp"><div class="cp-tags"><span class="cp-tag' + (daysBetween(nowAt().date, x.closes) < 7 ? ' soon' : '') + '">' + esc(cpLeft(x)) + '</span><span class="cp-tag date">Closes ' + esc(cpDate(x.closes)) + '</span></div>' +
+        '<h3>' + esc(x.name) + '</h3>' + (x.workgroup ? '<div class="cp-wg">' + esc(x.workgroup) + '</div>' : '') + cpMeter(x) +
+        (x.summary ? '<p>' + esc(x.summary) + '</p>' : '') +
+        '<p class="cp-when">' + (x.opens ? 'Opened ' + esc(cpDate(x.opens)) + '. ' : '') + (x.commentForm ? 'Use Comment to respond before the closing date.' : 'Send comments to info@mismo.org before the closing date.') + '</p>' +
+        '<div class="d-actions">' + (x.commentForm ? (sameSite(x.commentForm) ? '<button type="button" class="btn primary" data-web="' + esc(x.commentForm) + '" data-web-title="' + esc('Comment: ' + x.name) + '">' + icon('i-edit') + 'Comment</button>' : '<a class="btn primary" href="' + esc(x.commentForm) + '" target="_blank" rel="noopener">' + icon('i-edit') + 'Comment</a>') : '<a class="btn primary" href="mailto:info@mismo.org?subject=' + encodeURIComponent('Comment: ' + x.name) + '">' + icon('i-mail') + 'Email a Comment</a>') +
+        '<a class="btn" href="' + SITE + '/standards-resources#std-comment" target="_blank" rel="noopener">' + icon('i-link') + 'See the Details</a></div></article>';
+    }).join('') + '</div>' : '<div class="note">Nothing is open for comment right now. When a MISMO work product opens for public comment, it shows here with its closing date.</div>') +
+    '<div class="d-actions" style="margin-top:16px"><a class="btn" href="' + SITE + '/standards-resources" target="_blank" rel="noopener">' + icon('i-link') + 'Standards & Resources on mismo.org</a></div></div>';
+  openSheet('Open for Comment', h, { plain: true });
 }
 function sameSite(u) { return /^https:\/\/resources\.mismo\.org\//.test(u) || /^\//.test(u); }
 function readLink(u, title) { return sameSite(u) ? '<button type="button" class="btn primary" data-web="' + esc(u) + '" data-web-title="' + esc(title) + '">' + icon('i-mail') + 'Read It</button>' : '<a class="btn primary" href="' + esc(u) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Read It</a>'; }
@@ -9220,7 +9285,7 @@ function openNewsLink() {
 var MSG_TONE = { navy: ['#14486e', '#0d314c', '#06202f', '#e0a83c'], sky: ['#74bfeb', '#2477b8', '#14486e'], orange: ['#f08a5d', '#eb6834', '#c94c1c'],
   gold: ['#f6cd66', '#e0a83c', '#a2701a'], green: ['#3cc79a', '#1baf7a', '#0f7b5c'], magenta: ['#ee9bbb', '#d55181', '#a83a63'] };
 var MSG_GO = { dash: 'data-go="dash"', home: 'data-go="home"', agenda: 'data-go="agenda"', mine: 'data-go="mine"', people: 'data-go="people"', explore: 'data-go="explore"',
-  webinars: 'data-webinars', 'survey-sessions': 'data-survey="sessions"', 'survey-experience': 'data-survey="experience"', news: 'data-news', matters: 'data-matters', micdup: 'data-micdup', groups: 'data-groups', certs: 'data-certs', trivia: 'data-trivia', sponsors: 'data-sponsors', map: 'data-map=""' };
+  webinars: 'data-webinars', comments: 'data-comments', 'survey-sessions': 'data-survey="sessions"', 'survey-experience': 'data-survey="experience"', news: 'data-news', matters: 'data-matters', micdup: 'data-micdup', groups: 'data-groups', certs: 'data-certs', trivia: 'data-trivia', sponsors: 'data-sponsors', map: 'data-map=""' };
 function msgInline(t) {   /* words are escaped first; then only **bold** and [words](https://...) become markup */
   return esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)"'<>]+)\)/g, function (m, w, u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + w + '</a>'; });
 }
@@ -10004,6 +10069,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-place')) { placeSheet(t.getAttribute('data-place')); return; }
   if (t.hasAttribute('data-xcat')) { S.xcat = t.getAttribute('data-xcat'); renderPage('explore'); return; }
   if (t.hasAttribute('data-webinars')) { webinarsSheet(); return; }
+  if (t.hasAttribute('data-comments')) { cpSheet(); return; }
   if (t.hasAttribute('data-matters')) { mattersSheet(); return; }
   if (t.hasAttribute('data-certs')) { certsSheet(); return; }
   if (t.hasAttribute('data-trivia')) { triviaSheet(); return; }

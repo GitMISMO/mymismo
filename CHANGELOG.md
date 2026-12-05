@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 5, 2026: New dashboard tile, Open for Comment (in MISMO Merch's place): work products open for public comment, how many days are left, and a window with each one's summary, Comment (MISMO's comment form) and See the Details on mismo.org. Read live from the same list the website's Standards & Resources page shows.
 - Dec 5, 2026: MISMO Merch (the mock-up shop for testers) is off the dashboard now that MyMISMO is going live.
 - Dec 5, 2026: Staying signed in, like other phone apps (relay request 23): staff and facilitators stay signed in to MyMISMO for 30 days from last use (the password every 90 days at most), attendees for 90 days from last use; Sign Out ends either. Staff can give someone a sign-in code at the registration desk (Give Someone a Sign-In Code, in the scanner). Works once the relay has request 23; until then, nothing changes.
 - Dec 5, 2026: Trivia, the Board: the round clock is 2 minutes (was 3). Relay request 22 updated to match (CN-178).
