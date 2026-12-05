@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 5, 2026: Dashboard: Submit an Idea and mismo.org are now the same height as the tile beside each (Open for Comment, MISMO on LinkedIn), with their text fitted to the taller tile.
 - Dec 5, 2026: Dashboard: Open for Comment and mismo.org swapped places (Open for Comment now sits after Submit an Idea).
 - Dec 5, 2026: Open for Comment window: "Anyone can respond." starts its own line, clear of the picture.
 - Dec 5, 2026: Open for Comment window jazzed up: a header with a marked-up page and pen, what closes next and its countdown, and each comment period drawn as a line from opened to closes with today marked. See the Details links to that work product's pop-up on mismo.org (#comment-<id>); the website opens it once CN-197 is in.
