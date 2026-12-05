@@ -6381,6 +6381,7 @@ function renderExplore() {
 }
 
 /* ---------- My Dashboard ---------- */
+/* Jonna, Dec 5, 2026: MISMO Merch (a mock-up for testers) is off the dashboard now that MyMISMO is going live */
 var DASH = [
   { id: 'summit', name: 'MISMO Summit', desc: 'The agenda, your schedule, speakers, the hotel and more', icon: 'i-s' },
   { id: 'matters', name: 'MISMO Matters', desc: 'The monthly newsletter and The Vieaux Point', icon: 'i-mail' },
@@ -6395,7 +6396,6 @@ var DASH = [
   { id: 'lenders', name: 'Membership for Lenders', desc: 'The Innovation Investment Fund: $0.75 per loan', icon: 'i-handshake' },
   { id: 'industry', name: 'Membership for Industry', desc: 'Compare membership levels, from Corporate to Chair Champion', icon: 'i-people' },
   { id: 'sponsor', name: 'Sponsor a Summit', desc: 'Put your company in front of the people who build the standards', icon: 'i-banner' },
-  { id: 'merch', name: 'MISMO Merch', desc: 'Hoodies, mugs and more (a mock-up for testers)', icon: 'i-tag' },
   { id: 'linkedin', name: 'MISMO on LinkedIn', desc: 'MISMO\'s latest posts on LinkedIn', icon: 'i-share' }
 ];
 function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch' && (STORE_RELEASE || !appTester())); }).map(function (d) { return d.id; }); }
