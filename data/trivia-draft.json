@@ -1,6 +1,6 @@
 {
  "status": "draft",
- "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be. Dec 3, 2026: kept real Jeopardy style (the detailed clue on the square, short \"What is...?\" replies); q250's clue made more specific.",
+ "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be. Dec 3, 2026: kept real Jeopardy style (the detailed clue on the square, short \"What is...?\" replies); q250's clue made more specific. Dec 5, 2026: added 96 mortgage questions (Mortgage Industry and Life of Loan, easy to hard) so the Board repeats less; each names the official page it comes from (CFPB, HUD, VA, USDA, FHFA, Ginnie Mae, MERS and others).",
  "questions": [
   {
    "id": "q01",
@@ -3917,6 +3917,2118 @@
     "What is Life of Loan?"
    ],
    "basis": "CMSP exam bank, Objective 3 #1 and #5"
+  },
+  {
+   "id": "q300",
+   "cat": "Mortgage Industry",
+   "q": "What does PITI stand for?",
+   "choices": [
+    "Principal, interest, taxes and insurance",
+    "Payment, interest, title and inspection",
+    "Points, interest, taxes and income",
+    "Principal, income, title and interest"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "The four parts at the core of a monthly mortgage payment, abbreviated PITI.",
+   "responses": [
+    "What is principal, interest, taxes and insurance?",
+    "What is payment, interest, title and inspection?",
+    "What is points, interest, taxes and income?",
+    "What is principal, income, title and interest?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q301",
+   "cat": "Mortgage Industry",
+   "q": "What is a mortgage called when it is not insured or guaranteed by the government?",
+   "choices": [
+    "A conventional loan",
+    "An FHA loan",
+    "A VA loan",
+    "A USDA loan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A mortgage that is not insured or guaranteed by the federal government.",
+   "responses": [
+    "What is a conventional loan?",
+    "What is an FHA loan?",
+    "What is a VA loan?",
+    "What is a USDA loan?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q302",
+   "cat": "Mortgage Industry",
+   "q": "Which department's home loan program helps servicemembers and veterans buy homes?",
+   "choices": [
+    "Veterans Affairs",
+    "Housing and Urban Development",
+    "Agriculture",
+    "Treasury"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "This federal department runs the home loan program that helps servicemembers and veterans buy homes.",
+   "responses": [
+    "What is the Department of Veterans Affairs?",
+    "What is the Department of Housing and Urban Development?",
+    "What is the Department of Agriculture?",
+    "What is the Department of the Treasury?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q303",
+   "cat": "Mortgage Industry",
+   "q": "What is a loan called when it is above the yearly limit for loans Fannie Mae and Freddie Mac can buy?",
+   "choices": [
+    "A jumbo loan",
+    "A balloon loan",
+    "A bridge loan",
+    "A conforming loan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A loan larger than the yearly limit Fannie Mae, Freddie Mac and FHFA set.",
+   "responses": [
+    "What is a jumbo loan?",
+    "What is a balloon loan?",
+    "What is a bridge loan?",
+    "What is a conforming loan?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q304",
+   "cat": "Mortgage Industry",
+   "q": "What do you call a home's value minus what is still owed on the mortgage?",
+   "choices": [
+    "Equity",
+    "Escrow",
+    "Principal",
+    "Earnest money"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A home's value minus the remaining mortgage balance.",
+   "responses": [
+    "What is equity?",
+    "What is escrow?",
+    "What is principal?",
+    "What is earnest money?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q305",
+   "cat": "Mortgage Industry",
+   "q": "What is the good-faith deposit a buyer puts down with a purchase contract called?",
+   "choices": [
+    "Earnest money",
+    "Escrow",
+    "Discount points",
+    "Closing costs"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A buyer's good-faith deposit made with a purchase contract.",
+   "responses": [
+    "What is earnest money?",
+    "What is escrow?",
+    "What are discount points?",
+    "What are closing costs?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q306",
+   "cat": "Mortgage Industry",
+   "q": "What can a borrower pay at closing to get a lower interest rate?",
+   "choices": [
+    "Discount points",
+    "Lender credits",
+    "Earnest money",
+    "An escrow deposit"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-are-discount-points-en-136/",
+   "level": 1,
+   "clue": "Paying these at closing lowers your interest rate; one of them equals 1% of the loan amount.",
+   "responses": [
+    "What are discount points?",
+    "What are lender credits?",
+    "What is earnest money?",
+    "What is an escrow deposit?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q307",
+   "cat": "Mortgage Industry",
+   "q": "Most FICO credit scores fall within what range?",
+   "choices": [
+    "300 to 850",
+    "0 to 100",
+    "200 to 900",
+    "350 to 800"
+   ],
+   "answer": 0,
+   "source": "https://myhome.freddiemac.com/blog/financial-education/20210831-factors-credit-score",
+   "level": 1,
+   "clue": "The range most FICO credit scores fall within, from lowest to highest.",
+   "responses": [
+    "What is 300 to 850?",
+    "What is 0 to 100?",
+    "What is 200 to 900?",
+    "What is 350 to 800?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q308",
+   "cat": "Mortgage Industry",
+   "q": "Which factor carries the most weight in a FICO score, about 35%?",
+   "choices": [
+    "Payment history",
+    "Amounts owed",
+    "Length of credit history",
+    "New credit"
+   ],
+   "answer": 0,
+   "source": "https://myhome.freddiemac.com/blog/financial-education/20210831-factors-credit-score",
+   "level": 1,
+   "clue": "At about 35%, this is the biggest single factor in a FICO score.",
+   "responses": [
+    "What is payment history?",
+    "What is amounts owed?",
+    "What is length of credit history?",
+    "What is new credit?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q309",
+   "cat": "Mortgage Industry",
+   "q": "How old must a borrower be to get a Home Equity Conversion Mortgage (HECM)?",
+   "choices": [
+    "62 or older",
+    "55 or older",
+    "65 or older",
+    "70 or older"
+   ],
+   "answer": 0,
+   "source": "https://hud.gov/program_offices/housing/sfh/hecm/hecmabou",
+   "level": 1,
+   "clue": "The minimum age to get a Home Equity Conversion Mortgage, HUD's reverse mortgage.",
+   "responses": [
+    "What is 62?",
+    "What is 55?",
+    "What is 65?",
+    "What is 70?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q310",
+   "cat": "Mortgage Industry",
+   "q": "What is a revolving line of credit borrowed against home equity called?",
+   "choices": [
+    "A HELOC",
+    "A home equity loan",
+    "A reverse mortgage",
+    "A bridge loan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A revolving line of credit you borrow against your home equity.",
+   "responses": [
+    "What is a HELOC?",
+    "What is a home equity loan?",
+    "What is a reverse mortgage?",
+    "What is a bridge loan?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q311",
+   "cat": "Mortgage Industry",
+   "q": "How much down payment does a USDA Single Family Housing Guaranteed Loan require?",
+   "choices": [
+    "None",
+    "3.5%",
+    "5%",
+    "10%"
+   ],
+   "answer": 0,
+   "source": "https://www.rd.usda.gov/sites/default/files/Guarantee_SFH_Flyer.pdf",
+   "level": 1,
+   "clue": "The down payment a USDA Single Family Housing Guaranteed Loan requires.",
+   "responses": [
+    "What is nothing (0%)?",
+    "What is 3.5%?",
+    "What is 5%?",
+    "What is 10%?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q312",
+   "cat": "Mortgage Industry",
+   "q": "Which company sends your monthly statements and manages your loan?",
+   "choices": [
+    "The servicer",
+    "The appraiser",
+    "The title company",
+    "The underwriter"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "The company that sends your mortgage statements and manages your loan day to day.",
+   "responses": [
+    "Who is the servicer?",
+    "Who is the appraiser?",
+    "What is the title company?",
+    "Who is the underwriter?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q313",
+   "cat": "Mortgage Industry",
+   "q": "What is a mortgage called when its interest rate stays the same for the whole term?",
+   "choices": [
+    "A fixed-rate mortgage",
+    "An adjustable-rate mortgage",
+    "An interest-only loan",
+    "A balloon loan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A mortgage whose interest rate stays the same for the full term.",
+   "responses": [
+    "What is a fixed-rate mortgage?",
+    "What is an adjustable-rate mortgage?",
+    "What is an interest-only loan?",
+    "What is a balloon loan?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q314",
+   "cat": "Mortgage Industry",
+   "q": "Mortgage insurance is typically required when the down payment is less than what?",
+   "choices": [
+    "20%",
+    "10%",
+    "5%",
+    "30%"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "Mortgage insurance is typically required when the down payment is below this share of the price.",
+   "responses": [
+    "What is 20%?",
+    "What is 10%?",
+    "What is 5%?",
+    "What is 30%?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q315",
+   "cat": "Mortgage Industry",
+   "q": "In what year did the CFPB officially open its doors?",
+   "choices": [
+    "2011",
+    "2008",
+    "2010",
+    "2013"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/archive/blog/celebrating-10-years-consumer-protection/",
+   "level": 2,
+   "clue": "The CFPB officially opened its doors as an independent agency on July 21 of this year.",
+   "responses": [
+    "What is 2011?",
+    "What is 2008?",
+    "What is 2010?",
+    "What is 2013?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q316",
+   "cat": "Mortgage Industry",
+   "q": "Which law created the Consumer Financial Protection Bureau?",
+   "choices": [
+    "The Dodd-Frank Act",
+    "The Housing and Economic Recovery Act",
+    "RESPA",
+    "The SAFE Act"
+   ],
+   "answer": 0,
+   "source": "https://consumerfinance.gov/data-research/research-reports/a-snapshot-of-complaints-received-2",
+   "level": 2,
+   "clue": "This 2010 law created the Consumer Financial Protection Bureau.",
+   "responses": [
+    "What is the Dodd-Frank Act?",
+    "What is the Housing and Economic Recovery Act?",
+    "What is RESPA?",
+    "What is the SAFE Act?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q317",
+   "cat": "Mortgage Industry",
+   "q": "Which 2008 law created the Federal Housing Finance Agency (FHFA)?",
+   "choices": [
+    "The Housing and Economic Recovery Act (HERA)",
+    "The Dodd-Frank Act",
+    "The Gramm-Leach-Bliley Act",
+    "FIRREA"
+   ],
+   "answer": 0,
+   "source": "https://fhfa.gov/conservatorship",
+   "level": 2,
+   "clue": "Signed July 30, 2008, this law created the Federal Housing Finance Agency.",
+   "responses": [
+    "What is the Housing and Economic Recovery Act (HERA)?",
+    "What is the Dodd-Frank Act?",
+    "What is the Gramm-Leach-Bliley Act?",
+    "What is FIRREA?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q318",
+   "cat": "Mortgage Industry",
+   "q": "In what year was the Federal Home Loan Bank System established?",
+   "choices": [
+    "1932",
+    "1938",
+    "1944",
+    "1970"
+   ],
+   "answer": 0,
+   "source": "https://www.fhfa.gov/about/federal-home-loan-bank-system",
+   "level": 2,
+   "clue": "The Federal Home Loan Bank Act set up the FHLBank System in this year.",
+   "responses": [
+    "What is 1932?",
+    "What is 1938?",
+    "What is 1944?",
+    "What is 1970?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q319",
+   "cat": "Mortgage Industry",
+   "q": "How many regional Federal Home Loan Banks are there?",
+   "choices": [
+    "11",
+    "12",
+    "9",
+    "14"
+   ],
+   "answer": 0,
+   "source": "https://www.fhfa.gov/about/federal-home-loan-bank-system",
+   "level": 2,
+   "clue": "The number of regional Federal Home Loan Banks in the FHLBank System.",
+   "responses": [
+    "What is 11?",
+    "What is 12?",
+    "What is 9?",
+    "What is 14?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q320",
+   "cat": "Mortgage Industry",
+   "q": "Under the SAFE Act, every mortgage loan originator gets what through the Nationwide Mortgage Licensing System and Registry?",
+   "choices": [
+    "A unique identifier",
+    "A credit score",
+    "An FHA case number",
+    "A MERS MIN"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/policy-compliance/guidance/supervision-examinations/secure-and-fair-enforcement-for-mortgage-licensing-safe-act-examination-procedures/",
+   "level": 2,
+   "clue": "Under the SAFE Act, the Nationwide Mortgage Licensing System and Registry gives each mortgage loan originator this.",
+   "responses": [
+    "What is a unique identifier?",
+    "What is a credit score?",
+    "What is an FHA case number?",
+    "What is a MERS MIN?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q321",
+   "cat": "Mortgage Industry",
+   "q": "In what year did Congress enact the Home Mortgage Disclosure Act (HMDA)?",
+   "choices": [
+    "1975",
+    "1968",
+    "1934",
+    "1992"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/policy-compliance/guidance/supervision-examinations/home-mortgage-disclosure-act-hmda-examination-procedures/",
+   "level": 2,
+   "clue": "Congress enacted the Home Mortgage Disclosure Act in this year.",
+   "responses": [
+    "What is 1975?",
+    "What is 1968?",
+    "What is 1934?",
+    "What is 1992?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q322",
+   "cat": "Mortgage Industry",
+   "q": "Which regulation carries out the Home Mortgage Disclosure Act?",
+   "choices": [
+    "Regulation C",
+    "Regulation X",
+    "Regulation Z",
+    "Regulation B"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/policy-compliance/guidance/supervision-examinations/home-mortgage-disclosure-act-hmda-examination-procedures/",
+   "level": 2,
+   "clue": "The regulation that carries out the Home Mortgage Disclosure Act.",
+   "responses": [
+    "What is Regulation C?",
+    "What is Regulation X?",
+    "What is Regulation Z?",
+    "What is Regulation B?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q323",
+   "cat": "Mortgage Industry",
+   "q": "Which regulation carries out the Equal Credit Opportunity Act?",
+   "choices": [
+    "Regulation B",
+    "Regulation C",
+    "Regulation X",
+    "Regulation Z"
+   ],
+   "answer": 0,
+   "source": "https://www.occ.gov/publications-and-resources/publications/bankwise/files/pub-equal-credit-opportunity-act.pdf",
+   "level": 2,
+   "clue": "The regulation that carries out the Equal Credit Opportunity Act.",
+   "responses": [
+    "What is Regulation B?",
+    "What is Regulation C?",
+    "What is Regulation X?",
+    "What is Regulation Z?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q324",
+   "cat": "Mortgage Industry",
+   "q": "In a 5/1 ARM, how long is the starting interest rate fixed?",
+   "choices": [
+    "5 years",
+    "1 year",
+    "6 months",
+    "15 years"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "In a 5/1 ARM, the starting interest rate is fixed for this long before it adjusts.",
+   "responses": [
+    "What is 5 years?",
+    "What is 1 year?",
+    "What is 6 months?",
+    "What is 15 years?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q325",
+   "cat": "Mortgage Industry",
+   "q": "In an adjustable-rate mortgage, what are the percentage points added to the index called?",
+   "choices": [
+    "The margin",
+    "The lifetime cap",
+    "The initial adjustment cap",
+    "The teaser rate"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "In an ARM, the percentage points added to the index to set your rate; fixed at closing.",
+   "responses": [
+    "What is the margin?",
+    "What is the lifetime cap?",
+    "What is the initial adjustment cap?",
+    "What is the teaser rate?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q326",
+   "cat": "Mortgage Industry",
+   "q": "Paying half the monthly payment every two weeks adds up to how many extra monthly payments a year?",
+   "choices": [
+    "One",
+    "Two",
+    "Half of one",
+    "None"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "Paying half your monthly payment every two weeks adds up to this many extra monthly payments a year.",
+   "responses": [
+    "What is one?",
+    "What is two?",
+    "What is half of one?",
+    "What is none?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q327",
+   "cat": "Mortgage Industry",
+   "q": "How long is the right of rescission on certain refinances?",
+   "choices": [
+    "Three business days",
+    "Seven calendar days",
+    "30 days",
+    "One business day"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "The right of rescission lets you cancel certain refinances within this long.",
+   "responses": [
+    "What is three business days?",
+    "What is seven calendar days?",
+    "What is 30 days?",
+    "What is one business day?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q328",
+   "cat": "Mortgage Industry",
+   "q": "Ginnie Mae has one line of business. What is it?",
+   "choices": [
+    "Guaranteeing securities backed by government-insured or guaranteed loans",
+    "Making loans directly to homebuyers",
+    "Buying conventional loans to hold",
+    "Insuring conventional loans against default"
+   ],
+   "answer": 0,
+   "source": "https://huduser.gov/portal/node/5894",
+   "level": 2,
+   "clue": "Ginnie Mae's one line of business: this, for loans backed by FHA, VA and other government programs.",
+   "responses": [
+    "What is guaranteeing mortgage-backed securities of government-backed loans?",
+    "What is making loans directly to homebuyers?",
+    "What is buying conventional loans to hold?",
+    "What is insuring conventional loans against default?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q329",
+   "cat": "Mortgage Industry",
+   "q": "Before getting a HECM reverse mortgage, borrowers must receive what?",
+   "choices": [
+    "Counseling from a HUD-approved agency",
+    "A home inspection by HUD",
+    "A VA certificate of eligibility",
+    "A credit score of at least 700"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-are-the-costs-of-a-reverse-mortgage-en-227/",
+   "level": 2,
+   "clue": "HECM borrowers must get this from a HUD-approved agency before taking out the loan.",
+   "responses": [
+    "What is counseling?",
+    "What is a HUD home inspection?",
+    "What is a VA certificate of eligibility?",
+    "What is a 700 credit score?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q330",
+   "cat": "Mortgage Industry",
+   "q": "An FHA borrower with a credit score from 500 to 579 needs what minimum down payment?",
+   "choices": [
+    "10%",
+    "3.5%",
+    "5%",
+    "20%"
+   ],
+   "answer": 0,
+   "source": "https://www.nar.realtor/fha",
+   "level": 2,
+   "clue": "The minimum down payment on an FHA loan for a borrower with a credit score from 500 to 579.",
+   "responses": [
+    "What is 10%?",
+    "What is 3.5%?",
+    "What is 5%?",
+    "What is 20%?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q331",
+   "cat": "Mortgage Industry",
+   "q": "How many digits are in a MERS Mortgage Identification Number (MIN)?",
+   "choices": [
+    "18",
+    "10",
+    "12",
+    "16"
+   ],
+   "answer": 0,
+   "source": "https://www.mersinc.org/publicdocs/MERS_System_Patron_Member_Guide.pdf",
+   "level": 2,
+   "clue": "The number of digits in a MERS Mortgage Identification Number.",
+   "responses": [
+    "What is 18?",
+    "What is 10?",
+    "What is 12?",
+    "What is 16?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q332",
+   "cat": "Mortgage Industry",
+   "q": "In mortgage trading, what does TBA stand for?",
+   "choices": [
+    "To Be Announced",
+    "Total Balance Amortized",
+    "Transfer By Assignment",
+    "Term Before Adjustment"
+   ],
+   "answer": 0,
+   "source": "https://www.ginniemae.gov/newsroom/Pages/SpeechesDispPage.aspx?ParamID=30",
+   "level": 2,
+   "clue": "The forward market for agency mortgage-backed securities is named for these three words.",
+   "responses": [
+    "What is To Be Announced?",
+    "What is Total Balance Amortized?",
+    "What is Transfer By Assignment?",
+    "What is Term Before Adjustment?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q333",
+   "cat": "Mortgage Industry",
+   "q": "In what month and year did FHFA place Fannie Mae and Freddie Mac into conservatorship?",
+   "choices": [
+    "September 2008",
+    "July 2008",
+    "March 2009",
+    "October 2008"
+   ],
+   "answer": 0,
+   "source": "https://www.fhfa.gov/conservatorship/history",
+   "level": 2,
+   "clue": "FHFA placed Fannie Mae and Freddie Mac into conservatorship in this month and year.",
+   "responses": [
+    "What is September 2008?",
+    "What is July 2008?",
+    "What is March 2009?",
+    "What is October 2008?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q334",
+   "cat": "Mortgage Industry",
+   "q": "Which of these loans are NOT pooled into Ginnie Mae securities?",
+   "choices": [
+    "Conventional loans",
+    "FHA-insured loans",
+    "VA-guaranteed loans",
+    "USDA Rural Development loans"
+   ],
+   "answer": 0,
+   "source": "https://www.ginniemae.gov/newsroom/mediaresources/Documents/about_ginniemae.pdf",
+   "level": 2,
+   "clue": "Unlike FHA, VA and USDA loans, these loans are not pooled into Ginnie Mae securities.",
+   "responses": [
+    "What are conventional loans?",
+    "What are FHA-insured loans?",
+    "What are VA-guaranteed loans?",
+    "What are USDA Rural Development loans?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q335",
+   "cat": "Mortgage Industry",
+   "q": "Under the CFPB's original Qualified Mortgage rule, a General QM's debt-to-income ratio could not exceed what?",
+   "choices": [
+    "43%",
+    "36%",
+    "50%",
+    "28%"
+   ],
+   "answer": 0,
+   "source": "https://files.consumerfinance.gov/f/201312_cfpb_mortgagerules.pdf",
+   "level": 2,
+   "clue": "Under the CFPB's original Qualified Mortgage rule, a borrower's debt-to-income ratio could not go above this.",
+   "responses": [
+    "What is 43%?",
+    "What is 36%?",
+    "What is 50%?",
+    "What is 28%?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q336",
+   "cat": "Mortgage Industry",
+   "q": "Which feature can a Qualified Mortgage NOT have?",
+   "choices": [
+    "Interest-only payments",
+    "A fixed rate",
+    "A 30-year term",
+    "An escrow account"
+   ],
+   "answer": 0,
+   "source": "https://files.consumerfinance.gov/f/201312_cfpb_mortgagerules.pdf",
+   "level": 2,
+   "clue": "A Qualified Mortgage can't have risky features like negative amortization or this.",
+   "responses": [
+    "What are interest-only payments?",
+    "What is a fixed rate?",
+    "What is a 30-year term?",
+    "What is an escrow account?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q337",
+   "cat": "Mortgage Industry",
+   "q": "Under Regulation B, a lender must tell an applicant its decision within how many days of a completed application?",
+   "choices": [
+    "30",
+    "10",
+    "45",
+    "60"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+   "level": 2,
+   "clue": "Under Regulation B, a lender has this many days after a completed application to tell the applicant its decision.",
+   "responses": [
+    "What is 30?",
+    "What is 10?",
+    "What is 45?",
+    "What is 60?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q338",
+   "cat": "Mortgage Industry",
+   "q": "A servicer can't start foreclosure until a loan is more than how many days delinquent?",
+   "choices": [
+    "120",
+    "30",
+    "60",
+    "90"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/about-us/newsroom/consumer-financial-protection-bureau-rules-establish-strong-protections-for-homeowners-facing-foreclosure",
+   "level": 2,
+   "clue": "A servicer can't make the first notice or filing for foreclosure until a loan is more than this many days delinquent.",
+   "responses": [
+    "What is 120?",
+    "What is 30?",
+    "What is 60?",
+    "What is 90?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q339",
+   "cat": "Mortgage Industry",
+   "q": "When servicing is transferred, the old servicer must send notice at least how many days before?",
+   "choices": [
+    "15",
+    "5",
+    "30",
+    "60"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/rules-policy/regulations/1024/2023-04-19/33/",
+   "level": 2,
+   "clue": "When servicing moves, the old servicer must send notice at least this many days before the transfer.",
+   "responses": [
+    "What is 15?",
+    "What is 5?",
+    "What is 30?",
+    "What is 60?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q340",
+   "cat": "Mortgage Industry",
+   "q": "The 1968 law that created Ginnie Mae split which organization in two?",
+   "choices": [
+    "Fannie Mae",
+    "The FHA",
+    "HUD",
+    "Freddie Mac"
+   ],
+   "answer": 0,
+   "source": "https://www.ginniemae.gov/about_us/who_we_are/pages/our_history.aspx",
+   "level": 2,
+   "clue": "The Housing and Urban Development Act of 1968 split this organization in two, creating Ginnie Mae.",
+   "responses": [
+    "What is Fannie Mae?",
+    "What is the FHA?",
+    "What is HUD?",
+    "What is Freddie Mac?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q341",
+   "cat": "Mortgage Industry",
+   "q": "Which 1944 law created the VA home loan program?",
+   "choices": [
+    "The Servicemen's Readjustment Act (GI Bill)",
+    "The National Housing Act",
+    "The Housing Act of 1949",
+    "The Fair Housing Act"
+   ],
+   "answer": 0,
+   "source": "https://www.va.gov/opa/pressrel/pressrelease.cfm?id=2652",
+   "level": 2,
+   "clue": "Better known as the GI Bill, this 1944 law created the VA home loan program.",
+   "responses": [
+    "What is the Servicemen's Readjustment Act (GI Bill)?",
+    "What is the National Housing Act?",
+    "What is the Housing Act of 1949?",
+    "What is the Fair Housing Act?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q342",
+   "cat": "Mortgage Industry",
+   "q": "What share of area median income can a USDA Guaranteed Loan household earn, at most?",
+   "choices": [
+    "115%",
+    "80%",
+    "100%",
+    "150%"
+   ],
+   "answer": 0,
+   "source": "https://www.fdic.gov/resources/bankers/affordable-mortgage-lending-center/guide/part-1-docs/single-family-housing-guaranteed-loan-program.pdf",
+   "level": 3,
+   "clue": "A USDA Single Family Housing Guaranteed Loan household can earn up to this share of area median income.",
+   "responses": [
+    "What is 115%?",
+    "What is 80%?",
+    "What is 100%?",
+    "What is 150%?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q343",
+   "cat": "Mortgage Industry",
+   "q": "USDA backs its Single Family Housing Guaranteed Loans with what loan note guarantee?",
+   "choices": [
+    "90%",
+    "100%",
+    "75%",
+    "50%"
+   ],
+   "answer": 0,
+   "source": "https://www.rd.usda.gov/sites/default/files/Guarantee_SFH_Flyer.pdf",
+   "level": 3,
+   "clue": "The size of USDA Rural Development's loan note guarantee on a Single Family Housing Guaranteed Loan.",
+   "responses": [
+    "What is 90%?",
+    "What is 100%?",
+    "What is 75%?",
+    "What is 50%?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q344",
+   "cat": "Mortgage Industry",
+   "q": "The first seven digits of a MERS MIN are what?",
+   "choices": [
+    "The member's Organization ID",
+    "The loan amount",
+    "The property ZIP code",
+    "The closing date"
+   ],
+   "answer": 0,
+   "source": "https://www.mersinc.org/publicdocs/MERS_System_Patron_Member_Guide.pdf",
+   "level": 3,
+   "clue": "In an 18-digit MERS MIN, the first seven digits are this.",
+   "responses": [
+    "What is the member's Organization ID?",
+    "What is the loan amount?",
+    "What is the property ZIP code?",
+    "What is the closing date?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q345",
+   "cat": "Mortgage Industry",
+   "q": "Which of these does MERS NOT do?",
+   "choices": [
+    "Collect borrowers' monthly payments",
+    "Track changes in servicing rights",
+    "Give each registered loan a MIN",
+    "Act as mortgagee of record as nominee"
+   ],
+   "answer": 0,
+   "source": "https://www.ice.com/publicdocs/MERS_Quick_Facts.pdf",
+   "level": 3,
+   "clue": "MERS tracks servicing rights and acts as nominee, but it does not do this.",
+   "responses": [
+    "What is collect monthly payments?",
+    "What is track servicing rights?",
+    "What is assign a MIN?",
+    "What is act as nominee mortgagee?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q346",
+   "cat": "Mortgage Industry",
+   "q": "Requirements for a National eNote Registry were published in what year, under MBA's auspices?",
+   "choices": [
+    "2003",
+    "1999",
+    "2008",
+    "2012"
+   ],
+   "answer": 0,
+   "source": "https://www.ice.com/publicdocs/MERS_eRegistry_Brochure.pdf",
+   "level": 3,
+   "clue": "The year requirements for a National eNote Registry were published, under the Mortgage Bankers Association.",
+   "responses": [
+    "What is 2003?",
+    "What is 1999?",
+    "What is 2008?",
+    "What is 2012?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q347",
+   "cat": "Mortgage Industry",
+   "q": "What does the MERS eRegistry store to identify an eNote's exact version?",
+   "choices": [
+    "Its hash value",
+    "A scanned image",
+    "The borrower's Social Security number",
+    "The appraisal"
+   ],
+   "answer": 0,
+   "source": "https://www.ice.com/publicdocs/MERS_eRegistry_Brochure.pdf",
+   "level": 3,
+   "clue": "The MERS eRegistry stores this unique digital signature of each registered eNote.",
+   "responses": [
+    "What is its hash value?",
+    "What is a scanned image?",
+    "What is the borrower's Social Security number?",
+    "What is the appraisal?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q348",
+   "cat": "Mortgage Industry",
+   "q": "The TBA market was started to help trade which organization's securities?",
+   "choices": [
+    "Ginnie Mae's",
+    "Fannie Mae's",
+    "Freddie Mac's",
+    "The Federal Home Loan Banks'"
+   ],
+   "answer": 0,
+   "source": "https://www.ginniemae.gov/newsroom/Pages/SpeechesDispPage.aspx?ParamID=30",
+   "level": 3,
+   "clue": "The \"To Be Announced\" market was started to help trade this organization's mortgage-backed securities.",
+   "responses": [
+    "What is Ginnie Mae?",
+    "What is Fannie Mae?",
+    "What is Freddie Mac?",
+    "What are the Federal Home Loan Banks?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q349",
+   "cat": "Mortgage Industry",
+   "q": "What are Treasury's financial support agreements with Fannie Mae and Freddie Mac called?",
+   "choices": [
+    "Senior Preferred Stock Purchase Agreements",
+    "Master Servicing Agreements",
+    "Credit Risk Transfer Agreements",
+    "Pooling and Servicing Agreements"
+   ],
+   "answer": 0,
+   "source": "https://fhfa.gov/conservatorship",
+   "level": 3,
+   "clue": "Treasury supports Fannie Mae and Freddie Mac through these agreements, signed September 7, 2008.",
+   "responses": [
+    "What are Senior Preferred Stock Purchase Agreements?",
+    "What are Master Servicing Agreements?",
+    "What are Credit Risk Transfer Agreements?",
+    "What are Pooling and Servicing Agreements?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q350",
+   "cat": "Mortgage Industry",
+   "q": "The Homeowners Protection Act, which sets PMI cancellation rules, dates from what year?",
+   "choices": [
+    "1998",
+    "1974",
+    "2008",
+    "2010"
+   ],
+   "answer": 0,
+   "source": "https://files-prod.consumerfinance.gov/f/documents/201508_cfpb_compliance-bulletin_private-mortgage-insurance-cancellation-and-te_jpbfQUl.pdf",
+   "level": 3,
+   "clue": "Also called the PMI Cancellation Act, the Homeowners Protection Act dates from this year.",
+   "responses": [
+    "What is 1998?",
+    "What is 1974?",
+    "What is 2008?",
+    "What is 2010?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q351",
+   "cat": "Mortgage Industry",
+   "q": "The Homeowners Protection Act does NOT apply to mortgage insurance on which loans?",
+   "choices": [
+    "FHA and VA loans",
+    "Fixed-rate conventional loans",
+    "Adjustable-rate conventional loans",
+    "Loans with lender-paid PMI"
+   ],
+   "answer": 0,
+   "source": "https://www.fdic.gov/consumer-compliance-examination-manual/v-5-homeowners-protection-act",
+   "level": 3,
+   "clue": "The Homeowners Protection Act's PMI rules don't apply to insurance on these government loans.",
+   "responses": [
+    "What are FHA and VA loans?",
+    "What are fixed-rate conventional loans?",
+    "What are adjustable-rate conventional loans?",
+    "What are loans with lender-paid PMI?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q352",
+   "cat": "Mortgage Industry",
+   "q": "In what year did the FHA become part of HUD?",
+   "choices": [
+    "1965",
+    "1934",
+    "1968",
+    "1977"
+   ],
+   "answer": 0,
+   "source": "https://www.everycrsreport.com/files/20160316_RS20530_30ad49da3a94411ad683af6b281f5c0ad3b0d2ff.html",
+   "level": 3,
+   "clue": "When HUD was created in this year, the FHA became part of it.",
+   "responses": [
+    "What is 1965?",
+    "What is 1934?",
+    "What is 1968?",
+    "What is 1977?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q353",
+   "cat": "Mortgage Industry",
+   "q": "The HECM reverse mortgage program began as a demonstration in what year?",
+   "choices": [
+    "1988",
+    "1974",
+    "1998",
+    "2008"
+   ],
+   "answer": 0,
+   "source": "https://sgp.fas.org/crs/misc/R44128.pdf",
+   "level": 3,
+   "clue": "HUD's HECM reverse mortgage program began as a demonstration in this year and became permanent in 1998.",
+   "responses": [
+    "What is 1988?",
+    "What is 1974?",
+    "What is 1998?",
+    "What is 2008?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q354",
+   "cat": "Mortgage Industry",
+   "q": "In what year was the Equal Credit Opportunity Act enacted?",
+   "choices": [
+    "1974",
+    "1968",
+    "1977",
+    "1988"
+   ],
+   "answer": 0,
+   "source": "https://www.occ.gov/publications-and-resources/publications/bankwise/files/pub-equal-credit-opportunity-act.pdf",
+   "level": 3,
+   "clue": "The Equal Credit Opportunity Act was enacted in this year.",
+   "responses": [
+    "What is 1974?",
+    "What is 1968?",
+    "What is 1977?",
+    "What is 1988?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q355",
+   "cat": "Mortgage Industry",
+   "q": "A loss mitigation application must arrive at least how many days before a foreclosure sale for the servicer to consider it?",
+   "choices": [
+    "37",
+    "15",
+    "60",
+    "120"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/about-us/newsroom/consumer-financial-protection-bureau-rules-establish-strong-protections-for-homeowners-facing-foreclosure",
+   "level": 3,
+   "clue": "A servicer must consider a loss mitigation application that arrives at least this many days before a scheduled foreclosure sale.",
+   "responses": [
+    "What is 37?",
+    "What is 15?",
+    "What is 60?",
+    "What is 120?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q356",
+   "cat": "Mortgage Industry",
+   "q": "After a servicing transfer, for how many days can the new servicer not charge a late fee for a payment sent on time to the old one?",
+   "choices": [
+    "60",
+    "15",
+    "30",
+    "90"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-servicing-en-215/",
+   "level": 3,
+   "clue": "After a servicing transfer, the new servicer can't charge a late fee for this many days on a payment sent on time to the old servicer.",
+   "responses": [
+    "What is 60?",
+    "What is 15?",
+    "What is 30?",
+    "What is 90?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q357",
+   "cat": "Mortgage Industry",
+   "q": "In 1944, the VA guaranteed up to 50% of a veteran's loan, up to what dollar amount?",
+   "choices": [
+    "$2,000",
+    "$5,000",
+    "$10,000",
+    "$25,000"
+   ],
+   "answer": 0,
+   "source": "https://www.benefits.va.gov/HOMELOANS/history/",
+   "level": 3,
+   "clue": "In 1944, the VA loan guaranty covered half the mortgage, up to this many dollars.",
+   "responses": [
+    "What is $2,000?",
+    "What is $5,000?",
+    "What is $10,000?",
+    "What is $25,000?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q358",
+   "cat": "Mortgage Industry",
+   "q": "The SAFE Act, which set up mortgage loan originator licensing, was part of which 2008 law?",
+   "choices": [
+    "The Housing and Economic Recovery Act",
+    "The Dodd-Frank Act",
+    "The Emergency Economic Stabilization Act",
+    "RESPA"
+   ],
+   "answer": 0,
+   "source": "https://fraser.stlouisfed.org/title/district-notices-federal-reserve-bank-dallas-5569/agencies-issue-final-rules-implement-safe-act-requirements-registration-mortgage-loan-originators-615891/content/fulltext/frbdallas_circ_20100804_no2010-41_frnotice",
+   "level": 3,
+   "clue": "The SAFE Act was enacted in 2008 as part of this law.",
+   "responses": [
+    "What is the Housing and Economic Recovery Act?",
+    "What is the Dodd-Frank Act?",
+    "What is the Emergency Economic Stabilization Act?",
+    "What is RESPA?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q359",
+   "cat": "Mortgage Industry",
+   "q": "On what date did Fannie Mae's and Freddie Mac's boards consent to conservatorship?",
+   "choices": [
+    "September 6, 2008",
+    "July 30, 2008",
+    "September 15, 2008",
+    "October 3, 2008"
+   ],
+   "answer": 0,
+   "source": "https://www.fhfa.gov/conservatorship/history",
+   "level": 3,
+   "clue": "With their boards' consent, FHFA placed Fannie Mae and Freddie Mac into conservatorship on this date.",
+   "responses": [
+    "What is September 6, 2008?",
+    "What is July 30, 2008?",
+    "What is September 15, 2008?",
+    "What is October 3, 2008?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q360",
+   "cat": "Mortgage Industry",
+   "q": "Under the SAFE Act, how often must a mortgage loan originator renew their registration or license?",
+   "choices": [
+    "Every year",
+    "Every two years",
+    "Every five years",
+    "Only once"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/policy-compliance/guidance/supervision-examinations/secure-and-fair-enforcement-for-mortgage-licensing-safe-act-examination-procedures/",
+   "level": 3,
+   "clue": "Under the SAFE Act, a loan originator must obtain and maintain registration or a license on this schedule.",
+   "responses": [
+    "What is every year?",
+    "What is every two years?",
+    "What is every five years?",
+    "What is only once?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q361",
+   "cat": "Mortgage Industry",
+   "q": "HUD's HECM rules allow which property besides a single-family home?",
+   "choices": [
+    "A 2-4 unit home with one unit the borrower lives in",
+    "A vacation home",
+    "A rental property the borrower doesn't live in",
+    "A commercial building"
+   ],
+   "answer": 0,
+   "source": "https://hud.gov/program_offices/housing/sfh/hecm/hecmabou",
+   "level": 3,
+   "clue": "Besides a single-family home, a HECM can be on this kind of property, as long as the borrower lives in one unit.",
+   "responses": [
+    "What is a 2-4 unit home?",
+    "What is a vacation home?",
+    "What is a rental property?",
+    "What is a commercial building?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q362",
+   "cat": "Life of Loan",
+   "q": "What is a professional's written opinion of a property's value called?",
+   "choices": [
+    "An appraisal",
+    "A home inspection",
+    "A survey",
+    "A title search"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A professional's written opinion of what a property is worth.",
+   "responses": [
+    "What is an appraisal?",
+    "What is a home inspection?",
+    "What is a survey?",
+    "What is a title search?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q363",
+   "cat": "Life of Loan",
+   "q": "What is a professional examination of a home's condition called?",
+   "choices": [
+    "A home inspection",
+    "An appraisal",
+    "A survey",
+    "An underwriting review"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A professional examination of a property's condition, often before a purchase.",
+   "responses": [
+    "What is a home inspection?",
+    "What is an appraisal?",
+    "What is a survey?",
+    "What is an underwriting review?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q364",
+   "cat": "Life of Loan",
+   "q": "What drawing shows a property's boundaries and structures?",
+   "choices": [
+    "A survey",
+    "A floor plan",
+    "A deed",
+    "An appraisal sketch"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "This drawing shows a property's boundary lines and the structures on it.",
+   "responses": [
+    "What is a survey?",
+    "What is a floor plan?",
+    "What is a deed?",
+    "What is an appraisal sketch?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q365",
+   "cat": "Life of Loan",
+   "q": "Which insurance protects the lender against problems with the title?",
+   "choices": [
+    "Lender's title insurance",
+    "Owner's title insurance",
+    "Private mortgage insurance",
+    "Homeowner's insurance"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "This insurance protects the lender, not the owner, against title problems.",
+   "responses": [
+    "What is lender's title insurance?",
+    "What is owner's title insurance?",
+    "What is private mortgage insurance?",
+    "What is homeowner's insurance?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q366",
+   "cat": "Life of Loan",
+   "q": "What is a new loan that replaces an existing one called?",
+   "choices": [
+    "A refinance",
+    "A modification",
+    "An assumption",
+    "A reverse mortgage"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A new mortgage that pays off and replaces your existing one.",
+   "responses": [
+    "What is a refinance?",
+    "What is a modification?",
+    "What is an assumption?",
+    "What is a reverse mortgage?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q367",
+   "cat": "Life of Loan",
+   "q": "What is it called when a home is sold for less than is owed, instead of foreclosure?",
+   "choices": [
+    "A short sale",
+    "A deed-in-lieu",
+    "A forbearance",
+    "A repayment plan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "Selling a home for less than the mortgage balance, as an alternative to foreclosure.",
+   "responses": [
+    "What is a short sale?",
+    "What is a deed-in-lieu?",
+    "What is a forbearance?",
+    "What is a repayment plan?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q368",
+   "cat": "Life of Loan",
+   "q": "What is it called when a homeowner voluntarily gives the home to the lender to avoid foreclosure?",
+   "choices": [
+    "A deed-in-lieu of foreclosure",
+    "A short sale",
+    "A partial claim",
+    "A loan assumption"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "Voluntarily turning ownership of your home over to the lender to avoid foreclosure.",
+   "responses": [
+    "What is a deed-in-lieu of foreclosure?",
+    "What is a short sale?",
+    "What is a partial claim?",
+    "What is a loan assumption?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q369",
+   "cat": "Life of Loan",
+   "q": "What is it called when a servicer lets you pay less, or nothing, for a while?",
+   "choices": [
+    "Forbearance",
+    "Foreclosure",
+    "Refinancing",
+    "Amortization"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A servicer lets you temporarily pay less, or pause payments, for a set time.",
+   "responses": [
+    "What is forbearance?",
+    "What is foreclosure?",
+    "What is refinancing?",
+    "What is amortization?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q370",
+   "cat": "Life of Loan",
+   "q": "What is a short-term loan to build or renovate a home called?",
+   "choices": [
+    "A construction loan",
+    "A bridge loan",
+    "A balloon loan",
+    "A HELOC"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 1,
+   "clue": "A short-term loan used to build a home or do major renovation.",
+   "responses": [
+    "What is a construction loan?",
+    "What is a bridge loan?",
+    "What is a balloon loan?",
+    "What is a HELOC?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q371",
+   "cat": "Life of Loan",
+   "q": "Which document lists a borrower's final loan terms and closing costs?",
+   "choices": [
+    "The Closing Disclosure",
+    "The Loan Estimate",
+    "The appraisal",
+    "The title commitment"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/slug-en-181",
+   "level": 1,
+   "clue": "This form lists all the final terms of your loan, your final closing costs and who pays and gets what at closing.",
+   "responses": [
+    "What is the Closing Disclosure?",
+    "What is the Loan Estimate?",
+    "What is the appraisal?",
+    "What is the title commitment?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q372",
+   "cat": "Life of Loan",
+   "q": "What is a change to a loan's terms to make payments affordable called?",
+   "choices": [
+    "A loan modification",
+    "A refinance",
+    "A forbearance",
+    "A short sale"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "Changing the terms of your existing loan to make the payments affordable.",
+   "responses": [
+    "What is a loan modification?",
+    "What is a refinance?",
+    "What is a forbearance?",
+    "What is a short sale?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q373",
+   "cat": "Life of Loan",
+   "q": "What is the lender's charge for making the loan called?",
+   "choices": [
+    "The origination fee",
+    "The appraisal fee",
+    "The recording fee",
+    "The title service fee"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "The lender's own charge for making your loan.",
+   "responses": [
+    "What is the origination fee?",
+    "What is the appraisal fee?",
+    "What is the recording fee?",
+    "What is the title service fee?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q374",
+   "cat": "Life of Loan",
+   "q": "What is insurance the servicer buys, and charges you for, when your own coverage lapses?",
+   "choices": [
+    "Force-placed insurance",
+    "Private mortgage insurance",
+    "Title insurance",
+    "Flood insurance"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "Insurance the servicer buys and charges you for when your homeowner's coverage lapses or falls short.",
+   "responses": [
+    "What is force-placed insurance?",
+    "What is private mortgage insurance?",
+    "What is title insurance?",
+    "What is flood insurance?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q375",
+   "cat": "Life of Loan",
+   "q": "What is the interest paid at closing, before the first monthly payment, called?",
+   "choices": [
+    "Prepaid interest",
+    "Points",
+    "Escrow",
+    "Accrued principal"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "Interest due at closing to cover the days before your first monthly payment.",
+   "responses": [
+    "What is prepaid interest?",
+    "What are points?",
+    "What is escrow?",
+    "What is accrued principal?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q376",
+   "cat": "Life of Loan",
+   "q": "What is it called when a buyer takes over the seller's mortgage on its original terms?",
+   "choices": [
+    "A loan assumption",
+    "A refinance",
+    "A wraparound",
+    "A novation"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "A buyer taking over the seller's existing mortgage, on its original terms.",
+   "responses": [
+    "What is a loan assumption?",
+    "What is a refinance?",
+    "What is a wraparound?",
+    "What is a novation?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q377",
+   "cat": "Life of Loan",
+   "q": "What is a loan with a large one-time payment, usually at the end, called?",
+   "choices": [
+    "A balloon loan",
+    "A bullet bond",
+    "An interest-only loan",
+    "A graduated payment loan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "A loan with one larger, one-time payment due, usually at the end of the term.",
+   "responses": [
+    "What is a balloon loan?",
+    "What is a bullet bond?",
+    "What is an interest-only loan?",
+    "What is a graduated payment loan?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q378",
+   "cat": "Life of Loan",
+   "q": "What is a formal written letter to a servicer, asking about or disputing your account, called?",
+   "choices": [
+    "A Qualified Written Request",
+    "A notice of default",
+    "A goodbye letter",
+    "A payoff request"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "A formal written letter to your servicer about your account, with protections under federal law.",
+   "responses": [
+    "What is a Qualified Written Request?",
+    "What is a notice of default?",
+    "What is a goodbye letter?",
+    "What is a payoff request?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q379",
+   "cat": "Life of Loan",
+   "q": "Which of these is NOT one of the six pieces of information that make a mortgage application?",
+   "choices": [
+    "Bank statements",
+    "Income",
+    "Social Security number",
+    "The loan amount sought"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/archive/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans/",
+   "level": 2,
+   "clue": "This is NOT one of the six pieces of information, like name, income and Social Security number, that make an application.",
+   "responses": [
+    "What are bank statements?",
+    "What is income?",
+    "What is a Social Security number?",
+    "What is the loan amount sought?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q380",
+   "cat": "Life of Loan",
+   "q": "What might a borrower get if the interest rate or loan details change after the Loan Estimate?",
+   "choices": [
+    "A revised Loan Estimate",
+    "A new appraisal",
+    "A Closing Disclosure right away",
+    "An adverse action notice"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/about-us/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans",
+   "level": 2,
+   "clue": "If your interest rate or loan details change, you may get this.",
+   "responses": [
+    "What is a revised Loan Estimate?",
+    "What is a new appraisal?",
+    "What is a Closing Disclosure right away?",
+    "What is an adverse action notice?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q381",
+   "cat": "Life of Loan",
+   "q": "In an ARM, what is the benchmark rate that moves with the market and drives rate changes?",
+   "choices": [
+    "The index",
+    "The margin",
+    "The cap",
+    "The floor"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "For an adjustable-rate mortgage, this benchmark moves with the market and drives rate changes.",
+   "responses": [
+    "What is the index?",
+    "What is the margin?",
+    "What is the cap?",
+    "What is the floor?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q382",
+   "cat": "Life of Loan",
+   "q": "What is another name for a second mortgage?",
+   "choices": [
+    "A junior lien",
+    "A senior lien",
+    "A first lien",
+    "A blanket lien"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "Another name for a second mortgage, taken while another loan is secured by the home.",
+   "responses": [
+    "What is a junior lien?",
+    "What is a senior lien?",
+    "What is a first lien?",
+    "What is a blanket lien?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q383",
+   "cat": "Life of Loan",
+   "q": "Which policy protects the homeowner against ownership claims from before the sale?",
+   "choices": [
+    "Owner's title insurance",
+    "Lender's title insurance",
+    "Homeowner's insurance",
+    "A home warranty"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 2,
+   "clue": "This policy protects the homeowner, not the lender, against claims from earlier owners.",
+   "responses": [
+    "What is owner's title insurance?",
+    "What is lender's title insurance?",
+    "What is homeowner's insurance?",
+    "What is a home warranty?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q384",
+   "cat": "Life of Loan",
+   "q": "Where on the Loan Estimate and Closing Disclosure are points listed?",
+   "choices": [
+    "Page 2, Section A",
+    "Page 1, Loan Terms",
+    "Page 2, Section J",
+    "Page 3, Comparisons"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-are-discount-points-en-136/",
+   "level": 3,
+   "clue": "Points show up here on the Loan Estimate and the Closing Disclosure.",
+   "responses": [
+    "What is Page 2, Section A?",
+    "What is Page 1, Loan Terms?",
+    "What is Page 2, Section J?",
+    "What is Page 3, Comparisons?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q385",
+   "cat": "Life of Loan",
+   "q": "Where on the Loan Estimate and Closing Disclosure do lender credits appear?",
+   "choices": [
+    "Page 2, Section J",
+    "Page 2, Section A",
+    "Page 1, Projected Payments",
+    "Page 3, Other Considerations"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-seller-credit-en-136/",
+   "level": 3,
+   "clue": "Lender credits show up here, as a negative number, on the Loan Estimate and the Closing Disclosure.",
+   "responses": [
+    "What is Page 2, Section J?",
+    "What is Page 2, Section A?",
+    "What is Page 1, Projected Payments?",
+    "What is Page 3, Other Considerations?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q386",
+   "cat": "Life of Loan",
+   "q": "What is a mortgage insurance payment that covers missed payments, to be repaid later, called?",
+   "choices": [
+    "A partial claim",
+    "A deferment",
+    "A forbearance",
+    "A loss draft"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "A mortgage insurance payment that covers your missed payments, which you repay later.",
+   "responses": [
+    "What is a partial claim?",
+    "What is a deferment?",
+    "What is a forbearance?",
+    "What is a loss draft?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q387",
+   "cat": "Life of Loan",
+   "q": "Which disclosure shows the total interest over the life of the loan as a percentage?",
+   "choices": [
+    "Total Interest Percentage (TIP)",
+    "APR",
+    "Finance charge",
+    "Total of payments"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "This disclosure shows the total interest you pay over the loan's life as a percentage of the loan.",
+   "responses": [
+    "What is Total Interest Percentage (TIP)?",
+    "What is APR?",
+    "What is finance charge?",
+    "What is total of payments?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q388",
+   "cat": "Life of Loan",
+   "q": "In an ARM, what is the maximum total rate increase over the life of the loan called?",
+   "choices": [
+    "The lifetime adjustment cap",
+    "The initial adjustment cap",
+    "The margin",
+    "The periodic cap"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "The most your ARM's interest rate can rise over the entire life of the loan.",
+   "responses": [
+    "What is the lifetime adjustment cap?",
+    "What is the initial adjustment cap?",
+    "What is the margin?",
+    "What is the periodic cap?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q389",
+   "cat": "Life of Loan",
+   "q": "What is a lender's right to require early repayment of a loan called?",
+   "choices": [
+    "A demand feature",
+    "An acceleration clause",
+    "A prepayment penalty",
+    "A call premium"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "A lender's right to require you to repay the loan early.",
+   "responses": [
+    "What is a demand feature?",
+    "What is an acceleration clause?",
+    "What is a prepayment penalty?",
+    "What is a call premium?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q390",
+   "cat": "Life of Loan",
+   "q": "Which of these loans does NOT get a Loan Estimate and Closing Disclosure?",
+   "choices": [
+    "A reverse mortgage",
+    "A 30-year fixed purchase loan",
+    "An FHA purchase loan",
+    "A VA refinance"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/slug-en-181",
+   "level": 3,
+   "clue": "Borrowers on this kind of loan get a Good Faith Estimate and Truth-in-Lending disclosure instead of a Loan Estimate.",
+   "responses": [
+    "What is a reverse mortgage?",
+    "What is a 30-year fixed purchase loan?",
+    "What is an FHA purchase loan?",
+    "What is a VA refinance?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q391",
+   "cat": "Life of Loan",
+   "q": "After the Loan Estimate, what must a borrower do to move forward with that loan and lender?",
+   "choices": [
+    "Tell the lender they intend to proceed",
+    "Sign the Closing Disclosure",
+    "Pay the appraisal fee",
+    "Lock the interest rate"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/about-us/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans",
+   "level": 3,
+   "clue": "To move forward after the Loan Estimate, a borrower must convey this to the lender.",
+   "responses": [
+    "What is the intent to proceed?",
+    "What is signing the Closing Disclosure?",
+    "What is paying the appraisal fee?",
+    "What is locking the rate?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q392",
+   "cat": "Life of Loan",
+   "q": "What is a loan whose APR is above a benchmark rate called?",
+   "choices": [
+    "A higher-priced mortgage loan",
+    "A jumbo loan",
+    "A non-QM loan",
+    "A subprime ARM"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "A loan whose APR is above a benchmark rate gets this label.",
+   "responses": [
+    "What is a higher-priced mortgage loan?",
+    "What is a jumbo loan?",
+    "What is a non-QM loan?",
+    "What is a subprime ARM?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q393",
+   "cat": "Life of Loan",
+   "q": "What is it called when the lender gets a share of the home's rise in value?",
+   "choices": [
+    "A shared appreciation mortgage",
+    "A reverse mortgage",
+    "A graduated payment mortgage",
+    "A home equity loan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "In this kind of mortgage, the lender gets a share of the home's increase in value.",
+   "responses": [
+    "What is a shared appreciation mortgage?",
+    "What is a reverse mortgage?",
+    "What is a graduated payment mortgage?",
+    "What is a home equity loan?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q394",
+   "cat": "Life of Loan",
+   "q": "What is the total amount you'll have paid after making every payment on the loan called?",
+   "choices": [
+    "The total of payments",
+    "The finance charge",
+    "The amount financed",
+    "The payoff amount"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "The total amount you will have paid once you make every scheduled payment.",
+   "responses": [
+    "What is the total of payments?",
+    "What is the finance charge?",
+    "What is the amount financed?",
+    "What is the payoff amount?"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "q395",
+   "cat": "Life of Loan",
+   "q": "What is a loan from the seller to the buyer called?",
+   "choices": [
+    "Seller financing",
+    "A seller concession",
+    "An assumption",
+    "A bridge loan"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+   "level": 3,
+   "clue": "A loan the seller makes to the buyer to purchase the home.",
+   "responses": [
+    "What is seller financing?",
+    "What is a seller concession?",
+    "What is an assumption?",
+    "What is a bridge loan?"
+   ],
+   "added": "2026-12-05"
   }
  ],
  "finals": [
