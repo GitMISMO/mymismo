@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 5, 2026: Staying signed in, like other phone apps (relay request 23): staff and facilitators stay signed in to MyMISMO for 30 days from last use (the password every 90 days at most), attendees for 90 days from last use; Sign Out ends either. Staff can give someone a sign-in code at the registration desk (Give Someone a Sign-In Code, in the scanner). Works once the relay has request 23; until then, nothing changes.
 - Dec 5, 2026: Trivia, the Board: the round clock is 2 minutes (was 3). Relay request 22 updated to match (CN-178).
 - Dec 4, 2026: News checks the website's News page every 15 minutes (was twice a day), so new releases show in the app soon after they're posted.
 - Dec 4, 2026: News: press releases open on mismo.org again (the News page now links each release to a spot on itself, which opened the app's home); the nightly news update writes full links. Trivia: took out the 9 questions on AMSP and CMSP fees, discounts, renewal periods and retest waits (193 questions).

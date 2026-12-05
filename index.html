@@ -1766,6 +1766,9 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .web.ai{border-left:4px solid #eda100}
 .web-tag{display:inline-block; font-size:11.5px; font-weight:800; color:#a2701a; margin-bottom:2px}
 :root[data-theme="dark"] .web-tag{color:#e0a83c}
+.dk-code{display:flex; flex-direction:column; align-items:center; gap:4px; margin:14px 0 6px; padding:16px; border:1px solid var(--border); border-radius:10px; background:var(--surface)}
+.dk-code b{font:600 34px/1.1 'IBM Plex Mono', monospace; letter-spacing:.08em; color:var(--ink)}
+.dk-code span{font-size:13px; color:var(--ink-2)}
 .re-sign{display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:12px 14px; border:1px solid var(--border); border-left:4px solid #74bfeb; border-radius:10px; background:var(--surface)}
 .re-sign > svg{width:22px; height:22px; flex:none; color:#2477b8}
 .re-sign span{flex:1; min-width:0; font-size:13px; color:var(--ink-2); line-height:1.35}
@@ -4513,8 +4516,8 @@ function canPreviewAttendees() {
 }
 function loadPreviewAttendees() {
   if (PV.state) return; PV.state = 'loading';
-  var tok = ResourcesSession.token && ResourcesSession.token();
-  relayFetch(RELAY + '/summit-hq/file/data/feed-mymismo-attendees.json', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
+  var tok = staffToken();
+  relayFetch(RELAY + (usingPass() ? '/mymismo/staff/feed?f=attendees' : '/summit-hq/file/data/feed-mymismo-attendees.json'), { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (j) {
       var bytes = Uint8Array.from(atob(j.content), function (c) { return c.charCodeAt(0); });
@@ -5128,6 +5131,26 @@ function helperSheet(ses) {
   });
 }
 function canScan() { return !!scanRole(); }
+/* Jonna, Dec 5, 2026 (relay request 23): the registration desk, like Cvent's code lookup. For an attendee whose sign-in
+   email didn't come: staff with Summit HQ (edit) or platform administrators make a code and read it to them. Works once,
+   for 15 minutes; nothing is emailed. */
+function canDeskCode() { var st = staffSession(), acc = (st && st.access) || {}; return !!(st && scanRole() === 'staff' && (st.platformAdmin || acc['summit-hq'] === 'admin' || acc['summit-hq'] === 'staff')); }
+function deskCodeSheet() {
+  var el = openSheet('Give Someone a Sign-In Code', '<div class="sheet-pad hlp">' +
+    '<div class="field"><label for="dk-e">Their Registration Email</label><input id="dk-e" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@company.com"></div>' +
+    '<button type="button" class="btn primary" data-dk-make>' + icon('i-lock') + 'Make Their Code</button><div class="dk-out" aria-live="polite"></div>' +
+    '<p class="sc-fine">For someone whose sign-in email didn\'t come. Read them the code; they type it in MyMISMO with the same email. It works once, for 15 minutes. Nothing is emailed.</p></div>', { plain: true });
+  el.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-dk-make]')) return;
+    var inp = el.querySelector('#dk-e'), em = inp.value.trim(), out = el.querySelector('.dk-out');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { inp.focus(); mxToast('Check the email address'); return; }
+    out.innerHTML = '<p class="sc-fine">Making their code…</p>';
+    mmPost('/staff/code', { summit: S.sid, email: em }, staffToken()).then(function (r) {
+      if (r.status === 200 && r.j.code) { out.innerHTML = '<div class="dk-code"><span>' + esc(r.j.name || em) + '</span><b>' + esc(r.j.code.slice(0, 3) + ' ' + r.j.code.slice(3)) + '</b><span>Works once, for 15 minutes</span></div>'; return; }
+      out.innerHTML = '<div class="err">' + esc(r.status === 404 && !r.j.message ? 'Codes at the desk aren\'t switched on yet.' : r.status === 401 ? 'Please sign in again.' : (r.j.message || 'MyMISMO couldn\'t make a code just now. Try again in a minute.')) + '</div>';
+    });
+  });
+}
 function scanKind(s) { var k = s.kind || ''; return /engagement|touchpoint/i.test(k) ? 'Touchpoint' : /met/i.test(k) ? 'Someone I Met' : k || 'Touchpoint'; }
 function regLookup(n) { return (PV.byReg && PV.byReg[String(n)]) || load('scan-names:' + S.sid, {})[String(n)] || null; }   /* names from the relay fill in for facilitators (relay request 17) */
 function myReg() { return PV.myReg || ''; }
@@ -5379,8 +5402,8 @@ function scanRig(el, onCode) {
 var CIS = { state: '', list: [] };
 function loadCheckinSessions() {
   if (CIS.state) return; CIS.state = 'loading';
-  var tok = ResourcesSession.token && ResourcesSession.token();
-  relayFetch(RELAY + '/summit-hq/file/data/feed-mymismo-checkin.json', { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
+  var tok = staffToken();
+  relayFetch(RELAY + (usingPass() ? '/mymismo/staff/feed?f=checkin' : '/summit-hq/file/data/feed-mymismo-checkin.json'), { cache: 'no-store', headers: { Authorization: 'Bearer ' + tok } })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (j) {
       var d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content), function (c) { return c.charCodeAt(0); }))), sm = d.summits && d.summits[S.sid];
@@ -5448,7 +5471,8 @@ function scanHub(sid, mode0) {
     acts.innerHTML = (mode !== 'checkin' ? '<button type="button" class="btn primary" data-met-pic>' + icon('i-camera') + 'Take a Picture</button>' : '') +
       '<button type="button" class="btn" data-ci-find>' + icon('i-search') + (hp ? 'Add by Hand' : 'Find by Name') + '</button><button type="button" class="btn" data-ci-type>' + icon('i-edit') + 'Type the Number</button>' +
       (hp ? '' : (mode === 'checkin' ? '<button type="button" class="btn" data-ci-stats>' + icon('i-chart') + 'Attendance Now</button><button type="button" class="btn" data-sc-badge>' + icon('i-badge') + 'My Test Badge</button>' : '<button type="button" class="btn" data-sc-list>' + icon('i-list') + (mode === 'met' ? 'Who I Met' : 'My Scans') + '</button>')) +
-      (!hp && mode === 'checkin' ? '<button type="button" class="btn hub-help" data-hub-help>' + icon('i-people') + 'Let Someone Help With This Session</button>' : '');
+      (!hp && mode === 'checkin' ? '<button type="button" class="btn hub-help" data-hub-help>' + icon('i-people') + 'Let Someone Help With This Session</button>' : '') +
+      (!hp && canDeskCode() ? '<button type="button" class="btn hub-help" data-hub-desk>' + icon('i-lock') + 'Give Someone a Sign-In Code</button>' : '');
     el.querySelector('.sc-fine').textContent = (mode === 'checkin' ? 'A handheld Bluetooth scanner works too: pair it with this phone, keep this screen open, and scan. ' : '') + (hp ? (hp.test ? 'Staff test: your check-ins stay on this phone until scanning goes live.' : 'Your check-ins go to MISMO as you scan.') : mode === 'checkin' ? 'Staff test: check-ins are kept on this phone. When it goes live they\'re sent as they happen (and kept until the Wi-Fi is back if it drops), and Meeting Trackers reads them in place of TrackPod\'s exports.'
       : 'Staff test: kept on this phone until scanning goes live.');
     paint();
@@ -5536,6 +5560,7 @@ function scanHub(sid, mode0) {
     if (e.target.closest('[data-ci-pick]')) { pickSession(); return; }
     if (e.target.closest('[data-hub-ev]')) { scanEventSheet(function () { top(); paint(); }); return; }
     if (e.target.closest('[data-hub-help]')) { helperSheet(ses); return; }
+    if (e.target.closest('[data-hub-desk]')) { deskCodeSheet(); return; }
     if (e.target.closest('[data-hub-again]')) { resume(); return; }
     if (e.target.closest('[data-ci-type]')) { var n = String(prompt('The number under the barcode on the name tag:') || '').replace(/\D/g, ''); if (n) onCode(n); return; }
     if (e.target.closest('[data-ci-find]')) { findPerson(onPerson, mode !== 'checkin'); return; }
@@ -5962,7 +5987,7 @@ function phReview() {
    phone keeps everything, as in the staff test. Check-ins, Who I Met and touchpoints are sent every 20 seconds (and as
    soon as the Wi-Fi is back); each check-in has an id made from when it was scanned, so a retry is never counted twice. */
 var SYNC = { live: null, t: 0, busy: false, all: null };
-function scanTok() { var t = null; try { t = window.ResourcesSession && ResourcesSession.token && ResourcesSession.token(); } catch (e) {} if (t && (scanRole() === 'staff' || scanRole() === 'facilitator')) return t; var h = helperPass(); return h && !h.test ? h.token : t; }
+function scanTok() { var t = staffToken(); if (t && (scanRole() === 'staff' || scanRole() === 'facilitator')) return t; var h = helperPass(); return h && !h.test ? h.token : t; }
 function scanApi(method, path, body, tok) {
   tok = tok || scanTok(); if (!tok) return Promise.reject(new Error('NO_SIGN_IN'));
   return relayFetch(RELAY + '/mymismo' + path, { read: /^\/scan\/lookup/.test(path), method: method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined })
@@ -6375,7 +6400,45 @@ var DASH = [
 ];
 function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch' && (STORE_RELEASE || !appTester())); }).map(function (d) { return d.id; }); }
 /* First name of whoever is signed in: MISMO staff and contractors (the shared resources.mismo.org sign-in), else the attendee */
-function rawSession() { try { return window.ResourcesSession && ResourcesSession.current(); } catch (e) { return null; } }
+/* Jonna, Dec 5, 2026 (relay request 23): MyMISMO stays signed in like other phone apps. A MISMO Resources sign-in still
+   lasts 8 hours; MyMISMO keeps a pass on the phone after one (/mymismo/staff/keep) and, once the 8 hours are up, trades it
+   for a MyMISMO-only staff session (/mymismo/staff/resume) without the password. The pass lasts 30 days from its last use
+   and 90 days at most from the password; Sign Out forgets it. Until the relay has request 23, those calls answer 404 and
+   nothing changes. */
+var MMS = load('mm-staff', null);   /* { token, exp, me }: the MyMISMO-only staff session */
+function fullSession() { try { return (window.ResourcesSession && ResourcesSession.current()) || null; } catch (e) { return null; } }
+function fullToken() { try { return fullSession() && ResourcesSession.token && ResourcesSession.token(); } catch (e) { return null; } }
+function mmsLive() { return !!(MMS && MMS.token && MMS.me && Date.parse(MMS.exp) > Date.now() + 60000); }
+function usingPass() { return !fullToken() && mmsLive(); }
+function staffToken() { return fullToken() || (mmsLive() ? MMS.token : null); }
+function rawSession() { return fullSession() || (mmsLive() ? MMS.me : null); }
+function mmForget() { MMS = null; drop('mm-staff'); drop('mm-pass'); drop('mm-pass-from'); }
+function mmPost(path, body, tok) {
+  var h = { 'Content-Type': 'application/json' }; if (tok) h.Authorization = 'Bearer ' + tok;
+  return relayFetch(RELAY + '/mymismo' + path, { method: 'POST', headers: h, body: JSON.stringify(body || {}) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+    .catch(function () { return { status: 0, j: {} }; });
+}
+function mmKeep() {   /* once per full sign-in */
+  var st = fullSession(), t = fullToken(); if (!st || !t) return;
+  var from = String(t).slice(-16); if (load('mm-pass-from', '') === from && load('mm-pass', null)) return;
+  mmPost('/staff/keep', {}, t).then(function (r) { if (r.status === 200 && r.j.pass) { save('mm-pass', { pass: r.j.pass, exp: r.j.passExpiresAt, email: st.email }); save('mm-pass-from', from); } });
+}
+var mmResuming = false;
+function mmResume() {
+  if (mmResuming || fullToken()) return;
+  if (MMS && Date.parse(MMS.exp) - Date.now() > 600000) return;
+  var p = load('mm-pass', null); if (!p || !p.pass) return;
+  if (!(Date.parse(p.exp) > Date.now())) { mmForget(); paintStaff(); return; }
+  mmResuming = true;
+  mmPost('/staff/resume', { pass: p.pass }).then(function (r) {
+    mmResuming = false;
+    if (r.status === 200 && r.j.token && r.j.me) {
+      MMS = { token: r.j.token, exp: r.j.expiresAt, me: r.j.me }; save('mm-staff', MMS);
+      save('mm-pass', { pass: r.j.pass, exp: r.j.passExpiresAt, email: r.j.me.email }); paintStaff();
+    } else if (r.status === 401) { mmForget(); paintStaff(); }
+  });
+}
 /* everything in MyMISMO goes by this one: an @mba.org sign-in counts as no staff sign-in (they're members here) */
 function staffSession() { var st = rawSession(); return mbaPerson(st) ? null : st; }
 /* Jonna, Nov 25, 2026: the early features (Trivia Test Run, the attendee preview) are only for people given MyMISMO in
@@ -8033,7 +8096,7 @@ if (window.matchMedia) ['(min-width:760px) and (min-height:541px)', '(orientatio
 function renderDash() {
   var picks = dashPicks() || [];
   var h = greetHead(true) + wgSoonBanner();
-  if (window.ResourcesSession && !staffSession() && load('staff-was', '')) h += '<div class="re-sign">' + icon('i-lock') + '<span><b>Your MISMO staff sign-in ended</b>Sign-ins last 8 hours. Sign in again to keep testing.</span><button type="button" class="btn small primary" data-staff-again>Sign In</button></div>';
+  if (window.ResourcesSession && !staffSession() && load('staff-was', '')) h += '<div class="re-sign">' + icon('i-lock') + '<span><b>Your MISMO staff sign-in ended</b>Sign in again to keep testing.</span><button type="button" class="btn small primary" data-staff-again>Sign In</button></div>';
   if (recapOnDash()) h += recapCard('dash');
   var ws = picks.map(widget).filter(Boolean);
     /* squares come in pairs; a square left on its own goes full width so there's no gap */
@@ -9445,7 +9508,7 @@ function settingsSheet() {
     else if (k === 'wgrem-off') turnOffWgRem(again);
     else if (k === 'news-off') turnOffNews(again);
     else if (k === 'staff-in') { closeSheet(false); ResourcesSession.signIn().then(function () { paintStaff(); }, function () {}); }
-    else if (k === 'staff-out') { save('staff-was', ''); ResourcesSession.signOut(); paintStaff(); again(); }
+    else if (k === 'staff-out') { save('staff-was', ''); mmForget(); ResourcesSession.signOut(); paintStaff(); again(); }
     else if (k === 'att-in') { closeSheet(false); signInSheet(); }
     else if (k === 'profile') { closeSheet(false); profileSheet(false); }
     else if (k === 'tv-delete') {
@@ -9481,9 +9544,12 @@ function settingsSheet() {
 /* Jonna, Nov 26, 2026: a staff sign-in ends after 8 hours (the rule for every MISMO Resources tool). MyMISMO remembers
    that this phone had one, and the dashboard offers Sign In again at the top, so nobody has to go to another tool for it.
    Signing out on purpose forgets it. */
-function paintStaff(rerender) { var st = staffSession(), raw = rawSession(), box = $('#rs-account'); if (box) box.hidden = !(st || (raw && Object.keys(raw.access || {}).some(function (k) { return k !== 'mymismo' && raw.access[k]; })));   /* MBA colleagues get the chip only when they have another tool */ paintMe(); if (st) save('staff-was', st.name || 'yes'); if (!st) { PV.state = ''; PV.people = []; } if (rerender !== false && (S.page === 'dash' || S.page === 'home' || S.page === 'people')) renderPage(S.page); }
-if (window.ResourcesSession) { try { ResourcesSession.onChange(function () { paintStaff(); }); } catch (e) {} }
+function paintStaff(rerender) { var st = staffSession(), raw = rawSession(), box = $('#rs-account'); if (box) box.hidden = usingPass() || !(st || (raw && Object.keys(raw.access || {}).some(function (k) { return k !== 'mymismo' && raw.access[k]; })));   /* MBA colleagues get the chip only when they have another tool */ paintMe(); if (st) save('staff-was', st.name || 'yes'); if (!st) { PV.state = ''; PV.people = []; } if (rerender !== false && (S.page === 'dash' || S.page === 'home' || S.page === 'people')) renderPage(S.page); }
+if (window.ResourcesSession) { try { ResourcesSession.onChange(function () { if (fullSession()) mmKeep(); else mmResume(); paintStaff(); }); } catch (e) {} }
 paintStaff(false);
+if (fullSession()) mmKeep(); else mmResume();
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (fullSession()) mmKeep(); else mmResume(); attRenew(); } });
+setInterval(function () { if (!document.hidden && !fullSession()) mmResume(); }, 300000);
 
 /* ---------- Presentation slides (relay request 14): signed-in attendees only ---------- */
 var SLIDES = {};
@@ -9531,11 +9597,19 @@ function checkReady() {
     var saved = load('att:' + S.sid, null);
     if (A.ready && saved && saved.token && Date.parse(saved.exp) > Date.now()) { A.token = saved.token; A.me = saved.me; A.exp = saved.exp; }
     paintAccount();
-    if (A.token) { rq('GET', 'me').then(function (m) { if (m.ok) { A.me = m.j.me; persist(); paintAccount(); } }); pollMessages(); }
+    if (A.token) { rq('GET', 'me').then(function (m) { if (m.ok) { A.me = m.j.me; persist(); paintAccount(); } }); pollMessages(); attRenew(); }
     if (S.page === 'home' || S.page === 'people') renderPage(S.page);
   });
 }
 function persist() { save('att:' + S.sid, { token: A.token, me: A.me, exp: A.exp }); }
+/* Jonna, Dec 5, 2026 (relay request 23): an attendee sign-in lasts 90 days and is renewed whenever the app is opened (at
+   most twice a day), so only 90 days without opening MyMISMO, or signing out, ends it */
+var attRenewing = false;
+function attRenew() {
+  if (!A.token || attRenewing || !(Date.parse(A.exp) - Date.now() < 89.5 * 86400000)) return;
+  attRenewing = true;
+  rq('POST', 'renew', {}).then(function (r) { attRenewing = false; if (r.ok && r.j.renewed && r.j.token) { A.token = r.j.token; A.exp = r.j.expiresAt; persist(); } });
+}
 function signOutLocal(expired) {
   A.token = ''; A.me = null; A.people = []; A.threads = []; A.loadedPeople = false; drop('att:' + S.sid);
   paintAccount(); if (S.page === 'home' || S.page === 'people') renderPage(S.page);
@@ -9577,7 +9651,7 @@ function meMenu() {
     else if (k === 'att-in') signInSheet();
     else if (k === 'signin') signInStart();
     else if (k === 'staff-in') ResourcesSession.signIn().then(function () { paintStaff(); }, function () {});
-    else if (k === 'staff-out') { save('staff-was', ''); ResourcesSession.signOut(); paintStaff(); }
+    else if (k === 'staff-out') { save('staff-was', ''); mmForget(); ResourcesSession.signOut(); paintStaff(); }
   });
   var f = m.querySelector('.me-row'); if (f) f.focus();
 }
