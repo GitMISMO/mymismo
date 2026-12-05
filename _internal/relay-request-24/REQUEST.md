@@ -1,6 +1,6 @@
 # Relay Request 24: A Whole Room on One Wifi, and 100+ Name Tag Scanners
 
-Requested by Jonna, Dec 5, 2026 ("stress test ... how it will react with 200 people in it at the same time" and "make
+For the next relay bundle to IT (Relay Request 15; Relay Request 14 has already gone out). Requested by Jonna, Dec 5, 2026 ("stress test ... how it will react with 200 people in it at the same time" and "make
 sure the name tag scanner will work with 100 people or more scanning"). Apply after relay requests 13 to 23:
 `relay-request-24-mymismo-room-load.patch` (against index.mjs with 13 to 23 on; from the initiative-hub folder,
 `patch -p1 < relay-request-24-mymismo-room-load.patch`), put `test-mymismo24.mjs` beside the other tests, and deploy.
