@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 5, 2026: Walk Me There: Pause stops the dot where it is, and Keep Walking carries on from that spot with the map holding still (it used to zoom out and back in and replay the step). My Profile's welcome line says your headshot is already on your card when you have one.
 - Dec 5, 2026: Dashboard: Submit an Idea and mismo.org are now the same height as the tile beside each (Open for Comment, MISMO on LinkedIn), with their text fitted to the taller tile.
 - Dec 5, 2026: Dashboard: Open for Comment and mismo.org swapped places (Open for Comment now sits after Submit an Idea).
 - Dec 5, 2026: Open for Comment window: "Anyone can respond." starts its own line, clear of the picture.

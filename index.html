@@ -4906,7 +4906,7 @@ function walkNextMine() {
 }
 function walkSheet(room, from0) {
   var f = walkData(); if (!f || !roomPin(room)) { mapSheet(room); return; }
-  var W = f.walk, from = from0 || load('walk-from', 'ent'), noStairs = !!load('walk-nostairs', false), plan = null, step = 0, timer = null, raf = null, playing = false;
+  var W = f.walk, from = from0 || load('walk-from', 'ent'), noStairs = !!load('walk-nostairs', false), plan = null, step = 0, timer = null, raf = null, playing = false, stepDone = false, legT = 0;
   if (!W.nodes[from] && !roomPin(from)) from = 'ent';
   var rooms = usedRooms().map(function (u) { return u.room; }).filter(function (r) { return r !== room; });
   var el = openSheet('Walk to ' + room, '<div class="wk"></div>', { plain: true }), box = el.querySelector('.wk');
@@ -4956,7 +4956,7 @@ function walkSheet(room, from0) {
   /* show a step: the camera frames it and the dot walks it */
   function frame(i, instant) {
     cancelAnimationFrame(raf); clearTimeout(timer);
-    step = Math.max(0, Math.min(plan.steps.length - 1, i));
+    step = Math.max(0, Math.min(plan.steps.length - 1, i)); stepDone = false; legT = 0;
     var s = plan.steps[step];
     box.querySelectorAll('.wk-step').forEach(function (c, k) { c.classList.toggle('on', k === step); c.classList.toggle('done', k < step); });
     var on = box.querySelector('.wk-step.on'), list = box.querySelector('.wk-steps'); if (on && list) list.scrollTo({ left: on.offsetLeft - 16, behavior: instant || reduce ? 'auto' : 'smooth' });
@@ -4969,6 +4969,7 @@ function walkSheet(room, from0) {
       var near = s.kind === 'start' ? (plan.steps[1] && plan.steps[1].leg && plan.steps[1].leg.pts) || [s.at] : [s.at];
       var bb = bbox(near.concat([s.at])); aim(bb[0], bb[1], bb[2], bb[3], instant); setMe(s.at[0], s.at[1]); floorTag(s.floor);
       box.querySelector('.wk-goal').classList.toggle('here', s.kind === 'end');
+      stepDone = true;
       if (playing && s.kind === 'start') timer = setTimeout(function () { frame(step + 1); }, 1400);
       if (s.kind === 'end') { playing = false; playBtn(); }
       return;
@@ -4977,25 +4978,41 @@ function walkSheet(room, from0) {
       var l = s.leg; setMe(l.at[0], l.at[1]);
       var fade = box.querySelector('.wk-fade'); fade.classList.remove('go'); void fade.offsetWidth; if (!reduce) fade.classList.add('go');
       aim(l.at[0] - 120, Math.min(l.at[1], l.to[1]) - 80, l.at[0] + 120, Math.max(l.at[1], l.to[1]) + 80, instant);
-      timer = setTimeout(function () { setMe(l.to[0], l.to[1]); floorTag(l.floor); aim(l.to[0] - 150, l.to[1] - 120, l.to[0] + 150, l.to[1] + 120); }, reduce ? 0 : 900);
-      if (playing) timer = setTimeout(function () { frame(step + 1); }, reduce ? 1200 : 2300);
+      timer = setTimeout(function () { setMe(l.to[0], l.to[1]); floorTag(l.floor); aim(l.to[0] - 150, l.to[1] - 120, l.to[0] + 150, l.to[1] + 120); stepDone = true;
+        if (playing) timer = setTimeout(function () { frame(step + 1); }, reduce ? 1200 : 1400); }, reduce ? 0 : 900);
       return;
     }
     var pts = s.leg.pts, b2 = bbox(pts), path = box.querySelector('.wk-line[data-leg="' + plan.legs.indexOf(s.leg) + '"]');
     floorTag(s.leg.floor); aim(b2[0], b2[1], b2[2], b2[3], instant); setMe(pts[0][0], pts[0][1]);
-    var dur = reduce ? 0 : Math.min(4200, 900 + walkLen(pts) * 6), t0 = null, len = path ? path.getTotalLength() : 0;
+    walkLeg(0, instant || reduce ? 0 : 450);
+  }
+  /* the dot walks the current leg from a share t0 of the way along it (Jonna, Dec 5, 2026: Keep Walking carries on
+     from where Pause stopped it, without the camera moving) */
+  function walkLeg(from, wait) {
+    var s = plan.steps[step]; if (!s || !s.leg || !s.leg.pts) return;
+    var pts = s.leg.pts, path = box.querySelector('.wk-line[data-leg="' + plan.legs.indexOf(s.leg) + '"]');
+    var dur = reduce ? 0 : Math.min(4200, 900 + walkLen(pts) * 6) * (1 - from), t0 = null, len = path ? path.getTotalLength() : 0;
     var tick = function (ts) {
-      if (t0 === null) t0 = ts; var t = dur ? Math.min(1, (ts - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, p = along(pts, e);
-      setMe(p[0], p[1]); if (path) path.style.strokeDashoffset = (len * (1 - e)).toFixed(1);
-      if (t < 1) raf = requestAnimationFrame(tick); else if (playing) timer = setTimeout(function () { frame(step + 1); }, 700);
+      if (t0 === null) t0 = ts; var t = dur ? Math.min(1, from + (ts - t0) / dur * (1 - from)) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, p = along(pts, e);
+      legT = t; setMe(p[0], p[1]); if (path) path.style.strokeDashoffset = (len * (1 - e)).toFixed(1);
+      if (t < 1) raf = requestAnimationFrame(tick); else { stepDone = true; if (playing) timer = setTimeout(function () { frame(step + 1); }, 700); }
     };
-    setTimeout(function () { raf = requestAnimationFrame(tick); }, instant || reduce ? 0 : 450);
+    timer = setTimeout(function () { raf = requestAnimationFrame(tick); }, wait);
   }
   function playBtn() { var b = box.querySelector('[data-wk-play]'); if (b) b.innerHTML = playing ? icon('i-pause') + '<span>Pause</span>' : icon('i-play') + '<span>' + (step >= plan.steps.length - 1 ? 'Walk It Again' : step ? 'Keep Walking' : 'Walk Me There') + '</span>'; }
   box.addEventListener('click', function (e) {
     var t;
     if ((t = e.target.closest('[data-wk-from]'))) { from = t.getAttribute('data-wk-from'); save('walk-from', from); playing = false; render(); return; }
-    if (e.target.closest('[data-wk-play]')) { if (playing) { playing = false; clearTimeout(timer); playBtn(); return; } playing = true; playBtn(); frame(step >= plan.steps.length - 1 ? 0 : step + (step ? 0 : 1)); return; }
+    if (e.target.closest('[data-wk-play]')) {
+      if (playing) { playing = false; clearTimeout(timer); cancelAnimationFrame(raf); playBtn(); return; }   /* Pause freezes the dot where it is */
+      playing = true; playBtn();
+      if (step >= plan.steps.length - 1) frame(0);   /* Walk It Again */
+      else if (!step) frame(1);   /* Walk Me There */
+      else if (stepDone) frame(step + 1);   /* Keep Walking, after a finished step: on to the next one */
+      else if (plan.steps[step].leg && plan.steps[step].kind !== 'floor') walkLeg(legT, 0);   /* Keep Walking, part-way along: on from that point, camera where it is */
+      else frame(step + 1);
+      return;
+    }
     if (e.target.closest('[data-wk-next]')) { playing = false; playBtn(); frame(step + 1); playBtn(); return; }
     if (e.target.closest('[data-wk-prev]')) { playing = false; frame(step - 1); playBtn(); return; }
     if ((t = e.target.closest('.wk-step'))) { playing = false; frame(+t.getAttribute('data-step')); playBtn(); }
@@ -9860,7 +9877,7 @@ function profileSheet(welcome, preview) {
   var st = preview && staffSession();
   var me = preview ? { name: (st && (st.name || st.email)) || 'You', email: (st && st.email) || '', title: '', company: '', listed: true, photo: 0 } : (A.me || {});
   var h = '<div class="cover person-cover"><div class="pf-shot">' + avatarHtml(me, 'big') + '<label class="pf-cam" for="pf-photo">' + icon('i-user') + '<span>' + (me.photo ? 'Change' : 'Add') + ' Headshot</span></label><input type="file" id="pf-photo" accept="image/*" hidden></div><div><span class="k">' + (welcome ? 'Welcome' : 'My Profile') + '</span><h2>' + esc(me.name) + '</h2><div class="w"><div>' + esc(me.email || '') + '</div></div></div></div><div class="sheet-pad">' +
-    (welcome ? '<p style="margin-top:0">You\'re signed in, and you\'re in the attendee directory with your name, title and company from your registration. Add a headshot and how people can reach you.</p>' : '') +
+    (welcome ? '<p style="margin-top:0">You\'re signed in, and you\'re in the attendee directory with your name, title and company from your registration. ' + (me.photo ? 'Your headshot is on your card. Add how people can reach you.' : 'Add a headshot and how people can reach you.') + '</p>' : '') +
     '<label class="toggle"><input type="checkbox" id="pf-listed"' + (me.listed ? ' checked' : '') + '><span><b>Show Me in the Attendee Directory</b><span>Everyone registered is listed with their name, title and company. Others signed in can see what you add below and message you. Turn this off to hide yourself.</span></span></label>' +
     '<div class="field"><label for="pf-title">Job Title</label><input id="pf-title" maxlength="120" value="' + esc(me.title) + '"></div>' +
     '<div class="field"><label for="pf-company">Company</label><input id="pf-company" maxlength="120" value="' + esc(me.company) + '"></div>' +
