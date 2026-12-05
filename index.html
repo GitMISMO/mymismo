@@ -2,7 +2,24 @@
 <html lang="en" class="boot">
 <head>
 <meta charset="utf-8">
-<style>html.boot, html.boot body{background:#06202f}</style><!-- Jonna, Nov 28, 2026: navy from the very first moment, so nothing flashes white before the opening screen -->
+<style>html.boot, html.boot body{background:#06202f}
+/* Jonna, Dec 5, 2026: the membership tiles lead with the member count, and both buttons sit level at the foot */
+.w-mem.mk{gap:0}
+.w-mem.lend.mk{border:1px solid transparent}
+.w-mem.mk .mk-big{font-family:var(--cond); font-weight:800; font-size:46px; line-height:.95; margin-top:8px; font-variant-numeric:tabular-nums}
+.w-mem.lend.mk .mk-big{color:#fff; text-shadow:0 2px 0 rgba(13,49,76,.25), 0 0 22px rgba(13,49,76,.25)}
+.w-mem.ind.mk .mk-big{color:#2477b8}
+.w-mem.mk .mk-lbl{font-size:13px; font-weight:800; line-height:1.2; margin-top:5px}
+.w-mem.lend.mk .mk-lbl{color:#fff} .w-mem.ind.mk .mk-lbl{color:var(--ink)}
+.w-mem.mk .mk-sub{font-size:12px; font-weight:700; line-height:1.3; margin-top:3px}
+.w-mem.lend.mk .mk-sub{color:#fff; opacity:.92} .w-mem.ind.mk .mk-sub{color:var(--ink-2)}
+.w-mem.mk .mk-go{margin-top:auto; align-self:stretch; display:flex; align-items:center; justify-content:space-between; gap:4px; height:34px; padding:0 10px 0 12px; border-radius:6px; font-size:13px; font-weight:800; white-space:nowrap}
+.w-mem.mk .mk-go svg{width:14px; height:14px; flex:none}
+.w-mem.lend.mk .mk-go{background:#f2c14e; color:#0d314c; box-shadow:0 4px 12px -4px rgba(13,49,76,.45)}
+.w-mem.ind.mk .mk-go{background:#2477b8; color:#fff; box-shadow:0 4px 12px -4px rgba(36,119,184,.5)}
+.w-mem.lend.mk .wm-house{width:min(50%, 130px); bottom:30px; opacity:.9}
+@media (max-width:374px){ .w-mem.mk .mk-big{font-size:40px} .w-mem.mk .mk-go{font-size:12px; padding:0 8px} }
+</style><!-- Jonna, Nov 28, 2026: navy from the very first moment, so nothing flashes white before the opening screen -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyMISMO</title>
 <meta name="description" content="MISMO's own app: the summit agenda, speakers, sponsors, attendees and your schedule.">
@@ -6239,6 +6256,11 @@ function loadExtras() {
   getJSON('/meeting-trackers/calendars/feeds.json').then(function (d) { WGS.feeds = d; }).catch(function () {});
   getJSON('data/wg-sponsors.json').then(function (d) { WGS.spon = d; again(['dash']); }).catch(function () {});
   getJSON('/webinars/webinars.json').then(function (w) { WEB = w; again(['dash']); }).catch(function () {});
+  getJSON('/member-directory/members.json').then(function (d) {   /* the membership tiles' counts: the same list as the website's member directory */
+    var m = d && Array.isArray(d.members) ? d.members : null; if (!m || !m.length) return;
+    var n = { lend: 0, ind: 0 }; m.forEach(function (x) { if (x.c === 'lender') n.lend++; else if (x.c === 'industry') n.ind++; });
+    if (!n.lend || !n.ind) return; MEMN = n; save('mem-counts', n); again(['dash']);
+  }).catch(function () {});
   getJSON('/mismo-standards/docs/standards.json').then(function (c) { CPD = c; again(['dash']); }).catch(function () {});   /* Open for Comment: what mismo.org's Standards & Resources page lists */
   getJSON('/certified/new-certifications.json').then(function (c) { CERT = c; again(['dash']); }).catch(function () {});
   getJSON('/certified/individuals.json').then(function (c) { PROS = c; again(['dash']); }).catch(function () {});
@@ -8153,10 +8175,13 @@ function widget(id) {
       (CERT ? '<span class="w-new"><b>' + fresh.length + ' new</b> in ' + MONTH[now.getMonth()] + (fo.length ? ': ' + esc(fo.slice(0, 3).join(', ')) + (fo.length > 3 ? ' and ' + (fo.length - 3) + ' more' : '') : '') + '</span>' : '') + '</button>';
   }
   if (id === 'groups') return wgTile();
-  if (id === 'lenders') return '<button type="button" class="wd w-mem lend" data-mem-open="iif">' + head() + '<span class="wm-big">$0.75</span><span class="wm-unit">per loan</span><span class="w-s">The Innovation Investment Fund</span>' +
-    memHouse() + memRails() + '</button>';
-  if (id === 'industry') return '<button type="button" class="wd w-mem ind" data-mem-open="ind">' + head() + '<span class="wm-body"><span class="wm-chart" aria-hidden="true">' + MEM.levels.map(function (l) { return '<span class="wm-col" style="--h:' + Math.max(14, Math.round(l.price / 55000 * 100)) + '%;--bc:' + l.c + '"><em>$' + (l.price / 1000) + 'K</em><i></i><small>' + esc(l.name.replace(' Champion', '').replace('Corporate', 'Corp.').replace('Associate', 'Assoc.').replace('Executive', 'Exec.')) + '</small></span>'; }).join('') + '</span>' +
-    '</span><span class="w-t">Compare 4 Levels</span></button>';
+  /* Jonna, Dec 5, 2026: the member count is the headline, live from the member directory, with a button to tap */
+  if (id === 'lenders') return '<button type="button" class="wd w-mem lend mk" data-mem-open="iif">' + head() +
+    (MEMN ? '<span class="mk-big">' + MEMN.lend + '</span><span class="mk-lbl">Lender Members</span>' : '<span class="mk-big">$0.75</span><span class="mk-lbl">a Loan</span>') +
+    '<span class="mk-sub">' + (MEMN ? 'Just $0.75 a loan' : 'The Innovation Investment Fund') + '</span><span class="mk-go">Join Them' + icon('i-chev') + '</span>' + memHouse() + memRails() + '</button>';
+  if (id === 'industry') return '<button type="button" class="wd w-mem ind mk" data-mem-open="ind">' + head() +
+    (MEMN ? '<span class="mk-big">' + MEMN.ind + '</span><span class="mk-lbl">Industry Members</span>' : '<span class="mk-big">4</span><span class="mk-lbl">Membership Levels</span>') +
+    '<span class="mk-sub">Four levels from $' + Math.min.apply(null, MEM.levels.map(function (l) { return l.price; })) / 1000 + 'K</span><span class="mk-go">Find Your Level' + icon('i-chev') + '</span></button>';
   if (id === 'sponsor') return '<a class="wd w-spon wide" href="' + PROSP_URL + '">' + head() + '<span class="w-t">Sponsor a MISMO Summit</span><span class="wsp-sub">Put your company in front of the people who build the mortgage industry\'s standards.</span><span class="wsp-go">See the Opportunities' + icon('i-chev') + '</span><span class="wsp-art" aria-hidden="true">' + icon('i-banner') + '</span></a>';
   if (id === 'idea') return '<button type="button" class="wd w-idea" data-web="/submit-an-idea/" data-web-title="Submit an Idea">' + head() + '<span class="w-t">Have an idea for a standard?</span><span class="w-more"><span class="wm-p">Suggest a new standard or a change to an existing one.</span><span class="wm-art" aria-hidden="true">' + icon('i-bulb') + '</span></span><span class="w-sub">Tell the community</span></button>';
   if (id === 'merch') {   /* a mock-up, for testers only (dashPicks leaves it out for everyone else) */
@@ -8270,6 +8295,7 @@ function webinarsSheet() {
    the day it opens through its closing day. Comment opens MISMO's comment form; the files themselves stay on mismo.org,
    behind its license, so See the Details goes there. */
 var CPD = null;
+var MEMN = load('mem-counts', null);   /* { lend, ind }: member counts from /member-directory/members.json */
 function cpOpen() {
   var t = nowAt().date;
   return ((CPD && CPD.commentPeriods) || []).filter(function (x) { return x && x.name && x.closes && x.closes >= t && (!x.opens || x.opens <= t); })
@@ -8482,7 +8508,7 @@ function newsSheet() {
 }
 function memHouse() {
   return '<svg class="wm-house" viewBox="0 0 160 150" aria-hidden="true"><path class="hs" d="M18 82 80 30l62 52"/><path class="hs" d="M34 70v74h92V70"/><path class="hs" d="M68 144v-36h24v36"/><path class="hs" d="M112 52V36h12v26"/>' +
-    '<g class="cn"><circle cx="80" cy="72" r="20"/><text x="80" y="80">$</text></g></svg>';
+    '</svg>';
 }
 function memRails() {
   return '<svg class="mm-rails" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">' + [30, 62, 96, 132, 170, 204].map(function (y, i) {

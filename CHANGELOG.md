@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-05: Membership tiles lead with the live member count (542 lender members, 250 industry members, from the member directory), with matching Join Them and Find Your Level buttons; no $ on the house.
 - Dec 5, 2026: Trivia: 96 new mortgage questions, easy to hard (62 Mortgage Industry, 34 Life of Loan), each from an official source (CFPB, HUD, VA, USDA, FHFA, Ginnie Mae, MERS), so the Board repeats less. 289 questions in all.
 - Dec 5, 2026: Walk Me There: Pause stops the dot where it is, and Keep Walking carries on from that spot with the map holding still (it used to zoom out and back in and replay the step). My Profile's welcome line says your headshot is already on your card when you have one.
 - Dec 5, 2026: Dashboard: Submit an Idea and mismo.org are now the same height as the tile beside each (Open for Comment, MISMO on LinkedIn), with their text fitted to the taller tile.
