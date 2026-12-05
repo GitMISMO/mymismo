@@ -8280,7 +8280,7 @@ function cpSheet() {
     '<path class="ln" d="M40 52h110M40 76h118M40 100h96M40 124h112M40 148h80M40 172h104"/><path class="mk" d="M34 92q-8 10 0 20M150 120h30M172 112l8 8-8 8"/><path class="mk ul" d="M40 156q20 6 40 0t40 0"/>' +
     '<g class="pen" transform="rotate(38 170 170)"><rect x="160" y="96" width="18" height="96" rx="5"/><path d="M160 192l9 20 9-20z"/></g></svg>' +
     '<span class="cph-k">' + icon('i-edit') + 'Public Comment</span><h2>Open for Comment</h2>' +
-    '<p>' + (open.length ? (open.length === 1 ? '1 work product' : open.length + ' work products') + ' open now. Anyone can respond.' : 'New comment periods show up here the day they open.') + '</p>' +
+    '<p>' + (open.length ? (open.length === 1 ? '1 work product' : open.length + ' work products') + ' open now.<br>Anyone can respond.' : 'New comment periods show up here the day they open.') + '</p>' +
     (x ? '<div class="cph-next"><span class="cph-nk">Closing Next</span><b>' + esc(x.name) + '</b><span class="cph-when">' + esc(longDate(x.closes)) + '</span>' +
       '<span class="cph-cd"><b>' + (n <= 0 ? '0' : n) + '</b><i>' + (n === 1 ? 'Day' : 'Days') + ' Left</i></span></div>' : '') + '</section>';
   var h = hero + '<div class="sheet-pad"><p class="lede">These are open to the whole industry. Anyone with an interest in the subject can respond before the closing date.</p>' +
