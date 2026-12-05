@@ -4145,6 +4145,13 @@ function recapSheet() {
 function tc(t) { return TYPE_COLOR[t] || 'var(--border-strong)'; }
 function typeTag(t) { return '<span class="tag" style="--tagc:' + tc(t) + '">' + esc(t) + '</span>'; }
 function face(p) { return p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy" data-ini="' + esc(initials(p.name)) + '" data-ini-cls="ini">' : '<span class="ini">' + esc(initials(p.name)) + '</span>'; }
+/* minutes from now until the summit's opening session starts (the first day's earliest session that isn't a meal);
+   the Summit tile and the countdown inside both count to it, so they always show the same days */
+function sumLeft(n, until) {
+  var first = S.sessions.filter(function (x) { return x.date === S.first && !MEALS.test(x.type) && !MEALS.test(x.title) && x.a >= 0; })
+    .reduce(function (m, x) { return Math.min(m, x.a); }, Infinity);
+  return until * 1440 - n.min + (isFinite(first) ? first : 0);
+}
 function isLive(x) { var n = nowAt(); return n.date === x.date && n.min >= x.a && n.min < x.b; }
 function sessCard(x) {
   var sp = sponsorFor(x), live = isLive(x), extra = '';
@@ -4187,7 +4194,7 @@ function renderHome() {
   var nonMeal = S.sessions.filter(function (x) { return !MEALS.test(x.type) && !MEALS.test(x.title); });
   var flip;
   if (until > 0) {
-    var mLeft = until * 1440 - n.min, dd = Math.floor(mLeft / 1440), hh = Math.floor((mLeft % 1440) / 60);
+    var mLeft = sumLeft(n, until), dd = Math.floor(mLeft / 1440), hh = Math.floor((mLeft % 1440) / 60);
     flip = flipUnit(dd, dd === 1 ? 'Day' : 'Days') + flipUnit(hh, hh === 1 ? 'Hour' : 'Hours') + flipUnit(mLeft % 60, 'Minutes');
   } else if (during) {
     flip = '<div class="unit"><div class="state">Day ' + (daysBetween(S.first, n.date) + 1) + '<small>of ' + ds.length + '</small></div><div class="lbl">' + esc(longDate(n.date)) + '</div></div>';
@@ -8107,7 +8114,8 @@ function widget(id) {
   if (id === 'summit') {
     if (!S.summit) return '<div class="wd w-summit wide"><span class="w-head">' + icon('i-lines') + '<span>MISMO Summit</span></span><span class="w-big">' + (S.loadErr ? 'Couldn\'t Load' : 'Coming Soon') + '</span><span class="w-sub">' + (S.loadErr ? esc(S.loadErr) : 'The next summit\'s agenda will be here once it\'s posted.') + '</span></div>';
     var n = nowAt(), until = daysBetween(n.date, S.first), during = n.date >= S.first && n.date <= S.last, big, sub;
-    if (until > 0) { big = '<b>' + until + '</b><i>' + (until === 1 ? 'Day' : 'Days') + ' to Go</i>'; sub = esc(S.summit.dates || ''); }
+    /* Jonna, Dec 5, 2026: the tile's days match the countdown inside (whole days until the opening session starts) */
+    if (until > 0) { var dl = Math.floor(sumLeft(n, until) / 1440); big = dl >= 1 ? '<b>' + dl + '</b><i>' + (dl === 1 ? 'Day' : 'Days') + ' to Go</i>' : '<b>Tomorrow</b>'; sub = esc(S.summit.dates || ''); }
     else if (during) {
       var live = S.sessions.filter(function (x) { return isLive(x) && !MEALS.test(x.type); });
       big = '<b>Day ' + (daysBetween(S.first, n.date) + 1) + '</b><i>of ' + days().length + '</i>'; sub = live.length ? 'On now: ' + esc(live[0].title) + (live.length > 1 ? ' and ' + (live.length - 1) + ' more' : '') : esc(longDate(n.date));
@@ -8177,10 +8185,10 @@ function widget(id) {
   if (id === 'groups') return wgTile();
   /* Jonna, Dec 5, 2026: the member count is the headline, live from the member directory, with a button to tap */
   if (id === 'lenders') return '<button type="button" class="wd w-mem lend mk" data-mem-open="iif">' + head() +
-    (MEMN ? '<span class="mk-big">' + MEMN.lend + '</span><span class="mk-lbl">Lender Members</span>' : '<span class="mk-big">$0.75</span><span class="mk-lbl">a Loan</span>') +
+    (MEMN ? '<span class="mk-big" data-k="lend" data-n="' + MEMN.lend + '">' + MEMN.lend + '</span><span class="mk-lbl">Lender Members</span>' : '<span class="mk-big">$0.75</span><span class="mk-lbl">a Loan</span>') +
     '<span class="mk-sub">' + (MEMN ? 'Just $0.75 a loan' : 'The Innovation Investment Fund') + '</span><span class="mk-go">Join Them' + icon('i-chev') + '</span>' + memHouse() + memRails() + '</button>';
   if (id === 'industry') return '<button type="button" class="wd w-mem ind mk" data-mem-open="ind">' + head() +
-    (MEMN ? '<span class="mk-big">' + MEMN.ind + '</span><span class="mk-lbl">Industry Members</span>' : '<span class="mk-big">4</span><span class="mk-lbl">Membership Levels</span>') +
+    (MEMN ? '<span class="mk-big" data-k="ind" data-n="' + MEMN.ind + '">' + MEMN.ind + '</span><span class="mk-lbl">Industry Members</span>' : '<span class="mk-big">4</span><span class="mk-lbl">Membership Levels</span>') +
     '<span class="mk-sub">Four levels from $' + Math.min.apply(null, MEM.levels.map(function (l) { return l.price; })) / 1000 + 'K</span><span class="mk-go">Find Your Level' + icon('i-chev') + '</span></button>';
   if (id === 'sponsor') return '<a class="wd w-spon wide" href="' + PROSP_URL + '">' + head() + '<span class="w-t">Sponsor a MISMO Summit</span><span class="wsp-sub">Put your company in front of the people who build the mortgage industry\'s standards.</span><span class="wsp-go">See the Opportunities' + icon('i-chev') + '</span><span class="wsp-art" aria-hidden="true">' + icon('i-banner') + '</span></a>';
   if (id === 'idea') return '<button type="button" class="wd w-idea" data-web="/submit-an-idea/" data-web-title="Submit an Idea">' + head() + '<span class="w-t">Have an idea for a standard?</span><span class="w-more"><span class="wm-p">Suggest a new standard or a change to an existing one.</span><span class="wm-art" aria-hidden="true">' + icon('i-bulb') + '</span></span><span class="w-sub">Tell the community</span></button>';
@@ -8818,7 +8826,29 @@ function renderPage(p) {
   paintScanBtn();
   if (keep && /-q$/.test(keep)) { var i = $('#' + keep); if (i) { i.focus(); try { i.setSelectionRange(caret, caret); } catch (e) {} } }
   if (p === 'home') S.flipped = true;
-  if (p === 'dash') { requestAnimationFrame(fitMore); setTimeout(fitMore, 500); }
+  if (p === 'dash') { requestAnimationFrame(fitMore); setTimeout(fitMore, 500); mkCount(); }
+}
+/* Jonna, Dec 5, 2026: the membership tiles' member counts count up from 0 the first time they come into view each time
+   the app is opened (not on every repaint; a repaint mid-count carries on where it was). With reduced motion, or no
+   IntersectionObserver, the number just shows. */
+var MK_RUN = {}, mkIO = null, MK_MS = 1400;
+function mkCount() {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  $$('#pg-dash .mk-big[data-n]').forEach(function (sp) {
+    var k = sp.getAttribute('data-k'), r = MK_RUN[k];
+    if (r && r.t0 && performance.now() - r.t0 >= MK_MS) return;   /* already counted this time: the number stays */
+    if (r && r.t0) { mkStep(sp, r); return; }                       /* counting now: carry on */
+    sp.textContent = '0';
+    if (!mkIO) mkIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; mkIO.unobserve(e.target);
+      var kk = e.target.getAttribute('data-k'), rr = MK_RUN[kk] = MK_RUN[kk] && MK_RUN[kk].t0 ? MK_RUN[kk] : { t0: performance.now() }; mkStep(e.target, rr); }); }, { threshold: 0.6 });
+    MK_RUN[k] = { t0: 0 }; mkIO.observe(sp);
+  });
+}
+function mkStep(sp, r) {
+  var n = +sp.getAttribute('data-n');
+  (function step() { if (!sp.isConnected) return; var f = Math.min(1, (performance.now() - r.t0) / MK_MS), e = 1 - Math.pow(1 - f, 3);
+    sp.textContent = String(Math.round(n * e)); if (f < 1) requestAnimationFrame(step); })();
 }
 /* a tile's extra lines show only as many whole lines as fit: nothing cut in half, no heading left on its own */
 function fitMore() {
