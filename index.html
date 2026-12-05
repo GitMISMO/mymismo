@@ -859,6 +859,37 @@ button.wxs-d[aria-expanded=true]{background:var(--surface-2)} button.wxs-d[aria-
 .cp-meter{display:block; height:6px; border-radius:3px; background:color-mix(in srgb, #74bfeb 22%, var(--surface-3)); overflow:hidden; margin:8px 0 6px}
 .cp-meter i{display:block; height:100%; border-radius:3px; background:#2477b8}
 .cp-meter.soon i{background:#d55a2b}
+.cph{position:relative; overflow:hidden; isolation:isolate; margin:0; padding:22px 20px 18px; color:#fff; background:radial-gradient(80% 110% at 100% 0%, rgba(169,216,243,.45), transparent 60%), linear-gradient(150deg, #2477b8 0%, #14486e 52%, #0d314c 100%)}
+.cph h2{font-family:var(--cond); font-size:clamp(32px, 9vw, 46px); line-height:1; letter-spacing:-.02em; margin:12px 0 0; color:#fff; max-width:72%}
+.cph > p{margin:6px 0 0; font-size:15px; font-weight:600; color:#e4f2fb; max-width:70%}
+.cph-k{display:inline-flex; align-items:center; gap:7px; padding:5px 10px; border-radius:6px; background:rgba(3,15,25,.28); border:1px solid rgba(228,242,251,.45); font-size:12.5px; font-weight:800; letter-spacing:.04em; color:#fff}
+.cph-k svg{width:15px; height:15px}
+.cph-doc{position:absolute; z-index:-1; right:-30px; top:12px; width:190px; height:auto; transform:rotate(9deg); pointer-events:none}
+.cph-doc .pg{fill:rgba(255,255,255,.12); stroke:rgba(255,255,255,.34); stroke-width:4}
+.cph-doc .ln{fill:none; stroke:rgba(255,255,255,.3); stroke-width:7; stroke-linecap:round}
+.cph-doc .mk{fill:none; stroke:#a9d8f3; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:140; stroke-dashoffset:140; animation:cph-draw 1.4s .3s ease-out forwards}
+.cph-doc .mk.ul{animation-delay:.9s}
+.cph-doc .pen rect, .cph-doc .pen path{fill:rgba(255,255,255,.9)} .cph-doc .pen path{fill:#a9d8f3}
+@keyframes cph-draw{to{stroke-dashoffset:0}}
+.cph-next{display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"k c" "t c" "w c"; align-items:center; column-gap:14px; margin-top:16px; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.96); color:#0d314c; box-shadow:0 8px 22px rgba(3,15,25,.25)}
+.cph-nk{grid-area:k; font-size:12px; font-weight:800; color:#2477b8} .cph-next > b{grid-area:t; font-size:15.5px; line-height:1.25; margin-top:2px} .cph-when{grid-area:w; font-size:13px; color:#456179; margin-top:3px}
+.cph-cd{grid-area:c; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:64px; padding:6px 8px; border-left:1px solid #d5e2ed}
+.cph-cd b{font-size:32px; line-height:1; font-weight:700; color:#0d314c} .cph-cd i{font-style:normal; font-size:11.5px; font-weight:700; color:#456179; margin-top:3px; white-space:nowrap}
+:root[data-theme="dark"] .cph-next{background:#0d2837; color:#e9f4fb} :root[data-theme="dark"] .cph-when, :root[data-theme="dark"] .cph-cd i{color:#a6c5d9} :root[data-theme="dark"] .cph-cd b{color:#e9f4fb} :root[data-theme="dark"] .cph-nk{color:#74bfeb} :root[data-theme="dark"] .cph-cd{border-color:#1f4a63}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cph-next{background:#0d2837; color:#e9f4fb} :root:not([data-theme="light"]) .cph-when, :root:not([data-theme="light"]) .cph-cd i{color:#a6c5d9} :root:not([data-theme="light"]) .cph-cd b{color:#e9f4fb} :root:not([data-theme="light"]) .cph-nk{color:#74bfeb} :root:not([data-theme="light"]) .cph-cd{border-color:#1f4a63} }
+@media (prefers-reduced-motion: reduce){ .cph-doc .mk{animation:none; stroke-dashoffset:0} }
+.cp-line{margin:12px 0 4px}
+.cp-track{position:relative; display:block; height:8px; border-radius:4px; background:var(--surface-3)}
+.cp-track > i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg, #74bfeb, #2477b8)}
+.cp-line.soon .cp-track > i{background:linear-gradient(90deg, #f08a5d, #d55a2b)}
+.cp-track > b{position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:var(--surface); border:3px solid #2477b8; box-shadow:0 0 0 4px color-mix(in srgb, #74bfeb 30%, transparent)}
+.cp-line.soon .cp-track > b{border-color:#d55a2b}
+.cp-track > b em{position:absolute; bottom:18px; left:50%; transform:translateX(-50%); font-style:normal; font-size:11px; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.cp-line{padding-top:16px}
+.cp-ends{display:flex; justify-content:space-between; margin-top:6px; font-size:11.5px; color:var(--ink-3)}
+.cp-ends span:last-child{text-align:right} .cp-ends b{display:block; font-size:13px; color:var(--ink); font-weight:600}
+.cp{position:relative; overflow:hidden}
+.cp::before{content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:#2477b8}
 .cps{display:flex; flex-direction:column; gap:12px; margin-top:12px}
 .cp{border:1px solid var(--border); border-radius:10px; background:var(--surface); padding:14px 16px}
 .cp h3{margin:8px 0 2px; font-size:17px; line-height:1.3; color:var(--ink)}
@@ -8234,16 +8265,32 @@ function cpTile(head) {
     '<span class="w-t">' + esc(x.name) + '</span>' +
     '<span class="w-sub">Closes ' + esc(cpDate(x.closes)) + (open.length > 1 ? ', and ' + (open.length - 1) + ' more open' : '') + '</span></button>';
 }
+function cpLine(x) {   /* the comment period as a line: opened, today, closes */
+  var all = x.opens ? daysBetween(x.opens, x.closes) : 0, gone = x.opens ? daysBetween(x.opens, nowAt().date) : 0;
+  var pct = all > 0 ? Math.max(3, Math.min(97, Math.round(gone / all * 100))) : 50, soon = daysBetween(nowAt().date, x.closes) < 7;
+  var md = function (iso) { var p = dparts(iso); return MON[p.m - 1] + ' ' + p.d; };
+  return '<div class="cp-line' + (soon ? ' soon' : '') + '"><span class="cp-track"><i style="width:' + pct + '%"></i><b style="left:' + pct + '%"><em>Today</em></b></span>' +
+    '<span class="cp-ends">' + (x.opens ? '<span>Opened<b>' + esc(md(x.opens)) + '</b></span>' : '<span></span>') + '<span>Closes<b>' + esc(md(x.closes)) + '</b></span></span></div>';
+}
+/* Jonna, Dec 5, 2026: "jazz up the pop up window": a header like the other windows (a marked-up page and pen on MISMO
+   blue, what closes next with its countdown), and each work product's comment period drawn as a line to today */
 function cpSheet() {
-  var open = cpOpen();
-  var h = '<div class="sheet-pad"><p class="lede">These are open to the whole industry. Anyone with an interest in the subject can respond before the closing date.</p>' +
+  var open = cpOpen(), x = open[0], n = x ? daysBetween(nowAt().date, x.closes) : 0;
+  var hero = '<section class="cph"><svg class="cph-doc" viewBox="0 0 220 250" aria-hidden="true"><rect class="pg" x="14" y="10" width="170" height="220" rx="10"/>' +
+    '<path class="ln" d="M40 52h110M40 76h118M40 100h96M40 124h112M40 148h80M40 172h104"/><path class="mk" d="M34 92q-8 10 0 20M150 120h30M172 112l8 8-8 8"/><path class="mk ul" d="M40 156q20 6 40 0t40 0"/>' +
+    '<g class="pen" transform="rotate(38 170 170)"><rect x="160" y="96" width="18" height="96" rx="5"/><path d="M160 192l9 20 9-20z"/></g></svg>' +
+    '<span class="cph-k">' + icon('i-edit') + 'Public Comment</span><h2>Open for Comment</h2>' +
+    '<p>' + (open.length ? (open.length === 1 ? '1 work product' : open.length + ' work products') + ' open now. Anyone can respond.' : 'New comment periods show up here the day they open.') + '</p>' +
+    (x ? '<div class="cph-next"><span class="cph-nk">Closing Next</span><b>' + esc(x.name) + '</b><span class="cph-when">' + esc(longDate(x.closes)) + '</span>' +
+      '<span class="cph-cd"><b>' + (n <= 0 ? '0' : n) + '</b><i>' + (n === 1 ? 'Day' : 'Days') + ' Left</i></span></div>' : '') + '</section>';
+  var h = hero + '<div class="sheet-pad"><p class="lede">These are open to the whole industry. Anyone with an interest in the subject can respond before the closing date.</p>' +
     (open.length ? '<div class="cps">' + open.map(function (x) {
-      return '<article class="cp"><div class="cp-tags"><span class="cp-tag' + (daysBetween(nowAt().date, x.closes) < 7 ? ' soon' : '') + '">' + esc(cpLeft(x)) + '</span><span class="cp-tag date">Closes ' + esc(cpDate(x.closes)) + '</span></div>' +
-        '<h3>' + esc(x.name) + '</h3>' + (x.workgroup ? '<div class="cp-wg">' + esc(x.workgroup) + '</div>' : '') + cpMeter(x) +
+      return '<article class="cp"><div class="cp-tags"><span class="cp-tag' + (daysBetween(nowAt().date, x.closes) < 7 ? ' soon' : '') + '">' + esc(cpLeft(x)) + '</span>' + (x.workgroup ? '<span class="cp-tag date">' + esc(x.workgroup) + '</span>' : '') + '</div>' +
+        '<h3>' + esc(x.name) + '</h3>' + cpLine(x) +
         (x.summary ? '<p>' + esc(x.summary) + '</p>' : '') +
-        '<p class="cp-when">' + (x.opens ? 'Opened ' + esc(cpDate(x.opens)) + '. ' : '') + (x.commentForm ? 'Use Comment to respond before the closing date.' : 'Send comments to info@mismo.org before the closing date.') + '</p>' +
+        (x.commentForm ? '' : '<p class="cp-when">Send comments to info@mismo.org before the closing date.</p>') +
         '<div class="d-actions">' + (x.commentForm ? (sameSite(x.commentForm) ? '<button type="button" class="btn primary" data-web="' + esc(x.commentForm) + '" data-web-title="' + esc('Comment: ' + x.name) + '">' + icon('i-edit') + 'Comment</button>' : '<a class="btn primary" href="' + esc(x.commentForm) + '" target="_blank" rel="noopener">' + icon('i-edit') + 'Comment</a>') : '<a class="btn primary" href="mailto:info@mismo.org?subject=' + encodeURIComponent('Comment: ' + x.name) + '">' + icon('i-mail') + 'Email a Comment</a>') +
-        '<a class="btn" href="' + SITE + '/standards-resources#std-comment" target="_blank" rel="noopener">' + icon('i-link') + 'See the Details</a></div></article>';
+        '<a class="btn" href="' + SITE + '/standards-resources#comment-' + encodeURIComponent(x.id || x.wr || '') + '" target="_blank" rel="noopener">' + icon('i-link') + 'See the Details</a></div></article>';
     }).join('') + '</div>' : '<div class="note">Nothing is open for comment right now. When a MISMO work product opens for public comment, it shows here with its closing date.</div>') +
     '<div class="d-actions" style="margin-top:16px"><a class="btn" href="' + SITE + '/standards-resources" target="_blank" rel="noopener">' + icon('i-link') + 'Standards & Resources on mismo.org</a></div></div>';
   openSheet('Open for Comment', h, { plain: true });
