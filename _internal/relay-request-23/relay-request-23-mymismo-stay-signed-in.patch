@@ -170,7 +170,7 @@
      if (subPath === '/push/send') return mm14send(event, proj, headers);
      return mm14subscribe(event, proj, headers, subPath === '/push/subscribe');
    }
-+  if (subPath.startsWith('/staff/')) {   /* relay request 23: staying signed in to MyMISMO, and the registration desk */
++  if (proj && proj.key === MM_PROJECT && subPath.startsWith('/staff/')) {   /* relay request 23: staying signed in to MyMISMO, and the registration desk */
 +    const mm = await mmConfig(proj).catch(() => null);
 +    if (!mm) return respond(404, { error: 'NOT_FOUND' });
 +    if (!process.env.AUTH_SECRET) return respond(500, { error: 'NO_AUTH_SECRET' });
