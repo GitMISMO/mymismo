@@ -7583,6 +7583,9 @@ function triviaBoard(all, srv) {
       var q = null;
       [true, false].some(function (fresh) { return want[r].some(function (w) {
         var pool = shuffle(all.filter(function (x) { return x.cat === c && (x.level || 2) === w && used.indexOf(x.id) < 0 && (seen.indexOf(x.id) < 0) === fresh; }));
+        /* Jonna, Dec 5, 2026 ("the exact same questions every time"): once a category's questions have all been played,
+           the one played longest ago comes back first, not a random one */
+        if (!fresh) pool.sort(function (a, b) { return seen.indexOf(a.id) - seen.indexOf(b.id); });
         if (pool.length) { q = pool[0]; used.push(q.id); return true; } return false; }); });
       if (!q) return null;
       var order = shuffle([0, 1, 2, 3]);
@@ -7725,7 +7728,7 @@ function triviaBoard(all, srv) {
     TVVOICE.stop(); if (ok) TVSFX.right(); else if (n < 0) TVSFX.timeup(); else TVSFX.wrong();
     var said = x.resp || x.choices;
     st.log.push({ q: x.q, ok: ok, pick: n >= 0 ? said[n] : '', right: said[x.right], pts: pts, clue: x.resp ? x.q.clue : '' });
-    if (!srv) { seen.push(x.q.id); save('trivia-seen', seen.filter(function (v, i, a) { return a.indexOf(v) === i; })); }
+    if (!srv) { seen = seen.filter(function (v) { return v !== x.q.id; }); seen.push(x.q.id); save('trivia-seen', seen); }   /* newest last, so the oldest comes back first */
     box.querySelectorAll('.tg-a').forEach(function (b, i) { b.disabled = true; if (i === x.right) b.classList.add('right'); else if (i === n) b.classList.add('wrong'); else b.classList.add('dim'); });
     var fx = document.createElement('div'); fx.className = 'tg-fx ' + (ok ? 'ok' : 'no');
     fx.innerHTML = ok ? '<b>+' + val.toLocaleString() + '</b><span>Correct!</span>' : '<b>' + (n < 0 ? 'Time\'s Up' : '&minus;' + val.toLocaleString()) + '</b><span>' + esc(said[x.right] || '') + '</span>';

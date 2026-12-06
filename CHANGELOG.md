@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-05: Trivia: 68 new questions for the three smallest categories (Bootcamp and Certification 17 to 46, Business Glossary 28 to 59, How MISMO Works 29 to 37), each with its official source; 356 in all. Once a category's questions have all been played, the Board brings back the one played longest ago instead of a random one.
 - 2026-12-05: Trivia: no sponsorship questions (Jonna); the one asking which company powers the AI Community of Practice is gone.
 - 2026-12-05: Trivia's Solo pop-up shows the Board's clock as 2:00 (it said 3:00; the round is 2 minutes).
 - 2026-12-05: Every place pop-up ends with the nearest other places of the same kind (More Places to Eat Nearby, More Things to Do Nearby), so there's no empty space under its buttons.
