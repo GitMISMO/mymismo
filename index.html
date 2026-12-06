@@ -2,6 +2,8 @@
 <html lang="en" class="boot">
 <head>
 <meta charset="utf-8">
+<!-- Page safety list (Content-Security-Policy, CN-243): the only places this page may load code from or send data to. tools/check_csp.mjs checks it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: mediastream:; connect-src 'self' data: blob: https://rgvdi67cg27o5kcmiytcqbqnrm0hmztx.lambda-url.us-east-1.on.aws https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.linkedin.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style>html.boot, html.boot body{background:#06202f}
 /* Jonna, Dec 5, 2026: the membership tiles lead with the member count, and both buttons sit level at the foot */
 .w-mem.mk{gap:0}

@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-06: Every MyMISMO page now carries a page safety list (Content-Security-Policy), so a script slipped into the page can't load code from elsewhere or send records anywhere but MISMO's own addresses; a new check fails if it's missing. Added DATA-INVENTORY.md, the list of personal data MyMISMO keeps (CN-243). Nothing on the screen changed.
 - 2026-12-05: Agenda: Tuesday's General Sessions are listed segment by segment, each with its own time, speakers and pop-up (On Stage, and The Whole Day's General Sessions), like every other session. Test Badge: staff registered in Aptify under their @mba.org address (Jonna, Kelly, Jonathan, Brian, Perry) now get their registration number when signed in with @mismo.org.
 - 2026-12-05: Session Check-In no longer offers MISMO Link Office Hours (it's drop-in). Attendance Now has Clear Test Check-Ins (tap twice) while check-in is still a staff test.
 - 2026-12-05: Trivia: 68 new questions for the three smallest categories (Bootcamp and Certification 17 to 46, Business Glossary 28 to 59, How MISMO Works 29 to 37), each with its official source; 356 in all. Once a category's questions have all been played, the Board brings back the one played longest ago instead of a random one.

@@ -1,0 +1,22 @@
+# MyMISMO's automatic checks on every change (CN-243): the page safety list (Content-Security-Policy) on every page,
+# waiting out GitHub's hourly limit, and touchpoint pictures. No browser and no keys needed.
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Page safety list (Content-Security-Policy)
+        run: node tools/check_csp.mjs
+      - name: Waiting out GitHub's hourly limit
+        run: node tests/test-ratelimit.mjs
+      - name: Touchpoint pictures
+        run: node tests/test-touchpic.mjs
