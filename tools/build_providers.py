@@ -278,6 +278,7 @@ def main(argv):
         sites += [t.get('url') for t in json.load(open('data/agenda-tags.json', encoding='utf-8')).get('tags', []) if (t.get('url') or '').startswith('https://')]
     except Exception as e:
         print('agenda tags', e)
+    guide_pages = []
     # the restaurants and things to do on Explore (from the Hotel and Travel guide): their home pages
     try:
         for sec in json.load(open('data/guide.json', encoding='utf-8')).get('sections', []):
@@ -285,6 +286,12 @@ def main(argv):
                 u = c.get('url') or ''
                 if u.startswith('https://') and host_of(u):
                     sites.append('https://' + urllib.parse.urlsplit(u).netloc + '/')
+                    # Jonna, Dec 5, 2026: a card that links to one page of a site (the St. Charles Streetcar's NORTA page)
+                    # gets a picture of that page, not of the site's home page (NORTA's home page showed a bus and a
+                    # holiday-gift ad); saved as host-<last part of the address>, which the app looks for first
+                    seg = urllib.parse.urlsplit(u).path.rstrip('/').split('/')[-1]
+                    if seg and re.match(r'^[a-z0-9-]+$', seg):
+                        guide_pages.append((host_of(u) + '-' + seg, u))
     except Exception as e:
         print('guide places', e)
     try:
@@ -301,8 +308,8 @@ def main(argv):
         seen.add(h)
         if peek(u, 'data/peeks', index):
             made += 1
-    # pages the app shows beside sessions (MISMO Link Office Hours shows the MISMO Link page)
-    for name, u in PAGES:
+    # pages the app shows beside sessions (MISMO Link Office Hours shows the MISMO Link page), and the guide's one-page links
+    for name, u in PAGES + guide_pages:
         if peek(u, 'data/peeks', index, name):
             made += 1
     os.makedirs('data/peeks', exist_ok=True)

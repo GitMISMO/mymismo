@@ -9113,7 +9113,10 @@ function homeOf(url) { try { return new URL(url).origin + '/'; } catch (e) { ret
 /* a place's own page when there's a picture of it (and the link goes to that page); otherwise its site's home page */
 function placePeek(url) {
   try { var u = new URL(url), seg = u.pathname.replace(/\/$/, '').split('/').pop(), key = u.hostname.replace(/^www\./, '') + '-' + seg;
-    if (seg && PEEKS && typeof PEEKS[key] === 'number') return sitePeek(url); } catch (e) {}
+    if (seg && PEEKS && typeof PEEKS[key] === 'number') return sitePeek(url);
+    /* Jonna, Dec 5, 2026: a card that links to one page of a site shows that page or no picture, never the site's home
+       page (the St. Charles Streetcar card showed NORTA's home page: a bus and a holiday-gift ad) */
+    if (seg) return ''; } catch (e) {}
   return sitePeek(homeOf(url));
 }
 function sitePeek(url, name) {

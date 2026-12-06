@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-05: A place card that links to one page of a site shows a picture of that page, or none, never the site's home page (the St. Charles Streetcar card showed NORTA's home page: a bus and a holiday-gift ad). The daily guide job now makes those page pictures.
 - 2026-12-05: The membership tiles' member counts count up from 0 when they come into view (once each time the app is opened). The Summit tile's Days to Go now matches the countdown inside: both count whole days until the opening session starts.
 - Dec 5, 2026: README: attendee sign-in, the directory and messages now say they wait on Relay Request 14 (with MBA IT for Monday, Dec 7, 2026; Jonna runs the relay), not relay request 13 for Perry (CN-217). Nothing in the app changed.
 - 2026-12-05: Membership tiles lead with the live member count (542 lender members, 250 industry members, from the member directory), with matching Join Them and Find Your Level buttons; no $ on the house.
