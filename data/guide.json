@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T20:57:48Z",
+ "updated": "2026-12-06T22:44:48Z",
  "source": "https://www.mismo.org/events/hotel",
  "summit": "MISMO Winter Summit",
  "dates": "January 11–14, 2027",
@@ -23,13 +23,13 @@
     },
     {
      "name": "What to Expect in January",
-     "text": "January averages a high of 63°F and a low of 46°F, and it is one of the wetter months — pack a rain jacket. Check-in is 4:00 PM and check-out is 11:00 AM."
+     "text": "January averages a high of 63°F and a low of 46°F, and it is one of the wetter months — pack a rain jacket."
     }
    ],
    "roomBlock": {
     "eyebrow": "MISMO Room Block",
     "title": "Reserve at the InterContinental New Orleans",
-    "text": "Book through the MISMO group link below to receive the discounted rate for January 11–14, 2027. The cut-off date is Monday, December 14, 2026. Rooms are released once the block is full or the cut-off date passes, whichever comes first."
+    "text": "Book through the MISMO group link below to receive the discounted rate for January 11–14, 2027. The cut-off date is Monday, December 14, 2026. Rooms are released once the block is full or the cut-off date passes, whichever comes first. Check-in is 4:00 PM and check-out is 11:00 AM."
    }
   },
   {
@@ -170,8 +170,8 @@
     {
      "name": "St. Charles Streetcar",
      "kind": "Ride",
-     "distance": "On site",
-     "url": "https://www.norta.com/ride-with-us/system-overview",
+     "distance": "Across the street",
+     "url": "https://www.neworleans.com/plan/transportation/streetcars/",
      "address": "Stops outside the hotel",
      "text": "The oldest continuously operating streetcar line in the world. Ride it uptown past the Garden District oaks."
     },
