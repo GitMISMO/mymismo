@@ -25,6 +25,8 @@
 
 .an .an-clear{width:100%; margin-top:12px; color:var(--bad); border-color:var(--border)}
 .an .an-clear svg{width:18px; height:18px}
+
+.sheet .gs-all{width:100%; margin-top:16px}
 </style><!-- Jonna, Nov 28, 2026: navy from the very first moment, so nothing flashes white before the opening screen -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyMISMO</title>
@@ -3741,7 +3743,15 @@ function build(feed, spons) {
 }
 function lastName(n) { var p = String(n).replace(/,.*$/, '').trim().split(/\s+/); return p[p.length - 1] || n; }
 function days() { var seen = {}, out = []; S.sessions.forEach(function (x) { if (!seen[x.date]) { seen[x.date] = 1; out.push({ date: x.date, day: x.day }); } }); return out; }
-function sessionById(id) { for (var i = 0; i < S.sessions.length; i++) if (S.sessions[i].id === id) return S.sessions[i]; return null; }
+function sessionById(id) { for (var i = 0; i < S.sessions.length; i++) if (S.sessions[i].id === id) return S.sessions[i]; if (/^gsx:/.test(id)) return gsSegs().filter(function (x) { return x.id === id; })[0] || null; return null; }
+/* Jonna, Dec 5, 2026 ("Why are Tuesday general sessions a pop up window and not like the rest of the agenda"): each
+   General Session segment is its own row on the Agenda, with its own time, speakers and pop-up, like every other session */
+function gsSegs() {
+  var gsx = gsSession(); if (!gsx || !S.gs || !S.gs.items.length) return [];
+  return S.gs.items.filter(function (g) { return !g.brk && !/lunch/i.test(g.kind + ' ' + g.title) && g.title; }).map(function (g) {
+    return { id: 'gsx:' + g.i, seg: g, parent: gsx.id, day: gsx.day, date: gsx.date, a: g.a, b: g.b || g.a + 20, type: 'General Session', kind: g.kind || '', title: g.title, room: gsx.room || '', desc: g.desc || '', sponsor: g.sponsor || '', menu: '' };
+  });
+}
 /* The website agenda's own logos ("Powered by Viant Eye", a sponsored workgroup) for a session: same day, same start. */
 function startMin(t) { var m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(t || ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : -1; }
 function webTags(x) {
@@ -4161,7 +4171,10 @@ function sumLeft(n, until) {
 function isLive(x) { var n = nowAt(); return n.date === x.date && n.min >= x.a && n.min < x.b; }
 function sessCard(x) {
   var sp = sponsorFor(x), live = isLive(x), extra = '';
-  if (x.type === 'General Session' && S.gs && S.gs.items.length) {
+  if (x.seg) {
+    if (x.seg.people.length) extra += '<span class="faces">' + x.seg.people.slice(0, 6).map(face).join('') + '</span>';
+    if (x.kind) extra += '<span class="vchip">' + esc(x.kind) + '</span>';
+  } else if (x.type === 'General Session' && S.gs && S.gs.items.length) {
     var ppl = gsPeople();
     extra += '<span class="faces">' + ppl.slice(0, 6).map(face).join('') + '</span><span class="spons gs-tease">See who\'s on stage, and when</span>';   /* Jonna, Nov 27, 2026: a line that makes you tap, not counts */
   }
@@ -4169,7 +4182,7 @@ function sessCard(x) {
   if (groupVideo(x)) extra += '<span class="vchip">' + icon('i-play') + 'Group Video</span>';
   if (SLIDES[x.id]) extra += '<span class="vchip">' + icon('i-file') + 'Slides</span>';
   if (sp.length) extra += '<span class="spline"><span class="spons">' + esc(spLabel(x)) + '</span>' + spChips(sp) + '</span>';
-  else if (x.type === 'General Session' && gsSponsors().length) extra += '<span class="spline"><span class="spons">Segments sponsored by</span>' + spChips(gsSponsors()) + '</span>';
+  else if (x.type === 'General Session' && !x.seg && gsSponsors().length) extra += '<span class="spline"><span class="spons">Segments sponsored by</span>' + spChips(gsSponsors()) + '</span>';
   return '<div class="sess' + (live ? ' live' : '') + '" style="--tagc:' + tc(x.type) + '"><span class="bar"></span>' +
     '<button type="button" class="body" data-open="s:' + esc(x.id) + '">' +
       '<div class="t">' + esc(x.title) + '</div>' +
@@ -4482,7 +4495,8 @@ function renderAgenda() {
   if (!S.day || !ds.some(function (d) { return d.date === S.day; })) S.day = (ds.filter(function (d) { return d.date === n.date; })[0] || ds[0] || {}).date || '';
   var types = []; S.sessions.forEach(function (x) { if (types.indexOf(x.type) < 0) types.push(x.type); }); types.sort();
   var q = S.q.trim().toLowerCase();
-  var list = S.sessions.filter(function (x) {
+  var segs = gsSegs(), pool = segs.length ? S.sessions.filter(function (x) { return x.id !== segs[0].parent; }).concat(segs).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); }) : S.sessions;
+  var list = pool.filter(function (x) {
     if (!q && x.date !== S.day) return false;
     if (S.type && x.type !== S.type) return false;
     if (q && (x.title + ' ' + x.room + ' ' + x.type + ' ' + x.sponsor + ' ' + x.desc).toLowerCase().indexOf(q) < 0) return false;
@@ -4498,7 +4512,7 @@ function renderAgenda() {
     types.map(function (t) { return '<button type="button" class="chip" data-type="' + esc(t) + '" aria-pressed="' + (S.type === t) + '" style="--tagc:' + tc(t) + '"><i></i>' + esc(t) + '</button>'; }).join('') + '</div>';
   if (!list.length) {
     h += '<div class="note">Nothing matches <b>' + esc(S.q || S.type) + '</b>' + (q ? '' : ' on ' + esc(longDate(S.day))) + '. Here is the whole of ' + esc(longDate(S.day)) + '.</div>';
-    list = S.sessions.filter(function (x) { return x.date === S.day; });
+    list = pool.filter(function (x) { return x.date === S.day; });
   }
   /* Jonna, Nov 27, 2026: the Champions Lounge has no time; it sits at the top of each day it's open so Champions know where it is */
   if (!q && !S.type) h += lounges(S.day);
@@ -4605,6 +4619,12 @@ function canPreviewAttendees() {
   var acc = st.access || {};
   return !!(acc['summit-hq'] || appStaff(st));   /* the list itself is read from Summit HQ */
 }
+function sameStaff(a, b) {
+  a = String(a || '').trim().toLowerCase(); b = String(b || '').trim().toLowerCase(); if (!a || !b) return false;
+  if (a === b) return true;
+  var x = a.split('@'), y = b.split('@'), ours = /^(mismo\.org|mba\.org)$/;
+  return x[0] === y[0] && ours.test(x[1] || '') && ours.test(y[1] || '');
+}
 function loadPreviewAttendees() {
   if (PV.state) return; PV.state = 'loading';
   var tok = staffToken();
@@ -4619,7 +4639,9 @@ function loadPreviewAttendees() {
       (s && s.people || []).forEach(function (p) {
         var regs = Array.isArray(p.reg) ? p.reg : p.reg ? [p.reg] : [];
         regs.forEach(function (n) { PV.hasReg = true; PV.byReg[String(n)] = { name: ((p.first || '') + ' ' + (p.last || '')).trim(), title: p.title || '', company: p.company || '' }; });
-        if (meE && p.e === meE && regs.length && !PV.myReg) PV.myReg = String(regs[0]);
+        /* Jonna, Dec 5, 2026: staff sign in with @mismo.org but are often registered in Aptify with @mba.org (Jonna's own
+           registration is jcritchley@mba.org), so either address finds your registration number */
+        if (meE && regs.length && !PV.myReg && sameStaff(p.e, meE)) PV.myReg = String(regs[0]);
       });
       PV.people = (s && s.people || []).map(function (p, i) { var rg = Array.isArray(p.reg) ? p.reg : p.reg ? [p.reg] : []; return { id: 'pv' + i, name: ((p.first || '') + ' ' + (p.last || '')).trim(), title: p.title || '', company: p.company || '', reg: rg[0] ? String(rg[0]) : '', photo: 0, joined: false, preview: true }; })
         .filter(function (p) { return p.name; });
@@ -5449,7 +5471,7 @@ function testBadge() {
   var el = openSheet('My Test Badge', '<div class="sheet-pad tb-wrap"><div class="tbg"><div class="tbg-first">' + esc(firstName() || '') + '</div><div class="tbg-name">' + esc((st && st.name) || '') + '</div><div class="tbg-co">MISMO</div>' +
     '<div class="tbg-code">' + (n ? c39Svg(n) : '') + '</div><div class="tbg-n">' + esc(n || '') + '</div></div>' +
     (n ? '<p class="sc-fine">Your ' + esc(S.summit ? S.summit.name : 'summit') + ' registration number, the same barcode your name tag will have. Hold this up to another phone\'s scanner.</p>'
-      : '<div class="field"><label for="tb-n">Badge Number</label><input id="tb-n" inputmode="numeric" maxlength="10" placeholder="The number under a name tag\'s barcode"></div><p class="sc-fine">Your registration number shows here once Summit HQ adds registration numbers to the attendee list. Until then, type the number from any name tag to test the scanner.</p>') +
+      : '<div class="field"><label for="tb-n">Badge Number</label><input id="tb-n" inputmode="numeric" maxlength="10" placeholder="The number under a name tag\'s barcode"></div><p class="sc-fine">Your registration number shows here once you\'re registered for the summit in Aptify (it comes over each morning). Until then, type the number from any name tag to test the scanner.</p>') +
     '</div>', { plain: true });
   var inp = el.querySelector('#tb-n');
   if (inp) inp.addEventListener('input', function () { var v = inp.value.replace(/\D/g, ''); el.querySelector('.tbg-code').innerHTML = v ? c39Svg(v) : ''; el.querySelector('.tbg-n').textContent = v; });
@@ -9077,7 +9099,14 @@ function sessionSheet(id) {
       (gp.about ? '<span>' + esc(gp.about) + '</span>' : '') + (gp.meets && /^Meets (every|\d|1st|2nd|3rd|4th|monthly|weekly)/i.test(gp.meets) ? '<em>' + icon('i-clock') + esc(gp.meets) + '</em>' : '') +
       '<strong>' + (mc ? 'Open the Group in MISMO Connect' : 'Visit the Group\'s Page on mismo.org') + icon('i-link') + '</strong></span></a>';
   });
-  if (x.type === 'General Session' && S.gs && S.gs.items.length) {
+  if (x.seg && x.seg.people.length) {
+    h += '<div class="d-h">On Stage</div><div class="ro-people">' + x.seg.people.map(function (p) {
+      return '<button type="button" class="pp" data-open="p:' + esc(slug(p.name)) + '">' + (p.photo ? '<img class="avatar" src="' + esc(p.photo) + '" alt="" loading="lazy" data-ini="' + esc(initials(p.name)) + '" data-ini-cls="avatar">' : '<span class="avatar">' + esc(initials(p.name)) + '</span>') +
+        '<span><div class="n">' + esc(p.name) + (p.role ? ' <span class="tag">' + esc(p.role) + '</span>' : '') + '</div><div class="r">' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></span></button>';
+    }).join('') + '</div>';
+  }
+  if (x.seg) h += '<button type="button" class="btn gs-all" data-open="s:' + esc(x.parent) + '">' + icon('i-list') + 'The Whole Day\'s General Sessions</button>';
+  if (x.type === 'General Session' && !x.seg && S.gs && S.gs.items.length) {
     h += '<div class="d-h">Running Order</div><div class="ro">' + S.gs.items.map(function (g) {
       var cp = clockParts(g.a);
       if (g.brk) return '<div class="ro-item brk"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + '</span></div><div><b>' + esc(g.title || g.kind) + '</b>' + brkMore(g) + '</div></div>';
