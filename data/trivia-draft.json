@@ -1,6 +1,6 @@
 {
  "status": "draft",
- "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be. Dec 3, 2026: kept real Jeopardy style (the detailed clue on the square, short \"What is...?\" replies); q250's clue made more specific. Dec 5, 2026: added 96 mortgage questions (Mortgage Industry and Life of Loan, easy to hard) so the Board repeats less; each names the official page it comes from (CFPB, HUD, VA, USDA, FHFA, Ginnie Mae, MERS and others).",
+ "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be. Dec 3, 2026: kept real Jeopardy style (the detailed clue on the square, short \"What is...?\" replies); q250's clue made more specific. Dec 5, 2026: added 96 mortgage questions (Mortgage Industry and Life of Loan, easy to hard) so the Board repeats less; each names the official page it comes from (CFPB, HUD, VA, USDA, FHFA, Ginnie Mae, MERS and others). Dec 5, 2026: no questions about sponsors or sponsorships (Jonna); q133 (which company powers the AI Community of Practice) removed.",
  "questions": [
   {
    "id": "q01",
@@ -2394,27 +2394,6 @@
     "What is MISMO Link?",
     "What is the MERS eRegistry?",
     "What is the UCD Collection Solution?"
-   ]
-  },
-  {
-   "id": "q133",
-   "cat": "How MISMO Works",
-   "q": "Which company powers MISMO's Artificial Intelligence (AI) Community of Practice?",
-   "choices": [
-    "Cotality",
-    "Fannie Mae",
-    "Viant Eye",
-    "Experian"
-   ],
-   "answer": 0,
-   "source": "https://www.mismo.org/get-involved/workgroup/artificial-intelligence-(ai)-community-of-practice-(cop)",
-   "level": 3,
-   "clue": "This company powers MISMO's Artificial Intelligence (AI) Community of Practice.",
-   "responses": [
-    "What is Cotality?",
-    "What is Fannie Mae?",
-    "What is Viant Eye?",
-    "What is Experian?"
    ]
   },
   {
