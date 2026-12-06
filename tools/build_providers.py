@@ -162,7 +162,7 @@ CLOSE_POPUPS = r"""
 def shoot(url):
     """A 1200 x 900 picture of url taken by our own browser now, with pop-ups closed; None if it can't be taken."""
     try:
-        if 'page' not in _PW:
+        if 'ctx' not in _PW:
             from playwright.sync_api import sync_playwright
             _PW['pw'] = sync_playwright().start()
             _PW['b'] = _PW['pw'].chromium.launch()
@@ -200,8 +200,6 @@ def peek(url, out_dir, index, name=None):
     path = os.path.join(out_dir, host + '.jpg')
     if host in index.get('_kept', {}) and os.path.exists(path):   # captured by hand (the site blocks the screenshot service)
         return True
-    if host in blocked and time.time() - blocked[host] < 7 * 86400:
-        return False
     ours = index.setdefault('_ours', {})   # pictures our own browser took; one from the screenshot service is tried again next run
     if os.path.exists(path) and host in ours and time.time() - index.get(host, 0) < 3 * 86400:   # every 3 days (was 7), so a holiday banner goes soon after the holiday
         return True
@@ -220,6 +218,8 @@ def peek(url, out_dir, index, name=None):
             index[host] = int(time.time()); ours[host] = 1
             return True
         print('  our browser got a bot check or error page:', host)
+    if host in blocked and time.time() - blocked[host] < 7 * 86400:   # the screenshot service is tried again after a week
+        return False
     src = 'https://s0.wp.com/mshots/v1/' + urllib.parse.quote(url, safe='') + '?w=1200&h=900'
     for n in range(8):
         try:
