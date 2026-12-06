@@ -7203,7 +7203,7 @@ function tvSoloSheet() {
     ['i-cert', 'Finish With the Final Square', 'See its category, wager up to your score, then answer to win or lose your wager.']];
   var el = openSheet('Solo', '<div class="sheet-pad tv tv-solo">' +
     '<div class="tvb"><div class="tvb-stage"><div class="tvb-art" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(function (k) { return '<span class="tvb-col" style="--k:' + k + '"><i></i>' + [200, 400, 600, 800, 1000].map(function (v, r) { return '<em style="--r:' + r + '">' + v + '</em>'; }).join('') + '</span>'; }).join('') + '</div>' +
-    '<span class="tvb-clock" aria-hidden="true">' + icon('i-clock') + '3:00</span></div>' +
+    '<span class="tvb-clock" aria-hidden="true">' + icon('i-clock') + '2:00</span></div>' +
     '<div class="tvb-txt"><b>Solo</b><p>Just you, the Board and the clock. Rack up points, nail the Final Square and climb the leaderboard.</p>' +
     '<span class="tvb-chip" id="tvb-chip">' + icon('i-clock') + 'Checking the leaderboard…</span></div></div>' +
     (test ? '<button type="button" class="tv-go big tvb-go" data-tv-board>' + icon('i-play') + 'Play the Board</button>' : '<button type="button" class="tv-go big tvb-go off" disabled>' + icon('i-lock') + 'Play the Board: Opens Soon</button>') +

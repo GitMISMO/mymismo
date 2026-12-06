@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-05: Trivia's Solo pop-up shows the Board's clock as 2:00 (it said 3:00; the round is 2 minutes).
 - 2026-12-05: Every place pop-up ends with the nearest other places of the same kind (More Places to Eat Nearby, More Things to Do Nearby), so there's no empty space under its buttons.
 - 2026-12-05: Website pictures on place and provider cards are taken by MyMISMO's own browser each run, with pop-ups, cookie bars and chat bubbles closed, and retaken every 3 days (was a screenshot service's copy, up to weeks old: Audubon's showed a Thanksgiving pop-up in December).
 - 2026-12-05: A place card that links to one page of a site shows a picture of that page, or none, never the site's home page (the St. Charles Streetcar card showed NORTA's home page: a bus and a holiday-gift ad). The daily guide job now makes those page pictures.
