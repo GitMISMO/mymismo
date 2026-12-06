@@ -22,6 +22,9 @@
 
 .sheet .pl-more{margin-top:22px}
 .sheet .prail{margin:0 -16px; padding:4px 16px 18px; scroll-padding:0 16px}
+
+.an .an-clear{width:100%; margin-top:12px; color:var(--bad); border-color:var(--border)}
+.an .an-clear svg{width:18px; height:18px}
 </style><!-- Jonna, Nov 28, 2026: navy from the very first moment, so nothing flashes white before the opening screen -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyMISMO</title>
@@ -5512,14 +5515,16 @@ function loadCheckinSessions() {
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (j) {
       var d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content), function (c) { return c.charCodeAt(0); }))), sm = d.summits && d.summits[S.sid];
-      CIS.list = (sm && sm.sessions || []).filter(function (x) { return x.code && x.date && x.start != null; })
+      CIS.list = (sm && sm.sessions || []).filter(function (x) { return x.code && x.date && x.start != null && !NO_CHECKIN.test(x.name || ''); })
         .map(function (x) { return { id: 'tp:' + x.code, code: x.code, name: x.name, room: x.room || '', fac: x.facilitator || '', date: x.date, a: x.start, b: x.end }; });
       CIS.state = 'ready';
     }).catch(function (e) { CIS.state = e === 429 ? '' : 'none'; });   /* CN-117: after a rate limit, read again next time */
 }
+/* Jonna, Dec 5, 2026: sessions nobody is scanned into (MISMO Link Office Hours is drop-in) */
+var NO_CHECKIN = /^MISMO Link Office Hours/i;
 function ciSessions() {
   if (CIS.list.length) return CIS.list;
-  return S.sessions.filter(function (x) { return !/^(break|lunch|breakfast|reception)/i.test(x.title || ''); }).map(function (x) { return { id: x.id, name: x.title, room: x.room || '', date: x.date, a: x.a, b: x.b }; });
+  return S.sessions.filter(function (x) { return !/^(break|lunch|breakfast|reception)/i.test(x.title || '') && !NO_CHECKIN.test(x.title || ''); }).map(function (x) { return { id: x.id, name: x.title, room: x.room || '', date: x.date, a: x.a, b: x.b }; });
 }
 function ciById(id) { var l = ciSessions(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; var x = sessionById(id); return x ? { id: x.id, name: x.title, room: x.room || '', date: x.date, a: x.a, b: x.b } : null; }
 function checkinDefault() {
@@ -6202,8 +6207,16 @@ function attendanceSheet() {
         var on = live.indexOf(s) >= 0;
         return '<button type="button" class="an-row' + (on ? ' live' : '') + '" data-ci-open="' + esc(s.x.id) + '"><span class="an-t"><b>' + esc(s.x.name) + '</b><span>' + esc(DOW[dparts(s.x.date).dow].slice(0, 3) + ', ' + span(s.x.a, s.x.b) + (s.x.room ? ', ' + s.x.room : '')) + (on ? '<em><i></i>On now</em>' : '') + '</span></span><span class="an-n">' + s.n + '</span><span class="an-bar"><i style="width:' + Math.round(s.n / max * 100) + '%"></i></span></button>'; }).join('') + '</div>' : '<div class="mx-empty">' + icon('i-scan') + '<b>No check-ins yet</b><span>Open Session Check-In and scan name tags at the door.</span></div>') +
       (topCo.length ? '<h3 class="wg-h">Most Checked-In Companies</h3><div class="an-cos">' + topCo.map(function (k) { return '<div><span>' + esc(k) + '</span><b>' + cos[k] + '</b></div>'; }).join('') + '</div>' : '') +
-      '<button type="button" class="btn primary scl-new" data-ci-go>' + icon('i-scan') + 'Session Check-In</button>';
+      '<button type="button" class="btn primary scl-new" data-ci-go>' + icon('i-scan') + 'Session Check-In</button>' +
+      /* Jonna, Dec 5, 2026: staff testing can clear this phone's test check-ins (two taps, so it can't happen by accident) */
+      (!SYNC.all && myCheckins().length ? '<button type="button" class="btn an-clear" data-an-clear>' + icon('i-x') + (clearArm ? 'Tap Again to Clear ' + myCheckins().length + ' Test Check-In' + (myCheckins().length === 1 ? '' : 's') : 'Clear Test Check-Ins') + '</button>' : '');
   }
+  var clearArm = 0;
+  box.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-an-clear]')) return;
+    if (clearArm && Date.now() - clearArm < 5000) { drop(checkinsKey()); clearArm = 0; paint(); mxToast('Test check-ins cleared from this phone'); return; }
+    clearArm = Date.now(); paint(); setTimeout(function () { if (clearArm && Date.now() - clearArm >= 5000) { clearArm = 0; if (el.isConnected) paint(); } }, 5100);
+  });
   /* everyone's check-ins when the relay part is live (relay request 17) */
   /* CN-117: everyone's check-ins every 2 minutes (3 when idle), nothing while hidden, a catch-up read when it shows again;
      this phone's own show at once */
