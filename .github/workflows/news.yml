@@ -6,7 +6,7 @@ name: News
 # and the job fails so the Failure Watcher sees it.
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'   # Jonna, Dec 6, 2026: website changes reach the app within minutes (was every 15)
   workflow_dispatch:
   push:
     branches: [main]

@@ -1,0 +1,36 @@
+name: Website Watch
+# Jonna, Dec 6, 2026 ("i want mymismo updates from the website to happen as soon as the website is updated"):
+# every 5 minutes this reads the website pages MyMISMO copies (Hotel and Travel, Summit, Agenda, Workgroups, Meeting
+# Schedule, Educational Offerings, About and Leadership) and saves a new copy only when a page actually changed, so a
+# website edit reaches the app within about 5 to 10 minutes (GitHub sometimes starts scheduled jobs a few minutes late).
+# The slower work (pictures of providers' and places' websites, sponsor logo checks) stays in the Hotel and Travel Guide
+# job, morning and afternoon. The News page has its own 5-minute job (news.yml).
+# If a page can't be read, nothing is overwritten: the app keeps the last good copy and the job fails for the Failure Watcher.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: guide
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the website pages MyMISMO copies
+        run: python3 tools/build_guide.py || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"
+      - name: Save, only if a page changed
+        run: |
+          git config user.name "MyMISMO Website Watch"
+          git config user.email "jcritchley@mismo.org"
+          git add -A data/
+          if git diff --cached --quiet; then echo "No change on the website."; else git commit -m "From the website: $(git diff --cached --name-only | sed 's|data/||' | paste -sd ', ')" && for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done; fi
+      - name: Storage watch (no saved file over 716,800 bytes, 70% of the relay's 1 MB)
+        run: node tools/check_storage.mjs data
+      - name: Fail if a page couldn't be read
+        if: env.WATCH_FAILED == '1'
+        run: exit 1

@@ -4,7 +4,8 @@ name: Hotel and Travel Guide
 # page's session logos (www.mismo.org/events/agenda) into data/agenda-tags.json, and the MISMO team and Board headshots
 # (About MISMO and MISMO Leadership) into data/faces.json for the attendee list, and the workgroup sponsors on the
 # Workgroup Meeting Schedule (www.mismo.org/get-involved/meeting-schedule) into data/wg-sponsors.json for Join a Workgroup.
-# The News page has its own job (news.yml), every 15 minutes.
+# The News page has its own job (news.yml), every 5 minutes, and Website Watch (website-watch.yml) re-reads these pages every
+# 5 minutes so a website edit reaches the app within minutes; this job also does the slower pictures and logo checks.
 # Runs every morning and afternoon, whenever this job or its script changes, and by hand (Run workflow).
 # If a page can't be read or comes back without what the app needs, that file isn't written and the job
 # fails, so the app keeps the last good guide and the Failure Watcher picks it up.
