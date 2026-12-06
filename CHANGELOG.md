@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-05: Website pictures on place and provider cards are taken by MyMISMO's own browser each run, with pop-ups, cookie bars and chat bubbles closed, and retaken every 3 days (was a screenshot service's copy, up to weeks old: Audubon's showed a Thanksgiving pop-up in December).
 - 2026-12-05: A place card that links to one page of a site shows a picture of that page, or none, never the site's home page (the St. Charles Streetcar card showed NORTA's home page: a bus and a holiday-gift ad). The daily guide job now makes those page pictures.
 - 2026-12-05: The membership tiles' member counts count up from 0 when they come into view (once each time the app is opened). The Summit tile's Days to Go now matches the countdown inside: both count whole days until the opening session starts.
 - Dec 5, 2026: README: attendee sign-in, the directory and messages now say they wait on Relay Request 14 (with MBA IT for Monday, Dec 7, 2026; Jonna runs the relay), not relay request 13 for Perry (CN-217). Nothing in the app changed.

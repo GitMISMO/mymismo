@@ -34,7 +34,8 @@ jobs:
         run: python3 tools/build_guide.py || echo "GUIDE_FAILED=1" >> "$GITHUB_ENV"
       - name: Read the certified providers' pages and make the home-page pictures
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow playwright
+          python3 -m playwright install --with-deps chromium > /dev/null || echo "No browser: pictures fall back to the screenshot service"
           sudo apt-get install -y -qq tesseract-ocr > /dev/null || echo "No tesseract: pictures are checked by how blank they are only"
           python3 tools/build_providers.py || echo "GUIDE_FAILED=1" >> "$GITHUB_ENV"
       - name: Which sponsor logos have a see-through background (for dark mode)

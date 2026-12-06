@@ -134,6 +134,61 @@ def bad_picture(im):
     return white > 0.97
 
 
+_PW = {}
+CLOSE_POPUPS = r"""
+() => {
+  const vw = innerWidth, vh = innerHeight;
+  const words = /^(close|dismiss|no thanks|not now|maybe later|reject all|decline|deny|only necessary|necessary only|continue without accepting|×|✕|x)$/i;
+  for (const el of document.querySelectorAll('button, [role=button], [aria-label]:not(a[href])')) {
+    const t = (el.getAttribute('aria-label') || el.textContent || '').trim();
+    const r = el.getBoundingClientRect();
+    if (r.width && r.height && words.test(t)) { try { el.click(); } catch (e) {} }
+  }
+  /* anything still floating over the page (a dialog, a cookie bar, a chat bubble, a sign-up box) is taken away */
+  for (const el of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' && cs.position !== 'sticky' && el.getAttribute('role') !== 'dialog' && el.getAttribute('aria-modal') !== 'true') continue;
+    const r = el.getBoundingClientRect(), tag = el.tagName;
+    if (tag === 'HEADER' || tag === 'NAV' || el.closest('header, nav')) continue;           /* keep the site's own menu bar */
+    if (r.top <= 2 && r.height < vh * 0.2 && r.width > vw * 0.8 && !/cookie|consent|banner|alert|notice|promo/i.test(el.className + ' ' + el.id)) continue;
+    el.remove();
+  }
+  for (const el of [document.documentElement, document.body]) { el.style.overflow = 'auto'; el.style.filter = 'none'; }
+  window.scrollTo(0, 0);
+}
+"""
+
+
+def shoot(url):
+    """A 1200 x 900 picture of url taken by our own browser now, with pop-ups closed; None if it can't be taken."""
+    try:
+        if 'page' not in _PW:
+            from playwright.sync_api import sync_playwright
+            _PW['pw'] = sync_playwright().start()
+            _PW['b'] = _PW['pw'].chromium.launch()
+            _PW['ctx'] = _PW['b'].new_context(viewport={'width': 1200, 'height': 900}, locale='en-US', timezone_id='America/Chicago',
+                                              user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36')
+        pg = _PW['ctx'].new_page()
+        try:
+            pg.goto(url, wait_until='domcontentloaded', timeout=45000)
+            try:
+                pg.wait_for_load_state('networkidle', timeout=15000)
+            except Exception:
+                pass
+            pg.wait_for_timeout(3500)                 # pop-ups usually arrive a moment after the page
+            pg.keyboard.press('Escape')
+            pg.evaluate(CLOSE_POPUPS)
+            pg.wait_for_timeout(800)
+            pg.evaluate(CLOSE_POPUPS)                 # some close one box and open another
+            pg.wait_for_timeout(500)
+            return pg.screenshot(type='png')
+        finally:
+            pg.close()
+    except Exception as e:
+        print('  our browser could not take the picture:', url, str(e)[:160])
+        return None
+
+
 def peek(url, out_dir, index, name=None):
     """Save a 600x450 picture of url's home page; True when saved (or already fresh, under a week old).
     A site that shows a bot check or an error instead of its home page is recorded in index['_blocked'] and gets no
@@ -147,9 +202,24 @@ def peek(url, out_dir, index, name=None):
         return True
     if host in blocked and time.time() - blocked[host] < 7 * 86400:
         return False
-    if os.path.exists(path) and time.time() - index.get(host, 0) < 7 * 86400:
+    ours = index.setdefault('_ours', {})   # pictures our own browser took; one from the screenshot service is tried again next run
+    if os.path.exists(path) and host in ours and time.time() - index.get(host, 0) < 3 * 86400:   # every 3 days (was 7), so a holiday banner goes soon after the holiday
         return True
     from PIL import Image
+    # Jonna, Dec 5, 2026 ("I don't think this is right": NORTA's picture showed a bus and a holiday-gift ad, Audubon's a
+    # Thanksgiving pop-up on Dec 5): pictures are taken by our own browser here, today, with pop-ups closed. The old
+    # screenshot service kept its own copies for weeks; it's used only when our browser can't open the page.
+    b = shoot(url)
+    if b:
+        im = Image.open(io.BytesIO(b))
+        if not bad_picture(im):
+            blocked.pop(host, None)
+            im = im.convert('RGB').resize((600, 450), Image.LANCZOS)
+            os.makedirs(out_dir, exist_ok=True)
+            im.save(path, 'JPEG', quality=78, optimize=True, progressive=True)
+            index[host] = int(time.time()); ours[host] = 1
+            return True
+        print('  our browser got a bot check or error page:', host)
     src = 'https://s0.wp.com/mshots/v1/' + urllib.parse.quote(url, safe='') + '?w=1200&h=900'
     for n in range(8):
         try:
