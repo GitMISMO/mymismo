@@ -19,6 +19,9 @@
 .w-mem.ind.mk .mk-go{background:#2477b8; color:#fff; box-shadow:0 4px 12px -4px rgba(36,119,184,.5)}
 .w-mem.lend.mk .wm-house{width:min(50%, 130px); bottom:30px; opacity:.9}
 @media (max-width:374px){ .w-mem.mk .mk-big{font-size:40px} .w-mem.mk .mk-go{font-size:12px; padding:0 8px} }
+
+.sheet .pl-more{margin-top:22px}
+.sheet .prail{margin:0 -16px; padding:4px 16px 18px; scroll-padding:0 16px}
 </style><!-- Jonna, Nov 28, 2026: navy from the very first moment, so nothing flashes white before the opening screen -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyMISMO</title>
@@ -6399,8 +6402,15 @@ function placeSheet(k) {
     '<div class="d-meta"><span>' + icon('i-walk') + esc(c.distance || '') + '</span>' + (c.address ? '<span>' + icon('i-pin') + esc(c.address) + '</span>' : '') + '</div></div></div>' +
     '<div class="sheet-pad">' + (c.text ? '<p class="lede">' + esc(c.text) + '</p>' : '') +
     '<div class="place-acts"><div class="d-actions"><a class="btn primary" href="' + esc(mapUrl(c.name, c.address)) + '" target="_blank" rel="noopener">' + icon('i-pin') + 'Directions</a>' +
-    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + star + '</div></div>' + (c.url ? placePeek(c.url) : '') + '</div>';
+    (c.url ? '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Website</a>' : '') + star + '</div></div>' + (c.url ? placePeek(c.url) : '') + morePlaces(p) + '</div>';
   watchPeeks(openSheet(c.name, h));
+}
+/* Jonna, Dec 5, 2026 (Emeril's pop-up was blank under its buttons): every place pop-up ends with the nearest other places
+   of the same kind, so there's always something to tap instead of an empty space */
+function morePlaces(p) {
+  var list = places(p.cat).filter(function (x) { return x.key !== p.key; }).sort(function (a, b) { return a.min - b.min; }).slice(0, 6);
+  if (!list.length) return '';
+  return '<div class="section-h pl-more"><h2>' + (p.cat === 'eat' ? 'More Places to Eat Nearby' : 'More Things to Do Nearby') + '</h2></div><div class="prail">' + list.map(pcard).join('') + '</div>';
 }
 function cutoff() {
   var v = gsec('the-venue'), rb = v && v.roomBlock; if (!rb) return null;
