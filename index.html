@@ -5473,7 +5473,7 @@ function scansSheet() {
 /* your own name tag's barcode, big, so another phone can scan it */
 function testBadge() {
   var n = myReg(), st = staffSession();
-  var el = openSheet('My Test Badge', '<div class="sheet-pad tb-wrap"><div class="tbg"><div class="tbg-first">' + esc(firstName() || '') + '</div><div class="tbg-name">' + esc((st && st.name) || '') + '</div><div class="tbg-co">MISMO</div>' +
+  var el = openSheet('My Badge', '<div class="sheet-pad tb-wrap"><div class="tbg"><div class="tbg-first">' + esc(firstName() || '') + '</div><div class="tbg-name">' + esc((st && st.name) || '') + '</div><div class="tbg-co">MISMO</div>' +
     '<div class="tbg-code">' + (n ? c39Svg(n) : '') + '</div><div class="tbg-n">' + esc(n || '') + '</div></div>' +
     (n ? '<p class="sc-fine">Your ' + esc(S.summit ? S.summit.name : 'summit') + ' registration number, the same barcode your name tag will have. Hold this up to another phone\'s scanner.</p>'
       : '<div class="field"><label for="tb-n">Badge Number</label><input id="tb-n" inputmode="numeric" maxlength="10" placeholder="The number under a name tag\'s barcode"></div><p class="sc-fine">Your registration number shows here once you\'re registered for the summit in Aptify (it comes over each morning). Until then, type the number from any name tag to test the scanner.</p>') +
@@ -5607,7 +5607,7 @@ function scanHub(sid, mode0) {
     }
     acts.innerHTML = (mode !== 'checkin' ? '<button type="button" class="btn primary" data-met-pic>' + icon('i-camera') + 'Take a Picture</button>' : '') +
       '<button type="button" class="btn" data-ci-find>' + icon('i-search') + (hp ? 'Add by Hand' : 'Find by Name') + '</button><button type="button" class="btn" data-ci-type>' + icon('i-edit') + 'Type the Number</button>' +
-      (hp ? '' : (mode === 'checkin' ? '<button type="button" class="btn" data-ci-stats>' + icon('i-chart') + 'Attendance Now</button><button type="button" class="btn" data-sc-badge>' + icon('i-badge') + 'My Test Badge</button>' : '<button type="button" class="btn" data-sc-list>' + icon('i-list') + (mode === 'met' ? 'Who I Met' : 'My Scans') + '</button>')) +
+      (hp ? '' : (mode === 'checkin' ? '<button type="button" class="btn" data-ci-stats>' + icon('i-chart') + 'Attendance Now</button><button type="button" class="btn" data-sc-badge>' + icon('i-badge') + 'My Badge</button>' : '<button type="button" class="btn" data-sc-list>' + icon('i-list') + (mode === 'met' ? 'Who I Met' : 'My Scans') + '</button>')) +
       (!hp && mode === 'checkin' ? '<button type="button" class="btn hub-help" data-hub-help>' + icon('i-people') + 'Let Someone Help With This Session</button>' : '') +
       (!hp && canDeskCode() ? '<button type="button" class="btn hub-help" data-hub-desk>' + icon('i-lock') + 'Give Someone a Sign-In Code</button>' : '');
     el.querySelector('.sc-fine').textContent = (mode === 'checkin' ? 'A handheld Bluetooth scanner works too: pair it with this phone, keep this screen open, and scan. ' : '') + (hp ? (hp.test ? 'Staff test: your check-ins stay on this phone until scanning goes live.' : 'Your check-ins go to MISMO as you scan.') : mode === 'checkin' ? 'Check-ins go to MISMO as you scan. If the Wi-Fi drops, they\'re kept on this phone and sent when it\'s back.'
@@ -6556,7 +6556,7 @@ var DASH = [
   { id: 'site', name: 'mismo.org', desc: 'MISMO FRAME, the standards, Boot Camp and more', icon: 'i-globe' },
   { id: 'linkedin', name: 'MISMO on LinkedIn', desc: 'MISMO\'s latest posts on LinkedIn', icon: 'i-share' }
 ];
-function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch' && (STORE_RELEASE || !appTester())); }).map(function (d) { return d.id; }); }
+function dashPicks() { return DASH.filter(function (d) { return !(d.id === 'sponsor' && !prospOn()) && !(d.id === 'trivia' && STORE_RELEASE && !TRIVIA_LIVE) && !(d.id === 'merch')   /* Jonna, Dec 7, 2026: the merch mock-up is off for everyone for now */; }).map(function (d) { return d.id; }); }
 /* First name of whoever is signed in: MISMO staff and contractors (the shared resources.mismo.org sign-in), else the attendee */
 /* Jonna, Dec 5, 2026 (relay request 23): MyMISMO stays signed in like other phone apps. A MISMO Resources sign-in still
    lasts 8 hours; MyMISMO keeps a pass on the phone after one (/mymismo/staff/keep) and, once the 8 hours are up, trades it
