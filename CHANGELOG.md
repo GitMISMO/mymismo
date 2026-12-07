@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-06: Round headshots (speakers, people, faces on sessions) keep the top of the photo in view, so a tall or full-length photo no longer cuts off the head.
 - 2026-12-06: MISMO on LinkedIn: the tile opens MISMO's LinkedIn page itself, so posts are always current (it showed a copy read every 3 hours). MyMISMO no longer reads /media/linkedin.json.
 - 2026-12-06: Website Watch: every 5 minutes MyMISMO re-reads the website pages it copies (Hotel and Travel, Summit, Agenda, Workgroups, Meeting Schedule, Educational Offerings, About and Leadership) and saves a new copy when one changed, so website edits reach the app within minutes (was morning and afternoon). News is checked every 5 minutes too (was 15).
 - 2026-12-06: Storage watch: a check now fails, naming the file and its size, if any file MyMISMO saves passes 70% of the save relay's 1 MB, and the tests run again with the clock at a month-end and Dec 31 so they never depend on today's date (CN-289). README's dashboard tiles and feed list brought up to date (CN-260). Nothing on the screen changed.
