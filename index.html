@@ -4269,7 +4269,7 @@ function renderHome() {
       '<div class="tx"><b>See Who\'s on Stage, and When</b><div>' + esc(longDate(gsx.date)) + ', ' + esc(span(gsx.a, gsx.b)) + ', ' + esc(gsx.room) + '</div></div></button>';
   }
   if (!during) h += photosCard() + recapCard('home');
-  if (A.ready && !A.token) h += '<div class="section-h"><h2>Meet Other Attendees</h2></div>' + joinCard();
+  if (A.ready && !A.token && !canPreviewAttendees()) h += '<div class="section-h"><h2>Meet Other Attendees</h2></div>' + joinCard();
   h += sponsorBand();
   /* Jonna, Nov 27, 2026: when the agenda last changed moved to Settings, as Last Update */
   return h;
@@ -4593,19 +4593,19 @@ function renderScanTab() {
         return '<button type="button" class="scl-row" data-scans><span class="scl-r r-' + esc((x.rate || 'none').toLowerCase()) + '">' + esc(x.rate || '–') + '</span><span class="scl-t"><b>' + esc(x.name || (w && w.name) || 'Registration ' + x.reg) + '</b><span>' + esc([x.company || (w && w.company), scanKind(x)].filter(Boolean).join(', ')) + '</span></span><i>' + esc(MON[d.getMonth()] + ' ' + d.getDate()) + '</i></button>'; }).join('') + '</div>'
       : '<div class="note">No scans yet. People you met and touchpoints you log show up here with your notes.</div>') +
     (ci.length ? '<p class="sc-fine">' + ci.length + (ci.length === 1 ? ' check-in' : ' check-ins') + ' on this phone. See them in Attendance Now.</p>' : '') +
-    '<p class="sc-fine">' + 'Test: scans and check-ins stay on this phone until scanning goes live.</p></div>';
+    '</div>';
 }
 function renderPeople() {
   var h = summitHead('People');
-  var pv = !A.ready && canPreviewAttendees(), sc = false;   /* Jonna, Nov 27, 2026: no Scan tab; scanning is the top-bar button */
+  var pv = !A.token && canPreviewAttendees(), sc = false;   /* Jonna, Dec 7, 2026: staff and facilitators already signed in see the list without signing in again, before and after attendee sign-in went live */   /* Jonna, Nov 27, 2026: no Scan tab; scanning is the top-bar button */
   if (S.peopleTab === 'scan' && !sc) S.peopleTab = 'speakers';
   /* Jonna, Nov 27, 2026: Speakers, Attendees and Scan tabs */
   if (A.ready || pv || sc) h += '<div class="seg" role="group" aria-label="Show"><button type="button" data-ptab="speakers" aria-pressed="' + (S.peopleTab === 'speakers') + '">Speakers</button>' +
     (A.ready || pv ? '<button type="button" data-ptab="attendees" aria-pressed="' + (S.peopleTab === 'attendees') + '">Attendees</button>' : '') +
     (sc ? '<button type="button" data-ptab="scan" aria-pressed="' + (S.peopleTab === 'scan') + '">' + icon('i-scan') + 'Scan</button>' : '') + '</div>';
   if (sc && S.peopleTab === 'scan') return h + renderScanTab();
-  if (A.ready && S.peopleTab === 'attendees') return h + renderAttendees();
   if (pv && S.peopleTab === 'attendees') return h + renderPreviewAttendees();
+  if (A.ready && S.peopleTab === 'attendees') return h + renderAttendees();
   var q = S.sq.trim().toLowerCase();
   var list = S.speakers.filter(function (p) { return !q || (p.name + ' ' + p.title + ' ' + p.company).toLowerCase().indexOf(q) >= 0; });
   h += '<div class="tools"><label class="search">' + icon('i-search') + '<span class="sr">Search speakers</span><input id="speaker-q" type="search" placeholder="Search speakers by name or company" value="' + esc(S.sq) + '" autocomplete="off"></label></div>';
@@ -4646,7 +4646,7 @@ function loadPreviewAttendees() {
         regs.forEach(function (n) { PV.hasReg = true; PV.byReg[String(n)] = { name: ((p.first || '') + ' ' + (p.last || '')).trim(), title: p.title || '', company: p.company || '' }; });
         /* Jonna, Dec 5, 2026: staff sign in with @mismo.org but are often registered in Aptify with @mba.org (Jonna's own
            registration is jcritchley@mba.org), so either address finds your registration number */
-        if (meE && regs.length && !PV.myReg && sameStaff(p.e, meE)) PV.myReg = String(regs[0]);
+        if (meE && regs.length && !PV.myReg && sameStaff(p.e, meE)) { PV.myReg = String(regs[0]); PV.myE = String(p.e || '').trim(); }   /* Dec 7, 2026: and the email they registered with, so attendee sign-in uses it */
       });
       PV.people = (s && s.people || []).map(function (p, i) { var rg = Array.isArray(p.reg) ? p.reg : p.reg ? [p.reg] : []; return { id: 'pv' + i, name: ((p.first || '') + ' ' + (p.last || '')).trim(), title: p.title || '', company: p.company || '', reg: rg[0] ? String(rg[0]) : '', photo: 0, joined: false, preview: true }; })
         .filter(function (p) { return p.name; });
@@ -4676,7 +4676,7 @@ function loadPreviewAttendees() {
 function pvRetry() { if (PV.state === 'error') { PV.state = ''; if (S.page === 'people') renderPage('people'); } }
 window.addEventListener('online', pvRetry);
 function renderPreviewAttendees() {
-  var h = '<div class="note pv-note"><b>Staff Preview.</b> The real attendee list from registration, shown only to MISMO staff until attendee sign-in goes live. Then attendees sign in, add headshots and contact details, and message each other. <button type="button" class="linkbtn" data-pv-profile>Try My Profile&nbsp;→</button></div>';
+  var h = '<div class="note pv-note"><b>Staff View.</b> The attendee list from registration, opened with your MISMO sign-in. Names, titles and companies only.' + (A.ready ? ' To message people or add your own headshot, also sign in as an attendee with the email you registered with. <button type="button" class="linkbtn" data-signin>Sign In as an Attendee&nbsp;→</button>' : '') + '</div>';
   if (!PV.state || PV.state === 'loading') { loadPreviewAttendees(); return h + '<div class="note">Loading the attendee list…</div>'; }
   if (PV.state === 'error') return h + '<div class="note">' + (PV.why === 'offline' ? 'You\'re offline, so the attendee list can\'t load right now. It loads on its own as soon as you\'re connected again.' : PV.why === 'access' ? 'The attendee list couldn\'t be loaded. You need Summit HQ access to see the preview.' : 'The attendee list didn\'t load. Try again in a minute.') + '</div>';
   var q = S.aq.trim().toLowerCase();
@@ -4690,8 +4690,8 @@ function renderPreviewAttendees() {
 function previewSheet(id) {
   var p = PV.people.filter(function (x) { return x.id === id; })[0]; if (!p) return;
   var h = '<div class="cover person-cover">' + avatarHtml(p, 'big') + '<div><span class="k">Attendee</span><h2>' + esc(p.name) + '</h2><div class="w"><div>' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></div></div></div><div class="sheet-pad">' +
-    '<p class="att-note" style="margin-top:0">This is the card everyone registered gets. Once attendee sign-in is live, ' + esc(p.name.split(' ')[0]) + ' can add a headshot, a short bio and how to reach them, and attendees can message each other here.</p>' +
-    '<div class="d-actions" style="margin-top:14px"><button type="button" class="btn primary" disabled>' + icon('i-chat') + 'Message</button><button type="button" class="btn quiet" disabled>Block</button><button type="button" class="btn quiet" disabled>' + icon('i-file') + 'Report</button></div></div>';
+    (A.ready ? '<p class="att-note" style="margin-top:0">To message ' + esc(p.name.split(' ')[0]) + ' or see their headshot and bio, sign in as an attendee with the email you registered with.</p>' +
+    '<div class="d-actions" style="margin-top:14px"><button type="button" class="btn primary" data-signin>' + icon('i-chat') + 'Sign In to Message</button></div></div>' : '<p class="att-note" style="margin-top:0">This is the card everyone registered gets.</p></div>');
   openSheet(p.name, h, { color: '#14486e' });
 }
 function renderAttendees() {
@@ -5418,7 +5418,7 @@ function leadSheet(sc, fresh) {
     '<div class="field"><label for="ld-note">Note</label><textarea id="ld-note" rows="3" maxlength="600" placeholder="What you talked about, what to follow up on">' + esc(sc.note || '') + '</textarea></div>' +
     '<div class="field"><label for="ld-email">Email</label><input id="ld-email" type="email" maxlength="160" placeholder="Only if they gave it to you" value="' + esc(sc.email || '') + '"></div>' +
     '<div class="d-actions"><button class="btn primary" type="button" data-ld-save>' + icon('i-check') + 'Save</button>' + (fresh ? '<button class="btn" type="button" data-ld-again>' + icon('i-scan') + 'Save and Scan Next</button>' : '<button class="btn quiet" type="button" data-ld-del>Delete</button>') + '</div>' +
-    '<p class="sc-fine">' + (att ? 'Kept on this phone only.' : 'Staff test: kept on this phone only.') + '</p></div>';
+    '<p class="sc-fine">' + (att || sc.kind !== 'Touchpoint' ? 'Kept on this phone only.' : 'Goes to Member 360 when you save, or as soon as you\'re back online.') + '</p></div>';
   var el = openSheet(sc.kind === 'Someone I Met' ? 'Who I Met' : sc.kind === 'Touchpoint' ? 'Log a Touchpoint' : 'Scan', h, { plain: true });
   el.classList.add('ld-sheet');
   if (att && sc.reg && !who) attLookup(sc.reg, function (p) {   /* the name on their tag fills in, unless it's been typed already */
@@ -5592,7 +5592,7 @@ function scanHub(sid, mode0) {
     } else {
       t.innerHTML = (att ? '' : '<button type="button" class="hub-ev" data-hub-ev>' + icon('i-pin') + '<span>At <b>' + esc(scanEventName(scanEvent())) + '</b></span>' + icon('i-chev', 'go') + '</button>') +
         '<div class="hub-say">' + icon(mode === 'met' ? 'i-people' : 'i-handshake') + '<span><b>' + (mode === 'met' ? 'Who I Met' : 'Log a Touchpoint') + '</b><span>' +
-        (mode === 'met' ? 'Scan their name tag, take a picture together, or both, so you remember who you met.' : 'Scan a member\'s name tag to log your conversation. It goes to Member 360 when scanning goes live.') + '</span></span></div>';
+        (mode === 'met' ? 'Scan their name tag, take a picture together, or both, so you remember who you met.' : 'Scan a member\'s name tag to log your conversation. It goes to Member 360.') + '</span></span></div>';
     }
   }
   function lower() {
@@ -5610,8 +5610,8 @@ function scanHub(sid, mode0) {
       (hp ? '' : (mode === 'checkin' ? '<button type="button" class="btn" data-ci-stats>' + icon('i-chart') + 'Attendance Now</button><button type="button" class="btn" data-sc-badge>' + icon('i-badge') + 'My Test Badge</button>' : '<button type="button" class="btn" data-sc-list>' + icon('i-list') + (mode === 'met' ? 'Who I Met' : 'My Scans') + '</button>')) +
       (!hp && mode === 'checkin' ? '<button type="button" class="btn hub-help" data-hub-help>' + icon('i-people') + 'Let Someone Help With This Session</button>' : '') +
       (!hp && canDeskCode() ? '<button type="button" class="btn hub-help" data-hub-desk>' + icon('i-lock') + 'Give Someone a Sign-In Code</button>' : '');
-    el.querySelector('.sc-fine').textContent = (mode === 'checkin' ? 'A handheld Bluetooth scanner works too: pair it with this phone, keep this screen open, and scan. ' : '') + (hp ? (hp.test ? 'Staff test: your check-ins stay on this phone until scanning goes live.' : 'Your check-ins go to MISMO as you scan.') : mode === 'checkin' ? 'Staff test: check-ins are kept on this phone. When it goes live they\'re sent as they happen (and kept until the Wi-Fi is back if it drops), and Meeting Trackers reads them in place of TrackPod\'s exports.'
-      : 'Staff test: kept on this phone until scanning goes live.');
+    el.querySelector('.sc-fine').textContent = (mode === 'checkin' ? 'A handheld Bluetooth scanner works too: pair it with this phone, keep this screen open, and scan. ' : '') + (hp ? (hp.test ? 'Staff test: your check-ins stay on this phone until scanning goes live.' : 'Your check-ins go to MISMO as you scan.') : mode === 'checkin' ? 'Check-ins go to MISMO as you scan. If the Wi-Fi drops, they\'re kept on this phone and sent when it\'s back.'
+      : mode === 'met' ? 'Kept on this phone only.' : 'Touchpoints go to Member 360 as you save them.');
     paint();
   }
   function paint() {
@@ -7195,7 +7195,22 @@ function tvsReady(cb) {
   if (TVS.ready !== null && Date.now() - TVS.at < 60000) return cb(TVS.ready);
   tvsApi('GET', 'ready').then(function (r) { if (r.status === 429) return cb(false); TVS.ready = r.ok && r.j && r.j.ok ? r.j : false; TVS.at = Date.now(); cb(TVS.ready); });
 }
+/* Jonna, Dec 7, 2026 ("why would i have to sign in again for the trivia if i'm already signed in"): someone already
+   signed in to MyMISMO (MISMO staff, a facilitator or contractor, or a summit attendee) plays with that sign-in. The relay
+   turns it into a Trivia sign-in (relay request 25, POST /mymismo/trivia/session); until that's live it answers 404 and
+   the emailed Trivia code is asked for as before. */
 function tvsSignIn(done) {
+  var tok = (A && A.token) || staffToken();
+  if (tok && !tvsSignIn.tried) {
+    tvsSignIn.tried = true;
+    return relayFetch(RELAY + '/mymismo/trivia/session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: '{}' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) { tvsSignIn.tried = false; if (r.ok && r.j && r.j.token) { save('trivia-player', { token: r.j.token, me: r.j.me, exp: r.j.expiresAt }); mxToast('Playing as ' + ((r.j.me && r.j.me.name) || 'you')); if (done) done(); } else tvsCodeSignIn(done); },
+        function () { tvsSignIn.tried = false; tvsCodeSignIn(done); });
+  }
+  return tvsCodeSignIn(done);
+}
+function tvsCodeSignIn(done) {
   var started = Date.now(), em = (A && A.me && A.me.email) || '';
   var el = openSheet('Sign In to Play', '<div class="sheet-pad tvs-in"><div class="tvs-in-top">' + icon('i-star') + '<div><b>Play for Real</b><span>Your scores go on the leaderboard and Head to Head games. We email you a code; nothing else is sent.</span></div></div>' +
     '<form data-tvs-a><div class="field"><label for="tvs-e">Email</label><input id="tvs-e" type="email" autocomplete="email" required maxlength="254" value="' + esc(em) + '"></div>' +
@@ -7253,7 +7268,7 @@ function tvSoloSheet() {
   var chip = el.querySelector('#tvb-chip');
   tvsReady(function (ready) {
     if (!chip || !chip.isConnected) return;
-    chip.innerHTML = ready ? (tvsPlayer() ? icon('i-check') + 'Counts for the leaderboard' : icon('i-user') + 'Sign in once, and it counts for the leaderboard') : icon('i-info') + 'Practice for now: the leaderboard opens with MISMO\'s server';
+    chip.innerHTML = ready ? (tvsPlayer() ? icon('i-check') + 'Counts for the leaderboard' : (A && A.token) || staffToken() ? icon('i-check') + 'Counts for the leaderboard: you\'re signed in' : icon('i-user') + 'Sign in once, and it counts for the leaderboard') : icon('i-info') + 'Practice for now: the leaderboard opens with MISMO\'s server';
     chip.classList.toggle('live', !!ready);
   });
   el.addEventListener('click', function (e) {
@@ -7395,8 +7410,8 @@ function tvMarquee() {
 }
 function triviaSheet(tab0) {
   var test = triviaTester(), ts = load('trivia-test', { best: 0, games: 0 }), tab = tab0 || load('trivia-tab', 'solo');
-  var h = '<section class="tv-hero">' + triviaOrbit(true) + '<div class="tv-hin"><span class="tv-soon">Beta</span><h2>MISMO Trivia</h2><p>How well do you know MISMO? <br>Test yourself, then take on your colleagues.</p>' +
-    '<span class="tv-tnote">' + (test ? 'You\'re one of the beta testers. Questions are still being added.' : 'Being tested by a small group before it opens to everyone.') + '</span></div></section><div class="sheet-pad tv">';
+  var h = '<section class="tv-hero">' + triviaOrbit(true) + '<div class="tv-hin"><h2>MISMO Trivia</h2><p>How well do you know MISMO? <br>Test yourself, then take on your colleagues.</p>' +
+    (TRIVIA_LIVE ? '' : '<span class="tv-tnote">' + (test ? 'You\'re one of the beta testers. Questions are still being added.' : 'Being tested by a small group before it opens to everyone.') + '</span>') + '</div></section><div class="sheet-pad tv">';
   /* Jonna, Nov 27, 2026: two ways to play, picked like a game show's big doors; no category picking (only the Final
      Square shows one), and the Board's values set how hard each question is */
   h += '<div class="tvm" role="group" aria-label="How to play">' +
@@ -7418,7 +7433,7 @@ function triviaSheet(tab0) {
 /* App store builds: Apple (2.1, 2.3.1) and Google reject placeholder features and features hidden behind codes. Set
    STORE_RELEASE to true in the build sent to the stores: anything not live yet is left out for everyone, and the
    reviewer code and test link stop working. TRIVIA_LIVE turns true once relay request 15 is live. */
-var STORE_RELEASE = false, TRIVIA_LIVE = false;
+var STORE_RELEASE = false, TRIVIA_LIVE = true;   /* Dec 7, 2026: the Trivia server is live (CN-356) */
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (S.page === 'dash') renderPage('dash'); }); } catch (e) {}
 function darkNow() { var t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
 try { if (/^android-app:\/\/org\.mismo\.mymismo/.test(document.referrer)) save('twa', true); } catch (e) {}
@@ -8218,7 +8233,7 @@ function widget(id) {
       : '<span class="nl-body"><span class="w-t">The monthly newsletter</span></span>') +
       '</span></span><span class="wm-env" aria-hidden="true">' + icon('i-mail') + '</span></button>';
   }
-  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span><span class="tv-soon tv-beta">Beta</span></span><span class="tv-wt">How well do you <span class="nw">know MISMO?</span></span>' + tvTopLine() + '</button>';
+  if (id === 'trivia') return '<button type="button" class="wd w-trivia wide" data-trivia>' + triviaOrbit(false) + '<span class="w-head">' + icon('i-star') + '<span>MISMO Trivia</span></span><span class="tv-wt">How well do you <span class="nw">know MISMO?</span></span>' + tvTopLine() + '</button>';
   if (id === 'certs') {
     var pg = (PRG && PRG.programs) || [], orgs = {}, ppl = 0, now = new Date(), ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     pg.forEach(function (p) { p.members.forEach(function (m) { orgs[m.slug] = 1; }); });
@@ -9664,7 +9679,7 @@ function settingsSheet() {
     '<input type="text" id="set-name" class="set-input" maxlength="30" autocomplete="given-name" placeholder="First name" value="' + esc(load('myname', '')) + '"></div></div>';
   h += st ? setRow('i-lock', esc(st.name || st.email), 'Signed in as MISMO staff' + (st.email ? ', ' + esc(st.email) : ''), '<button type="button" class="btn small" data-set="staff-out">Sign Out</button>') :
     setRow('i-lock', 'MISMO Staff and Contractors', 'Sign in with your MISMO Resources account.', '<button type="button" class="btn small" data-set="staff-in">Sign In</button>');
-  if (!st && !STORE_RELEASE) h += '<div class="set-row"><span class="set-ic">' + icon('i-star') + '</span><div class="set-tx"><b>Reviewer Code</b><span>' + (load('trivia-tester', false) ? 'Reviewer access is on: MISMO Trivia shows Play a Beta Round.' : 'If MISMO gave you a reviewer code, enter it to try features before they open.') + '</span>' +
+  if (!st && !STORE_RELEASE && !TRIVIA_LIVE) h += '<div class="set-row"><span class="set-ic">' + icon('i-star') + '</span><div class="set-tx"><b>Reviewer Code</b><span>' + (load('trivia-tester', false) ? 'Reviewer access is on: MISMO Trivia shows Play a Beta Round.' : 'If MISMO gave you a reviewer code, enter it to try features before they open.') + '</span>' +
     (load('trivia-tester', false) ? '' : '<input type="text" id="set-code" class="set-input" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Code">') + '</div></div>';
   h += '</div>';
   h += '<div class="d-h">Notifications</div><div class="set-card">';
@@ -9912,6 +9927,9 @@ function signInStart() {
   $('#ss-form', el).addEventListener('submit', function (e) {
     e.preventDefault(); var em = $('#ss-email', el).value.trim(); if (!em) return;
     var staff = /@(mismo|mba)\.org$/i.test(em);
+    /* Jonna, Dec 7, 2026 ("I did just try to sign in and nothing happened"): someone already signed in to MISMO Resources,
+       or an MBA colleague (a member here), at a summit wants the attendee code, not the password sign-in again */
+    if (staff && S.summit && A.ready && (rawSession() || /@mba\.org$/i.test(em))) { closeSheet(false); signInSheet(em); return; }
     if (staff) { closeSheet(false); staffSignIn(em); return; }
     if (S.summit && A.ready) { closeSheet(false); signInSheet(em); return; }
     /* attendee sign-in isn't open yet: say so, and keep the door open for contractors */
@@ -9933,7 +9951,12 @@ function signInSheet(prefill) {
     (window.ResourcesSession ? '<p class="foot" style="text-align:left">MISMO staff or contractor? <button type="button" class="linkbtn" id="si-staff">Sign in with your MISMO Resources account</button></p>' : '') + '</div>';
   var el = openSheet('Sign In', h, { color: '#14486e', focus: '#si-email' });
   var email = '';
-  if (prefill) $('#si-email', el).value = prefill;
+  /* Jonna, Dec 7, 2026: staff sign in with @mismo.org but are often registered with @mba.org (Jonna's is jcritchley@mba.org).
+     The code goes to the email on the registration, so use that one and say so. */
+  var regE = PV.myE && (!prefill || sameStaff(prefill, PV.myE)) ? PV.myE : '';
+  if (regE || prefill) $('#si-email', el).value = regE || prefill;
+  if (regE) $('#si-msg', el).innerHTML = '<div class="note" style="margin:0 0 10px">You\'re registered with <b>' + esc(regE) + '</b>, so your code goes there.</div>';
+  else if (rawSession() && !prefill && PV.state === 'ready' && PV.hasReg) $('#si-msg', el).innerHTML = '<div class="note" style="margin:0 0 10px">We couldn\'t find a registration for your MISMO email. Use the email you registered with.</div>';
   var sb = $('#si-staff', el); if (sb) sb.addEventListener('click', function () { var em = $('#si-email', el).value.trim(); closeSheet(false); staffSignIn(em); });
   $('#si-form', el).addEventListener('submit', function (e) {
     e.preventDefault(); email = $('#si-email', el).value.trim();
@@ -10261,7 +10284,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-episode')) { micdupSheet(t.getAttribute('data-episode')); return; }
   if (t.hasAttribute('data-micdup')) { micdupSheet(); return; }
   if (t.hasAttribute('data-sitelinks')) { siteSheet(); return; }
-  if (t.hasAttribute('data-signin')) { closeSheet(true); signInSheet(); return; }
+  if (t.hasAttribute('data-signin')) { closeSheet(true); if (canPreviewAttendees() && PV.state !== 'ready' && PV.state !== 'error') { loadPreviewAttendees(); var w = 0, iv = setInterval(function () { if (PV.state === 'ready' || PV.state === 'error' || ++w > 30) { clearInterval(iv); signInSheet(); } }, 100); return; } signInSheet(); return; }
   if (t.hasAttribute('data-profile')) { profileSheet(false); return; }
   if (t.hasAttribute('data-chat')) { chatSheet(t.getAttribute('data-chat')); return; }
   if (t.hasAttribute('data-report')) { reportSheet(t.getAttribute('data-report')); return; }
