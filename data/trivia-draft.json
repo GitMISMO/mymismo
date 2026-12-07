@@ -1,20 +1,28 @@
 {
  "status": "draft",
- "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be. Dec 3, 2026: kept real Jeopardy style (the detailed clue on the square, short \"What is...?\" replies); q250's clue made more specific. Dec 5, 2026: added 96 mortgage questions (Mortgage Industry and Life of Loan, easy to hard) so the Board repeats less; each names the official page it comes from (CFPB, HUD, VA, USDA, FHFA, Ginnie Mae, MERS and others). Dec 5, 2026: no questions about sponsors or sponsorships (Jonna); q133 (which company powers the AI Community of Practice) removed. Dec 5, 2026 (later): added 68 questions to the three smallest categories (Bootcamp and Certification, Business Glossary, How MISMO Works), from the Boot Camp, AMSP, CMSP and certification pages, the membership page and CFPB's mortgage key terms; no sponsorship, fee, price or renewal questions.",
+ "note": "Draft questions for review (Nov 25, 2026). Shown only in Test Run: to MISMO staff signed in, or with ?trivia=test. Not on the leaderboard. Each question has a level: 1 Easy, 2 Medium, 3 Hard. No questions about workgroup chairs or other volunteer leaders; MISMO staff are fine (Jonna, Nov 26, 2026). Nov 30, 2026: added 52 questions rewritten from the Boot Camp Lesson 1–4 exams and the CMSP exam bank Perry sent (each names its exam question in \"basis\"); governance and workgroup questions were left out because Perry said they are out of date or about to be. Dec 3, 2026: kept real Jeopardy style (the detailed clue on the square, short \"What is...?\" replies); q250's clue made more specific. Dec 5, 2026: added 96 mortgage questions (Mortgage Industry and Life of Loan, easy to hard) so the Board repeats less; each names the official page it comes from (CFPB, HUD, VA, USDA, FHFA, Ginnie Mae, MERS and others). Dec 5, 2026: no questions about sponsors or sponsorships (Jonna); q133 (which company powers the AI Community of Practice) removed. Dec 5, 2026 (later): added 68 questions to the three smallest categories (Bootcamp and Certification, Business Glossary, How MISMO Works), from the Boot Camp, AMSP, CMSP and certification pages, the membership page and CFPB's mortgage key terms; no sponsorship, fee, price or renewal questions. Dec 6, 2026: every clue rewritten or checked to Jeopardy! style (a statement pointing with \"this\"/\"these\" to one person, place or thing; responses short, \"Who is\" for people and \"What is/are\" for everything else; no NOT clues, no definitions as responses); 160 questions edited.",
  "questions": [
   {
    "id": "q01",
    "cat": "MISMO Standards",
-   "q": "What is a MISMO SMART Doc?",
+   "q": "What is the MISMO name for an electronic document whose data and presentation are locked together?",
    "choices": [
-    "A credit scoring model",
-    "An electronic document that locks together data and presentation to ensure integrity",
-    "A paper closing checklist",
-    "An appraisal form"
+    "A SMART Doc",
+    "An eVault",
+    "A UCD file",
+    "A MERS MIN"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/standards-resources/emortgage-standards-and-specifications",
-   "level": 1
+   "level": 1,
+   "clue": "This MISMO standard locks an electronic document's data and its presentation together, so you can trust they match.",
+   "responses": [
+    "What is a SMART Doc?",
+    "What is an eVault?",
+    "What is a UCD file?",
+    "What is a MERS MIN?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q02",
@@ -40,23 +48,24 @@
   {
    "id": "q03",
    "cat": "MISMO Standards",
-   "q": "Which of these is NOT one of the five words behind SMART?",
+   "q": "In \"SMART Doc,\" what does the A stand for?",
    "choices": [
-    "Manageable",
-    "Readable",
     "Archivable",
-    "Transferable"
+    "Accessible",
+    "Authenticated",
+    "Approved"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/standards-resources/mismo-product/smart-doc-components",
    "level": 2,
-   "clue": "This word is NOT one of the five behind SMART.",
+   "clue": "In \"SMART Doc,\" the A stands for this word.",
    "responses": [
-    "What is Manageable?",
-    "What is Readable?",
     "What is Archivable?",
-    "What is Transferable?"
-   ]
+    "What is Accessible?",
+    "What is Authenticated?",
+    "What is Approved?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q04",
@@ -92,13 +101,14 @@
    "answer": 2,
    "source": "https://singlefamily.fanniemae.com/media/6536/display",
    "level": 2,
-   "clue": "Fannie Mae and Freddie Mac require every eNote to be registered here.",
+   "clue": "Fannie Mae and Freddie Mac require every eNote to be registered on this registry.",
    "responses": [
-    "What is the county recorder?",
-    "What is the CFPB?",
+    "What is the county recorder's office?",
+    "What is the CFPB's database?",
     "What is the MERS eRegistry?",
     "What is MISMO Link?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q06",
@@ -124,23 +134,24 @@
   {
    "id": "q07",
    "cat": "MISMO Standards",
-   "q": "Which of these is NOT a Uniform Mortgage Data Program dataset?",
+   "q": "Which Uniform Mortgage Data Program dataset do lenders use to deliver loan data when they sell a loan to Fannie Mae or Freddie Mac?",
    "choices": [
-    "Uniform Appraisal Dataset (UAD)",
-    "Uniform Closing Dataset (UCD)",
-    "Uniform Loan Delivery Dataset (ULDD)",
-    "Uniform Credit Dataset (UCRD)"
+    "The Uniform Loan Delivery Dataset (ULDD)",
+    "The Uniform Appraisal Dataset (UAD)",
+    "The Uniform Closing Dataset (UCD)",
+    "The Uniform Loan Application Dataset (ULAD)"
    ],
-   "answer": 3,
+   "answer": 0,
    "source": "https://www.fhfa.gov/blog/insights/standardizing-mortgage-data-through-the-umdp",
    "level": 3,
-   "clue": "This is NOT one of the Uniform Mortgage Data Program datasets.",
+   "clue": "Lenders use this Uniform Mortgage Data Program dataset to deliver loan data when they sell a loan to Fannie Mae or Freddie Mac.",
    "responses": [
+    "What is the Uniform Loan Delivery Dataset (ULDD)?",
     "What is the Uniform Appraisal Dataset (UAD)?",
     "What is the Uniform Closing Dataset (UCD)?",
-    "What is the Uniform Loan Delivery Dataset (ULDD)?",
-    "What is the Uniform Credit Dataset (UCRD)?"
-   ]
+    "What is the Uniform Loan Application Dataset (ULAD)?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q08",
@@ -238,7 +249,15 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
-   "level": 1
+   "level": 1,
+   "clue": "Each process in Life of Loan links to its definition in this MISMO resource.",
+   "responses": [
+    "What is the MISMO Business Glossary?",
+    "What is the Fannie Mae Selling Guide?",
+    "What is the MBA website?",
+    "What is the CFPB's Ask CFPB pages?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q13",
@@ -327,44 +346,46 @@
   {
    "id": "q17",
    "cat": "Business Glossary",
-   "q": "About how many terms are in the MISMO Business Glossary?",
+   "q": "The MISMO Business Glossary holds more than how many terms?",
    "choices": [
-    "About 800",
-    "About 2,000",
-    "Over 8,000",
-    "Over 50,000"
+    "800",
+    "2,000",
+    "8,000",
+    "50,000"
    ],
    "answer": 2,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 2,
-   "clue": "The MISMO Business Glossary holds about this many terms.",
+   "clue": "The MISMO Business Glossary holds more than this many terms.",
    "responses": [
-    "What is about 800?",
-    "What is about 2,000?",
-    "What is over 8,000?",
-    "What is over 50,000?"
-   ]
+    "What is 800?",
+    "What is 2,000?",
+    "What is 8,000?",
+    "What is 50,000?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q18",
    "cat": "Business Glossary",
    "q": "Each Business Glossary term belongs to how many Term Types?",
    "choices": [
-    "Exactly one",
+    "One",
     "Two",
-    "Up to five",
-    "None; terms are grouped only by Focus Area"
+    "Five",
+    "None"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "Each Business Glossary term belongs to this many Term Types.",
+   "clue": "Each Business Glossary term belongs to exactly this many Term Types.",
    "responses": [
-    "What is exactly one?",
+    "What is one?",
     "What is two?",
-    "What is up to five?",
-    "What is none (terms are grouped only by Focus Area)?"
-   ]
+    "What is five?",
+    "What is none?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q19",
@@ -378,28 +399,37 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "This trade group's glossary, from MISMO's parent, is one of the Business Glossary's listed sources.",
+   "responses": [
+    "What is Merriam-Webster?",
+    "What is the MBA Glossary?",
+    "What is Black's Law Dictionary?",
+    "What is Wikipedia?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q20",
    "cat": "Business Glossary",
-   "q": "What can non-members do with the Business Glossary?",
+   "q": "What can non-members do with the Business Glossary on mismo.org?",
    "choices": [
-    "Nothing; it's members only",
+    "Search its term list",
     "Download the full version",
-    "Search the term list on mismo.org",
-    "Edit the definitions"
+    "Edit the definitions",
+    "Nothing: it's members only"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 2,
-   "clue": "This is something non-members can do with the Business Glossary.",
+   "clue": "Non-members can do this with the Business Glossary on mismo.org.",
    "responses": [
-    "What is nothing (it's members only)?",
-    "What is downloading the full version?",
-    "What is searching the term list on mismo.org?",
-    "What is editing the definitions?"
-   ]
+    "What is search its term list?",
+    "What is download the full version?",
+    "What is edit the definitions?",
+    "What is nothing: it's members only?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q21",
@@ -413,7 +443,15 @@
    ],
    "answer": 0,
    "source": "https://mismo.org/get-involved/workgroup/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "This MISMO group was created because a shared glossary would reduce complexity and widen the use of MISMO terms.",
+   "responses": [
+    "What is the Business Glossary Community of Practice?",
+    "What is Information Management?",
+    "What is the API Community of Practice?",
+    "What is the Standards Governance Committee?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q22",
@@ -427,7 +465,15 @@
    ],
    "answer": 1,
    "source": "https://files-prod.consumerfinance.gov/f/documents/201508_cfpb_compliance-bulletin_private-mortgage-insurance-cancellation-and-te_jpbfQUl.pdf",
-   "level": 1
+   "level": 1,
+   "clue": "In mortgage lending, LTV stands for this.",
+   "responses": [
+    "What is lender transfer value?",
+    "What is loan-to-value?",
+    "What is long-term variable?",
+    "What is lien title verification?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q23",
@@ -441,7 +487,15 @@
    ],
    "answer": 2,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
-   "level": 1
+   "level": 1,
+   "clue": "In mortgage lending, PMI stands for this.",
+   "responses": [
+    "What is principal mortgage interest?",
+    "What is primary market index?",
+    "What is private mortgage insurance?",
+    "What is property maintenance inspection?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q24",
@@ -476,7 +530,15 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "MISMO stands for this.",
+   "responses": [
+    "What is the Mortgage Information Systems Management Organization?",
+    "What is the Mortgage Industry Standards Maintenance Organization?",
+    "What is the Mortgage Industry Software and Messaging Organization?",
+    "What is the Mortgage Information Standards and Methods Office?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q26",
@@ -490,7 +552,15 @@
    ],
    "answer": 2,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "MISMO is a wholly owned subsidiary of this trade association.",
+   "responses": [
+    "What is Fannie Mae?",
+    "What is the Federal Housing Finance Agency?",
+    "What is the Mortgage Bankers Association?",
+    "What is the American Land Title Association?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q27",
@@ -516,40 +586,56 @@
   {
    "id": "q28",
    "cat": "How MISMO Works",
-   "q": "How are MISMO standards developed?",
+   "q": "MISMO standards are built through what kind of voluntary, open process?",
    "choices": [
-    "By regulators, then handed to the industry",
-    "By MISMO staff alone",
-    "Through a voluntary, consensus-based, open process",
-    "By the largest lender each year"
+    "A consensus process",
+    "A regulatory process",
+    "A staff-only process",
+    "A lender vote"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "MISMO standards are built through this kind of voluntary, open process, the kind the federal government prefers.",
+   "responses": [
+    "What is a consensus process?",
+    "What is a regulatory process?",
+    "What is a staff-only process?",
+    "What is a lender vote?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q29",
    "cat": "How MISMO Works",
-   "q": "A workgroup with \"CoP\" in its name is what?",
+   "q": "A permanent MISMO workgroup with \"CoP\" in its name is what?",
    "choices": [
-    "A Community of Practice: a permanent group",
+    "A Community of Practice",
     "A Committee of Presidents",
-    "A short-term project team",
-    "A Certification of Proficiency group"
+    "A Certification of Proficiency",
+    "A Council of Partners"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
-   "level": 1
+   "level": 1,
+   "clue": "A permanent MISMO workgroup with \"CoP\" in its name is one of these.",
+   "responses": [
+    "What is a Community of Practice?",
+    "What is a Committee of Presidents?",
+    "What is a Certification of Proficiency?",
+    "What is a Council of Partners?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q30",
    "cat": "How MISMO Works",
    "q": "What is a DWG?",
    "choices": [
-    "A Data Warehouse Group that stores loan files",
-    "A Development Workgroup created for a discrete mission, overseen by its aligned CoP",
-    "A Document Writing Guild for the Business Glossary",
-    "A permanent governance board"
+    "A Data Warehouse Group",
+    "A Development Workgroup",
+    "A Document Writing Guild",
+    "A governance board"
    ],
    "answer": 1,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
@@ -557,10 +643,11 @@
    "clue": "This kind of MISMO workgroup is created for a discrete mission and overseen by its aligned Community of Practice.",
    "responses": [
     "What is a Data Warehouse Group?",
-    "What is a Development Workgroup (DWG)?",
+    "What is a Development Workgroup?",
     "What is a Document Writing Guild?",
-    "What is a permanent governance board?"
-   ]
+    "What is a governance board?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q31",
@@ -570,11 +657,19 @@
     "Only MISMO staff",
     "Only Champion members",
     "Only CMSPs",
-    "Anyone, member or not"
+    "Anyone"
    ],
    "answer": 3,
    "source": "https://www.mismo.org/get-involved/workgroup/data-governance-and-management",
-   "level": 1
+   "level": 1,
+   "clue": "MISMO workgroups are open to these people, member or not.",
+   "responses": [
+    "Who are only MISMO staff?",
+    "Who are only Champion members?",
+    "Who are only CMSPs?",
+    "Who is anyone?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q32",
@@ -609,28 +704,37 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 1
+   "level": 1,
+   "clue": "Completing Boot Camp and passing its exam makes you eligible for this certification.",
+   "responses": [
+    "What is the CMSP?",
+    "What is the AMSP?",
+    "What is RON Certification?",
+    "What is eVault Certification?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q34",
    "cat": "Bootcamp and Certification",
-   "q": "How is MISMO Boot Camp taught?",
+   "q": "MISMO Boot Camp is taught in how many 90-minute lessons?",
    "choices": [
-    "One eight-hour day",
-    "Ten weekly webinars",
-    "Four 90-minute lessons",
-    "A self-paced video course"
+    "One",
+    "Ten",
+    "Four",
+    "Six"
    ],
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "MISMO Boot Camp is taught this way.",
+   "clue": "MISMO Boot Camp is taught in this many 90-minute lessons.",
    "responses": [
-    "What is one eight-hour day?",
-    "What are ten weekly webinars?",
-    "What are four 90-minute lessons?",
-    "What is a self-paced video course?"
-   ]
+    "What is one?",
+    "What is ten?",
+    "What is four?",
+    "What is six?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q35",
@@ -700,56 +804,66 @@
    "cat": "Bootcamp and Certification",
    "q": "The CMSP exam is:",
    "choices": [
-    "Closed book, proctored in person",
-    "Open book",
-    "An oral interview",
-    "A take-home essay"
+    "Closed-book",
+    "Open-book",
+    "Oral",
+    "Take-home essay"
    ],
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "The CMSP exam is this kind of exam.",
+   "clue": "Unlike many certification exams, the CMSP exam is this kind of exam.",
    "responses": [
-    "What is a closed-book exam, proctored in person?",
-    "What is an open-book exam?",
-    "What is an oral interview?",
-    "What is a take-home essay?"
-   ]
+    "What is closed-book?",
+    "What is open-book?",
+    "What is oral?",
+    "What is take-home essay?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q40",
    "cat": "Bootcamp and Certification",
-   "q": "How many AMSP participation points does attending a MISMO Summit earn?",
+   "q": "How many AMSP participation points does each day of a MISMO Summit earn?",
    "choices": [
-    "1 point per day",
-    "5 points per Summit",
-    "10 points per Summit",
-    "None"
+    "1",
+    "5",
+    "10",
+    "0"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 3,
-   "clue": "Attending a MISMO Summit earns this many AMSP participation points.",
+   "clue": "Attending a MISMO Summit earns this many AMSP participation points for each day you attend.",
    "responses": [
-    "What is one point per day?",
-    "What is five points per Summit?",
-    "What is ten points per Summit?",
-    "What is none?"
-   ]
+    "What is 1?",
+    "What is 5?",
+    "What is 10?",
+    "What is 0?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q41",
    "cat": "Mortgage Industry",
    "q": "How soon after an application must a lender send the Loan Estimate?",
    "choices": [
-    "Within 24 hours",
-    "Within three business days",
-    "Within ten days",
+    "24 hours",
+    "Three business days",
+    "Ten days",
     "At closing"
    ],
    "answer": 1,
    "source": "https://www.consumerfinance.gov/ask-cfpb/slug-en-181",
-   "level": 1
+   "level": 1,
+   "clue": "A lender must send the Loan Estimate within this long after an application.",
+   "responses": [
+    "What is 24 hours?",
+    "What is three business days?",
+    "What is ten days?",
+    "What is at closing?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q42",
@@ -763,7 +877,15 @@
    ],
    "answer": 1,
    "source": "https://consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-do-not-get-a-closing-disclosure-three-days-before-my-mortgage-closing-en-1911",
-   "level": 1
+   "level": 1,
+   "clue": "A borrower must receive the Closing Disclosure at least this long before closing.",
+   "responses": [
+    "What is one day?",
+    "What is three business days?",
+    "What is one week?",
+    "What is 30 days?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q43",
@@ -894,23 +1016,24 @@
   {
    "id": "q49",
    "cat": "MISMO Standards",
-   "q": "What does the SMART Doc V3 Verifiable Profile let a document's data do?",
+   "q": "The SMART Doc V3 Verifiable Profile lets a document's data travel inside what kind of file, checked automatically against the page?",
    "choices": [
-    "Travel with the PDF and be checked automatically against the document image",
-    "Print on paper without a PDF",
-    "Stay only in the loan origination system",
-    "Skip the eVault"
+    "A PDF",
+    "A paper original",
+    "A spreadsheet",
+    "A scanned TIFF"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/emortgage-standards-and-specifications",
    "level": 3,
-   "clue": "The SMART Doc V3 Verifiable Profile lets a document's data do this.",
+   "clue": "The SMART Doc V3 Verifiable Profile lets a document's data travel inside this kind of file, where it's checked automatically against the page.",
    "responses": [
-    "What is traveling with the PDF and being checked automatically against the document image?",
-    "What is printing on paper without a PDF?",
-    "What is staying only in the loan origination system?",
-    "What is skipping the eVault?"
-   ]
+    "What is a PDF?",
+    "What is a paper original?",
+    "What is a spreadsheet?",
+    "What is a scanned TIFF?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q50",
@@ -957,23 +1080,24 @@
   {
    "id": "q52",
    "cat": "MISMO Standards",
-   "q": "What do MISMO's SMART Doc Validation Rules lay out?",
+   "q": "MISMO's SMART Doc Validation Rules spell out the components and fields expected in which document?",
    "choices": [
-    "Interest rate limits",
-    "The components and fields expected in an eNote",
-    "Appraiser license rules",
-    "Closing cost caps"
+    "The eNote",
+    "The appraisal report",
+    "The Loan Estimate",
+    "The flood certificate"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://mba.org/news-and-research/newsroom/news/2023/11/28/mismo-publishes-evault-standards-and-smart-doc-validation-rules",
    "level": 2,
-   "clue": "MISMO's SMART Doc Validation Rules lay out these.",
+   "clue": "MISMO's SMART Doc Validation Rules spell out the components and fields expected in this document.",
    "responses": [
-    "What are interest rate limits?",
-    "What are the components and fields expected in an eNote?",
-    "What are appraiser license rules?",
-    "What are closing cost caps?"
-   ]
+    "What is the eNote?",
+    "What is the appraisal report?",
+    "What is the Loan Estimate?",
+    "What is the flood certificate?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q53",
@@ -1050,7 +1174,15 @@
    ],
    "answer": 0,
    "source": "https://newslink.mba.org/mba-newslinks/2020/january/mba-newslink-monday-february-3-2020/amid-rapid-change-mismo-adapts/",
-   "level": 1
+   "level": 1,
+   "clue": "In MISMO's eMortgage standards, RON stands for this.",
+   "responses": [
+    "What is Remote Online Notarization?",
+    "What is Registered Online Note?",
+    "What is Residential Origination Network?",
+    "What is Recorded Ownership Notice?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q57",
@@ -1097,16 +1229,24 @@
   {
    "id": "q59",
    "cat": "Life of Loan",
-   "q": "What does Life of Loan show?",
+   "q": "Which MISMO resource maps a typical mortgage life cycle and shows where MISMO standards are used?",
    "choices": [
-    "A typical mortgage life cycle, and where MISMO standards and resources are used",
-    "MBA's annual budget",
-    "Today's mortgage rates",
-    "The MISMO meeting calendar"
+    "Life of Loan",
+    "The Business Glossary",
+    "The Logical Data Model",
+    "The API Toolkit"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
-   "level": 1
+   "level": 1,
+   "clue": "This MISMO resource maps a typical mortgage's life cycle and shows where MISMO standards are used along the way.",
+   "responses": [
+    "What is Life of Loan?",
+    "What is the Business Glossary?",
+    "What is the Logical Data Model?",
+    "What is the API Toolkit?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q60",
@@ -1121,13 +1261,14 @@
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 2,
-   "clue": "Non-members must do this before downloading Life of Loan materials.",
+   "clue": "Non-members must accept this before downloading Life of Loan materials.",
    "responses": [
-    "What is paying a fee?",
-    "What is accepting a license?",
-    "What is passing Boot Camp?",
-    "What is joining a workgroup?"
-   ]
+    "What is a license?",
+    "What is a fee?",
+    "What is the Boot Camp exam?",
+    "What is a workgroup charter?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q61",
@@ -1153,58 +1294,68 @@
   {
    "id": "q62",
    "cat": "Life of Loan",
-   "q": "Which of these is one of Life of Loan's supporting materials?",
+   "q": "Which Life of Loan supporting material shows which MISMO workgroups touch each process?",
    "choices": [
+    "The Workgroup Cross Reference",
     "An investor matrix",
-    "A Workgroup Cross Reference",
     "A credit report",
     "A loan pricing grid"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
    "level": 2,
-   "clue": "This is one of Life of Loan's supporting materials.",
+   "clue": "This Life of Loan supporting material shows which MISMO workgroups touch each process.",
    "responses": [
+    "What is the Workgroup Cross Reference?",
     "What is an investor matrix?",
-    "What is a Workgroup Cross Reference?",
     "What is a credit report?",
     "What is a loan pricing grid?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q63",
    "cat": "Life of Loan",
-   "q": "The Business Process Model CoP describes Life of Loan as a directory of what?",
+   "q": "The Business Process Model CoP describes Life of Loan as what kind of guide to MISMO's products?",
    "choices": [
-    "MISMO members' contact details",
-    "MISMO-published and in-flight products, organized as a typical mortgage life cycle",
-    "Certified providers",
-    "Summit sessions"
+    "A directory",
+    "A rulebook",
+    "A pricing engine",
+    "A member list"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/get-involved/workgroup/business-process-model-cop",
    "level": 2,
-   "clue": "The Business Process Model CoP describes Life of Loan as a directory of these.",
+   "clue": "The Business Process Model CoP describes Life of Loan as this: a guide to MISMO's published and in-progress products, in mortgage order.",
    "responses": [
-    "What are MISMO members' contact details?",
-    "What are MISMO-published and in-flight products, organized as a typical mortgage life cycle?",
-    "What are certified providers?",
-    "What are Summit sessions?"
-   ]
+    "What is a directory?",
+    "What is a rulebook?",
+    "What is a pricing engine?",
+    "What is a member list?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q64",
    "cat": "Life of Loan",
-   "q": "Which of these is a process in Life of Loan?",
+   "q": "In Life of Loan, what is \"Validate Title/Settlement Agent(s)\"?",
    "choices": [
-    "File Annual Taxes",
-    "Validate Title/Settlement Agent(s)",
-    "Print Paper Checks",
-    "Hire a Realtor"
+    "A process",
+    "A data point",
+    "A workgroup",
+    "A certification"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/standards-resources/life-of-loan",
-   "level": 1
+   "level": 1,
+   "clue": "\"Validate Title/Settlement Agent(s)\" is one of these in Life of Loan.",
+   "responses": [
+    "What is a process?",
+    "What is a data point?",
+    "What is a workgroup?",
+    "What is a certification?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q65",
@@ -1282,13 +1433,14 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 2,
-   "clue": "This is one of the Business Glossary's sources.",
+   "clue": "This MISMO data resource, a dictionary of the standard's data points, is one of the Business Glossary's sources.",
    "responses": [
     "What is the MISMO Logical Data Dictionary?",
     "What is the Oxford English Dictionary?",
     "What is the IRS tax code?",
     "What is a thesaurus?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q69",
@@ -1302,7 +1454,15 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "MISMO members download the full Business Glossary from this member-only site.",
+   "responses": [
+    "What is MISMO Connect?",
+    "What is the App Store?",
+    "What is the CFPB website?",
+    "What is Fannie Mae's Selling Guide?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q70",
@@ -1316,7 +1476,15 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
-   "level": 1
+   "level": 1,
+   "clue": "Alongside processes, events, terms, documents and forms, the Business Glossary covers these.",
+   "responses": [
+    "What are stock prices?",
+    "What are calculations?",
+    "What are employee records?",
+    "What are weather data?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q71",
@@ -1330,7 +1498,15 @@
    ],
    "answer": 0,
    "source": "https://singlefamily.fanniemae.com/media/document/pdf/umdp-fact-sheet",
-   "level": 1
+   "level": 1,
+   "clue": "The GSEs' UCD stands for this.",
+   "responses": [
+    "What is the Uniform Closing Dataset?",
+    "What is Universal Credit Data?",
+    "What is the Underwriting Control Document?",
+    "What is the Unified Collateral Directory?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q72",
@@ -1344,7 +1520,15 @@
    ],
    "answer": 1,
    "source": "https://www.fhfa.gov/blog/insights/standardizing-mortgage-data-through-the-umdp",
-   "level": 1
+   "level": 1,
+   "clue": "The GSEs' UAD stands for this.",
+   "responses": [
+    "What is the Underwriting Approval Decision?",
+    "What is the Uniform Appraisal Dataset?",
+    "What is the Universal Address Directory?",
+    "What is the Unified Asset Disclosure?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q73",
@@ -1358,7 +1542,15 @@
    ],
    "answer": 2,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "MISMO's office is in this city.",
+   "responses": [
+    "What is New York?",
+    "What is Chicago?",
+    "What is Washington, DC?",
+    "What is Dallas?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q74",
@@ -1372,7 +1564,15 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/about-mismo",
-   "level": 1
+   "level": 1,
+   "clue": "This person is MISMO's President.",
+   "responses": [
+    "Who is Brian Vieaux?",
+    "Who is Jonathan Kearns?",
+    "Who is Amy Moses?",
+    "Who is Perry Williams?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q75",
@@ -1398,23 +1598,24 @@
   {
    "id": "q76",
    "cat": "How MISMO Works",
-   "q": "Which of these is a benefit of MISMO membership?",
+   "q": "What can MISMO members do in MISMO's 30+ workgroups?",
    "choices": [
-    "A seat on the CFPB board",
-    "The ability to vote within MISMO's 30+ workgroups",
-    "A discount on mortgage rates",
-    "An automatic CMSP certification"
+    "Vote",
+    "Set mortgage rates",
+    "Approve appraisals",
+    "License lenders"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/membership/join-mismo",
    "level": 2,
-   "clue": "This is a benefit of MISMO membership.",
+   "clue": "MISMO members can do this in MISMO's 30+ workgroups.",
    "responses": [
-    "What is a seat on the CFPB board?",
-    "What is the ability to vote within MISMO's 30+ workgroups?",
-    "What is a discount on mortgage rates?",
-    "What is an automatic CMSP certification?"
-   ]
+    "What is vote?",
+    "What is set mortgage rates?",
+    "What is approve appraisals?",
+    "What is license lenders?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q77",
@@ -1423,19 +1624,20 @@
    "choices": [
     "5",
     "12",
-    "30+",
-    "100+"
+    "30",
+    "100"
    ],
    "answer": 2,
    "source": "https://www.mismo.org/get-involved/participate-in-a-mismo-workgroup/workgroup-alignment",
    "level": 2,
-   "clue": "MISMO has about this many workgroups across the mortgage life cycle and data domains.",
+   "clue": "MISMO has more than this many workgroups across the mortgage life cycle and data domains.",
    "responses": [
     "What is 5?",
     "What is 12?",
-    "What is 30+?",
-    "What is 100+?"
-   ]
+    "What is 30?",
+    "What is 100?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q78",
@@ -1492,13 +1694,14 @@
    "answer": 2,
    "source": "https://www.mismo.org/about-MISMO/mismo-leadership/information-management",
    "level": 3,
-   "clue": "Membership in Information Management is limited to these people.",
+   "clue": "Membership in Information Management is limited to these people from the Communities of Practice and DWGs.",
    "responses": [
     "Who are MISMO staff?",
     "Who are Board members?",
-    "Who are designated representatives of the Communities of Practice and DWGs?",
+    "Who are designated representatives?",
     "Who is anyone who signs up?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q81",
@@ -1533,7 +1736,15 @@
    ],
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
-   "level": 1
+   "level": 1,
+   "clue": "AMSP stands for this MISMO certification.",
+   "responses": [
+    "What is Associate MISMO Standards Professional?",
+    "What is Advanced Mortgage Systems Practitioner?",
+    "What is Accredited MISMO Software Provider?",
+    "What is Associate Mortgage Servicing Professional?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q84",
@@ -1547,28 +1758,37 @@
    ],
    "answer": 1,
    "source": "https://www.mismo.org/education-and-certification/individual-certification",
-   "level": 1
+   "level": 1,
+   "clue": "CMSP stands for this MISMO certification.",
+   "responses": [
+    "What is Certified Mortgage Servicing Professional?",
+    "What is Certified MISMO Standards Professional?",
+    "What is Chartered MISMO Systems Planner?",
+    "What is Certified Mortgage Software Provider?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q85",
    "cat": "Bootcamp and Certification",
    "q": "A CMSP candidate needs a reference from whom?",
    "choices": [
-    "Any coworker",
-    "A member of the MISMO Leadership Team",
-    "Their lender",
-    "A CFPB examiner"
+    "The MISMO Leadership Team",
+    "Their lender's team",
+    "The CFPB",
+    "The MBA Board"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "A CMSP candidate needs a reference from this person.",
+   "clue": "A CMSP candidate needs a reference from a member of this MISMO team.",
    "responses": [
-    "Who is any coworker?",
-    "Who is a member of the MISMO Leadership Team?",
-    "Who is their lender?",
-    "Who is a CFPB examiner?"
-   ]
+    "What is the MISMO Leadership Team?",
+    "What is their lender's team?",
+    "What is the CFPB?",
+    "What is the MBA Board?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q86",
@@ -1624,7 +1844,15 @@
    ],
    "answer": 2,
    "source": "https://www.consumerfinance.gov/archive/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans/",
-   "level": 1
+   "level": 1,
+   "clue": "The Closing Disclosure runs this many pages.",
+   "responses": [
+    "What is two?",
+    "What is three?",
+    "What is five?",
+    "What is ten?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q91",
@@ -1680,7 +1908,15 @@
    ],
    "answer": 1,
    "source": "https://www.medicaleconomics.com/view/how-does-private-mortgage-insurance-work",
-   "level": 1
+   "level": 1,
+   "clue": "Private mortgage insurance protects this party, not the borrower.",
+   "responses": [
+    "What is the borrower?",
+    "What is the lender?",
+    "What is the appraiser?",
+    "What is the title company?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q94",
@@ -1708,21 +1944,22 @@
    "cat": "Mortgage Industry",
    "q": "Whose mortgage-backed securities are the only ones backed by the full faith and credit of the U.S. government?",
    "choices": [
-    "Fannie Mae's",
-    "Freddie Mac's",
-    "Ginnie Mae's",
-    "Every bank's"
+    "Ginnie Mae",
+    "Fannie Mae",
+    "Freddie Mac",
+    "The FDIC"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://ginniemae.gov/about_us/who_we_are",
    "level": 3,
-   "clue": "These are the only mortgage-backed securities backed by the full faith and credit of the U.S. government.",
+   "clue": "Only this agency's mortgage-backed securities carry the full faith and credit of the U.S. government.",
    "responses": [
-    "What are Fannie Mae's?",
-    "What are Freddie Mac's?",
-    "What are Ginnie Mae's?",
-    "What are any bank's?"
-   ]
+    "What is Ginnie Mae?",
+    "What is Fannie Mae?",
+    "What is Freddie Mac?",
+    "What is the FDIC?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q96",
@@ -2073,13 +2310,14 @@
    "answer": 0,
    "source": "https://www.mismo.org/standards-resources/business-glossary",
    "level": 3,
-   "clue": "This is one of the Business Glossary's eleven listed sources.",
+   "clue": "This glossary of AI terms is one of the Business Glossary's eleven listed sources.",
    "responses": [
     "What is the Artificial Intelligence Glossary?",
     "What is the Federal Register index?",
     "What is a banking textbook?",
     "What is the FDIC call report?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q118",
@@ -2100,14 +2338,15 @@
     "What are salaries?",
     "What are stock symbols?",
     "What are weather events?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q119",
    "cat": "Business Glossary",
-   "q": "Who does MISMO invite to send comments, edits and suggestions on the Business Glossary?",
+   "q": "Who does MISMO invite to send comments and suggestions on the Business Glossary?",
    "choices": [
-    "Its users",
+    "Anyone who uses it",
     "Only Board members",
     "Only the GSEs",
     "Only regulators"
@@ -2117,11 +2356,12 @@
    "level": 3,
    "clue": "MISMO invites these people to send comments, edits and suggestions on the Business Glossary.",
    "responses": [
-    "Who are its users?",
+    "Who is anyone who uses it?",
     "Who are only Board members?",
     "Who are only the GSEs?",
     "Who are only regulators?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q120",
@@ -2210,44 +2450,46 @@
   {
    "id": "q124",
    "cat": "Business Glossary",
-   "q": "For PMI rules, \"original value\" usually means which of these?",
+   "q": "For PMI rules, \"original value\" usually means the lower of which two numbers at purchase?",
    "choices": [
-    "The lower of the sales price or the appraised value at purchase",
-    "The current market value",
+    "The sales price and the appraised value",
+    "The loan amount and the down payment",
+    "The tax value and the insured value",
+    "The list price and the offer price"
+   ],
+   "answer": 0,
+   "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
+   "level": 3,
+   "clue": "For PMI rules, \"original value\" usually means the lower of these two numbers at purchase.",
+   "responses": [
+    "What are the sales price and the appraised value?",
+    "What are the loan amount and the down payment?",
+    "What are the tax value and the insured value?",
+    "What are the list price and the offer price?"
+   ],
+   "edited": "2026-12-06"
+  },
+  {
+   "id": "q125",
+   "cat": "Business Glossary",
+   "q": "After a refinance, what becomes the \"original value\" for PMI?",
+   "choices": [
+    "The appraised value at the refinance",
+    "The original purchase price",
     "The tax-assessed value",
     "The loan amount"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
    "level": 3,
-   "clue": "For PMI rules, \"original value\" usually means this.",
+   "clue": "After a refinance, this becomes the \"original value\" for PMI.",
    "responses": [
-    "What is the lower of the sales price or the appraised value at purchase?",
-    "What is the current market value?",
-    "What is the tax-assessed value?",
-    "What is the loan amount?"
-   ]
-  },
-  {
-   "id": "q125",
-   "cat": "Business Glossary",
-   "q": "After a refinance, what is the \"original value\" used for PMI?",
-   "choices": [
-    "The original purchase price",
-    "The appraised value at the time of the refinance",
-    "The tax-assessed value",
-    "The loan amount"
-   ],
-   "answer": 1,
-   "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
-   "level": 3,
-   "clue": "After a refinance, this is the \"original value\" used for PMI.",
-   "responses": [
+    "What is the appraised value at the refinance?",
     "What is the original purchase price?",
-    "What is the appraised value at the time of the refinance?",
     "What is the tax-assessed value?",
     "What is the loan amount?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q126",
@@ -2273,23 +2515,24 @@
   {
    "id": "q127",
    "cat": "How MISMO Works",
-   "q": "Where did MBA announce MISMO in October 1999?",
+   "q": "MBA announced MISMO at its 86th Annual Convention in October 1999. In which city?",
    "choices": [
-    "At its 86th Annual Convention in Boston",
-    "At a Senate hearing",
-    "At the White House",
-    "At a GSE board meeting"
+    "Boston",
+    "Washington, DC",
+    "Chicago",
+    "New York"
    ],
    "answer": 0,
    "source": "https://www.coverpages.org/mbaaXMLWG19991012.html",
    "level": 3,
-   "clue": "MBA announced MISMO here in October 1999.",
+   "clue": "MBA announced MISMO at its 86th Annual Convention in October 1999, in this city.",
    "responses": [
-    "What is MBA's 86th Annual Convention in Boston?",
-    "What is a Senate hearing?",
-    "What is the White House?",
-    "What is a GSE board meeting?"
-   ]
+    "What is Boston?",
+    "What is Washington, DC?",
+    "What is Chicago?",
+    "What is New York?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q128",
@@ -2359,21 +2602,22 @@
    "cat": "How MISMO Works",
    "q": "Who may serve on MISMO's Standards Governance Committees?",
    "choices": [
+    "MISMO members",
     "Anyone",
-    "Only MISMO members",
-    "Only MBA staff",
-    "Only regulators"
+    "MBA staff",
+    "Regulators"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://newslink.mba.org/mba-newslinks/2024/october/mba-newslink-monday-oct-7-2024/mismo-seeks-nominations-for-standards-governance-committee-members-deadline-oct-7",
    "level": 3,
-   "clue": "These people may serve on MISMO's Standards Governance Committees.",
+   "clue": "Only these may serve on MISMO's Standards Governance Committees.",
    "responses": [
+    "Who are MISMO members?",
     "Who is anyone?",
-    "Who are only MISMO members?",
-    "Who are only MBA staff?",
-    "Who are only regulators?"
-   ]
+    "Who are MBA staff?",
+    "Who are regulators?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q132",
@@ -2409,13 +2653,14 @@
    "answer": 0,
    "source": "https://www.mismo.org/get-involved/workgroup/secondary",
    "level": 3,
-   "clue": "Besides loan acquisition and delivery, the Secondary CoP works on this kind of reporting.",
+   "clue": "Besides loan acquisition and delivery, the Secondary CoP works on this kind of reporting, such as HMDA.",
    "responses": [
-    "What is regulatory reporting (HMDA, etc.)?",
+    "What is regulatory reporting?",
     "What is payroll reporting?",
     "What is tax reporting?",
     "What is sales reporting?"
-   ]
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q135",
@@ -2609,23 +2854,24 @@
   {
    "id": "q149",
    "cat": "Mortgage Industry",
-   "q": "To have PMI canceled at 80%, which of these must a borrower be able to certify?",
+   "q": "To have PMI canceled at 80%, a borrower must show the home has none of what?",
    "choices": [
-    "There are no junior liens on the home",
-    "They have a second home",
-    "They refinanced in the last year",
-    "They have no other loans of any kind"
+    "Junior liens",
+    "Pets",
+    "Tenants",
+    "Open permits"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
    "level": 3,
-   "clue": "To have PMI canceled at 80%, a borrower must be able to certify this.",
+   "clue": "To have PMI canceled at 80%, a borrower must show there are none of these on the home.",
    "responses": [
-    "What is having no junior liens on the home?",
-    "What is owning a second home?",
-    "What is having refinanced in the last year?",
-    "What is having no other loans of any kind?"
-   ]
+    "What are junior liens?",
+    "What are pets?",
+    "What are tenants?",
+    "What are open permits?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q150",
@@ -2724,13 +2970,14 @@
    "answer": 3,
    "source": "https://ginniemae.gov/about_us/what_we_do/Annual_Reports/annual_report11.pdf",
    "level": 3,
-   "clue": "In Ginnie Mae's model, the Ginnie Mae guaranty sits in this loss position, behind the borrower, the federal insurer and the issuer.",
+   "clue": "Behind the borrower, the federal insurer and the issuer, the Ginnie Mae guaranty sits in this loss position.",
    "responses": [
-    "What is the first loss position?",
-    "What is the second loss position?",
-    "What is the third loss position?",
-    "What is the fourth loss position?"
-   ]
+    "What is the first?",
+    "What is the second?",
+    "What is the third?",
+    "What is the fourth?"
+   ],
+   "edited": "2026-12-06"
   },
   {
    "id": "q155",
@@ -2766,14 +3013,15 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "Every MISMO meeting opens with this statement.",
+   "clue": "Every MISMO meeting opens with this policy statement.",
    "responses": [
     "What is the IPR and Antitrust Policy statement?",
     "What is the MISMO mission statement?",
-    "What is the last meeting’s minutes?",
+    "What is the last meeting's minutes?",
     "What is the Board roster?"
    ],
-   "basis": "Boot Camp Lesson 1 exam, Q15"
+   "basis": "Boot Camp Lesson 1 exam, Q15",
+   "edited": "2026-12-06"
   },
   {
    "id": "q201",
@@ -2782,42 +3030,44 @@
    "choices": [
     "Only mortgage lenders",
     "Only technology companies",
-    "Anyone, even a government agency",
+    "Any organization",
     "Only MBA members"
    ],
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "Per Boot Camp, this is who can become a MISMO member.",
+   "clue": "Per Boot Camp, MISMO membership is open to these, even a government agency.",
    "responses": [
     "Who are only mortgage lenders?",
     "Who are only technology companies?",
-    "Who is anyone, even a government agency?",
+    "What is any organization?",
     "Who are only MBA members?"
    ],
-   "basis": "Boot Camp Lesson 1 exam, Q03"
+   "basis": "Boot Camp Lesson 1 exam, Q03",
+   "edited": "2026-12-06"
   },
   {
    "id": "q202",
    "cat": "How MISMO Works",
-   "q": "When people say “MISMO,” what can they mean?",
+   "q": "When people say \"MISMO,\" what can they mean?",
    "choices": [
-    "The data standard",
-    "The organization",
     "Both the standard and the organization",
-    "Neither one"
+    "Only the GSEs",
+    "Only MBA",
+    "Neither"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 1,
-   "clue": "The name MISMO can mean this.",
+   "clue": "The name MISMO can mean the data standard, the organization or this.",
    "responses": [
-    "What is the data standard?",
-    "What is the organization?",
-    "What is both the standard and the organization?",
-    "What is neither one?"
+    "What is both?",
+    "What is only the GSEs?",
+    "What is only MBA?",
+    "What is neither?"
    ],
-   "basis": "CMSP exam bank, Objective 1 #2"
+   "basis": "CMSP exam bank, Objective 1 #2",
+   "edited": "2026-12-06"
   },
   {
    "id": "q203",
@@ -2832,14 +3082,15 @@
    "answer": 2,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 1,
-   "clue": "MISMO’s standards cover these kinds of real estate finance.",
+   "clue": "MISMO's data standards cover these two kinds of real estate finance.",
    "responses": [
-    "What is residential only?",
-    "What is commercial only?",
-    "What is residential and commercial?",
-    "What is auto and student loans?"
+    "What are residential only?",
+    "What are commercial only?",
+    "What are residential and commercial?",
+    "What are auto and student loans?"
    ],
-   "basis": "CMSP exam bank, Objective 1 #9"
+   "basis": "CMSP exam bank, Objective 1 #9",
+   "edited": "2026-12-06"
   },
   {
    "id": "q204",
@@ -2932,46 +3183,48 @@
   {
    "id": "q208",
    "cat": "Life of Loan",
-   "q": "Which of these is NOT something MISMO Life of Loan does?",
+   "q": "Life of Loan doesn't set one required way to lend. What does it point readers to instead?",
    "choices": [
-    "Points readers to MISMO products",
-    "Ties to the Business Glossary",
-    "Sets one required process for lending and servicing",
-    "Points readers to standards MISMO is working on"
+    "MISMO's products and works in progress",
+    "State lending laws",
+    "Investor pricing grids",
+    "Lenders' credit policies"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "Life of Loan does NOT do this.",
+   "clue": "Life of Loan doesn't set one required way to lend; instead it points readers to these.",
    "responses": [
-    "What is pointing readers to MISMO products?",
-    "What is tying to the Business Glossary?",
-    "What is setting one required process for lending and servicing?",
-    "What is pointing readers to standards MISMO is working on?"
+    "What are MISMO's products and works in progress?",
+    "What are state lending laws?",
+    "What are investor pricing grids?",
+    "What are lenders' credit policies?"
    ],
-   "basis": "Boot Camp Lesson 2 exam, Q08"
+   "basis": "Boot Camp Lesson 2 exam, Q08",
+   "edited": "2026-12-06"
   },
   {
    "id": "q209",
    "cat": "MISMO Standards",
-   "q": "Which of these is NOT a core part of DMN?",
+   "q": "In DMN, reusable decision logic is packaged as which element?",
    "choices": [
-    "Decision",
-    "Process",
-    "Business knowledge model",
-    "Information requirement"
+    "A business knowledge model",
+    "A process",
+    "A swimlane",
+    "A data point"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is NOT a core part of DMN.",
+   "clue": "In DMN, reusable decision logic, such as a set of rules, is packaged as this element, named for business know-how.",
    "responses": [
-    "What is a decision?",
-    "What is a process?",
     "What is a business knowledge model?",
-    "What is an information requirement?"
+    "What is a process?",
+    "What is a swimlane?",
+    "What is a data point?"
    ],
-   "basis": "Boot Camp Lesson 2 exam, Q13"
+   "basis": "Boot Camp Lesson 2 exam, Q13",
+   "edited": "2026-12-06"
   },
   {
    "id": "q210",
@@ -3042,68 +3295,71 @@
   {
    "id": "q213",
    "cat": "MISMO Standards",
-   "q": "In MISMO’s API development process, what is the first step?",
+   "q": "MISMO's API development process starts by identifying the needed data points in which resource?",
    "choices": [
-    "Build the API definition from the API Objects",
-    "Generate the code stubs",
-    "Identify the data points needed, using the MISMO Logical Data Dictionary",
-    "Publish the OpenAPI file"
+    "The Logical Data Dictionary",
+    "The OpenAPI file",
+    "The code stubs",
+    "The Business Glossary"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is the first step in MISMO’s API development process.",
+   "clue": "MISMO's API development process starts with this MISMO resource, to identify the data points the API needs.",
    "responses": [
-    "What is building the API definition?",
-    "What is generating the code stubs?",
-    "What is identifying the data points needed in the Logical Data Dictionary?",
-    "What is publishing the OpenAPI file?"
+    "What is the Logical Data Dictionary?",
+    "What is the OpenAPI file?",
+    "What is the code stubs?",
+    "What is the Business Glossary?"
    ],
-   "basis": "Boot Camp Lesson 3 exam, Q04"
+   "basis": "Boot Camp Lesson 3 exam, Q04",
+   "edited": "2026-12-06"
   },
   {
    "id": "q214",
    "cat": "MISMO Standards",
-   "q": "Why does every MISMO data point name end with a class word?",
+   "q": "Every MISMO data point name ends with what, to say what kind of value it holds?",
    "choices": [
-    "To put the data point in a group",
-    "To give context to what the data point holds",
-    "To set its display color",
-    "To make names harder to guess"
+    "A class word",
+    "A version number",
+    "An extension",
+    "An arc role"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "This is why every MISMO data point name ends with a class word.",
+   "clue": "Every MISMO data point name ends with one of these, like Amount, Date or Type, to say what kind of value it holds.",
    "responses": [
-    "What is grouping it?",
-    "What is giving context to what it holds?",
-    "What is setting its display color?",
-    "What is making names harder to guess?"
+    "What is a class word?",
+    "What is a version number?",
+    "What is an extension?",
+    "What is an arc role?"
    ],
-   "basis": "Boot Camp Lesson 3 exam, Q08; CMSP Objective 3 #15"
+   "basis": "Boot Camp Lesson 3 exam, Q08; CMSP Objective 3 #15",
+   "edited": "2026-12-06"
   },
   {
    "id": "q215",
    "cat": "MISMO Standards",
-   "q": "Which of these characters is NOT reserved in an XML document?",
+   "q": "In XML, which reserved character opens every tag?",
    "choices": [
-    "&",
-    "/",
     "<",
-    ">"
+    "/",
+    "&",
+    "="
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This character is NOT reserved in an XML document.",
+   "clue": "In XML, this reserved character opens every tag.",
    "responses": [
-    "What is the ampersand (&)?",
-    "What is the slash (/)?",
-    "What is the less-than sign (<)?",
-    "What is the greater-than sign (>)?"
+    "What is <?",
+    "What is /?",
+    "What is &?",
+    "What is =?"
    ],
-   "basis": "Boot Camp Lesson 3 exam, Q09"
+   "basis": "Boot Camp Lesson 3 exam, Q09",
+   "edited": "2026-12-06"
   },
   {
    "id": "q216",
@@ -3118,14 +3374,15 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "A reserved character can appear in an XML document only this way.",
+   "clue": "A reserved character can appear in an XML document only after this is done to it.",
    "responses": [
-    "What is when trading partners agree?",
-    "What is escaping it?",
-    "What is inside parentheses?",
-    "What is never?"
+    "What is agreement by trading partners?",
+    "What is escaping?",
+    "What is putting it in parentheses?",
+    "What is nothing: it never can?"
    ],
-   "basis": "Boot Camp Lesson 3 exam, Q15"
+   "basis": "Boot Camp Lesson 3 exam, Q15",
+   "edited": "2026-12-06"
   },
   {
    "id": "q217",
@@ -3174,90 +3431,94 @@
   {
    "id": "q219",
    "cat": "MISMO Standards",
-   "q": "Which of these is NOT part of a MISMO data point?",
+   "q": "Every MISMO data point has a unique name, a type and what else?",
    "choices": [
-    "A unique name",
-    "A clear definition",
+    "A definition",
     "A display color",
-    "A type definition"
+    "A price",
+    "An owner"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "A MISMO data point does NOT have this.",
+   "clue": "Every MISMO data point has a unique name, a type and one of these, saying exactly what it means.",
    "responses": [
-    "What is a unique name?",
-    "What is a clear definition?",
+    "What is a definition?",
     "What is a display color?",
-    "What is a type definition?"
+    "What is a price?",
+    "What is an owner?"
    ],
-   "basis": "Boot Camp Lesson 3 exam, Q13"
+   "basis": "Boot Camp Lesson 3 exam, Q13",
+   "edited": "2026-12-06"
   },
   {
    "id": "q220",
    "cat": "MISMO Standards",
-   "q": "Which of these is NOT part of the MISMO Reference Model?",
+   "q": "The MISMO Reference Model is built from containers, data points and what else?",
    "choices": [
-    "Containers",
-    "Data points",
     "Relationships",
-    "Processes"
+    "Processes",
+    "Workflows",
+    "Screens"
    ],
-   "answer": 3,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The MISMO Reference Model does NOT have these.",
+   "clue": "The MISMO Reference Model is built from containers, data points and these, which tie the containers together.",
    "responses": [
-    "What are containers?",
-    "What are data points?",
     "What are relationships?",
-    "What are processes?"
+    "What are processes?",
+    "What are workflows?",
+    "What are screens?"
    ],
-   "basis": "Boot Camp Lesson 3 exam, Q14"
+   "basis": "Boot Camp Lesson 3 exam, Q14",
+   "edited": "2026-12-06"
   },
   {
    "id": "q221",
    "cat": "MISMO Standards",
-   "q": "In the MISMO Reference Model, what is a parent container?",
+   "q": "In the Reference Model, what is a container that holds other containers called?",
    "choices": [
-    "A group of data points",
-    "A container that holds other containers",
-    "A container that holds only data points",
-    "The top of a loan file"
+    "A parent container",
+    "A data point",
+    "A choice group",
+    "An extension"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "In the Reference Model, this is a parent container.",
+   "clue": "In the Reference Model, a container that holds other containers is called this.",
    "responses": [
-    "What is a group of data points?",
-    "What is a container that holds other containers?",
-    "What is a container that holds only data points?",
-    "What is the top of a loan file?"
+    "What is a parent container?",
+    "What is a data point?",
+    "What is a choice group?",
+    "What is an extension?"
    ],
-   "basis": "Boot Camp Lesson 4 exam, Q01; CMSP Objective 3 #9"
+   "basis": "Boot Camp Lesson 4 exam, Q01; CMSP Objective 3 #9",
+   "edited": "2026-12-06"
   },
   {
    "id": "q222",
    "cat": "MISMO Standards",
-   "q": "What can a single MISMO container hold?",
+   "q": "A single MISMO container can hold child containers or what, but never both?",
    "choices": [
-    "Child containers only",
-    "Data points only",
-    "Child containers or data points, but not both",
-    "Any mix of containers and data points"
+    "Data points",
+    "Extensions",
+    "Documents",
+    "Schemas"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "A single MISMO container can hold this.",
+   "clue": "A single MISMO container can hold child containers or these, but never both.",
    "responses": [
-    "What are child containers only?",
-    "What are data points only?",
-    "What are child containers or data points, but not both?",
-    "What is any mix of containers and data points?"
+    "What are data points?",
+    "What are extensions?",
+    "What are documents?",
+    "What are schemas?"
    ],
-   "basis": "Boot Camp Lesson 4 exam, Q15; CMSP Objective 3 #10"
+   "basis": "Boot Camp Lesson 4 exam, Q15; CMSP Objective 3 #10",
+   "edited": "2026-12-06"
   },
   {
    "id": "q223",
@@ -3306,24 +3567,25 @@
   {
    "id": "q225",
    "cat": "MISMO Standards",
-   "q": "Which of these is NOT a Choice container?",
+   "q": "Under PARTY, which Choice container is used when the party is a person?",
    "choices": [
-    "LOAN",
-    "LEGAL_ENTITY",
     "INDIVIDUAL",
-    "All of these are Choice containers"
+    "LEGAL_ENTITY",
+    "LOAN",
+    "ROLE"
    ],
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is NOT a Choice container.",
+   "clue": "Under PARTY, this Choice container is used when the party is a person.",
    "responses": [
-    "What is LOAN?",
-    "What is LEGAL_ENTITY?",
     "What is INDIVIDUAL?",
-    "What is none of them?"
+    "What is LEGAL_ENTITY?",
+    "What is LOAN?",
+    "What is ROLE?"
    ],
-   "basis": "Boot Camp Lesson 4 exam, Q05"
+   "basis": "Boot Camp Lesson 4 exam, Q05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q226",
@@ -3372,9 +3634,9 @@
   {
    "id": "q228",
    "cat": "MISMO Standards",
-   "q": "What sets the sort order of repeating MISMO containers?",
+   "q": "Which attribute sets the sort order of repeating MISMO containers?",
    "choices": [
-    "An attribute (SequenceNumber)",
+    "SequenceNumber",
     "A data point",
     "A container",
     "The file name"
@@ -3382,36 +3644,38 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This sets the sort order of repeating MISMO containers.",
+   "clue": "This attribute sets the sort order of repeating MISMO containers.",
    "responses": [
-    "What is an attribute (SequenceNumber)?",
+    "What is SequenceNumber?",
     "What is a data point?",
     "What is a container?",
     "What is the file name?"
    ],
-   "basis": "Boot Camp Lesson 4 exam, Q09; CMSP Objective 3 #18"
+   "basis": "Boot Camp Lesson 4 exam, Q09; CMSP Objective 3 #18",
+   "edited": "2026-12-06"
   },
   {
    "id": "q229",
    "cat": "MISMO Standards",
-   "q": "When is an Arc Role used?",
+   "q": "What does MISMO use to link two containers that have no clear parent and child?",
    "choices": [
-    "To repeat a container that doesn’t repeat",
-    "To use data from outside MISMO",
-    "To show a relationship between containers with no clear parent and child",
-    "To sort containers"
+    "An arc role",
+    "An extension",
+    "A choice group",
+    "A class word"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "An Arc Role is used for this.",
+   "clue": "MISMO uses one of these to link two containers that have no clear parent and child.",
    "responses": [
-    "What is repeating a container that doesn’t repeat?",
-    "What is using data from outside MISMO?",
-    "What is showing a relationship with no clear parent and child?",
-    "What is sorting containers?"
+    "What is an arc role?",
+    "What is an extension?",
+    "What is a choice group?",
+    "What is a class word?"
    ],
-   "basis": "Boot Camp Lesson 4 exam, Q10"
+   "basis": "Boot Camp Lesson 4 exam, Q10",
+   "edited": "2026-12-06"
   },
   {
    "id": "q230",
@@ -3448,14 +3712,15 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "This is what to do with a conditionally required data point that doesn’t apply.",
+   "clue": "A conditionally required data point that doesn't apply should be handled this way.",
    "responses": [
     "What is leaving it out?",
     "What is sending it blank?",
     "What is sending a zero?",
-    "What is sending “N/A”?"
+    "What is sending \"N/A\"?"
    ],
-   "basis": "Boot Camp Lesson 4 exam, Q13"
+   "basis": "Boot Camp Lesson 4 exam, Q13",
+   "edited": "2026-12-06"
   },
   {
    "id": "q232",
@@ -3504,46 +3769,48 @@
   {
    "id": "q234",
    "cat": "Business Glossary",
-   "q": "In the MISMO Reference Model, what does “deprecated” mean?",
+   "q": "In the Reference Model, what word means marked obsolete, to be removed later?",
    "choices": [
+    "Deprecated",
     "Deleted",
-    "Marked obsolete, to be removed later",
-    "Forbidden right away",
-    "Saved for a later version"
+    "Restricted",
+    "Extended"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "In the Reference Model, “deprecated” means this.",
+   "clue": "In the Reference Model, this word means marked obsolete and to be removed in a later version.",
    "responses": [
+    "What is deprecated?",
     "What is deleted?",
-    "What is marked obsolete, to be removed later?",
-    "What is forbidden right away?",
-    "What is saved for a later version?"
+    "What is restricted?",
+    "What is extended?"
    ],
-   "basis": "CMSP exam bank, Objective 3 #28"
+   "basis": "CMSP exam bank, Objective 3 #28",
+   "edited": "2026-12-06"
   },
   {
    "id": "q235",
    "cat": "MISMO Standards",
-   "q": "Which of these is NOT a root element in the MISMO Reference Model?",
+   "q": "Besides MESSAGE and DEAL, which is a root element in the MISMO Reference Model?",
    "choices": [
-    "MESSAGE",
+    "DOCUMENT",
     "SYSTEM_SIGNATURE",
-    "DEAL",
-    "DOCUMENT"
+    "LOAN",
+    "PARTY"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "This is NOT a root element in the MISMO Reference Model.",
+   "clue": "Besides MESSAGE and DEAL, this is a root element in the MISMO Reference Model.",
    "responses": [
-    "What is MESSAGE?",
+    "What is DOCUMENT?",
     "What is SYSTEM_SIGNATURE?",
-    "What is DEAL?",
-    "What is DOCUMENT?"
+    "What is LOAN?",
+    "What is PARTY?"
    ],
-   "basis": "CMSP exam bank, Objective 3 #35"
+   "basis": "CMSP exam bank, Objective 3 #35",
+   "edited": "2026-12-06"
   },
   {
    "id": "q236",
@@ -3592,68 +3859,71 @@
   {
    "id": "q238",
    "cat": "MISMO Standards",
-   "q": "Will a MISMO 3.3.0 file validate against the 3.3.1 schema?",
+   "q": "Do MISMO 3.3.0 and 3.3.1 files validate against each other's schemas?",
    "choices": [
-    "Yes, and a 3.3.1 file validates against 3.3.0 too",
-    "Only the 3.3.0 file does",
-    "No, neither does",
+    "Both ways",
+    "Only one way",
+    "Neither way",
     "Only with an extension"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "This is how MISMO 3.3.0 and 3.3.1 files validate against each other’s schemas.",
+   "clue": "A MISMO 3.3.0 file and a 3.3.1 file validate against each other's schemas in this many directions.",
    "responses": [
-    "What is both ways?",
-    "What is only the 3.3.0 file?",
-    "What is neither way?",
+    "What is both?",
+    "What is only one?",
+    "What is neither?",
     "What is only with an extension?"
    ],
-   "basis": "CMSP exam bank, Objective 3 #43"
+   "basis": "CMSP exam bank, Objective 3 #43",
+   "edited": "2026-12-06"
   },
   {
    "id": "q239",
    "cat": "MISMO Standards",
-   "q": "What does the SYSTEM_SIGNATURES container do?",
+   "q": "Which MISMO container puts a tamper-evident seal on all or part of a message?",
    "choices": [
-    "Holds legally binding signatures",
-    "Puts a tamper-evident seal on all or part of a message",
-    "Stores system IDs",
-    "Lists who signed in"
+    "SYSTEM_SIGNATURES",
+    "EXTENSION",
+    "DOCUMENT",
+    "RELATIONSHIP"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "The SYSTEM_SIGNATURES container does this.",
+   "clue": "This MISMO container puts a tamper-evident seal on all or part of a message.",
    "responses": [
-    "What is holding legally binding signatures?",
-    "What is sealing a message so tampering shows?",
-    "What is storing system IDs?",
-    "What is listing who signed in?"
+    "What is SYSTEM_SIGNATURES?",
+    "What is EXTENSION?",
+    "What is DOCUMENT?",
+    "What is RELATIONSHIP?"
    ],
-   "basis": "CMSP exam bank, Objective 4 #5"
+   "basis": "CMSP exam bank, Objective 4 #5",
+   "edited": "2026-12-06"
   },
   {
    "id": "q240",
    "cat": "MISMO Standards",
-   "q": "In a MISMO document, what does the MAP element do?",
+   "q": "In a MISMO document, which element matches the data to the document's fields?",
    "choices": [
-    "Holds property coordinates",
-    "Stores map documents",
-    "Matches data to document fields",
-    "Gives shortcuts in the model"
+    "MAP",
+    "VIEW",
+    "EXTENSION",
+    "DEAL"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "In a MISMO document, the MAP element does this.",
+   "clue": "In a MISMO document, this element matches the data to the document's fields.",
    "responses": [
-    "What is holding property coordinates?",
-    "What is storing map documents?",
-    "What is matching data to document fields?",
-    "What is giving shortcuts in the model?"
+    "What is MAP?",
+    "What is VIEW?",
+    "What is EXTENSION?",
+    "What is DEAL?"
    ],
-   "basis": "CMSP exam bank, Objective 4 #6"
+   "basis": "CMSP exam bank, Objective 4 #6",
+   "edited": "2026-12-06"
   },
   {
    "id": "q241",
@@ -3680,24 +3950,25 @@
   {
    "id": "q242",
    "cat": "MISMO Standards",
-   "q": "What does the LEGAL_ENTITY container represent?",
+   "q": "Which MISMO container represents a party that isn't a person, such as a company?",
    "choices": [
-    "A person",
-    "Something other than a person, like a company",
-    "A court",
-    "A loan"
+    "LEGAL_ENTITY",
+    "INDIVIDUAL",
+    "ROLE",
+    "LOAN"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "The LEGAL_ENTITY container represents this.",
+   "clue": "This MISMO container represents a party that isn't a person, such as a company.",
    "responses": [
-    "What is a person?",
-    "What is something other than a person, like a company?",
-    "What is a court?",
-    "What is a loan?"
+    "What is LEGAL_ENTITY?",
+    "What is INDIVIDUAL?",
+    "What is ROLE?",
+    "What is LOAN?"
    ],
-   "basis": "CMSP exam bank, Objective 4 #14"
+   "basis": "CMSP exam bank, Objective 4 #14",
+   "edited": "2026-12-06"
   },
   {
    "id": "q243",
@@ -3866,14 +4137,15 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 1,
-   "clue": "Two GSEs, a government guarantor and a federal mortgage insurer: all four of these have adopted MISMO standards.",
+   "clue": "Two GSEs, a government guarantor and a federal insurer: these four have all adopted MISMO standards.",
    "responses": [
-    "Who is only Fannie Mae?",
+    "Who are only Fannie Mae?",
     "Who are Fannie Mae, Freddie Mac, Ginnie Mae and FHA?",
     "Who are only private lenders?",
     "Who is no one yet?"
    ],
-   "basis": "CMSP exam bank, Objective 5 #11"
+   "basis": "CMSP exam bank, Objective 5 #11",
+   "edited": "2026-12-06"
   },
   {
    "id": "q251",
@@ -3910,14 +4182,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "The four parts at the core of a monthly mortgage payment, abbreviated PITI.",
+   "clue": "These four parts, abbreviated PITI, make up a typical monthly mortgage payment.",
    "responses": [
     "What is principal, interest, taxes and insurance?",
     "What is payment, interest, title and inspection?",
     "What is points, interest, taxes and income?",
     "What is principal, income, title and interest?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q301",
@@ -3932,14 +4205,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A mortgage that is not insured or guaranteed by the federal government.",
+   "clue": "This kind of mortgage is not insured or guaranteed by the federal government.",
    "responses": [
     "What is a conventional loan?",
     "What is an FHA loan?",
     "What is a VA loan?",
     "What is a USDA loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q302",
@@ -3961,7 +4235,8 @@
     "What is the Department of Agriculture?",
     "What is the Department of the Treasury?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q303",
@@ -3976,14 +4251,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A loan larger than the yearly limit Fannie Mae, Freddie Mac and FHFA set.",
+   "clue": "This kind of loan is larger than the yearly limit that Fannie Mae, Freddie Mac and FHFA set.",
    "responses": [
     "What is a jumbo loan?",
     "What is a balloon loan?",
     "What is a bridge loan?",
     "What is a conforming loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q304",
@@ -3998,14 +4274,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A home's value minus the remaining mortgage balance.",
+   "clue": "This is a home's value minus the remaining mortgage balance.",
    "responses": [
     "What is equity?",
     "What is escrow?",
     "What is principal?",
     "What is earnest money?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q305",
@@ -4020,14 +4297,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A buyer's good-faith deposit made with a purchase contract.",
+   "clue": "A buyer puts down this good-faith deposit with a purchase contract.",
    "responses": [
     "What is earnest money?",
     "What is escrow?",
     "What are discount points?",
     "What are closing costs?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q306",
@@ -4064,14 +4342,15 @@
    "answer": 0,
    "source": "https://myhome.freddiemac.com/blog/financial-education/20210831-factors-credit-score",
    "level": 1,
-   "clue": "The range most FICO credit scores fall within, from lowest to highest.",
+   "clue": "Most FICO credit scores fall in this range, from lowest to highest.",
    "responses": [
     "What is 300 to 850?",
     "What is 0 to 100?",
     "What is 200 to 900?",
     "What is 350 to 800?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q308",
@@ -4108,14 +4387,15 @@
    "answer": 0,
    "source": "https://hud.gov/program_offices/housing/sfh/hecm/hecmabou",
    "level": 1,
-   "clue": "The minimum age to get a Home Equity Conversion Mortgage, HUD's reverse mortgage.",
+   "clue": "You must be at least this age to get a Home Equity Conversion Mortgage, HUD's reverse mortgage.",
    "responses": [
     "What is 62?",
     "What is 55?",
     "What is 65?",
     "What is 70?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q310",
@@ -4130,14 +4410,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A revolving line of credit you borrow against your home equity.",
+   "clue": "This revolving line of credit lets you borrow against your home equity.",
    "responses": [
     "What is a HELOC?",
     "What is a home equity loan?",
     "What is a reverse mortgage?",
     "What is a bridge loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q311",
@@ -4152,14 +4433,15 @@
    "answer": 0,
    "source": "https://www.rd.usda.gov/sites/default/files/Guarantee_SFH_Flyer.pdf",
    "level": 1,
-   "clue": "The down payment a USDA Single Family Housing Guaranteed Loan requires.",
+   "clue": "A USDA Single Family Housing Guaranteed Loan requires this much down payment.",
    "responses": [
-    "What is nothing (0%)?",
+    "What is nothing?",
     "What is 3.5%?",
     "What is 5%?",
     "What is 10%?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q312",
@@ -4174,14 +4456,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "The company that sends your mortgage statements and manages your loan day to day.",
+   "clue": "This company sends your mortgage statements and manages your loan day to day.",
    "responses": [
     "Who is the servicer?",
     "Who is the appraiser?",
     "What is the title company?",
     "Who is the underwriter?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q313",
@@ -4196,14 +4479,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A mortgage whose interest rate stays the same for the full term.",
+   "clue": "This kind of mortgage keeps the same interest rate for the full term.",
    "responses": [
     "What is a fixed-rate mortgage?",
     "What is an adjustable-rate mortgage?",
     "What is an interest-only loan?",
     "What is a balloon loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q314",
@@ -4225,7 +4509,8 @@
     "What is 5%?",
     "What is 30%?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q315",
@@ -4328,14 +4613,15 @@
    "answer": 0,
    "source": "https://www.fhfa.gov/about/federal-home-loan-bank-system",
    "level": 2,
-   "clue": "The number of regional Federal Home Loan Banks in the FHLBank System.",
+   "clue": "The FHLBank System has this many regional Federal Home Loan Banks.",
    "responses": [
     "What is 11?",
     "What is 12?",
     "What is 9?",
     "What is 14?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q320",
@@ -4394,14 +4680,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/policy-compliance/guidance/supervision-examinations/home-mortgage-disclosure-act-hmda-examination-procedures/",
    "level": 2,
-   "clue": "The regulation that carries out the Home Mortgage Disclosure Act.",
+   "clue": "This regulation carries out the Home Mortgage Disclosure Act.",
    "responses": [
     "What is Regulation C?",
     "What is Regulation X?",
     "What is Regulation Z?",
     "What is Regulation B?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q323",
@@ -4416,14 +4703,15 @@
    "answer": 0,
    "source": "https://www.occ.gov/publications-and-resources/publications/bankwise/files/pub-equal-credit-opportunity-act.pdf",
    "level": 2,
-   "clue": "The regulation that carries out the Equal Credit Opportunity Act.",
+   "clue": "This regulation carries out the Equal Credit Opportunity Act.",
    "responses": [
     "What is Regulation B?",
     "What is Regulation C?",
     "What is Regulation X?",
     "What is Regulation Z?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q324",
@@ -4460,14 +4748,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "In an ARM, the percentage points added to the index to set your rate; fixed at closing.",
+   "clue": "In an ARM, this is the set number of percentage points added to the index to get your rate.",
    "responses": [
     "What is the margin?",
     "What is the lifetime cap?",
     "What is the initial adjustment cap?",
     "What is the teaser rate?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q326",
@@ -4516,24 +4805,25 @@
   {
    "id": "q328",
    "cat": "Mortgage Industry",
-   "q": "Ginnie Mae has one line of business. What is it?",
+   "q": "Ginnie Mae's one line of business is guaranteeing what, backed by government loans?",
    "choices": [
-    "Guaranteeing securities backed by government-insured or guaranteed loans",
-    "Making loans directly to homebuyers",
-    "Buying conventional loans to hold",
-    "Insuring conventional loans against default"
+    "Mortgage-backed securities",
+    "Direct home loans",
+    "Conventional loans",
+    "Private mortgage insurance policies"
    ],
    "answer": 0,
    "source": "https://huduser.gov/portal/node/5894",
    "level": 2,
-   "clue": "Ginnie Mae's one line of business: this, for loans backed by FHA, VA and other government programs.",
+   "clue": "Ginnie Mae's one line of business: guaranteeing these, backed by FHA, VA and other government loans.",
    "responses": [
-    "What is guaranteeing mortgage-backed securities of government-backed loans?",
-    "What is making loans directly to homebuyers?",
-    "What is buying conventional loans to hold?",
-    "What is insuring conventional loans against default?"
+    "What are mortgage-backed securities?",
+    "What are direct home loans?",
+    "What are conventional loans?",
+    "What are private mortgage insurance policies?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q329",
@@ -4555,7 +4845,8 @@
     "What is a VA certificate of eligibility?",
     "What is a 700 credit score?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q330",
@@ -4570,14 +4861,15 @@
    "answer": 0,
    "source": "https://www.nar.realtor/fha",
    "level": 2,
-   "clue": "The minimum down payment on an FHA loan for a borrower with a credit score from 500 to 579.",
+   "clue": "An FHA borrower with a credit score from 500 to 579 needs at least this down payment.",
    "responses": [
     "What is 10%?",
     "What is 3.5%?",
     "What is 5%?",
     "What is 20%?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q331",
@@ -4592,14 +4884,15 @@
    "answer": 0,
    "source": "https://www.mersinc.org/publicdocs/MERS_System_Patron_Member_Guide.pdf",
    "level": 2,
-   "clue": "The number of digits in a MERS Mortgage Identification Number.",
+   "clue": "A MERS Mortgage Identification Number has this many digits.",
    "responses": [
     "What is 18?",
     "What is 10?",
     "What is 12?",
     "What is 16?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q332",
@@ -4621,7 +4914,8 @@
     "What is Transfer By Assignment?",
     "What is Term Before Adjustment?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q333",
@@ -4841,7 +5135,8 @@
     "What is 100%?",
     "What is 150%?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q343",
@@ -4856,14 +5151,15 @@
    "answer": 0,
    "source": "https://www.rd.usda.gov/sites/default/files/Guarantee_SFH_Flyer.pdf",
    "level": 3,
-   "clue": "The size of USDA Rural Development's loan note guarantee on a Single Family Housing Guaranteed Loan.",
+   "clue": "USDA Rural Development guarantees this share of a Single Family Housing Guaranteed Loan.",
    "responses": [
     "What is 90%?",
     "What is 100%?",
     "What is 75%?",
     "What is 50%?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q344",
@@ -4890,24 +5186,25 @@
   {
    "id": "q345",
    "cat": "Mortgage Industry",
-   "q": "Which of these does MERS NOT do?",
+   "q": "MERS acts as mortgagee of record in what role for the lender?",
    "choices": [
-    "Collect borrowers' monthly payments",
-    "Track changes in servicing rights",
-    "Give each registered loan a MIN",
-    "Act as mortgagee of record as nominee"
+    "Nominee",
+    "Servicer",
+    "Trustee",
+    "Guarantor"
    ],
    "answer": 0,
    "source": "https://www.ice.com/publicdocs/MERS_Quick_Facts.pdf",
    "level": 3,
-   "clue": "MERS tracks servicing rights and acts as nominee, but it does not do this.",
+   "clue": "In the land records, MERS acts as mortgagee of record in this role for the lender and its successors.",
    "responses": [
-    "What is collect monthly payments?",
-    "What is track servicing rights?",
-    "What is assign a MIN?",
-    "What is act as nominee mortgagee?"
+    "What is nominee?",
+    "What is servicer?",
+    "What is trustee?",
+    "What is guarantor?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q346",
@@ -4922,14 +5219,15 @@
    "answer": 0,
    "source": "https://www.ice.com/publicdocs/MERS_eRegistry_Brochure.pdf",
    "level": 3,
-   "clue": "The year requirements for a National eNote Registry were published, under the Mortgage Bankers Association.",
+   "clue": "Requirements for a National eNote Registry were published under MBA in this year.",
    "responses": [
     "What is 2003?",
     "What is 1999?",
     "What is 2008?",
     "What is 2012?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q347",
@@ -4973,7 +5271,8 @@
     "What is Freddie Mac?",
     "What are the Federal Home Loan Banks?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q349",
@@ -5274,14 +5573,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A professional's written opinion of what a property is worth.",
+   "clue": "This is a professional's written opinion of what a property is worth.",
    "responses": [
     "What is an appraisal?",
     "What is a home inspection?",
     "What is a survey?",
     "What is a title search?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q363",
@@ -5296,14 +5596,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A professional examination of a property's condition, often before a purchase.",
+   "clue": "This professional look at a property's condition often comes before a purchase.",
    "responses": [
     "What is a home inspection?",
     "What is an appraisal?",
     "What is a survey?",
     "What is an underwriting review?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q364",
@@ -5362,14 +5663,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A new mortgage that pays off and replaces your existing one.",
+   "clue": "This new mortgage pays off and replaces your existing one.",
    "responses": [
     "What is a refinance?",
     "What is a modification?",
     "What is an assumption?",
     "What is a reverse mortgage?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q367",
@@ -5384,14 +5686,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "Selling a home for less than the mortgage balance, as an alternative to foreclosure.",
+   "clue": "In this alternative to foreclosure, the home sells for less than the mortgage balance.",
    "responses": [
     "What is a short sale?",
     "What is a deed-in-lieu?",
     "What is a forbearance?",
     "What is a repayment plan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q368",
@@ -5406,14 +5709,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "Voluntarily turning ownership of your home over to the lender to avoid foreclosure.",
+   "clue": "In this alternative to foreclosure, you voluntarily hand ownership of your home to the lender.",
    "responses": [
     "What is a deed-in-lieu of foreclosure?",
     "What is a short sale?",
     "What is a partial claim?",
     "What is a loan assumption?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q369",
@@ -5428,14 +5732,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A servicer lets you temporarily pay less, or pause payments, for a set time.",
+   "clue": "With this, your servicer lets you pay less, or pause payments, for a set time.",
    "responses": [
     "What is forbearance?",
     "What is foreclosure?",
     "What is refinancing?",
     "What is amortization?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q370",
@@ -5450,14 +5755,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 1,
-   "clue": "A short-term loan used to build a home or do major renovation.",
+   "clue": "This short-term loan pays to build a home or do a major renovation.",
    "responses": [
     "What is a construction loan?",
     "What is a bridge loan?",
     "What is a balloon loan?",
     "What is a HELOC?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q371",
@@ -5494,14 +5800,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "Changing the terms of your existing loan to make the payments affordable.",
+   "clue": "This changes the terms of your existing loan to make the payments affordable.",
    "responses": [
     "What is a loan modification?",
     "What is a refinance?",
     "What is a forbearance?",
     "What is a short sale?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q373",
@@ -5516,14 +5823,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "The lender's own charge for making your loan.",
+   "clue": "This is the lender's own charge for making your loan.",
    "responses": [
     "What is the origination fee?",
     "What is the appraisal fee?",
     "What is the recording fee?",
     "What is the title service fee?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q374",
@@ -5538,14 +5846,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "Insurance the servicer buys and charges you for when your homeowner's coverage lapses or falls short.",
+   "clue": "Your servicer buys this insurance and charges you for it when your homeowner's coverage lapses.",
    "responses": [
     "What is force-placed insurance?",
     "What is private mortgage insurance?",
     "What is title insurance?",
     "What is flood insurance?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q375",
@@ -5560,14 +5869,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "Interest due at closing to cover the days before your first monthly payment.",
+   "clue": "This interest, due at closing, covers the days before your first monthly payment.",
    "responses": [
     "What is prepaid interest?",
     "What are points?",
     "What is escrow?",
     "What is accrued principal?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q376",
@@ -5582,14 +5892,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "A buyer taking over the seller's existing mortgage, on its original terms.",
+   "clue": "In this, a buyer takes over the seller's existing mortgage on its original terms.",
    "responses": [
     "What is a loan assumption?",
     "What is a refinance?",
     "What is a wraparound?",
     "What is a novation?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q377",
@@ -5604,14 +5915,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "A loan with one larger, one-time payment due, usually at the end of the term.",
+   "clue": "This kind of loan has one larger, one-time payment due, usually at the end of the term.",
    "responses": [
     "What is a balloon loan?",
     "What is a bullet bond?",
     "What is an interest-only loan?",
     "What is a graduated payment loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q378",
@@ -5626,36 +5938,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "A formal written letter to your servicer about your account, with protections under federal law.",
+   "clue": "This formal written letter to your servicer about your account has protections under federal law.",
    "responses": [
     "What is a Qualified Written Request?",
     "What is a notice of default?",
     "What is a goodbye letter?",
     "What is a payoff request?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q379",
    "cat": "Life of Loan",
-   "q": "Which of these is NOT one of the six pieces of information that make a mortgage application?",
+   "q": "Name, income, Social Security number, property address and loan amount: what is the sixth piece of information that makes a mortgage application?",
    "choices": [
+    "The property's estimated value",
     "Bank statements",
-    "Income",
-    "Social Security number",
-    "The loan amount sought"
+    "Tax returns",
+    "A pay stub"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/archive/blog/loan-estimate-and-closing-disclosure-choose-right-home-loans/",
    "level": 2,
-   "clue": "This is NOT one of the six pieces of information, like name, income and Social Security number, that make an application.",
+   "clue": "With your name, income, Social Security number, the property address and the loan amount, this sixth item makes a mortgage application.",
    "responses": [
+    "What is the property's estimated value?",
     "What are bank statements?",
-    "What is income?",
-    "What is a Social Security number?",
-    "What is the loan amount sought?"
+    "What are tax returns?",
+    "What is a pay stub?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q380",
@@ -5714,14 +6028,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 2,
-   "clue": "Another name for a second mortgage, taken while another loan is secured by the home.",
+   "clue": "A second mortgage, taken while another loan is secured by the home, is also called this.",
    "responses": [
     "What is a junior lien?",
     "What is a senior lien?",
     "What is a first lien?",
     "What is a blanket lien?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q383",
@@ -5802,14 +6117,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 3,
-   "clue": "A mortgage insurance payment that covers your missed payments, which you repay later.",
+   "clue": "This mortgage insurance payment covers your missed payments, and you repay it later.",
    "responses": [
     "What is a partial claim?",
     "What is a deferment?",
     "What is a forbearance?",
     "What is a loss draft?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q387",
@@ -5846,14 +6162,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 3,
-   "clue": "The most your ARM's interest rate can rise over the entire life of the loan.",
+   "clue": "This is the most your ARM's interest rate can rise over the life of the loan.",
    "responses": [
     "What is the lifetime adjustment cap?",
     "What is the initial adjustment cap?",
     "What is the margin?",
     "What is the periodic cap?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q389",
@@ -5868,14 +6185,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 3,
-   "clue": "A lender's right to require you to repay the loan early.",
+   "clue": "This is a lender's right to require you to repay the loan early.",
    "responses": [
     "What is a demand feature?",
     "What is an acceleration clause?",
     "What is a prepayment penalty?",
     "What is a call premium?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q390",
@@ -5978,14 +6296,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 3,
-   "clue": "The total amount you will have paid once you make every scheduled payment.",
+   "clue": "This is the total you will have paid once you make every scheduled payment.",
    "responses": [
     "What is the total of payments?",
     "What is the finance charge?",
     "What is the amount financed?",
     "What is the payoff amount?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q395",
@@ -6000,36 +6319,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
    "level": 3,
-   "clue": "A loan the seller makes to the buyer to purchase the home.",
+   "clue": "In this, the seller lends the buyer the money to buy the home.",
    "responses": [
     "What is seller financing?",
     "What is a seller concession?",
     "What is an assumption?",
     "What is a bridge loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q396",
    "cat": "Bootcamp and Certification",
-   "q": "What do you need before you can take MISMO Boot Camp?",
+   "q": "How many prerequisites does MISMO Boot Camp have?",
    "choices": [
-    "An AMSP certification",
-    "A CMSP reference",
-    "Nothing: it has no prerequisites",
-    "Two years in a MISMO workgroup"
+    "None",
+    "One",
+    "Two",
+    "Three"
    ],
-   "answer": 2,
+   "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "MISMO Boot Camp asks for this before you take it.",
+   "clue": "MISMO Boot Camp has this many prerequisites.",
    "responses": [
-    "What is an AMSP certification?",
-    "What is a CMSP reference?",
-    "What is nothing?",
-    "What is two years in a MISMO workgroup?"
+    "What is none?",
+    "What is one?",
+    "What is two?",
+    "What is three?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q397",
@@ -6044,14 +6365,15 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "Boot Camp's first lesson: history, mission, membership, governance and the work request process.",
+   "clue": "Boot Camp's first lesson, on MISMO's history, mission, membership and governance, has this title.",
    "responses": [
-    "What is the Standards Themselves?",
+    "What is The Standards Themselves?",
     "What is Structures and Concepts?",
     "What is MISMO and How It Works?",
     "What is Putting It Into Practice?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q398",
@@ -6066,14 +6388,15 @@
    "answer": 3,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The Boot Camp lesson called \"Putting It Into Practice\": XML, XPath, JSON and the API Toolkit.",
+   "clue": "The Boot Camp lesson called \"Putting It Into Practice,\" on XML, XPath, JSON and the API Toolkit, is this lesson.",
    "responses": [
     "What is Lesson 1?",
     "What is Lesson 2?",
     "What is Lesson 3?",
     "What is Lesson 4?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q399",
@@ -6088,14 +6411,15 @@
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The Boot Camp lesson on the Logical Data Model, the Business Glossary and the Life of Loan Business Process Model.",
+   "clue": "The Logical Data Model, the Business Glossary and Life of Loan are taught in this Boot Camp lesson.",
    "responses": [
     "What is Lesson 1?",
     "What is Lesson 2?",
     "What is Lesson 3?",
     "What is Lesson 4?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q400",
@@ -6110,14 +6434,15 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "The Boot Camp lesson that covers arcroles, conditionality and cardinality.",
+   "clue": "Arcroles, conditionality and cardinality are taught in this Boot Camp lesson.",
    "responses": [
     "What is Lesson 1?",
     "What is Lesson 2?",
     "What is Lesson 3?",
     "What is Lesson 4?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q401",
@@ -6176,36 +6501,38 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The number of attempts the Boot Camp exam allows.",
+   "clue": "The Boot Camp exam allows this many attempts.",
    "responses": [
     "What is 1?",
     "What is 2?",
     "What is 3?",
     "What is 5?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q404",
    "cat": "Bootcamp and Certification",
    "q": "How soon after the course ends must you take the Boot Camp exam?",
    "choices": [
-    "Within one week",
-    "Within three weeks",
-    "Within 90 days",
-    "Within six months"
+    "One week",
+    "Three weeks",
+    "90 days",
+    "Six months"
    ],
    "answer": 1,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 3,
-   "clue": "You have this long after Boot Camp ends to take its exam.",
+   "clue": "You must take the Boot Camp exam within this long after the course ends.",
    "responses": [
     "What is one week?",
     "What is three weeks?",
     "What is 90 days?",
     "What is six months?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q405",
@@ -6220,14 +6547,15 @@
    "answer": 2,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The score that passes the Boot Camp exam and makes you eligible to apply for the AMSP.",
+   "clue": "This score passes the Boot Camp exam and makes you eligible to apply for the AMSP.",
    "responses": [
     "What is 60%?",
     "What is 70%?",
     "What is 75%?",
     "What is 80%?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q406",
@@ -6386,24 +6714,25 @@
   {
    "id": "q413",
    "cat": "Bootcamp and Certification",
-   "q": "Where are new AMSPs recognized once their application is approved?",
+   "q": "Where are new AMSPs listed for everyone to see?",
    "choices": [
-    "In MBA's annual report",
-    "On mismo.org, under Current AMSPs",
-    "On a plaque at the next Summit",
-    "In the Business Glossary"
+    "mba.org",
+    "mismo.org",
+    "LinkedIn",
+    "The MERS website"
    ],
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 2,
-   "clue": "Where successful AMSP candidates are listed for everyone to see.",
+   "clue": "New AMSPs are listed for everyone to see on this website.",
    "responses": [
-    "What is MBA's annual report?",
-    "What is mismo.org, under Current AMSPs?",
-    "What is a plaque at the next Summit?",
-    "What is the Business Glossary?"
+    "What is mba.org?",
+    "What is mismo.org?",
+    "What is LinkedIn?",
+    "What is the MERS website?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q414",
@@ -6418,14 +6747,15 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "The number of knowledge areas on the CMSP exam, from Organizational Structure to MISMO's Value Proposition.",
+   "clue": "The CMSP exam covers this many knowledge areas, from Organizational Structure to MISMO's Value Proposition.",
    "responses": [
     "What is four?",
     "What is six?",
     "What is eight?",
     "What is ten?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q415",
@@ -6440,14 +6770,15 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 2,
-   "clue": "One of the CMSP exam's six knowledge areas, about why the standards are worth adopting.",
+   "clue": "This CMSP knowledge area is about why MISMO's standards are worth adopting.",
    "responses": [
     "What is MISMO's Value Proposition?",
     "What is mortgage Pricing Strategy?",
     "What is consumer Lending Law?",
     "What is loan Servicing Operations?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q416",
@@ -6484,14 +6815,15 @@
    "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/cmsp-exam-study-guide",
    "level": 3,
-   "clue": "The MEGs on the CMSP study list.",
+   "clue": "On the CMSP study list, MEGs are these.",
    "responses": [
-    "What is MISMO Engineering Guidelines?",
-    "What is Mortgage Exchange Guides?",
-    "What is MISMO Element Groups?",
-    "What is Model Extension Glossaries?"
+    "What are the MISMO Engineering Guidelines?",
+    "What are Mortgage Exchange Guides?",
+    "What are MISMO Element Groups?",
+    "What are Model Extension Glossaries?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q418",
@@ -6528,14 +6860,15 @@
    "answer": 1,
    "source": "https://www.mismo.org/events-education/certifications/individual-certification/amsp-process",
    "level": 1,
-   "clue": "The two MISMO certifications earned by individuals, not platforms.",
+   "clue": "These two MISMO certifications are earned by people, not technology platforms.",
    "responses": [
     "What are RON and eClosing?",
     "What are AMSP and CMSP?",
     "What are eVault and SMART Doc?",
     "What are FRAME and IIF?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q420",
@@ -6562,46 +6895,48 @@
   {
    "id": "q421",
    "cat": "Bootcamp and Certification",
-   "q": "Which of these is NOT one of MISMO's technology certifications?",
+   "q": "Which MISMO technology certification, the newest after RON, covers an entire eClosing system?",
    "choices": [
     "eClosing System Certification",
     "eVault Certification",
     "RON Certification",
     "Appraisal Certification"
    ],
-   "answer": 3,
+   "answer": 0,
    "source": "https://www.mismo.org/home/certifications/technology-certifications",
    "level": 2,
-   "clue": "Of eClosing, eVault, RON and appraisal, MISMO has no technology certification for this one.",
+   "clue": "This is MISMO's newest eMortgage technology certification after RON; it covers an entire eClosing system.",
    "responses": [
     "What is eClosing System Certification?",
     "What is eVault Certification?",
     "What is RON Certification?",
     "What is Appraisal Certification?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q422",
    "cat": "Bootcamp and Certification",
-   "q": "What does MISMO's RON Certification NOT verify?",
+   "q": "MISMO's RON Certification checks a platform against MISMO's standards. What does it leave to others?",
    "choices": [
-    "That the platform meets the MISMO RON Standards",
-    "Compliance with federal, state or county laws",
+    "Compliance with the law",
+    "Meeting the RON Standards",
     "The platform's procedures",
     "The platform's policies"
    ],
-   "answer": 1,
+   "answer": 0,
    "source": "https://www.mismo.org/events-education/certifications/emortgage-technology-certification/ron",
    "level": 3,
-   "clue": "MISMO's RON Certification does not check this.",
+   "clue": "MISMO's RON Certification checks a platform against MISMO's standards but leaves this to each state and others.",
    "responses": [
-    "What is meeting the MISMO RON Standards?",
-    "What is compliance with federal, state or county laws?",
-    "What are its procedures?",
-    "What are its policies?"
+    "What is compliance with the law?",
+    "What is meeting the RON Standards?",
+    "What is the platform's procedures?",
+    "What is the platform's policies?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q423",
@@ -6616,14 +6951,15 @@
    "answer": 2,
    "source": "https://newslink.mba.org/?p=97076",
    "level": 2,
-   "clue": "The year MISMO announced its Remote Online Notarization certification program.",
+   "clue": "MISMO announced its Remote Online Notarization certification program in this year.",
    "responses": [
     "What is 2017?",
     "What is 2019?",
     "What is 2020?",
     "What is 2022?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q424",
@@ -6660,14 +6996,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "Paying off a loan with regular payments so the amount you owe goes down each time.",
+   "clue": "This is paying off a loan with regular payments, so the amount you owe goes down each time.",
    "responses": [
     "What is amortization?",
     "What is escrow?",
     "What is forbearance?",
     "What is rescission?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q426",
@@ -6682,14 +7019,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "When the payments don't cover the interest due and the loan balance grows.",
+   "clue": "This happens when payments don't cover the interest due and the loan balance grows.",
    "responses": [
     "What is negative amortization?",
     "What is a balloon payment?",
     "What is forbearance?",
     "What is a rate buydown?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q427",
@@ -6748,14 +7086,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "Part of your monthly payment goes here to pay property taxes and homeowner's insurance.",
+   "clue": "Part of your monthly payment goes into this account to pay property taxes and homeowner's insurance.",
    "responses": [
     "What is an escrow account?",
     "What is a reserve account?",
     "What is a HELOC?",
     "What is a sinking fund?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q430",
@@ -6770,36 +7109,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "The amount paid at closing to open an escrow account.",
+   "clue": "This amount, paid at closing, opens your escrow account.",
    "responses": [
     "What is the initial escrow deposit?",
     "What is earnest money?",
     "What is prepaid interest?",
     "What is the finance charge?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q431",
    "cat": "Business Glossary",
-   "q": "What does it mean to be \"delinquent\" on a mortgage?",
+   "q": "What is the word for a borrower who is late on mortgage payments?",
    "choices": [
-    "Late on your payments",
-    "Paid off early",
-    "In a rate lock",
-    "Approved with conditions"
+    "Delinquent",
+    "Deferred",
+    "Amortized",
+    "Subordinated"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "On a mortgage, being \"delinquent\" means this.",
+   "clue": "A borrower who is late on mortgage payments is described with this word.",
    "responses": [
-    "What is late on your payments?",
-    "What is paid off early?",
-    "What is in a rate lock?",
-    "What is approved with conditions?"
+    "What is delinquent?",
+    "What is deferred?",
+    "What is amortized?",
+    "What is subordinated?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q432",
@@ -6836,36 +7177,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "The upfront mortgage insurance premium on an FHA loan.",
+   "clue": "This is the upfront mortgage insurance premium on an FHA loan.",
    "responses": [
     "What is the FHA funding fee?",
     "What is the guarantee fee?",
     "What is the origination fee?",
     "What is the PMI premium?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q434",
    "cat": "Business Glossary",
-   "q": "What decides an FHA mortgage limit?",
+   "q": "An FHA mortgage limit depends on what about the home?",
    "choices": [
-    "The home's location",
-    "The borrower's credit score",
-    "The loan's interest rate",
-    "The lender's size"
+    "Its location",
+    "Its age",
+    "Its square footage",
+    "Its number of bedrooms"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "The maximum loan FHA will insure depends on this.",
+   "clue": "An FHA mortgage limit, the most FHA will insure, depends on this about the home.",
    "responses": [
-    "What is the home's location?",
-    "What is the borrower's credit score?",
-    "What is the loan's interest rate?",
-    "What is the lender's size?"
+    "What is its location?",
+    "What is its age?",
+    "What is its square footage?",
+    "What is its number of bedrooms?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q435",
@@ -6880,14 +7223,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "All the interest and loan charges over the life of the loan, as one dollar figure.",
+   "clue": "All the interest and loan charges over a loan's life, as one dollar figure, are called this.",
    "responses": [
     "What is the finance charge?",
     "What is the amount financed?",
     "What is the total of payments?",
     "What is the payoff amount?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q436",
@@ -6902,14 +7246,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "On a disclosure, the loan amount less most upfront fees.",
+   "clue": "On a disclosure, the loan amount less most upfront fees is called this.",
    "responses": [
     "What is the amount financed?",
     "What is the finance charge?",
     "What is the loan-to-value?",
     "What is the principal reduction?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q437",
@@ -6931,7 +7276,8 @@
     "What is the HUD-1?",
     "What is the Truth in Lending Statement?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q438",
@@ -6946,36 +7292,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "Fees paid to officially record your deed and mortgage documents.",
+   "clue": "These are the fees paid to officially record your deed and mortgage documents.",
    "responses": [
     "What are government recording charges?",
     "What are title service fees?",
     "What are transfer taxes?",
     "What are origination charges?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q439",
    "cat": "Business Glossary",
-   "q": "What do you get with a home equity loan, compared with a HELOC?",
+   "q": "Which loan pays your home equity as one lump sum, usually at a fixed rate?",
    "choices": [
-    "A lump sum, usually at a fixed rate",
-    "A revolving line of credit",
-    "Monthly payments from the lender",
-    "A lower property tax bill"
+    "A home equity loan",
+    "A HELOC",
+    "A reverse mortgage",
+    "A cash-out refinance"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "Unlike a HELOC, a home equity loan pays you this way.",
+   "clue": "This loan pays you your home equity as one lump sum, usually at a fixed rate.",
    "responses": [
-    "What is a lump sum, usually at a fixed rate?",
-    "What is a revolving line of credit?",
-    "What is monthly payments from the lender?",
-    "What is a lower property tax bill?"
+    "What is a home equity loan?",
+    "What is a HELOC?",
+    "What is a reverse mortgage?",
+    "What is a cash-out refinance?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q440",
@@ -6990,14 +7338,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "On an adjustable rate mortgage, this caps the rise at the first adjustment.",
+   "clue": "On an adjustable-rate mortgage, this limits the rise at the first adjustment.",
    "responses": [
     "What is the initial adjustment cap?",
     "What is the lifetime cap?",
     "What is the margin?",
     "What is the index?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q441",
@@ -7012,14 +7361,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "A loan where, for a set period, you pay only the interest.",
+   "clue": "With this kind of loan, you pay only the interest for a set period.",
    "responses": [
     "What is an interest-only loan?",
     "What is a balloon loan?",
     "What is a reverse mortgage?",
     "What is a bridge loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q442",
@@ -7034,14 +7384,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "Postponing overdue payments until the end of the loan.",
+   "clue": "This postpones overdue payments until the end of the loan.",
    "responses": [
     "What is loan deferment?",
     "What is forbearance?",
     "What is a repayment plan?",
     "What is a short sale?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q443",
@@ -7056,14 +7407,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "The servicer's options to help a struggling borrower avoid foreclosure.",
+   "clue": "This is the name for a servicer's options to help a struggling borrower avoid foreclosure.",
    "responses": [
     "What is loss mitigation?",
     "What is underwriting?",
     "What is quality control?",
     "What is loan boarding?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q444",
@@ -7078,36 +7430,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "How long you have to repay your mortgage.",
+   "clue": "This is how long you have to repay your mortgage.",
    "responses": [
     "What is the mortgage term?",
     "What is the lock period?",
     "What is the grace period?",
     "What is the draw period?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q445",
    "cat": "Business Glossary",
-   "q": "What is PACE financing used for?",
+   "q": "Which kind of financing, repaid through your property tax bill, pays for energy-efficiency home improvements?",
    "choices": [
-    "Energy-efficiency home improvements",
-    "Military relocations",
-    "Down payment help",
-    "Paying off credit cards"
+    "PACE financing",
+    "A HELOC",
+    "An FHA 203(k) loan",
+    "A bridge loan"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "This kind of financing, called PACE, pays for these home improvements.",
+   "clue": "This kind of financing, repaid through your property tax bill, pays for energy-efficiency home improvements.",
    "responses": [
-    "What is energy-efficiency home improvements?",
-    "What is military relocations?",
-    "What is down payment help?",
-    "What is paying off credit cards?"
+    "What is PACE financing?",
+    "What is a HELOC?",
+    "What is an FHA 203(k) loan?",
+    "What is a bridge loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q446",
@@ -7122,36 +7476,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "The full amount needed to satisfy your loan on a given date.",
+   "clue": "This is the full amount needed to pay off your loan on a given date.",
    "responses": [
     "What is the payoff amount?",
     "What is the principal?",
     "What is the total of payments?",
     "What is the finance charge?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q447",
    "cat": "Business Glossary",
-   "q": "For a servicemember, what are PCS orders?",
+   "q": "A servicemember's military orders to relocate are known by which letters?",
    "choices": [
-    "Military orders to relocate",
-    "A pause on foreclosure",
-    "A type of VA loan",
-    "A credit report dispute"
+    "PCS orders",
+    "TDY orders",
+    "DD-214s",
+    "SCRA notices"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "For a servicemember, PCS orders are these.",
+   "clue": "A servicemember's military orders to relocate are known by these three letters.",
    "responses": [
-    "What are military orders to relocate?",
-    "What are a pause on foreclosure?",
-    "What are a type of VA loan?",
-    "What are a credit report dispute?"
+    "What are PCS orders?",
+    "What are TDY orders?",
+    "What are DD-214s?",
+    "What are SCRA notices?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q448",
@@ -7166,14 +7522,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "A fee some loans charge for paying off the mortgage early.",
+   "clue": "Some loans charge this fee for paying off the mortgage early.",
    "responses": [
     "What is a prepayment penalty?",
     "What is a late fee?",
     "What is a rate lock fee?",
     "What is an origination fee?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q449",
@@ -7188,14 +7545,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "A structured schedule for catching up on the payments you missed.",
+   "clue": "This is a structured schedule for catching up on missed payments.",
    "responses": [
     "What is a repayment plan?",
     "What is forbearance?",
     "What is a loan modification?",
     "What is a deferment?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q450",
@@ -7210,14 +7568,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 3,
-   "clue": "The lender's legal right to foreclose if the loan isn't repaid.",
+   "clue": "This is the lender's legal right to take the property if the loan isn't repaid.",
    "responses": [
     "What is a security interest?",
     "What is a demand feature?",
     "What is a due-on-sale clause?",
     "What is right of rescission?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q451",
@@ -7232,14 +7591,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "A loan for borrowers who don't qualify for prime rates, usually at a higher rate.",
+   "clue": "This kind of mortgage is for borrowers who don't qualify for the best rates, often at a higher rate.",
    "responses": [
     "What is a subprime mortgage?",
     "What is a jumbo loan?",
     "What is a conforming loan?",
     "What is a bridge loan?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q452",
@@ -7254,14 +7614,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "The informal name, TRID, for the rule that brought us the Loan Estimate and Closing Disclosure.",
+   "clue": "TRID, the rule behind the Loan Estimate and Closing Disclosure, is short for this.",
    "responses": [
     "What is TILA-RESPA Integrated Disclosure?",
     "What is title, Recording and Insurance Disclosure?",
     "What is Truth in Rates and Interest Disclosure?",
     "What is Total Real Estate Interest Disclosure?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q453",
@@ -7276,36 +7637,38 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 2,
-   "clue": "The reasonable, good-faith determination most lenders must make that you can pay back the loan.",
+   "clue": "Under this rule, most lenders must make a reasonable, good-faith check that you can repay the loan.",
    "responses": [
     "What is the ability-to-repay rule?",
     "What is the qualified mortgage test?",
     "What is underwriting overlay?",
     "What is the debt ratio rule?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q454",
    "cat": "Business Glossary",
-   "q": "What is a person who takes full responsibility for repaying the loan with you called?",
+   "q": "Who signs on and takes full responsibility for repaying the loan with you?",
    "choices": [
-    "A co-signer or co-borrower",
-    "A guarantor of title",
-    "A servicer",
-    "A settlement agent"
+    "A co-signer",
+    "A title guarantor",
+    "The servicer",
+    "The settlement agent"
    ],
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "A person who takes full responsibility for paying back the loan with you.",
+   "clue": "This person signs on and takes full responsibility for repaying the loan with you.",
    "responses": [
-    "What is a co-signer or co-borrower?",
-    "What is a guarantor of title?",
-    "What is a servicer?",
-    "What is a settlement agent?"
+    "Who is a co-signer?",
+    "Who is a title guarantor?",
+    "Who is the servicer?",
+    "Who is the settlement agent?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q455",
@@ -7320,14 +7683,15 @@
    "answer": 0,
    "source": "https://www.consumerfinance.gov/consumer-tools/mortgages/key-terms/",
    "level": 1,
-   "clue": "A number lenders use to estimate how likely you are to repay on time.",
+   "clue": "This number estimates how likely you are to repay on time.",
    "responses": [
     "What is a credit score?",
     "What is a debt ratio?",
     "What is an APR?",
     "What is an index?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q456",
@@ -7342,58 +7706,61 @@
    "answer": 0,
    "source": "https://www.mismo.org/membership",
    "level": 2,
-   "clue": "MISMO's AI governance framework, FRAME, spelled out.",
+   "clue": "Spelled out, MISMO's AI framework FRAME is this.",
    "responses": [
-    "What is Framework for Responsible Artificial Intelligence in the Mortgage Ecosystem?",
+    "What is the Framework for Responsible Artificial Intelligence in the Mortgage Ecosystem?",
     "What is Federal Rules for AI in Mortgage Engineering?",
-    "What is Framework for Reference Architecture and Mortgage Exchange?",
+    "What is the Framework for Reference Architecture and Mortgage Exchange?",
     "What is Funding Rules for AI Model Evaluation?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q457",
    "cat": "How MISMO Works",
-   "q": "What is MISMO Connect?",
+   "q": "What is MISMO's member-only collaboration portal called?",
    "choices": [
-    "MISMO's member-only collaboration portal",
-    "MISMO's podcast",
-    "A loan delivery system",
-    "MISMO's public newsletter"
+    "MISMO Connect",
+    "MISMO Matters",
+    "Mic'd Up",
+    "MISMO Link"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/membership",
    "level": 1,
-   "clue": "MISMO Connect is this.",
+   "clue": "This is MISMO's member-only collaboration portal.",
    "responses": [
-    "What is MISMO's member-only collaboration portal?",
-    "What is MISMO's podcast?",
-    "What is a loan delivery system?",
-    "What is MISMO's public newsletter?"
+    "What is MISMO Connect?",
+    "What is MISMO Matters?",
+    "What is Mic'd Up?",
+    "What is MISMO Link?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q458",
    "cat": "How MISMO Works",
-   "q": "Which of these is a core benefit of MISMO membership?",
+   "q": "MISMO members get early access to what, before public release?",
    "choices": [
-    "Early access to works in progress before public release",
-    "Discounted mortgage rates",
-    "A seat on the MBA board",
-    "Free appraisals"
+    "Works in progress",
+    "Mortgage rate sheets",
+    "Appraisal reports",
+    "MBA board minutes"
    ],
    "answer": 0,
    "source": "https://www.mismo.org/membership",
    "level": 2,
-   "clue": "One core member benefit: seeing these before they are approved and released publicly.",
+   "clue": "MISMO members get early access to these, before they are approved and released publicly.",
    "responses": [
-    "What is early access to works in progress before public release?",
-    "What is discounted mortgage rates?",
-    "What is a seat on the MBA board?",
-    "What is free appraisals?"
+    "What are works in progress?",
+    "What are mortgage rate sheets?",
+    "What are appraisal reports?",
+    "What are MBA board minutes?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q459",
@@ -7408,14 +7775,15 @@
    "answer": 0,
    "source": "https://www.mismo.org/membership",
    "level": 3,
-   "clue": "A member-only download that helps put MISMO resources to work.",
+   "clue": "This member-only download helps put MISMO resources to work.",
    "responses": [
     "What is the MISMO API Toolkit?",
     "What is the Business Glossary term list?",
     "What is the RON Standards?",
     "What is the Life of Loan narratives?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q460",
@@ -7430,14 +7798,15 @@
    "answer": 0,
    "source": "https://www.mismo.org/membership",
    "level": 3,
-   "clue": "MISMO's three Champion membership levels, from first to most benefits.",
+   "clue": "These are MISMO's three Champion membership levels.",
    "responses": [
     "What are Associate, Executive and Chair?",
     "What are Bronze, Silver and Gold?",
     "What are Basic, Plus and Premier?",
     "What are Corporate, Enterprise and Global?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q461",
@@ -7452,14 +7821,15 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 1,
-   "clue": "The address for general questions to MISMO.",
+   "clue": "Write to this MISMO email address with general questions.",
    "responses": [
     "What is info@mismo.org?",
     "What is help@mba.org?",
     "What is standards@mismo.org?",
     "What is questions@mismo.com?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   },
   {
    "id": "q462",
@@ -7496,14 +7866,15 @@
    "answer": 0,
    "source": "https://mismo.org/events-education/educational-offerings/mismo-boot-camp",
    "level": 2,
-   "clue": "The Boot Camp lesson that covers workgroups and the work request process.",
+   "clue": "Workgroups and the work request process are taught in this Boot Camp lesson.",
    "responses": [
     "What is Lesson 1?",
     "What is Lesson 2?",
     "What is Lesson 3?",
     "What is Lesson 4?"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "edited": "2026-12-06"
   }
  ],
  "finals": [
@@ -7604,7 +7975,7 @@
    "id": "f005",
    "from": "q05",
    "cat": "MISMO Standards",
-   "clue": "Fannie Mae and Freddie Mac require every eNote to be registered here.",
+   "clue": "Fannie Mae and Freddie Mac require every eNote to be registered on this registry.",
    "answers": [
     "mers eregistry",
     "mers e registry",
@@ -7718,17 +8089,6 @@
    ],
    "response": "What is Reston, Virginia?",
    "source": "https://www.mismo.org/detail-pages/event/2026/08/26/default-calendar/mismo-boot-camp-august-2026-reston-va-82057"
-  },
-  {
-   "id": "f133",
-   "from": "q133",
-   "cat": "How MISMO Works",
-   "clue": "This company powers MISMO's Artificial Intelligence (AI) Community of Practice.",
-   "answers": [
-    "cotality"
-   ],
-   "response": "What is Cotality?",
-   "source": "https://www.mismo.org/get-involved/workgroup/artificial-intelligence-(ai)-community-of-practice-(cop)"
   },
   {
    "id": "f128",
