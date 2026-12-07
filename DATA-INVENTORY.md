@@ -9,7 +9,8 @@ item mymismo-inventory), following GitMISMO/mismo-connections `DATA-RETENTION.md
 - **People the rule would clear today: 0.** No one has 5 years without activity, and MyMISMO has no email-only contacts.
 - **Why it's so small:** the attendee data store, GitMISMO/mymismo-data, is still empty (no files at all on Dec 6, 2026).
   Sign-in, profiles, messages, Trivia accounts, alerts and scanning all go through the save relay's MyMISMO routes in
-  Relay Request 14, which MBA IT deploys on Monday, Dec 7, 2026. From then on the files below start to fill.
+  Relay Request 14, which MBA IT deployed on Dec 7, 2026 (trivia, survey, scan and photos switched on the same day,
+  CN-356). From then on the files below start to fill.
 - The app itself is newer than 5 years (first built Nov 2026), so nothing it keeps can be 5 years old before 2031.
 
 ## What It Holds Today
@@ -24,7 +25,7 @@ item mymismo-inventory), following GitMISMO/mismo-connections `DATA-RETENTION.md
 Everything else in `data/` is agenda, venue, workgroup and website content. The `_internal/relay-request-*/` test
 files use made-up records only.
 
-## What It Will Hold Once Relay Request 14 Is Live (from Dec 7, 2026)
+## What It Holds Now Relay Request 14 Is Live (from Dec 7, 2026)
 
 Written only by the save relay's MyMISMO routes, into GitMISMO/mymismo-data, or into the relay's S3 bucket for the
 busy files (relay request 18). File names are as in `_internal/relay-request-*/REQUEST.md`.

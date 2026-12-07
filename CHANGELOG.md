@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-07: README and DATA-INVENTORY: Relay Request 14 is live (Dec 7) and the relay's mymismo entry has trivia, survey, scan and photos on (CN-356, CN-357), checked on the live relay; mediaReviewers, mediaInbox, wgRemind and the push keys are still not set. Nothing in the app changed.
 - 2026-12-06: Trivia rewritten to play like Jeopardy!: every clue is now a statement that points to one thing ("This MISMO standard…"), and every response names that thing as a short question ("What is a SMART Doc?", "Who is Brian Vieaux?"). No more NOT clues, no definitions as answers, 27 questions that had no Board clue now have one, and one sponsor question was removed from Final Square.
 - 2026-12-06: Round headshots (speakers, people, faces on sessions) keep the top of the photo in view, so a tall or full-length photo no longer cuts off the head.
 - 2026-12-06: MISMO on LinkedIn: the tile opens MISMO's LinkedIn page itself, so posts are always current (it showed a copy read every 3 hours). MyMISMO no longer reads /media/linkedin.json.
