@@ -3617,7 +3617,6 @@ function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (
    there sets both to null). Until that file exists, can't be read or is for another summit, upcoming.announced and
    upcoming.announceAt from the agenda feed are used as before. Read with the agenda feed and on the two-minute check. */
 var FEED_NEXT = '/media/next-summit.json';
-function getLI() { return getJSON('/media/linkedin.json').then(function (j) { LI = j && typeof j === 'object' && Array.isArray(j.posts) ? j : null; }).catch(function () { LI = null; }); }
 /* In the News (Jonna, Nov 29, 2026): stories other outlets wrote about MISMO, from MISMO Media's In the News list,
    published at /media/inthenews.json (CN-114). Until it exists the News window simply has no In the News section. */
 var ITN = null;
@@ -6288,7 +6287,6 @@ function loadExtras() {
     /* Jonna, Nov 28, 2026: fetch the hotel map picture now, so Find on Map and Walk There work offline even if the map was never opened */
     if (f && f.image) { var im = new Image(); im.decoding = 'async'; im.src = f.image; } }).catch(function () {});
   getJSON('data/logo-bg.json').then(function (l) { LOGOBG = l; again(['dash']); }).catch(function () {});
-  getLI().then(function () { if (LI) again(['dash']); });   /* MISMO on LinkedIn (CN-105) */
   getJSON('data/ai-webinars.json').then(function (a) { AIW = a; again(['dash']); }).catch(function () {});
   getJSON('data/workgroups.json').then(function (w) { WG = w; again(['agenda', 'mine', 'home']); }).catch(function () {});
   getJSON('data/agenda-tags.json').then(function (t) { TAGS = t; again(['home', 'agenda', 'mine', 'explore', 'dash', 'people']); }).catch(function () {});
@@ -8462,14 +8460,9 @@ function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 /* data streams flowing across a membership hero or tile */
 
 /* ---------- MISMO on LinkedIn (Jonna, Nov 28, 2026) ----------
-   MISMO Media reads MISMO's LinkedIn page every 3 hours with the LinkedIn API (read only) and publishes the latest posts
-   for MyMISMO at /media/linkedin.json (CN-105): { updated, followers, posts: [{ url, date, text, media, likes, comments }] }.
-   Until that file is there, the tile is a plain link to the page. */
-var LI_PAGE = 'https://www.linkedin.com/company/11446712/', LI = null;
+   Since Dec 6, 2026 the tile opens MISMO's LinkedIn page; MyMISMO no longer reads MISMO Media's /media/linkedin.json. */
+var LI_PAGE = 'https://www.linkedin.com/company/11446712/';
 var LI_BUG = '<svg class="li-bug" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="currentColor"/><path fill="#fff" d="M5.3 9.4h2.9V19H5.3zM6.7 4.9a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4M9.9 9.4h2.8v1.3c.4-.7 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19h-2.9v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19H9.9z"/></svg>';
-function liClean(t) { return String(t || '').replace(/@\[([^\]]+)\]\(urn:li:[^)]*\)/g, '$1').replace(/\\([()\[\]_*#])/g, '$1').replace(/\{hashtag\|\\?#\|([^}]+)\}/g, '#$1').trim(); }
-function liPosts() { return LI && Array.isArray(LI.posts) ? LI.posts.filter(function (x) { return x && /^https:\/\/www\.linkedin\.com\//.test(x.url || '') && x.date; }) : []; }
-function liDate(d) { var p = String(d).split('-'); return MON3[+p[1] - 1] + ' ' + (+p[2]); }
 /* Jonna, Nov 28, 2026 ("super jazz it up"): a network of glowing connections behind the tile and the window's header */
 function liNet(n) {
   var pts = [[8, 22], [26, 10], [44, 30], [64, 14], [86, 24], [16, 58], [38, 70], [58, 52], [78, 66], [94, 50], [30, 92], [70, 90]].slice(0, n || 12);
@@ -8478,36 +8471,12 @@ function liNet(n) {
     ln.map(function (l, k) { var a = pts[l[0]], b = pts[l[1]]; return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="--i:' + k + '"/>'; }).join('') +
     pts.map(function (p, k) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (k % 3 ? 1.1 : 1.7) + '" style="--i:' + k + '"/>'; }).join('') + '</svg>';
 }
+/* Jonna, Dec 6, 2026 ("Let's just do link to LinkedIn so it's real time updated"): the tile opens MISMO's LinkedIn page
+   itself, so people always see the posts as they are now, instead of a copy MyMISMO read every 3 hours */
 function liTile() {
-  var ps = liPosts(), p = ps[0];
   return '<button type="button" class="wd w-li" data-linkedin>' + liNet(9) + '<span class="li-wm" aria-hidden="true">' + LI_BUG + '</span>' +
     '<span class="w-head"><span class="li-badge">' + LI_BUG + '</span><span>MISMO on LinkedIn</span></span>' +
-    (p ? '<span class="li-post"><span class="li-when"><i class="li-dot"></i><span class="li-lp">Latest Post, </span>' + esc(liDate(p.date)) + (p.likes ? '<i class="li-likes">' + icon('i-star') + p.likes + '</i>' : '') + '</span><span class="li-txt">' + esc(liClean(p.text)) + '</span></span>' +
-        '<span class="li-foot2">' + (LI.followers ? '<b>' + Number(LI.followers).toLocaleString('en-US') + '</b> followers' : 'The latest from MISMO') + '<span class="li-more">See Posts' + icon('i-chev') + '</span></span>'
-      : '<span class="w-t">News and updates from MISMO</span><span class="li-go">' + icon('i-plus') + 'Follow MISMO</span>') + '</button>';
-}
-function liOpen() {
-  var ps = liPosts(), f = LI && LI.followers ? Number(LI.followers) : 0;
-  var h = '<section class="li-hero' + (ps.length ? '' : ' solo') + '">' + liNet(12) + '<span class="li-hwm" aria-hidden="true">' + LI_BUG + '</span>' +
-    '<span class="li-hbadge" aria-hidden="true"><span class="li-rings"><i></i><i></i><i></i></span>' + LI_BUG + '</span>' +
-    '<h2>MISMO on LinkedIn</h2><p>' + (f ? '<b data-li-count="' + f + '">' + f.toLocaleString('en-US') + '</b> professionals follow MISMO' : 'News and updates from MISMO') + '</p>' +
-    '<div class="li-hacts"><a class="btn li-follow" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-plus') + 'Follow MISMO</a>' +
-    '<a class="btn li-page" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + icon('i-link') + 'Open the Page</a></div></section><div class="sheet-pad li-list">';
-  if (ps.length) {
-    h += '<div class="d-h first">Latest Posts</div>' + ps.slice(0, 15).map(function (x, n) {
-      var urn = (/urn:li:(?:share|ugcPost|activity):\d+/.exec(x.url) || [])[0];
-      /* the newest three as LinkedIn shows them (pictures, video and all); the rest as cards */
-      /* Jonna, Nov 28, 2026: every post as LinkedIn shows it (photo or video, Like, Comment and Share), sized to its kind */
-      if (urn) return '<div class="li-embed li-' + esc(/^(image|images|video|document|article|text|poll|repost)$/.test(x.media || '') ? x.media : 'image') + '" style="--n:' + Math.min(n, 4) + '"><span class="li-when"><i class="li-dot"></i>' + esc(liDate(x.date)) + '</span><iframe src="https://www.linkedin.com/embed/feed/update/' + esc(urn) + '" title="MISMO LinkedIn post, ' + esc(liDate(x.date)) + '" loading="lazy" allowfullscreen></iframe><a class="li-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">View on LinkedIn' + icon('i-chev') + '</a></div>';
-      return '<a class="li-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="li-when">' + esc(liDate(x.date)) + (x.media && x.media !== 'text' ? '<em>' + esc({ video: 'Video', image: 'Photo', images: 'Photos', article: 'Article', document: 'Document', poll: 'Poll', repost: 'Repost' }[x.media] || '') + '</em>' : '') + '</span>' +
-        '<span class="li-body">' + esc(liClean(x.text)) + '</span><span class="li-foot">' + (x.likes ? '<span>' + icon('i-star') + x.likes + '</span>' : '') + (x.comments ? '<span>' + icon('i-chat') + x.comments + '</span>' : '') + '<b>View on LinkedIn' + icon('i-chev') + '</b></span></a>';
-    }).join('') + '<a class="btn li-all" href="' + LI_PAGE + '" target="_blank" rel="noopener">' + LI_BUG + 'See All of MISMO\'s Posts</a>';
-  } else {
-    /* the latest posts show here once MISMO Media publishes them (CN-105); until then the header fills the window */
-  }
-  var el = openSheet('MISMO on LinkedIn', ps.length ? h + '</div>' : h.replace(/<div class="sheet-pad li-list">$/, ''), { plain: true });
-  var big = el.querySelector('[data-li-count]');
-  if (big && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { var to = +big.getAttribute('data-li-count'), t0 = null; (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); big.textContent = Math.round(to * e).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(performance.now()); }
+    '<span class="w-t">MISMO\'s latest posts, live on LinkedIn</span><span class="li-go">' + icon('i-link') + 'Open LinkedIn</span></button>';
 }
 /* ---------- News (Jonna, Nov 28, 2026): the website's News page, newest first, read by the guide job ---------- */
 var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -10262,7 +10231,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-certs')) { certsSheet(); return; }
   if (t.hasAttribute('data-trivia')) { triviaSheet(); return; }
   if (t.hasAttribute('data-merch')) { merchSheet(); return; }
-  if (t.hasAttribute('data-linkedin')) { liOpen(); return; }
+  if (t.hasAttribute('data-linkedin')) { window.open(LI_PAGE, '_blank', 'noopener'); return; }
   if (t.hasAttribute('data-groups')) { wgSheet(); return; }
   if (t.hasAttribute('data-wg')) { wgDetail(t.getAttribute('data-wg')); return; }
   if (t.hasAttribute('data-web')) { webSheet(t.getAttribute('data-web'), t.getAttribute('data-web-title') || ''); return; }
