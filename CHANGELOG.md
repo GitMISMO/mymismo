@@ -1,6 +1,8 @@
 # MyMISMO Changelog
 
 - 2026-12-07: README and DATA-INVENTORY: Relay Request 14 is live (Dec 7) and the relay's mymismo entry has trivia, survey, scan and photos on (CN-356, CN-357), checked on the live relay; mediaReviewers, mediaInbox, wgRemind and the push keys are still not set. Nothing in the app changed.
+- 2026-12-07: The staff scanner's My Test Badge is now My Badge, and the MISMO Merch mock-up is off for everyone for now.
+- 2026-12-07: Live mode now that Relay Request 14 is in. Staff and facilitators who are signed in see the attendee list again (it had switched to asking them to sign in as an attendee). Attendee sign-in for staff uses the email they registered with (often @mba.org) and says so. Trivia drops its Beta labels, beta-tester note and reviewer code, and once relay request 25 is live it plays with the sign-in you already have instead of a second code. Scanning and touchpoint notes no longer say "Staff test".
 - 2026-12-06: Trivia rewritten to play like Jeopardy!: every clue is now a statement that points to one thing ("This MISMO standard…"), and every response names that thing as a short question ("What is a SMART Doc?", "Who is Brian Vieaux?"). No more NOT clues, no definitions as answers, 27 questions that had no Board clue now have one, and one sponsor question was removed from Final Square.
 - 2026-12-06: Round headshots (speakers, people, faces on sessions) keep the top of the photo in view, so a tall or full-length photo no longer cuts off the head.
 - 2026-12-06: MISMO on LinkedIn: the tile opens MISMO's LinkedIn page itself, so posts are always current (it showed a copy read every 3 hours). MyMISMO no longer reads /media/linkedin.json.
