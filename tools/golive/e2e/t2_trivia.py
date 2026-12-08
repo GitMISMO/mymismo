@@ -29,7 +29,7 @@ with sync_playwright() as p:
         played = 0; clues = []
         for i in range(3):
             if not pg.evaluate("(()=>{const t=[...document.querySelectorAll('.tb-c[data-tb]')].filter(x=>!x.disabled&&!x.classList.contains('ok')&&!x.classList.contains('no'))[0]; if(!t) return false; t.click(); return true})()"): break
-            pg.wait_for_timeout(1500)
+            pg.wait_for_timeout(2500)
             clues.append(pg.evaluate("(()=>{const s=[...document.querySelectorAll('#sheets .sheet')].pop(); return s? s.innerText.slice(0,300):''})()"))
             pg.evaluate("(()=>{const a=document.querySelector('#sheets .tg-a, #sheets [data-a]'); if(a) a.click()})()"); pg.wait_for_timeout(2000)
             pg.evaluate("(()=>{const c=document.querySelector('#sheets [data-tb-next], #sheets .tbq-next, #sheets [data-tv-next]'); if(c) c.click()})()"); pg.wait_for_timeout(700)

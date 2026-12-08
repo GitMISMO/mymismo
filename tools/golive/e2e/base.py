@@ -4,7 +4,7 @@ RELAY = 'http://localhost:8790'
 APP = 'http://localhost:8765/mymismo/'
 def b64u(b): return base64.urlsafe_b64encode(b).rstrip(b'=').decode()
 def staff_tok(email, name='X'):
-    now = int(time.time()); h = b64u(json.dumps({'alg':'HS256','typ':'JWT'}).encode()); b = b64u(json.dumps({'sub':email,'name':name,'iat':now,'exp':now+86400}).encode())
+    now = int(time.time()); h = b64u(json.dumps({'alg':'HS256','typ':'JWT'}).encode()); b = b64u(json.dumps({'sub':email,'name':name,'iat':now,'exp':now+90*86400}).encode())
     return h + '.' + b + '.' + b64u(hmac.new(b'mymismo-e2e-secret', (h + '.' + b).encode(), hashlib.sha256).digest())
 def peek(what):
     return json.loads(urllib.request.urlopen(RELAY + '/__' + what).read())

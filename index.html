@@ -9350,6 +9350,41 @@ function svDefs() {
     { id: 'draw', kind: 'draw', q: 'Enter me in the drawing for a $50 gift card, awarded to a random survey respondent.' });
   return out;
 }
+/* Relay request 28 (Jonna, Dec 8, 2026): the MISMO team edits each summit's survey questions in MISMO Media, so MyMISMO
+   reads them from the relay (GET /mymismo/survey/questions). Until that route answers, the built-in questions above are
+   used, exactly as before. Every question is shown the same way either way: choices and rating rows are { id, t }; the
+   answer names the id (for the built-in questions the id is the wording itself, as the relay has always kept it). */
+var SVQ = { sid: '', defs: null, asked: '', tried: '' };
+function svNorm(D) {
+  var o = function (x) { return typeof x === 'string' ? { id: x, t: x } : { id: String(x.id), t: String(x.t) }; };
+  D.qs = D.qs.map(function (q) { q = Object.assign({}, q);
+    if (q.kind === 'yesno') q.kind = 'one';
+    if (q.kind === 'top3') { q.opts = svTop3(); q.max = 3; }
+    if (q.opts) q.opts = q.opts.map(o);
+    if (q.rows) q.rows = q.rows.map(o);
+    if (q.kind === 'several' && !q.max) q.max = q.opts.length;
+    return q; }).filter(function (q) { return q.kind !== 'top3' || q.opts.length; });
+  return D;
+}
+function svLoad(done) {
+  if (!S.sid) { if (done) done(); return; }
+  if (SVQ.sid === S.sid && SVQ.defs) { if (done) done(); return; }
+  if (SVQ.asked === S.sid && !done) return;
+  SVQ.asked = S.sid;
+  rp('GET', 'survey/questions?summit=' + encodeURIComponent(S.sid)).then(function (r) {
+    SVQ.tried = S.sid;
+    if (r.ok && r.j && r.j.surveys && r.j.surveys.sessions && r.j.surveys.experience) SVQ = { sid: S.sid, defs: r.j.surveys, asked: S.sid, tried: S.sid };
+    if (done) done(); else if (SVQ.defs && S.page === 'home') renderPage('home');
+  });
+}
+function svDefsNow() {
+  var base = svDefs(), out = {};
+  ['sessions', 'experience'].forEach(function (k) {
+    var r = SVQ.sid === S.sid && SVQ.defs && SVQ.defs[k];
+    out[k] = svNorm(r ? { id: k, title: r.title, short: base[k].short, lead: r.lead || '', qs: r.qs } : base[k]);
+  });
+  return out;
+}
 /* which surveys are open now (the summit's own clock) */
 function svOpen() {
   if (!S.summit || !S.first || !S.last) return [];
@@ -9364,7 +9399,7 @@ function svOpen() {
 function svDone(k) { return !!load('survey-done:' + S.sid + ':' + k, 0); }
 function surveyCard() {
   var open = svOpen(); if (!open.length) return '';
-  var D = svDefs(), left = open.filter(function (k) { return !svDone(k); });
+  svLoad(); var D = svDefsNow(), left = open.filter(function (k) { return !svDone(k); });
   if (!left.length) return '<div class="sv-card done">' + icon('i-check', 'sv-done-ic') + '<span><b>Thank you for your feedback!</b>Your answers help shape the next summit.</span></div>';
   return '<section class="sv-card"><span class="sv-stars" aria-hidden="true">' + icon('i-star') + icon('i-star') + icon('i-star') + icon('i-star') + icon('i-star') + '</span>' +
     '<div class="sv-hd"><b>Tell Us How It Went</b><span>A few minutes. Your answers shape the next summit.</span></div><div class="sv-btns">' +
@@ -9380,17 +9415,18 @@ function svDraft(k) { return load('survey-draft:' + S.sid + ':' + k, {}); }
 function svShown(q, a) { return !q.when || a[q.when[0]] === q.when[1]; }
 function svQ(q, a, n) {
   var v = a[q.id], h = '<fieldset class="sv-q" data-q="' + q.id + '"' + (svShown(q, a) ? '' : ' hidden') + '><legend><i>' + n + '</i><span>' + esc(q.q) + (q.req ? '' : '<em>Optional</em>') + '</span></legend>';
-  if (q.kind === 'one') h += '<div class="sv-opts">' + q.opts.map(function (o) { return '<button type="button" class="sv-o' + (v === o ? ' on' : '') + '" data-sv-one="' + esc(q.id) + '" data-v="' + esc(o) + '" aria-pressed="' + (v === o) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
-  if (q.kind === 'top3') { var picked = Array.isArray(v) ? v : [];
-    h += '<p class="sv-count" data-count="' + q.id + '">' + picked.length + ' of 3 picked</p><div class="sv-opts col">' + q.opts.map(function (o) { var on = picked.indexOf(o) >= 0, r = picked.indexOf(o) + 1; return '<button type="button" class="sv-o pick' + (on ? ' on' : '') + '" data-sv-pick="' + esc(q.id) + '" data-v="' + esc(o) + '" aria-pressed="' + on + '"><b>' + (on ? r : '') + '</b><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'; }
+  if (q.kind === 'one') h += '<div class="sv-opts">' + q.opts.map(function (o) { return '<button type="button" class="sv-o' + (v === o.id ? ' on' : '') + '" data-sv-one="' + esc(q.id) + '" data-v="' + esc(o.id) + '" aria-pressed="' + (v === o.id) + '">' + esc(o.t) + '</button>'; }).join('') + '</div>';
+  if (q.kind === 'top3' || q.kind === 'several') { var picked = Array.isArray(v) ? v : [];   /* several: pick up to q.max (relay request 28) */
+    h += '<p class="sv-count" data-count="' + q.id + '">' + picked.length + ' of ' + q.max + ' picked</p><div class="sv-opts col">' + q.opts.map(function (o) { var on = picked.indexOf(o.id) >= 0, r = picked.indexOf(o.id) + 1; return '<button type="button" class="sv-o pick' + (on ? ' on' : '') + '" data-sv-pick="' + esc(q.id) + '" data-max="' + q.max + '" data-v="' + esc(o.id) + '" aria-pressed="' + on + '"><b>' + (on ? r : '') + '</b><span>' + esc(o.t) + '</span></button>'; }).join('') + '</div>'; }
   if (q.kind === 'rate') { var rv = v && typeof v === 'object' ? v : {};
-    h += '<div class="sv-rate">' + q.rows.map(function (row) { return '<div class="sv-row"><span>' + esc(row) + '</span><div class="sv-scale">' + [1, 2, 3, 4, 5, 'NA'].map(function (x) { var on = rv[row] === x; return '<button type="button" class="sv-n' + (on ? ' on' : '') + (x === 'NA' ? ' na' : '') + '" data-sv-rate="' + esc(q.id) + '" data-row="' + esc(row) + '" data-v="' + x + '" aria-pressed="' + on + '" aria-label="' + esc(row) + ': ' + (x === 'NA' ? 'Not applicable' : x) + '">' + (x === 'NA' ? 'N/A' : x) + '</button>'; }).join('') + '</div></div>'; }).join('') + '</div>'; }
+    h += '<div class="sv-rate">' + q.rows.map(function (rw) { var row = rw.id; return '<div class="sv-row"><span>' + esc(rw.t) + '</span><div class="sv-scale">' + [1, 2, 3, 4, 5, 'NA'].map(function (x) { var on = rv[row] === x; return '<button type="button" class="sv-n' + (on ? ' on' : '') + (x === 'NA' ? ' na' : '') + '" data-sv-rate="' + esc(q.id) + '" data-row="' + esc(row) + '" data-v="' + x + '" aria-pressed="' + on + '" aria-label="' + esc(rw.t) + ': ' + (x === 'NA' ? 'Not applicable' : x) + '">' + (x === 'NA' ? 'N/A' : x) + '</button>'; }).join('') + '</div></div>'; }).join('') + '</div>'; }
   if (q.kind === 'text') h += '<textarea class="sv-t" data-sv-text="' + esc(q.id) + '" rows="3" maxlength="2000" placeholder="Your answer">' + esc(v || '') + '</textarea>';
   if (q.kind === 'draw') h += '<label class="sv-draw"><input type="checkbox" data-sv-draw' + (a.drawOn ? ' checked' : '') + '><span>Yes, enter me</span></label><input type="email" class="sv-email" data-sv-email placeholder="Your email" autocomplete="email" value="' + esc(a.drawEmail || '') + '"' + (a.drawOn ? '' : ' hidden') + '><p class="sv-fine">Only used for the drawing, and kept apart from your answers.</p>';
   return h + '</fieldset>';
 }
 function surveySheet(k) {
-  var D = svDefs()[k]; if (!D) return; var a = svDraft(k), n = 0;
+  if (SVQ.tried !== S.sid) { if (!surveySheet.wait) { surveySheet.wait = true; svLoad(function () { surveySheet.wait = false; surveySheet(k); }); } return; }   /* relay request 28: today's questions first */
+  var D = svDefsNow()[k]; if (!D) return; var a = svDraft(k), n = 0;
   var h = '<section class="sv-hero sv-' + k + '"><span class="sv-hstars" aria-hidden="true">' + icon('i-star') + icon('i-star') + icon('i-star') + '</span><span class="sv-hk">' + icon('i-check') + esc(S.summit.name) + '</span><h2>' + esc(D.title) + '</h2><p>' + esc(D.lead) + '</p></section>' +
     '<div class="sheet-pad sv-pad">' + D.qs.map(function (q) { return svQ(q, a, ++n); }).join('') +
     '<p class="sv-problem" hidden></p><button type="button" class="btn primary sv-send" data-sv-send="' + k + '">' + icon('i-send') + (svDone(k) ? 'Send My Updated Answers' : 'Send My Answers') + '</button></div>';
@@ -9401,9 +9437,10 @@ function surveySheet(k) {
     if (t.hasAttribute('data-sv-one')) { var id = t.getAttribute('data-sv-one'); a[id] = t.getAttribute('data-v'); el.querySelectorAll('[data-sv-one="' + id + '"]').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       D.qs.forEach(function (q) { var f = el.querySelector('[data-q="' + q.id + '"]'); if (f) f.hidden = !svShown(q, a); }); keep(); return; }
     if (t.hasAttribute('data-sv-pick')) { var pid = t.getAttribute('data-sv-pick'), list = Array.isArray(a[pid]) ? a[pid] : [], v = t.getAttribute('data-v'), i = list.indexOf(v);
-      if (i >= 0) list.splice(i, 1); else if (list.length < 3) list.push(v); else { mxToast('Pick up to 3. Tap one to take it off.'); return; }
+      var mx = +(t.getAttribute('data-max') || 3);
+      if (i >= 0) list.splice(i, 1); else if (list.length < mx) list.push(v); else { mxToast('Pick up to ' + mx + '. Tap one to take it off.'); return; }
       a[pid] = list; el.querySelectorAll('[data-sv-pick="' + pid + '"]').forEach(function (b) { var j = list.indexOf(b.getAttribute('data-v')); b.classList.toggle('on', j >= 0); b.setAttribute('aria-pressed', j >= 0); b.querySelector('b').textContent = j >= 0 ? j + 1 : ''; });
-      el.querySelector('[data-count="' + pid + '"]').textContent = list.length + ' of 3 picked'; keep(); return; }
+      el.querySelector('[data-count="' + pid + '"]').textContent = list.length + ' of ' + mx + ' picked'; keep(); return; }
     if (t.hasAttribute('data-sv-rate')) { var rid = t.getAttribute('data-sv-rate'), row = t.getAttribute('data-row'), rv = t.getAttribute('data-v'); a[rid] = a[rid] && typeof a[rid] === 'object' ? a[rid] : {}; a[rid][row] = rv === 'NA' ? 'NA' : +rv;
       t.parentNode.querySelectorAll('button').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); keep(); return; }
     if (t.hasAttribute('data-sv-send')) svSend(k, D, a, el, t);
