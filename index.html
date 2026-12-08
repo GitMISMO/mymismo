@@ -9778,7 +9778,7 @@ function settingsSheet() {
       var on = darkNow(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
       var row = b.closest('.set-row'), sub = row && row.querySelector('.set-tx span'); if (sub) sub.textContent = on ? 'On' : 'Off';
     }
-    else if (k === 'alerts-on') { turnOnAlerts(b); setTimeout(again, 2500); }
+    else if (k === 'alerts-on') { turnOnAlerts(b); setTimeout(function () { if (PUSH.on) again(); }, 2500); }   /* Dec 8, 2026: keep the reason on screen when it didn't work */
     else if (k === 'alerts-off') { turnOffAlerts(); setTimeout(again, 1200); }
     else if (k === 'news-on') turnOnNews(b);
     else if (k === 'wgrem-on') turnOnWgRem(b);
