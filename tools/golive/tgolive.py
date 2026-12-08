@@ -2,7 +2,7 @@ import json, base64, re, sys, time
 from playwright.sync_api import sync_playwright
 NOW = sys.argv[1] if len(sys.argv) > 1 else '2027-01-12T10:20'
 ME = {'id':'a1','first':'Pat','last':'Lee','name':'Pat Lee','title':'VP','company':'Co','email':'pat@co.example','listed':True,'photo':0}
-FEED = {'summits':{'nola':{'people':[{'e':'jcritchley@mba.org','first':'Jonna','last':'Critchley','title':'Director','company':'MISMO','reg':['3001']},{'e':'pat@co.example','first':'Pat','last':'Lee','title':'VP','company':'Co','reg':['3002']}]}}}
+FEED = {'summits':{'nola':{'people':[{'e':'jo.staff@mba.org','first':'Jo','last':'Staff','title':'Director','company':'MISMO','reg':['3001']},{'e':'pat@co.example','first':'Pat','last':'Lee','title':'VP','company':'Co','reg':['3002']}]}}}
 DIR = {'people':[{'id':'a2','name':'Sam Ray','title':'CTO','company':'Lender Co','photo':0,'listed':True},{'id':'a1','name':'Pat Lee','title':'VP','company':'Co','photo':0,'listed':True}]}
 FAILED = []
 def J(r, body, st=200): return r.fulfill(status=st, content_type='application/json', body=json.dumps(body))
@@ -22,7 +22,7 @@ def route(r):
         if '/trivia/board' in p: return J(r, {'month':'2027-01','players':0,'rows':[]})
         if '/trivia/session' in p: return J(r, {'error':'NOT_FOUND'}, 404)
         if '/push/' in p: return J(r, {'error':'NOT_FOUND'}, 404)
-        if '/scan/me' in p: return J(r, {'role':'staff','name':'Jonna Critchley'})
+        if '/scan/me' in p: return J(r, {'role':'staff','name':'Jo Staff'})
         if '/scan/checkins' in p: return J(r, {'items': [], 'now': 1})
         if '/photos/list' in p: return J(r, {'items': []})
         if '/staff/stats' in p: return J(r, {'summits': []})
@@ -34,7 +34,7 @@ SKIP = re.compile(r'send|submit|delete|clear|signout|sign-out|logout|-out$|ph-ta
 ROLES = {
  'public': "localStorage.setItem('TEST_ROLE','none')",
  'attendee': "localStorage.setItem('TEST_ROLE','att'); localStorage.setItem('tools:mymismo:att:nola', JSON.stringify({token:'t', me:%s, exp:'2027-06-01T00:00:00Z'}))" % json.dumps(ME),
- 'staff': "localStorage.setItem('TEST_ACC', JSON.stringify({name:'Jonna Critchley',email:'jcritchley@mismo.org',platformAdmin:true,access:{mymismo:'admin','summit-hq':'admin','marketing-hq':'admin','meeting-trackers':'admin'}}))",
+ 'staff': "localStorage.setItem('TEST_ACC', JSON.stringify({name:'Jo Staff',email:'jo.staff@mismo.org',platformAdmin:true,access:{mymismo:'admin','summit-hq':'admin','marketing-hq':'admin','meeting-trackers':'admin'}}))",
  'facilitator': "localStorage.setItem('TEST_ROLE','fac')",
 }
 WALK = r'''async () => {

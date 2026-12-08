@@ -6,7 +6,7 @@ def route4(r):
     u=r.request.url
     if 'lambda-url' in u and u.split('.aws')[1].endswith('/att/session'):
         CAP.append(('POST','/att/session',r.request.post_data))
-        return J(r, {'token':'tok-staff','me':dict(ME, name='Jonna Critchley', first='Jonna', last='Critchley', listed=False),'expiresAt':'2027-06-01T00:00:00Z'}) if MODE['s']==200 else J(r, {'error':'NOT_FOUND'}, 404)
+        return J(r, {'token':'tok-staff','me':dict(ME, name='Jo Staff', first='Jo', last='Staff', listed=False),'expiresAt':'2027-06-01T00:00:00Z'}) if MODE['s']==200 else J(r, {'error':'NOT_FOUND'}, 404)
     return route2(r)
 with sync_playwright() as p:
     b=p.chromium.launch()

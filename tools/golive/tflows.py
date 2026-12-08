@@ -3,7 +3,7 @@ exec(open('/tmp/mem/tgolive.py').read().split("SKIP = re.compile")[0])
 ROLES = {
  'public': "localStorage.setItem('TEST_ROLE','none')",
  'attendee': "localStorage.setItem('TEST_ROLE','att'); localStorage.setItem('tools:mymismo:att:nola', JSON.stringify({token:'t', me:%s, exp:'2027-06-01T00:00:00Z'}))" % json.dumps(ME),
- 'staff': "localStorage.setItem('TEST_ACC', JSON.stringify({name:'Jonna Critchley',email:'jcritchley@mismo.org',platformAdmin:true,access:{mymismo:'admin','summit-hq':'admin','marketing-hq':'admin','meeting-trackers':'admin'}}))",
+ 'staff': "localStorage.setItem('TEST_ACC', JSON.stringify({name:'Jo Staff',email:'jo.staff@mismo.org',platformAdmin:true,access:{mymismo:'admin','summit-hq':'admin','marketing-hq':'admin','meeting-trackers':'admin'}}))",
  'facilitator': "localStorage.setItem('TEST_ROLE','fac')",
 }
 CAP = []
