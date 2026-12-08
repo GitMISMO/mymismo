@@ -1866,6 +1866,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .re-sign span{flex:1; min-width:0; font-size:13px; color:var(--ink-2); line-height:1.35}
 .re-sign b{display:block; color:var(--ink); font-size:14px}
 .pv-note{border-left-color:#eda100}
+.si-staffchip{width:100%; justify-content:center; border-radius:6px; margin:0 0 14px; background:var(--surface-2,#f6fafd); border:1px solid var(--border,#d5e2ed); color:var(--ink,#0d314c); font-weight:600}
 .att-count{font-size:13px; color:var(--ink-3); font-weight:600; margin-top:10px}
 .cts{display:grid; gap:8px}
 .ct{display:flex; align-items:center; gap:10px; padding:11px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--link); text-decoration:none; font-weight:600; min-width:0}
@@ -4680,7 +4681,7 @@ function loadPreviewAttendees() {
 function pvRetry() { if (PV.state === 'error') { PV.state = ''; if (S.page === 'people') renderPage('people'); } }
 window.addEventListener('online', pvRetry);
 function renderPreviewAttendees() {
-  var h = '<div class="note pv-note"><b>Staff View.</b> The attendee list from registration, opened with your MISMO sign-in. Names, titles and companies only.' + (A.ready ? ' To message people or add your own headshot, also sign in as an attendee with the email you registered with. <button type="button" class="linkbtn" data-signin>Sign In as an Attendee&nbsp;→</button>' : '') + '</div>';
+  var h = '';   /* Jonna, Dec 8, 2026: no Staff View note above the list; the My Profile tab covers attendee sign-in */
   if (!PV.state || PV.state === 'loading') { loadPreviewAttendees(); return h + '<div class="note">Loading the attendee list…</div>'; }
   if (PV.state === 'error') return h + '<div class="note">' + (PV.why === 'offline' ? 'You\'re offline, so the attendee list can\'t load right now. It loads on its own as soon as you\'re connected again.' : PV.why === 'access' ? 'The attendee list couldn\'t be loaded. You need Summit HQ access to see the preview.' : 'The attendee list didn\'t load. Try again in a minute.') + '</div>';
   var q = S.aq.trim().toLowerCase();
@@ -9696,6 +9697,12 @@ function alertsSheet() {
 /* ---------- Settings ---------- */
 function setRow(icn, title, sub, right) { return '<div class="set-row"><span class="set-ic">' + icon(icn) + '</span><div class="set-tx"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' + (right || '') + '</div>'; }
 function settingsSheet() {
+  /* Jonna, Dec 8, 2026 ("it won't let me update the notifications in settings"): the push keys went live today, and a phone
+     that had MyMISMO open from before still thought they weren't there, so the switches stayed greyed out. Settings now asks
+     again each time it opens and redraws itself once the answer comes back. */
+  if (!settingsSheet.asking) { settingsSheet.asking = true; var had = PUSH.key;
+    checkPush().then(function () { settingsSheet.asking = false; var top = [].slice.call(document.querySelectorAll('#sheets .sheet')).pop();
+      if (PUSH.key && !had && top && top.getAttribute('aria-label') === 'Settings') { closeSheet(false); settingsSheet.asking = true; settingsSheet(); settingsSheet.asking = false; } }, function () { settingsSheet.asking = false; }); }
   var st = staffSession(), dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   var h = '<div class="sheet-pad set">';
   h += '<div class="d-h">Account</div><div class="set-card">';
@@ -9947,6 +9954,21 @@ function staffSignIn(email) {
   ResourcesSession.signIn().then(function () { paintStaff(); }, function () {});
   if (email) setTimeout(function () { var f = document.getElementById('rs-email'); if (f && !f.value) { f.value = email; var pw = document.getElementById('rs-pass') || document.querySelector('.rs-card input[type=password]'); if (pw) pw.focus(); } }, 120);
 }
+/* Jonna, Dec 8, 2026 ("if i'm staff or contractor why do i still have to sign into my profile"): staff, facilitators and
+   contractors already signed in get their attendee sign-in from that sign-in when they're registered for the summit
+   (relay request 26, POST /mymismo/att/session). Until that's live, or if they aren't registered, it answers 404 and
+   nothing changes: the emailed code still works. */
+function attFromStaff(done, fail) {
+  var tok = staffToken();
+  if (!tok || !S.summit || !A.ready || A.token) { if (fail) fail(0); return; }
+  relayFetch(RELAY + '/mymismo/att/session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ summit: S.sid }) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+    .then(function (r) {
+      if (!r.ok || !r.j || !r.j.token) { attFromStaff.no = S.sid; if (fail) fail(r.status); return; }
+      A.token = r.j.token; A.me = r.j.me; A.exp = r.j.expiresAt; A.loadedPeople = false; persist(); paintAccount(); pollMessages();
+      if (done) done();
+    }, function () { if (fail) fail(0); });
+}
 function signInStart() {
   var h = '<div class="cover"><span class="k">MyMISMO</span><h2>Sign In</h2><div class="w"><div>Enter your email. We\'ll take you to the right sign-in.</div></div></div><div class="sheet-pad">' +
     '<form id="ss-form" autocomplete="on"><div class="field"><label for="ss-email">Email</label><input id="ss-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com"></div>' +
@@ -9971,13 +9993,15 @@ function signInStart() {
 function signInSheet(prefill) {
   var started = Date.now(), summitName = S.summit.name;
   var h = '<div class="cover"><span class="k">Attendees</span><h2>Sign In to MyMISMO</h2><div class="w"><div>Use the email you registered for the ' + esc(summitName) + ' with. We\'ll email you a 6-digit code.</div></div></div><div class="sheet-pad">' +
+    /* Jonna, Dec 8, 2026: the staff and contractor sign-in stays right at the top */
+    (window.ResourcesSession && !staffToken() ? '<button type="button" class="btn si-staffchip" id="si-staff">' + icon('i-lock') + 'MISMO Staff and Contractors: Sign In Here</button>' : '') +
     '<form id="si-form" autocomplete="on"><div class="field"><label for="si-email">Registration Email</label><input id="si-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com"></div>' +
     '<input type="text" name="website" id="si-web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
     '<div id="si-msg" role="status"></div><button class="btn primary" type="submit" id="si-send">Email Me a Code</button></form>' +
     '<form id="si-code-form" hidden><div class="field"><label for="si-code">6-Digit Code</label><input id="si-code" class="codebox" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><div class="hint" id="si-hint"></div></div>' +
     '<div id="si-cmsg" role="status"></div><div class="d-actions"><button class="btn primary" type="submit" id="si-verify">Sign In</button><button class="btn quiet" type="button" id="si-again">Use a Different Email</button></div></form>' +
     '<p class="foot" style="text-align:left">Only people registered for the summit can sign in. Your email is never shown to other attendees.</p>' +
-    (window.ResourcesSession ? '<p class="foot" style="text-align:left">MISMO staff or contractor? <button type="button" class="linkbtn" id="si-staff">Sign in with your MISMO Resources account</button></p>' : '') + '</div>';
+    '</div>';
   var el = openSheet('Sign In', h, { color: '#14486e', focus: '#si-email' });
   var email = '';
   /* Jonna, Dec 7, 2026: staff sign in with @mismo.org but are often registered with @mba.org (Jonna's is jcritchley@mba.org).
@@ -10313,6 +10337,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-episode')) { micdupSheet(t.getAttribute('data-episode')); return; }
   if (t.hasAttribute('data-micdup')) { micdupSheet(); return; }
   if (t.hasAttribute('data-sitelinks')) { siteSheet(); return; }
+  if (t.hasAttribute('data-signin') && staffToken() && !A.token && attFromStaff.no !== S.sid) { closeSheet(true); attFromStaff(function () { S.peopleTab = 'attendees'; renderPage(S.page); }, function () { signInSheet(); }); return; }
   if (t.hasAttribute('data-signin')) { closeSheet(true); if (canPreviewAttendees() && PV.state !== 'ready' && PV.state !== 'error') { loadPreviewAttendees(); var w = 0, iv = setInterval(function () { if (PV.state === 'ready' || PV.state === 'error' || ++w > 30) { clearInterval(iv); signInSheet(); } }, 100); return; } signInSheet(); return; }
   if (t.hasAttribute('data-profile')) { profileSheet(false); return; }
   if (t.hasAttribute('data-chat')) { chatSheet(t.getAttribute('data-chat')); return; }
@@ -10338,7 +10363,7 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (t.hasAttribute('data-ptab')) { S.peopleTab = t.getAttribute('data-ptab'); renderPage('people'); return; }
-  if (t.hasAttribute('data-myprof')) { if (A.token) profileSheet(false); else { var go = function () { signInSheet(); }; if (canPreviewAttendees() && PV.state !== 'ready' && PV.state !== 'error') { loadPreviewAttendees(); var w = 0, iv = setInterval(function () { if (PV.state === 'ready' || PV.state === 'error' || ++w > 30) { clearInterval(iv); go(); } }, 100); } else go(); } return; }
+  if (t.hasAttribute('data-myprof')) { if (A.token) profileSheet(false); else if (staffToken() && attFromStaff.no !== S.sid) { t.disabled = true; attFromStaff(function () { t.disabled = false; renderPage(S.page); profileSheet(!(A.me && A.me.listed)); }, function () { t.disabled = false; signInSheet(); }); } else { var go = function () { signInSheet(); }; if (canPreviewAttendees() && PV.state !== 'ready' && PV.state !== 'error') { loadPreviewAttendees(); var w = 0, iv = setInterval(function () { if (PV.state === 'ready' || PV.state === 'error' || ++w > 30) { clearInterval(iv); go(); } }, 100); } else go(); } return; }
   if (t.hasAttribute('data-sheet-close')) { closeSheet(true); return; }
   if (t.hasAttribute('data-sheet-back')) { closeSheet(false); return; }
   if (t.hasAttribute('data-day')) { S.day = t.getAttribute('data-day'); S.q = ''; renderPage('agenda'); return; }
