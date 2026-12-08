@@ -6159,8 +6159,13 @@ function ciId(c) { return 'c-' + Number(c.at || 0).toString(36) + '-' + (c.reg |
    during a rate-limit pause (saves wait in the queue on the phone and go after it) */
 var LOOKED = {};
 function lookupDue(reg) { return !LOOKED[reg] || Date.now() - LOOKED[reg] > 900000; }
+/* Dec 7, 2026 go-live test: a signed-in attendee's Send to MISMO photos never went up, because the sync stopped for
+   attendees before it reached the photos. They now go up on the same 20-second beat, one at a time. */
+var PHBUSY = false;
+function phSyncOnce() { if (PHBUSY || navigator.onLine === false) return; PHBUSY = true; Promise.resolve().then(phSync).catch(function () {}).then(function () { PHBUSY = false; }); }
 function scanSync() {
   if (relayPaused()) return;
+  if (A && A.token && S.sid && scanRole() !== 'staff' && scanRole() !== 'facilitator') phSyncOnce();
   if (scanRole() === 'attendee' && S.sid && navigator.onLine !== false) {   /* attendees: names for tags scanned offline, a few at a time; nothing is sent */
     if (document.hidden) return;
     myScans(S.sid).filter(function (x) { return x.reg && !x.name && !regLookup(x.reg) && lookupDue(x.reg); }).slice(0, 5).map(function (x) { LOOKED[x.reg] = Date.now(); return x; }).forEach(function (x) { attLookup(x.reg, function (p) { if (!p) return; var l = myScans(S.sid); l.forEach(function (y) { if (y.at === x.at && !y.name) { y.name = p.name; y.title = p.title; y.company = p.company; } }); saveScans(l, S.sid); }); });
