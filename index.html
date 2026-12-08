@@ -2232,6 +2232,8 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .phm-tx{display:grid; gap:3px; min-width:0} .phm-tx b{display:flex; align-items:center; gap:7px; font-family:var(--cond); font-size:20px; line-height:1.1; color:#ffb48f; white-space:nowrap} .phm-tx b svg{width:18px; height:18px; flex:none}
 .phm-sub{font-size:14px; color:#cfe3f1; line-height:1.35} .phm-ch{font-size:12.5px; font-weight:800; color:#fff; margin-top:2px}
 .ph-mini > svg.go{width:20px; height:20px; color:#fff; opacity:.8}
+.ph-newn{display:inline-block; margin-left:8px; padding:2px 7px; border-radius:5px; background:#c0392f; color:#fff; font-style:normal; font-size:11.5px; font-weight:700; line-height:1.4; vertical-align:2px}
+.ph-newn[hidden]{display:none}
 .ph-sheet{padding-top:14px} .ph-sheet .ph-hero{border-radius:18px} .ph-sheet .ph-fan{height:230px} .ph-sheet .ph-fan > span{width:140px}
 @media (prefers-reduced-motion:reduce){ .ph-mini:before{animation:none} .phm-fan > span{transition:none} }
 #offline-bar{position:fixed; left:0; right:0; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:39; display:flex; align-items:center; gap:10px; padding:9px 14px; background:#2b2f3a; color:#fff; font-size:13px; line-height:1.35; box-shadow:0 -4px 14px rgba(0,0,0,.2)} #offline-bar[hidden]{display:none} #offline-bar svg{width:18px; height:18px; flex:none; opacity:.8}
@@ -4602,6 +4604,8 @@ function renderPeople() {
   /* Jonna, Nov 27, 2026: Speakers, Attendees and Scan tabs */
   if (A.ready || pv || sc) h += '<div class="seg" role="group" aria-label="Show"><button type="button" data-ptab="speakers" aria-pressed="' + (S.peopleTab === 'speakers') + '">Speakers</button>' +
     (A.ready || pv ? '<button type="button" data-ptab="attendees" aria-pressed="' + (S.peopleTab === 'attendees') + '">Attendees</button>' : '') +
+    /* Jonna, Dec 7, 2026: "my profile needs to be a tab by speakers and attendees": opens your profile, or the attendee sign-in first */
+    (A.ready ? '<button type="button" data-myprof aria-pressed="false">My Profile</button>' : '') +
     (sc ? '<button type="button" data-ptab="scan" aria-pressed="' + (S.peopleTab === 'scan') + '">' + icon('i-scan') + 'Scan</button>' : '') + '</div>';
   if (sc && S.peopleTab === 'scan') return h + renderScanTab();
   if (pv && S.peopleTab === 'attendees') return h + renderPreviewAttendees();
@@ -5982,10 +5986,11 @@ function photosCard() {
   setTimeout(phMiniPaint, 0);
   return '<button type="button" class="ph-mini" data-ph-open>' +
     '<span class="phm-fan" aria-hidden="true"><span><canvas></canvas></span><span><canvas></canvas></span><span><canvas></canvas></span></span>' +
-    '<span class="phm-tx"><b>' + icon('i-camera') + 'Snap the Summit</b><span class="phm-sub">Selfies and friends in a summit frame.</span><span class="phm-ch">Photo Challenge: ' + PH_PROMPTS.length + ' to try</span></span>' + icon('i-chev', 'go') + '</button>';
+    '<span class="phm-tx"><b>' + icon('i-camera') + 'Snap the Summit<em class="ph-newn" data-ph-new hidden></em></b><span class="phm-sub">Selfies and friends in a summit frame.</span><span class="phm-ch">Photo Challenge: ' + PH_PROMPTS.length + ' to try</span></span>' + icon('i-chev', 'go') + '</button>';
 }
 function phMiniPaint() {
   var card = document.querySelector('.ph-mini'); if (!card) return;
+  phNewPull();
   var cvs = card.querySelectorAll('canvas');
   phAll(function (l) {
     l = l.filter(function (p) { return p.sid === (S.sid || '') || !p.sid; });
@@ -5997,7 +6002,26 @@ function phMiniPaint() {
     paint(PH_ART); if (!PH_ART) phAssets(paint);
   });
 }
+/* Jonna, Dec 7, 2026 ("When photo submissions come in what kind of alert goes out to who?" ... "#2 option and Amy and I"):
+   no alert is sent; the reviewers (Amy and Jonna, the relay's mediaReviewers, CN-360) see how many new photos are waiting,
+   on the Snap the Summit card and on Review Submissions. Read at most every 2 minutes; nothing shows for anyone else. */
+var PHN = { sid: '', n: 0, at: 0, ok: false };
+function phNewCount(items) { return (items || []).filter(function (p) { return p.status === 'new' || p.status === 'submitted'; }).length; }
+function phNewPaint() {
+  var on = PHN.ok && PHN.sid === (S.sid || '') && PHN.n > 0;
+  document.querySelectorAll('[data-ph-new]').forEach(function (el) { el.textContent = on ? PHN.n + ' New' : ''; el.hidden = !on; });
+}
+function phNewPull(force) {
+  phNewPaint();
+  if (!phReviewer() || !scanTok() || !S.sid) return;
+  if (!force && PHN.sid === S.sid && Date.now() - PHN.at < 120000) return;
+  PHN.at = Date.now(); PHN.sid = S.sid;
+  scanApi('GET', '/photos/list?summit=' + encodeURIComponent(S.sid)).then(function (r) {
+    PHN.ok = r.status === 200 && Array.isArray(r.j.items); PHN.n = PHN.ok ? phNewCount(r.j.items) : 0; phNewPaint();
+  }).catch(function () {});
+}
 function phSheet() {
+  setTimeout(function () { phNewPull(); }, 0);
   var el = openSheet('Summit Photos', '<div class="sheet-pad ph-sheet">' + photosHero() + '</div>', { plain: true });
   el.classList.add('ph-sheet-w');
   function onCh() { if (!el.isConnected) { window.removeEventListener('ph-changed', onCh); return; } phCardPaint(); } window.addEventListener('ph-changed', onCh);
@@ -6011,7 +6035,7 @@ function photosHero() {
     '<div class="ph-btns two"><button type="button" class="btn" data-ph-take="pick">' + icon('i-image') + 'From My Photos</button><button type="button" class="btn" data-ph-frames>' + icon('i-grid') + 'See the Frames</button></div>' +
     '<div class="ph-ch"><div class="ph-ch-h"><b>Photo Challenge</b><span class="ph-ch-n">' + PH_PROMPTS.length + ' to try</span></div><span class="ph-meter" aria-hidden="true"><i style="width:0"></i></span>' +
       '<div class="ph-pr">' + PH_PROMPTS.map(function (p) { return '<button type="button" data-ph-take="camera" data-ph-prompt="' + esc(p) + '">' + esc(p) + '</button>'; }).join('') + '</div></div>' +
-    '<div class="ph-row"><button type="button" class="linkbtn" data-ph-mine>' + icon('i-image') + '<span class="ph-mine-l">My Photos</span>' + icon('i-chev') + '</button>' + (phReviewer() ? '<button type="button" class="linkbtn" data-ph-review>' + icon('i-check') + 'Review Submissions' + icon('i-chev') + '</button>' : '') + '</div></div>';
+    '<div class="ph-row"><button type="button" class="linkbtn" data-ph-mine>' + icon('i-image') + '<span class="ph-mine-l">My Photos</span>' + icon('i-chev') + '</button>' + (phReviewer() ? '<button type="button" class="linkbtn" data-ph-review>' + icon('i-check') + 'Review Submissions<em class="ph-newn" data-ph-new hidden></em>' + icon('i-chev') + '</button>' : '') + '</div></div>';
 }
 /* the fan: your three newest photos, or the frames on sample photos; the challenge: which prompts you've done */
 function phCardPaint() {
@@ -6066,7 +6090,7 @@ function phReview() {
   }
   function pull(then) {
     if (!scanTok()) { then && then(); return; }
-    scanApi('GET', '/photos/list?summit=' + encodeURIComponent(S.sid)).then(function (r) { if (r.status === 200 && Array.isArray(r.j.items)) { remote = true; RL = r.j.items; } then && then(); }).catch(function () { then && then(); });
+    scanApi('GET', '/photos/list?summit=' + encodeURIComponent(S.sid)).then(function (r) { if (r.status === 200 && Array.isArray(r.j.items)) { remote = true; RL = r.j.items; PHN = { sid: S.sid, n: phNewCount(RL), at: Date.now(), ok: true }; phNewPaint(); } then && then(); }).catch(function () { then && then(); });
   }
   function thumbs() {
     if (!remote) return;
@@ -6097,7 +6121,7 @@ function phReview() {
   var rt = setInterval(function () { if (!el.isConnected) { clearInterval(rt); document.removeEventListener('visibilitychange', prVis); return; } if (remote && !document.hidden && Date.now() - prAt >= relayEvery() - 1000) { prAt = Date.now(); pull(paint); } }, 15000);
   function onCh() { if (!el.isConnected) { window.removeEventListener('ph-changed', onCh); return; } if (remote) setTimeout(function () { pull(paint); }, 4000); else paint(); } window.addEventListener('ph-changed', onCh);
   function setStatus(id, st, note) {
-    if (remote) { var p = RL.filter(function (x) { return x.id === id; })[0]; if (p) { p.status = st; if (note !== undefined) p.note = note; } paint();
+    if (remote) { var p = RL.filter(function (x) { return x.id === id; })[0]; if (p) { p.status = st; if (note !== undefined) p.note = note; } PHN.n = phNewCount(RL); PHN.at = Date.now(); phNewPaint(); paint();
       scanApi('POST', '/photos/review', { summit: S.sid, id: id, status: st, note: note !== undefined ? note : (p && p.note) || '' }).then(function (r) { if (r.status !== 200) { mxToast('That didn\'t save. Try again.'); pull(paint); } }).catch(function () { mxToast('That didn\'t save. Try again.'); pull(paint); });
       return; }
     phAll(function (l) { var q = l.filter(function (x) { return x.id === id; })[0]; if (q) { q.status = st === 'new' ? 'submitted' : st; if (note !== undefined) q.note = note; delete q.url; phPut(q, paint); } });
@@ -10309,6 +10333,7 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (t.hasAttribute('data-ptab')) { S.peopleTab = t.getAttribute('data-ptab'); renderPage('people'); return; }
+  if (t.hasAttribute('data-myprof')) { if (A.token) profileSheet(false); else { var go = function () { signInSheet(); }; if (canPreviewAttendees() && PV.state !== 'ready' && PV.state !== 'error') { loadPreviewAttendees(); var w = 0, iv = setInterval(function () { if (PV.state === 'ready' || PV.state === 'error' || ++w > 30) { clearInterval(iv); go(); } }, 100); } else go(); } return; }
   if (t.hasAttribute('data-sheet-close')) { closeSheet(true); return; }
   if (t.hasAttribute('data-sheet-back')) { closeSheet(false); return; }
   if (t.hasAttribute('data-day')) { S.day = t.getAttribute('data-day'); S.q = ''; renderPage('agenda'); return; }

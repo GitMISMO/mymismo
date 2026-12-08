@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- 2026-12-07: People has a My Profile tab beside Speakers and Attendees (it opens your profile, or the attendee sign-in first). Photo reviewers (Amy and Jonna) see how many new summit photos are waiting, on Snap the Summit and Review Submissions; no alert is sent.
 - 2026-12-07: README and DATA-INVENTORY: Relay Request 14 is live (Dec 7) and the relay's mymismo entry has trivia, survey, scan and photos on (CN-356, CN-357), checked on the live relay; mediaReviewers, mediaInbox, wgRemind and the push keys are still not set. Nothing in the app changed.
 - 2026-12-07: The staff scanner's My Test Badge is now My Badge, and the MISMO Merch mock-up is off for everyone for now.
 - 2026-12-07: Live mode now that Relay Request 14 is in. Staff and facilitators who are signed in see the attendee list again (it had switched to asking them to sign in as an attendee). Attendee sign-in for staff uses the email they registered with (often @mba.org) and says so. Trivia drops its Beta labels, beta-tester note and reviewer code, and once relay request 25 is live it plays with the sign-in you already have instead of a second code. Scanning and touchpoint notes no longer say "Staff test".
