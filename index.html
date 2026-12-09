@@ -7508,6 +7508,16 @@ function tvsLobby(box) {
   box.innerHTML = '<div class="h2-load">' + icon('i-people') + 'Getting your games…</div>';
   tvsReady(function (ready) {
     if (!ready) { box.innerHTML = tvsH2HPreview(); return; }
+    /* Jonna, Dec 9, 2026 ("why did I have to sign in again for Head to Head"): anyone already signed in to MyMISMO (staff,
+       contractors, attendees) gets their trivia sign-in on their own; the button below is only for people who aren't */
+    if (!tvsPlayer() && ((A && A.token) || staffToken()) && !tvsLobby.auto) {
+      tvsLobby.auto = true;
+      relayFetch(RELAY + '/mymismo/trivia/session', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ((A && A.token) || staffToken()) }, body: '{}' })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) { if (r.ok && r.j && r.j.token) save('trivia-player', { token: r.j.token, me: r.j.me, exp: r.j.expiresAt }); tvsLobby(box); tvsLobby.auto = false; },
+          function () { tvsLobby(box); tvsLobby.auto = false; });
+      return;
+    }
     if (!tvsPlayer()) { box.innerHTML = '<div class="h2-wait"><div class="h2-vs" aria-hidden="true"><span>You</span><i>VS</i><span>?</span></div><b>Take On Your Colleagues</b><p>Sign in to Trivia once, add players as Trivia contacts, and challenge them. You both play the same Board; highest score wins.</p><button type="button" class="tv-go" data-tvs-signin>' + icon('i-user') + 'Sign In to Play</button></div>'; return; }
     tvsApi('GET', 'h2h').then(function (r) {
       if (!r.ok) { box.innerHTML = '<div class="note">' + esc(r.j.message || 'Head to Head didn\'t load. Try again in a minute.') + '</div>'; return; }
