@@ -9774,7 +9774,7 @@ function msgExamples() {
   var ORD = ['Xsummit', 'Xsurvey', 'Xmatters', 'Xmicdup', 'Xteam']; out.sort(function (a, b) { return ORD.indexOf(a.id) - ORD.indexOf(b.id); });
   return out;
 }
-function exampleOpen(id) { var x = msgExamples().filter(function (e) { return e.id === id; })[0]; if (!x) return false; closeSheet(true); msgSheet(x, !!x.summit); return true; }
+function exampleOpen(id) { return false; var x = msgExamples().filter(function (e) { return e.id === id; })[0]; if (!x) return false; closeSheet(true); msgSheet(x, !!x.summit); return true; }
 /* shows the example as a notification on this phone only (nothing goes through the relay or to anyone else) */
 function exampleOnPhone(id, btn) {
   var x = msgExamples().filter(function (e) { return e.id === id; })[0]; if (!x || !window.Notification || !navigator.serviceWorker) return;
@@ -9854,7 +9854,7 @@ function ntCard(x, kind, attr, isNew, n, extra) {
 function alertsSheet() {
   var seen = load('nt-seen', 0); save('nt-seen', Date.now());
   save('alerts-seen:' + S.sid, Date.now()); $('#bell-dot').classList.remove('on');
-  var items = (PUSH.items || []).slice(0, 12), alerts = PUSH.alerts || [], exs = STORE_RELEASE ? [] : msgExamples();
+  var items = (PUSH.items || []).slice(0, 12), alerts = PUSH.alerts || [], exs = [];   /* Jonna, Dec 9, 2026: "remove the notification tests" (the What Notifications Look Like examples) */
   var fresh = items.filter(function (n) { return n.at > seen; }).length + alerts.filter(function (a) { return a.at > seen; }).length;
   var canPhone = !!(window.Notification && navigator.serviceWorker && !(IOS && !standalone()));
   var sub = fresh ? fresh + ' new since you last looked' : items.length || alerts.length ? 'You\'re all caught up' : 'News from the MISMO team lands here';
