@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 9, 2026 (09h): the Trivia card's Top of the Board shows this month's real leader from the leaderboard (it showed whoever was looking); nothing shows until someone has a score.
 - Dec 9, 2026 (09g): Attendees list: you're at the top as You (tap for My Profile); each person shows once in both the attendee and staff lists (registered twice, or once under MISMO and once under their own firm); two people with the same name at other companies stay apart.
 - Dec 9, 2026 (09f): Head to Head uses the MyMISMO sign-in people already have (staff, contractors, attendees) instead of asking them to sign in to Trivia.
 - Dec 9, 2026 (09e): each notification under the bell has its own remove button (this phone only), alongside Clear All.

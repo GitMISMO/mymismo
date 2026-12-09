@@ -7368,7 +7368,18 @@ function tvTopName() {
   var w = String(n || '').trim().split(/\s+/).filter(Boolean); if (!w.length) return '';
   return w.length > 1 ? w[0] + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.' : w[0];
 }
-function tvTopLine() { var n = tvTopName(); return n ? '<span class="tv-top"><b aria-hidden="true">1</b><span><i>Top of the Board</i>' + esc(n) + '</span></span>' : ''; }
+/* Jonna, Dec 9, 2026 ("should it still say top of board is Jonna C.? what do others see?"): the line showed whoever was
+   looking. It now shows this month's real leader from the leaderboard (first name, last initial, as everyone sees it),
+   and nothing while nobody has a score. Read at most every 10 minutes. */
+var TV_TOP = { name: '', at: 0 };
+function tvTopLeader() {
+  if (Date.now() - TV_TOP.at < 600000) return; TV_TOP.at = Date.now();
+  tvsApi('GET', 'board').then(function (r) {
+    var n = r.ok && r.j && r.j.rows && r.j.rows[0] ? String(r.j.rows[0].name || '') : '';
+    if (n !== TV_TOP.name) { TV_TOP.name = n; if (S.page === 'dash' && !stack.length) renderPage('dash'); }
+  }, function () {});
+}
+function tvTopLine() { tvTopLeader(); var n = TV_TOP.name; return n ? '<span class="tv-top"><b aria-hidden="true">1</b><span><i>Top of the Board</i>' + esc(n) + '</span></span>' : ''; }
 function tvsPlayer() { var p = load('trivia-player', null); return p && p.token && Date.parse(p.exp) > Date.now() ? p : null; }
 function tvsApi(method, path, body) {
   var p = tvsPlayer(), h = { 'Content-Type': 'application/json' }; if (p) h.Authorization = 'Bearer ' + p.token;
