@@ -2796,6 +2796,8 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .sheet-pad > .d-h:first-child{margin-top:0} .nt-x{position:absolute; top:8px; right:8px; width:30px; height:30px; display:grid; place-items:center; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink-2); z-index:2}
 .nt-x svg{width:14px; height:14px}
 .nt-card .nt-open{padding-right:44px}
+.you-tag{font-style:normal; font-size:11px; font-weight:800; color:#0d314c; background:#a9d8f3; border-radius:4px; padding:1px 6px; margin-left:6px; vertical-align:2px}
+.person.you{border-color:#74bfeb}
 .nt-clear{display:flex; justify-content:flex-end; margin:4px 0 -6px}
 .al-exnote{margin:-4px 0 10px; font-size:13.5px; color:var(--ink-2)}
 .al-ex{display:grid; gap:10px; cursor:default; border-left-color:#e0a83c; border-style:dashed; border-left-style:solid}
@@ -4696,7 +4698,7 @@ function loadPreviewAttendees() {
         if (!have) { keep[k] = p; return; }
         if (sp && (sp.title || '') === p.title && (have.title || '') !== (sp.title || '')) keep[k] = p;
       });
-      PV.people = Object.keys(keep).map(function (k) { return keep[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+      PV.people = onePerPerson(Object.keys(keep).map(function (k) { return keep[k]; })).sort(function (a, b) { return a.name.localeCompare(b.name); });
       PV.state = 'ready';
     })
     .catch(function (e) { PV.state = 'error'; PV.why = !navigator.onLine || typeof e !== 'number' ? 'offline' : (e === 401 || e === 403) ? 'access' : 'server';
@@ -4724,6 +4726,27 @@ function previewSheet(id) {
     '<div class="d-actions" style="margin-top:14px"><button type="button" class="btn primary" data-signin>' + icon('i-chat') + 'Sign In to Message</button></div></div>' : '<p class="att-note" style="margin-top:0">This is the card everyone registered gets.</p></div>');
   openSheet(p.name, h, { color: '#14486e' });
 }
+/* Jonna, Dec 9, 2026 ("I thought we took out the duplicates so a person only shows once"): one entry per person in
+   both lists. Same name and the same company (give or take punctuation) is one person; so is the same name where one of
+   the two registrations says MISMO (staff and contractors registered twice, virtual and in person, once under MISMO and
+   once under their own firm). Two people with the same name at two other companies stay apart. The entry with a profile
+   wins, then the one with a title and their own firm, then the first. */
+function onePerPerson(list, drop) {
+  var co = function (c) { return String(c || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|inc|llc|corp|corporation|co)\b/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var nm = function (n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+  var score = function (p) { return (p.joined ? 8 : 0) + (p.photo ? 4 : 0) + (String(p.title || '').trim() ? 2 : 0) + (co(p.company) && co(p.company) !== 'mismo' ? 1 : 0); };
+  var out = [];
+  list.forEach(function (p) {
+    if (drop && nm(p.name) === nm(drop)) return;
+    for (var i = 0; i < out.length; i++) {
+      var o = out[i]; if (nm(o.name) !== nm(p.name)) continue;
+      var a = co(o.company), b = co(p.company);
+      if (a === b || a === 'mismo' || b === 'mismo' || !a || !b) { if (score(p) > score(o)) out[i] = p; return; }
+    }
+    out.push(p);
+  });
+  return out;
+}
 function renderAttendees() {
   if (!A.token) return joinCard();
   var h = '';
@@ -4736,7 +4759,11 @@ function renderAttendees() {
   if (!A.people.length) return h + '<div class="note">The attendee list is on its way. Check back soon.</div>';
   if (!list.length) { h += '<div class="note">No attendee matches <b>' + esc(S.aq) + '</b>. Here is everyone.</div>'; list = A.people; }
   setTimeout(function () { watchPhotos($('#pg-people')); }, 0);
-  return h + '<div class="att-count">' + A.people.length + ' attendees</div><div class="people" style="margin-top:8px">' + list.map(function (p) {
+  /* Jonna, Dec 9, 2026 (Rusty Emory: "I can't find myself in the attendee list"): you're at the top as You, and a tap opens My Profile */
+  var shown = A.me && A.me.listed !== false && A.me.hidden !== true, myN = A.me ? String(A.me.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() : '';
+  if (myN) list = list.filter(function (p) { return String(p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() !== myN; });
+  var you = shown && !q ? '<button type="button" class="person you" data-profile>' + avatarHtml(A.me) + '<span><div class="n">' + esc(A.me.name || 'You') + ' <em class="you-tag">You</em></div><div class="r">' + esc([A.me.title, A.me.company].filter(Boolean).join(', ') || 'Tap to fill in My Profile') + '</div></span></button>' : '';
+  return h + '<div class="att-count">' + (A.people.filter(function (p) { return !myN || String(p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() !== myN; }).length + (shown ? 1 : 0)) + ' attendees</div><div class="people" style="margin-top:8px">' + you + list.map(function (p) {
     return '<button type="button" class="person" data-open="a:' + esc(p.id) + '">' + avatarHtml(p) + '<span><div class="n">' + esc(p.name) + '</div><div class="r">' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></span></button>';
   }).join('') + '</div>';
 }
@@ -10315,7 +10342,7 @@ function profileSheet(welcome, preview) {
 function loadPeople() {
   rq('GET', 'directory').then(function (r) {
     if (!r.ok) return;
-    A.people = r.j.people || []; A.loadedPeople = true;
+    A.people = onePerPerson(r.j.people || [], A.me && A.me.name); A.loadedPeople = true;   /* one entry per person; you're shown as You */
     if (S.page === 'people') renderPage('people');
   });
 }
