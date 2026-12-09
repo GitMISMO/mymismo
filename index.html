@@ -2793,7 +2793,10 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .mg-sig b{display:block; font-size:14.5px} .mg-sig i{font-style:normal; font-size:12.5px; color:var(--ink-3)}
 @media (prefers-reduced-motion: reduce){ .nt-rings i, .nt-bell svg, .nt-card, .mg-aur, .mg-spk i, .mg-rings i, .mg-med, .mg-hero h2, .mg-when, .mg-body > *{animation:none} }
 .mg-ex{display:flex; align-items:center; gap:8px; margin:0 0 16px !important; padding:9px 12px; border-radius:8px; border:1px dashed #e0a83c; background:color-mix(in srgb, #f2c14e 12%, var(--surface)); font-size:13.5px; line-height:1.35; color:var(--ink-2)} .mg-ex svg{width:16px; height:16px; flex:none; color:#c98500}
-.sheet-pad > .d-h:first-child{margin-top:0} .nt-clear{display:flex; justify-content:flex-end; margin:4px 0 -6px}
+.sheet-pad > .d-h:first-child{margin-top:0} .nt-x{position:absolute; top:8px; right:8px; width:30px; height:30px; display:grid; place-items:center; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--ink-2); z-index:2}
+.nt-x svg{width:14px; height:14px}
+.nt-card .nt-open{padding-right:44px}
+.nt-clear{display:flex; justify-content:flex-end; margin:4px 0 -6px}
 .al-exnote{margin:-4px 0 10px; font-size:13.5px; color:var(--ink-2)}
 .al-ex{display:grid; gap:10px; cursor:default; border-left-color:#e0a83c; border-style:dashed; border-left-style:solid}
 .al-exopen{display:grid; gap:4px; padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer}
@@ -9852,12 +9855,14 @@ function ntCard(x, kind, attr, isNew, n, extra) {
     '<button type="button" class="nt-open" ' + attr + '><span class="nt-med">' + icon(K.ic) + '</span><span class="nt-tx"><span class="nt-meta"><b>' + esc(x.example ? 'Example ' + K.lbl : K.lbl) + '</b>' +
     (x.example ? '' : '<i>' + esc(ntAgo(x.at)) + '</i>') + (isNew ? '<em class="nt-new">New</em>' : '') + '</span><span class="nt-tt">' + esc(x.title) + '</span><span class="nt-pv">' + esc(x.body) + '</span></span>' + icon('i-chev', 'nt-go') + '</button>' + (extra || '') + '</div>';
 }
+function ntRemove(x) { return '<button type="button" class="nt-x" data-nt-hide="' + esc(x.id) + '" aria-label="Remove this notification">' + icon('i-x') + '</button>'; }
 function alertsSheet() {
   var seen = load('nt-seen', 0); save('nt-seen', Date.now());
   save('alerts-seen:' + S.sid, Date.now()); $('#bell-dot').classList.remove('on');
   /* Jonna, Dec 9, 2026 ("how do I clear notifications from my app"): Clear All empties this list on this phone only */
   var clr = +load('nt-cleared', 0) || 0;
-  var items = (PUSH.items || []).filter(function (n) { return !(n.at <= clr); }).slice(0, 12), alerts = (PUSH.alerts || []).filter(function (a) { return !(a.at <= clr); }), exs = [];   /* Jonna, Dec 9, 2026: "remove the notification tests" (the What Notifications Look Like examples) */
+  var gone = load('nt-hidden', []) || [];   /* Jonna, Dec 9, 2026: each person can remove any one notification from their bell */
+  var items = (PUSH.items || []).filter(function (n) { return !(n.at <= clr) && gone.indexOf(n.id) < 0; }).slice(0, 12), alerts = (PUSH.alerts || []).filter(function (a) { return !(a.at <= clr) && gone.indexOf(a.id) < 0; }), exs = [];   /* Jonna, Dec 9, 2026: "remove the notification tests" (the What Notifications Look Like examples) */
   var fresh = items.filter(function (n) { return n.at > seen; }).length + alerts.filter(function (a) { return a.at > seen; }).length;
   var canPhone = !!(window.Notification && navigator.serviceWorker && !(IOS && !standalone()));
   var sub = fresh ? fresh + ' new since you last looked' : items.length || alerts.length ? 'You\'re all caught up' : 'News from the MISMO team lands here';
@@ -9869,10 +9874,10 @@ function alertsSheet() {
   var first = ' first';
   if (alerts.length) { h += '<div class="d-h' + first + '">Summit Alerts</div><div class="nt-list">' + alerts.map(function (a, n) {
     var x = a.session && sessionById(a.session);
-    return ntCard(a, 'summit', a.msg || !x ? 'data-msg-open="' + esc(a.id) + '"' : 'data-open="s:' + esc(x.id) + '"', a.at > seen, n);
+    return ntCard(a, 'summit', a.msg || !x ? 'data-msg-open="' + esc(a.id) + '"' : 'data-open="s:' + esc(x.id) + '"', a.at > seen, n, ntRemove(a));
   }).join('') + '</div>'; first = ''; }
   if (items.length) { h += '<div class="d-h' + first + '">From the MISMO Team</div><div class="nt-list">' + items.map(function (x, n) {
-    return ntCard(x, ntKind(x), 'data-news-open="' + esc(x.id) + '"', x.at > seen, n);
+    return ntCard(x, ntKind(x), 'data-news-open="' + esc(x.id) + '"', x.at > seen, n, ntRemove(x));
   }).join('') + '</div>'; first = ''; }
   if (exs.length) h += '<div class="d-h' + first + '">What Notifications Look Like</div><p class="al-exnote">Examples for testers, one of each kind, made from real MISMO content. They aren\'t sent to anyone.</p><div class="nt-list">' + exs.map(function (x, n) {
     return ntCard(x, ntKind(x), 'data-ex-open="' + x.id + '"', false, n, canPhone ? '<button type="button" class="nt-phone" data-ex-phone="' + x.id + '">' + icon('i-bell') + 'Show It on This Phone</button>' : '');
@@ -10462,6 +10467,11 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-msg-open')) { msgOpen(t.getAttribute('data-msg-open')); return; }
   if (t.hasAttribute('data-survey')) { surveySheet(t.getAttribute('data-survey')); return; }
   if (t.hasAttribute('data-nt-settings')) { closeSheet(true); settingsSheet(); return; }
+  if (t.hasAttribute('data-nt-hide')) {
+    var gone = load('nt-hidden', []) || [], id = t.getAttribute('data-nt-hide'); if (gone.indexOf(id) < 0) gone.push(id); save('nt-hidden', gone.slice(-300));
+    var card = t.closest('.nt-card'); if (card) { var list = card.parentNode; card.remove(); if (list && !list.querySelector('.nt-card')) { closeSheet(false); alertsSheet(); } }
+    mxToast('Removed'); return;
+  }
   if (t.hasAttribute('data-nt-clear')) { save('nt-cleared', Date.now()); closeSheet(false); alertsSheet(); mxToast('Notifications cleared on this phone'); return; }
   if (t.hasAttribute('data-ex-open')) { exampleOpen(t.getAttribute('data-ex-open')); return; }
   if (t.hasAttribute('data-ex-phone')) { exampleOnPhone(t.getAttribute('data-ex-phone'), t); return; }
