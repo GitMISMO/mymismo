@@ -1867,6 +1867,12 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .dk-code{display:flex; flex-direction:column; align-items:center; gap:4px; margin:14px 0 6px; padding:16px; border:1px solid var(--border); border-radius:10px; background:var(--surface)}
 .dk-code b{font:600 34px/1.1 'IBM Plex Mono', monospace; letter-spacing:.08em; color:var(--ink)}
 .dk-code span{font-size:13px; color:var(--ink-2)}
+.nt-ask{display:grid; grid-template-columns:auto 1fr; gap:8px 12px; margin:0 0 14px; padding:14px; border:1px solid var(--border); border-left:4px solid #74bfeb; border-radius:10px; background:var(--surface)}
+.nt-ask > svg{width:22px; height:22px; color:#2477b8; margin-top:2px}
+.nt-ask .nt-t b{display:block; font-size:15px; color:var(--ink); margin-bottom:2px}
+.nt-ask .nt-t{font-size:13px; color:var(--ink-2); line-height:1.4}
+.nt-ask .nt-b{grid-column:2; display:flex; flex-wrap:wrap; gap:8px}
+.nt-ask .problem{grid-column:2; margin:0}
 .re-sign{display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:12px 14px; border:1px solid var(--border); border-left:4px solid #74bfeb; border-radius:10px; background:var(--surface)}
 .re-sign > svg{width:22px; height:22px; flex:none; color:#2477b8}
 .re-sign span{flex:1; min-width:0; font-size:13px; color:var(--ink-2); line-height:1.35}
@@ -8423,9 +8429,9 @@ if (window.matchMedia) ['(min-width:760px) and (min-height:541px)', '(orientatio
 function renderDash() {
   var picks = dashPicks() || [];
   var h = greetHead(true) + wgSoonBanner();
-  if (window.ResourcesSession && !staffSession() && load('staff-was', '')) h += '<div class="re-sign">' + icon('i-lock') + '<span><b>Your MISMO staff sign-in ended</b>Sign in again to keep testing.</span><button type="button" class="btn small primary" data-staff-again>Sign In</button></div>';
+  if (window.ResourcesSession && !staffSession() && load('staff-was', '')) h += '<div class="re-sign">' + icon('i-lock') + '<span><b>Your MISMO staff sign-in ended</b>Sign in again for the attendee list, My Profile, trivia and the scanner.</span><button type="button" class="btn small primary" data-staff-again>Sign In</button></div>';
   /* Jonna, Dec 8, 2026: notifications start on with one tap (phones need the person's Allow); shown until they choose */
-  if (PUSH && PUSH.key && canAskPush() && pushAllOff() && !load('push-asked', false)) h += '<div class="re-sign nt-ask">' + icon('i-bell') + '<span><b>Turn On Notifications</b>Summit alerts, MISMO news, and workgroup and session reminders. Turn any off in Settings.</span><button type="button" class="btn small primary" data-push-all>Turn On</button><button type="button" class="btn small" data-push-no>Not Now</button></div>';
+  if (PUSH && PUSH.key && PUSH.down === false && canAskPush() && pushAllOff() && !load('push-asked', false)) h += '<div class="nt-ask">' + icon('i-bell') + '<div class="nt-t"><b>Turn On Notifications</b>Summit alerts, MISMO news, and workgroup and session reminders. Turn any off in Settings.</div><div class="nt-b"><button type="button" class="btn small primary" data-push-all>Turn On</button><button type="button" class="btn small" data-push-no>Not Now</button></div></div>';
   if (recapOnDash()) h += recapCard('dash');
   var ws = picks.map(widget).filter(Boolean);
     /* squares come in pairs; a square left on its own goes full width so there's no gap */
@@ -9617,7 +9623,14 @@ function checkPush() {
     if (PUSH.ready) loadAlerts();
     if (pushSupported()) navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
       PUSH.on = !!sub && load('alerts-on', true) !== false; PUSH.news = !!sub && load('news-on', false) === true; PUSH.wg = !!sub && load('wgrem-on', false) === true; PUSH.ses = !!sub && load('sesrem-on', false) === true;
-      if (S.page === 'dash' && !stack.length && pushAllOff() && canAskPush() && !load('push-asked', false)) renderPage('dash');
+      /* Jonna, Dec 9, 2026 ("This looks bad"): notifications are offered only once MISMO's server can save them. A save that
+         changes nothing (turning off a phone that isn't signed up) tells us; the answer is kept an hour if it can't, a day if it can. */
+      var pr = load('push-probe', null), fresh = pr && (Date.now() - pr.at) < (pr.ok ? 864e5 : 36e5);
+      var after = function () { if (S.page === 'dash' && !stack.length && PUSH.down === false && pushAllOff() && canAskPush() && !load('push-asked', false)) renderPage('dash'); };
+      if (fresh) { PUSH.down = !pr.ok; after(); }
+      else rp('POST', 'push/unsubscribe', { endpoint: 'https://fcm.googleapis.com/fcm/send/mymismo-save-check' }).then(function (r) {
+        PUSH.down = !r.ok; save('push-probe', { ok: !!r.ok, at: Date.now() }); after();
+      }, function () { PUSH.down = true; });
     }).catch(function () {});
   });
 }
@@ -9885,7 +9898,8 @@ function settingsSheet() {
     (load('trivia-tester', false) ? '' : '<input type="text" id="set-code" class="set-input" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Code">') + '</div></div>';
   h += '</div>';
   h += '<div class="d-h">Notifications</div><div class="set-card">';
-  if (canAskPush() && pushAllOff()) h += setRow('i-bell', 'Turn On Notifications', 'Summit alerts, MISMO news, workgroup and session reminders, all with one tap. Turn any of them off below.', '<button type="button" class="btn small primary" data-set="push-all">Turn On</button>');
+  if (PUSH.down && pushAllOff()) h += setRow('i-bell', 'Notifications Are Almost Ready', 'You\'ll be able to turn on summit alerts, MISMO news, and workgroup and session reminders here soon.');
+  else if (canAskPush() && pushAllOff()) h += setRow('i-bell', 'Turn On Notifications', 'Summit alerts, MISMO news, workgroup and session reminders, all with one tap. Turn any of them off below.', '<button type="button" class="btn small primary" data-set="push-all">Turn On</button>');
   /* Jonna, Nov 28, 2026: the switch is always there; greyed out until it can be used on this phone */
   var TGL_OFF = '<button type="button" class="tgl" disabled aria-disabled="true" aria-pressed="false" aria-label="Not available yet"><i></i></button>';
   if (!S.summit) h += setRow('i-bell', 'Summit Alerts', 'Room changes and news from the MISMO team during a summit. You can turn them on once the summit is in the app.', TGL_OFF);
@@ -9917,6 +9931,7 @@ function settingsSheet() {
   else if (!pushSupported()) h += setRow('i-cal', 'Session Reminders', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.', TGL_OFF);
   else if (window.Notification && Notification.permission === 'denied') h += setRow('i-cal', 'Session Reminders', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.', TGL_OFF);
   else h += setRow('i-cal', 'Session Reminders', 'Off. ' + SR + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="sesrem-on" aria-pressed="false" aria-label="Turn on Session Reminders"><i></i></button>');
+  if (PUSH.down) h = h.replace(/<button type="button" class="tgl" data-set="(alerts-on|news-on|wgrem-on|sesrem-on)"[^>]*><i><\/i><\/button>/g, TGL_OFF);   /* until MISMO's server can save them (Dec 9, 2026) */
   h += '</div>';
   h += '<div class="d-h">Appearance</div><div class="set-card">' + setRow('i-sun', 'Dark Mode', dark ? 'On' : 'Off', '<button type="button" class="tgl' + (dark ? ' on' : '') + '" data-set="theme" aria-pressed="' + dark + '" aria-label="Dark mode"><i></i></button>') + '</div>';
   h += '<div class="d-h">Privacy</div><div class="set-card">' + setRow('i-lock', 'What MyMISMO keeps', 'Your schedule and settings stay on this phone. MyMISMO doesn\'t track what you do or share it with anyone. Everyone registered for a summit is in the attendee directory with their name, title and company, for other signed-in attendees. You can hide yourself in My Profile.') +

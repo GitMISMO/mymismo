@@ -1,0 +1,23 @@
+exec(open('/tmp/mem/e2e/base.py').read())
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    # saving works: the card shows, laid out properly, and Turn On works
+    ctx, pg, errs = new_page(b, PUBLIC + ";localStorage.setItem('mismo.portal.theme','dark')")
+    pg.goto(APP + '?page=dash&now=2027-01-12T10:20'); pg.wait_for_timeout(4000)
+    box = pg.evaluate("(()=>{const c=document.querySelector('.nt-ask'); if(!c) return null; const r=c.getBoundingClientRect(), t=c.querySelector('.nt-t').getBoundingClientRect(); return {h:Math.round(r.height), tw:Math.round(t.width), w:Math.round(r.width)}})()")
+    ok('card shows when saving works, text uses the card width and the card is short', box and box['tw'] > box['w'] * 0.7 and box['h'] < 190, box)
+    pg.screenshot(path='/tmp/card-ok.png', clip={'x':0,'y':0,'width':390,'height':520})
+    js_click(pg, '[data-push-all]'); pg.wait_for_timeout(3500)
+    ok('Turn On works and the card goes away', pg.locator('.nt-ask').count() == 0)
+    ctx.close()
+    # saving fails (as on the live relay today): no card, Settings says almost ready, switches can't be tapped
+    ctx, pg, errs = new_page(b, PUBLIC)
+    pg.route('**/mymismo/push/unsubscribe', lambda r: r.fulfill(status=502, content_type='application/json', body='{"error":"NOT_SAVED"}', headers={'access-control-allow-origin':'*'}))
+    pg.evaluate("localStorage.removeItem('tools:mymismo:push-probe')")
+    pg.goto(APP + '?page=dash&now=2027-01-12T10:20'); pg.wait_for_timeout(4000)
+    ok('saving fails: no Turn On card on My Dashboard', pg.locator('.nt-ask').count() == 0)
+    js_click(pg, '#me-btn'); pg.wait_for_timeout(400); js_click(pg, '[data-me=settings]'); pg.wait_for_timeout(2500)
+    t = sheet_text(pg)
+    ok('saving fails: Settings says Notifications Are Almost Ready, no failing switches', 'Notifications Are Almost Ready' in t and pg.locator('#sheets .tgl[data-set$="-on"]').count() == 0 and pg.locator('#sheets [data-set="push-all"]').count() == 0, t[:600])
+    ok('no page errors', not errs, errs); ctx.close()
+print('\n'.join(RES))
