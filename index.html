@@ -199,6 +199,9 @@ body:not(.dash) .lplate:active{transform:scale(.95)}
 .me-row{display:flex; align-items:center; gap:12px; width:100%; padding:11px 10px; border:0; border-radius:8px; background:none; color:var(--ink); font:inherit; font-size:15px; font-weight:600; text-align:left; cursor:pointer}
 .me-row svg{width:19px; height:19px; color:var(--link)} .me-row:hover, .me-row:focus-visible{background:var(--surface-2); outline:none}
 .mast-icon{position:relative; width:40px; height:40px; display:grid; place-items:center; border-radius:4px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.1); color:#fff; cursor:pointer}
+/* Jonna, Dec 9, 2026: the staff chip, Messages, scan, bell and Settings all fit on a phone */
+@media (max-width:420px){ .mast-in{padding-left:8px; padding-right:8px} .mast-right{gap:4px} .mast-icon{width:35px; height:35px} #rs-account .rs-chev, #rs-account .rs-first{display:none} }
+@media (max-width:370px){ .mast-right{gap:3px} .mast-icon{width:33px; height:33px} .mast-in .lplate .wordmark{height:13px} }
 .mast-icon svg{width:20px; height:20px}
 .theme-btn[hidden]{display:none !important}   /* dark mode lives in Settings */
 .mast-icon .ini-chip{font-size:12px; font-weight:700; letter-spacing:.02em}
@@ -10090,8 +10093,12 @@ function paintMe() {
   var b = document.getElementById('me-btn'); if (!b) return;
   var st = staffSession(), g = document.getElementById('set-btn');
   /* Jonna, Nov 28, 2026: staff and contractors keep the sign-in chip (with their tools) and the gear for Settings */
-  b.hidden = !!st; if (g) g.hidden = !st; if (st) closeMe();
-  var nm = (A.token && A.me && A.me.name) || '';
+  /* Jonna, Dec 9, 2026 ("what did you do with the sign in chip"): when the shared MISMO Resources sign-in has ended but
+     MyMISMO's own longer sign-in keeps staff in, the shared chip has nothing to show, so MyMISMO shows its own chip with
+     their initials: the same menu (Settings, Sign Out) plus My MISMO Tools to sign in to the shared tools again */
+  var pass = !!st && usingPass();
+  b.hidden = !!st && !pass; if (g) g.hidden = !st || pass; if (st && !pass) closeMe();   /* Settings is in that chip's menu */
+  var nm = (A.token && A.me && A.me.name) || (pass && st.name) || '';
   b.innerHTML = nm ? '<span class="ini-chip">' + esc(initials(nm)) + '</span>' : icon('i-user');
   b.classList.toggle('in', !!nm);
 }
@@ -10104,6 +10111,7 @@ function meMenu() {
   if (att) rows += row('profile', 'i-user', 'My Profile');
   else if (!st) rows += row('signin', 'i-user', 'Sign In');
   rows += row('settings', 'i-gear', 'Settings');
+  if (st && usingPass()) rows += row('staff-in', 'i-lock', 'My MISMO Tools');
   if (st) rows += row('staff-out', 'i-x', 'Sign Out');
   var m = document.createElement('div'); m.id = 'me-menu'; m.className = 'me-menu'; m.setAttribute('role', 'menu');
   m.innerHTML = '<div class="me-head"><span class="me-av">' + (nm ? esc(initials(nm)) : icon('i-user')) + '</span><div><b>' + esc(nm || 'Welcome') + '</b><span>' + esc(sub) + '</span></div></div>' + rows;
