@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: guide
   cancel-in-progress: false
@@ -21,6 +22,15 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
+      - name: A new summit sponsor gets its website picture now, not at the next morning or afternoon run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Jonna, Dec 8, 2026: a sponsor added in the Sponsorship Portal gets its MyMISMO website window within minutes
+          if python3 tools/new_sponsor_sites.py; then
+            last=$(gh run list -w guide.yml -L 1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || echo "")
+            if [ -z "$last" ] || [ $(( $(date +%s) - $(date -d "$last" +%s) )) -gt 3600 ]; then gh workflow run guide.yml && echo "Started the picture job."; else echo "The picture job ran in the last hour; it will be picked up next time."; fi
+          fi
       - name: Read the website pages MyMISMO copies
         run: python3 tools/build_guide.py || echo "WATCH_FAILED=1" >> "$GITHUB_ENV"
       - name: Save, only if a page changed

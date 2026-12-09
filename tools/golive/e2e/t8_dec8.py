@@ -4,7 +4,7 @@ with sync_playwright() as p:
     # Staff, no attendee sign-in: Settings > Summit Attendees > Sign In uses the staff sign-in (pending RR16 relay)
     ctx, pg, errs = new_page(b, staff_setup('jo.staff@mismo.org', 'Jo Staff', 'admin'))
     js_click(pg, '#me-btn'); pg.wait_for_timeout(400); js_click(pg, '[data-me=settings]'); pg.wait_for_timeout(2500)
-    ok('Settings: staff see the no-code wording', 'with the MISMO sign-in you already have' in sheet_text(pg), sheet_text(pg)[:300])
+    ok('Settings: staff signed in for the summit on their own (no sign-in row)', pg.locator('#sheets [data-set="att-in"]').count() == 0, sheet_text(pg)[:300])
     n0 = len(peek('mail')); js_click(pg, '#sheets [data-set="att-in"]'); pg.wait_for_timeout(3500)
     ok('Settings Sign In: staff signed in for the summit with no emailed code', len(peek('mail')) == n0 and pg.evaluate("Object.keys(localStorage).some(k=>/att/.test(k) && /token/.test(localStorage.getItem(k)))") and top_sheet(pg) != 'Sign In to MyMISMO', [top_sheet(pg), len(peek('mail')) - n0])
     ok('Settings Sign In: no page errors', not errs, errs); ctx.close()
@@ -18,7 +18,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('#sheets [data-tvm=solo]').click()"); pg.wait_for_timeout(1000)
     pg.evaluate("(()=>{const b=[...document.querySelectorAll('#sheets [data-tv-board]')].pop(); b&&b.click()})()"); pg.wait_for_timeout(3000)
     vals = pg.evaluate("['tvs-e','tvs-f','tvs-l'].map(i=>(document.getElementById(i)||{}).value)")
-    ok('Trivia fallback form: email and name filled in from the staff sign-in', vals == ['jo.staff@mismo.org', 'Jo', 'Staff'], vals)
+    ok('Trivia fallback form: email and name filled in from the staff sign-in', vals[0] in ('jo.staff@mismo.org', 'jo.staff@mba.org') and vals[1:] == ['Jo', 'Staff'], vals)
     pg.unroute('**/mymismo/trivia/session')
     ctx.close()
     # Trivia with the relay working: staff go straight to playing

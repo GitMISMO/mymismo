@@ -1397,6 +1397,9 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .wg-cn{font-weight:700; font-size:15.5px; line-height:1.25}
 .wg-tags{display:flex; flex-wrap:wrap; gap:6px}
 .wg-dom{font-size:11.5px; font-weight:700; color:var(--c); background:color-mix(in srgb, var(--c) 12%, transparent); border-radius:5px; padding:3px 7px}
+/* Jonna, Dec 8, 2026: dark mode sweep: topic labels and the NOW tag were too dark to read on navy */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wg-dom{color:color-mix(in srgb, var(--c) 45%, #fff)} :root:not([data-theme="light"]) .livetag{color:#06202f} }
+:root[data-theme="dark"] .wg-dom{color:color-mix(in srgb, var(--c) 45%, #fff)} :root[data-theme="dark"] .livetag{color:#06202f}
 .wg-sp{font-size:11.5px; font-weight:700; color:#8a6410; background:#fdf6e3; border:1px solid #ecd9a3; border-radius:5px; padding:2px 7px}
 .wg-cw{display:flex; flex-wrap:wrap; gap:4px 10px; font-size:13.5px} .wg-cw b{font-weight:700} .wg-cw span{color:var(--ink-2)} .wg-hold{color:var(--warn)}
 .wg-nx{font-size:12.5px; font-weight:700; color:var(--ink-3)} .wg-nx.x{color:var(--bad)} .wg-nx.live{display:inline-flex; align-items:center; gap:6px; color:var(--good)} .wg-nx.live i{width:7px; height:7px; border-radius:50%; background:currentColor; animation:wg-pulse 1.4s infinite}
@@ -1422,6 +1425,9 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .wgd-ag{display:grid; gap:8px} .wgd-ag > div{display:grid; gap:4px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface)}
 .wgd-ag b{font-size:14.5px} .wgd-ag p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.45}
 .wgd-st{justify-self:start; font-size:11px; font-weight:800; color:#14486e; background:rgba(116,191,235,.2); border-radius:5px; padding:3px 7px}
+/* Jonna, Dec 8, 2026: the New / In Progress / Up Next tags were navy on navy in dark mode */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wgd-st{color:#a9d8f3; background:rgba(116,191,235,.16)} }
+:root[data-theme="dark"] .wgd-st{color:#a9d8f3; background:rgba(116,191,235,.16)}
 .wgd-from{margin:0; font-size:12.5px; color:var(--ink-3)}
 .wgd-lead{display:grid; gap:10px} .wgd-lead > div{display:flex; gap:12px; align-items:center} .wgd-lead .avatar{width:44px; height:44px; flex:none}
 .wgd-lead span span{display:block; font-size:13px; color:var(--ink-3)}
@@ -2114,6 +2120,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .an-row.live{border-color:#2fd08a; box-shadow:0 0 0 1px #2fd08a inset}
 .an-t{display:grid; gap:2px; min-width:0} .an-t b{font-size:14.5px} .an-t > span{font-size:12.5px; color:var(--ink-3)} .an-t em{display:inline-flex; align-items:center; gap:5px; margin-left:8px; font-style:normal; font-weight:800; color:var(--good)} .an-t em i{width:7px; height:7px; border-radius:50%; background:currentColor; animation:wg-pulse 1.4s infinite}
 .an-n{font-family:var(--cond); font-weight:800; font-size:26px; align-self:center}
+.an-n svg{width:16px; height:16px; margin-right:4px; vertical-align:-1px; color:#eda100}
 .an-bar{grid-column:1 / -1; height:6px; border-radius:3px; background:var(--rule); overflow:hidden} .an-bar i{display:block; height:100%; background:linear-gradient(90deg, #74bfeb, #2477b8); transition:width .6s ease}
 .an-cos{display:grid; gap:6px} .an-cos div{display:flex; justify-content:space-between; padding:9px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--border); font-size:14px} .an-cos b{font-family:var(--cond); font-size:18px}
 .sc-pad{grid-template-columns:minmax(0, 1fr)} .sc-acts.four{grid-template-columns:repeat(4, minmax(0, 1fr))} .sc-acts.four .btn{font-size:12px; padding:10px 4px; white-space:normal; line-height:1.15; text-align:center; min-width:0}
@@ -2903,6 +2910,10 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .pk-shot img{display:block; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .5s, transform 8s ease}
 .sitepeek.ready .pk-shot img{opacity:1}
 .sitepeek:hover .pk-shot img{transform:translateY(-6%)}
+.pk-fall{aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:22px; background:radial-gradient(circle at 50% 40%, #e4f2fb, #fff 70%)}
+.sitepeek .pk-fall img{opacity:1; width:auto; height:auto; max-width:62%; max-height:52%; object-fit:contain; transform:none}
+.pk-fall b{display:inline-flex; align-items:center; gap:6px; font-size:14px; color:#0d314c; border:1px solid #adc4d6; border-radius:6px; padding:6px 12px; background:#fff}
+.pk-fall b svg{width:14px; height:14px}
 .pk-wait{position:absolute; inset:0; background:linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3) 50%, var(--surface-2) 70%); background-size:200% 100%; animation:shimmer 1.4s linear infinite}
 .sitepeek.ready .pk-wait{display:none}
 @keyframes shimmer{to{background-position:-200% 0}}
@@ -3843,7 +3854,7 @@ function isMine(id) { return mine().indexOf(id) >= 0; }
 function toggleMine(id, btn) {
   var m = mine(), i = m.indexOf(id);
   if (i >= 0) m.splice(i, 1); else m.push(id);
-  save('schedule:' + S.sid, m);
+  save('schedule:' + S.sid, m); sesSync(); starSync();
   if (i < 0) { var sx = sessionById(id), sn = load(seenKey(), {}); if (sx) { sn[id] = snapOf(sx); save(seenKey(), sn); } }
   $$('.star[data-star="' + cssEsc(id) + '"]').forEach(function (b) { b.setAttribute('aria-pressed', i < 0 ? 'true' : 'false'); b.setAttribute('aria-label', (i < 0 ? 'Remove from' : 'Add to') + ' My Schedule'); });
   if (btn && i < 0) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
@@ -4563,7 +4574,7 @@ function renderMine() {
       '<button type="button" class="btn primary" data-go="agenda">' + icon('i-agenda') + 'Browse the Agenda</button></div>';
   }
   h += changesCard();
-  h += '<div class="d-actions" style="margin:0 0 4px"><button type="button" class="btn primary" data-ics="all">' + icon('i-cal') + 'Add All to Calendar</button></div>';
+  h += '<div class="d-actions" style="margin:0 0 4px"><button type="button" class="btn primary" data-ics="all">' + icon('i-cal') + 'Add All to Calendar</button><button type="button" class="btn" data-mine-clear>Clear My Schedule</button></div>';
   var byDay = {}; list.forEach(function (x) { (byDay[x.date] = byDay[x.date] || []).push(x); });
   Object.keys(byDay).sort().forEach(function (d) {
     h += '<div class="section-h"><h2>' + esc(longDate(d)) + '</h2></div>';
@@ -6263,11 +6274,31 @@ function attendanceSheet() {
       (ses.length ? '<h3 class="wg-h">By Session</h3><div class="an-ses">' + ses.map(function (s) {
         var on = live.indexOf(s) >= 0;
         return '<button type="button" class="an-row' + (on ? ' live' : '') + '" data-ci-open="' + esc(s.x.id) + '"><span class="an-t"><b>' + esc(s.x.name) + '</b><span>' + esc(DOW[dparts(s.x.date).dow].slice(0, 3) + ', ' + span(s.x.a, s.x.b) + (s.x.room ? ', ' + s.x.room : '')) + (on ? '<em><i></i>On now</em>' : '') + '</span></span><span class="an-n">' + s.n + '</span><span class="an-bar"><i style="width:' + Math.round(s.n / max * 100) + '%"></i></span></button>'; }).join('') + '</div>' : '<div class="mx-empty">' + icon('i-scan') + '<b>No check-ins yet</b><span>Open Session Check-In and scan name tags at the door.</span></div>') +
+      anStars() +
       (topCo.length ? '<h3 class="wg-h">Most Checked-In Companies</h3><div class="an-cos">' + topCo.map(function (k) { return '<div><span>' + esc(k) + '</span><b>' + cos[k] + '</b></div>'; }).join('') + '</div>' : '') +
       '<button type="button" class="btn primary scl-new" data-ci-go>' + icon('i-scan') + 'Session Check-In</button>' +
       /* Jonna, Dec 5, 2026: staff testing can clear this phone's test check-ins (two taps, so it can't happen by accident) */
       (!SYNC.all && myCheckins().length ? '<button type="button" class="btn an-clear" data-an-clear>' + icon('i-x') + (clearArm ? 'Tap Again to Clear ' + myCheckins().length + ' Test Check-In' + (myCheckins().length === 1 ? '' : 's') : 'Clear Test Check-Ins') + '</button>' : '');
   }
+  /* Jonna, Dec 8, 2026: starred sessions, most and least (relay request 29); left out until the relay part is live */
+  var STARS = null;
+  function anStars() {
+    if (!STARS) return '';
+    var NOT = /break|lunch|breakfast|reception|registration|meal|dinner|happy hour/i;
+    var rows = S.sessions.filter(function (x) { return x.date && x.title && !NOT.test((x.type || '') + ' ' + x.title); }).map(function (x) { return { x: x, n: STARS.counts[sesKey(x.id)] || 0 }; });
+    if (!rows.length) return '';
+    var most = rows.slice().sort(function (a, b) { return b.n - a.n || a.x.title.localeCompare(b.x.title); }).slice(0, 5);
+    var least = rows.slice().sort(function (a, b) { return a.n - b.n || a.x.title.localeCompare(b.x.title); }).filter(function (r) { return most.indexOf(r) < 0; }).slice(0, 5);
+    var row = function (r) { return '<button type="button" class="an-row" data-open="s:' + esc(r.x.id) + '"><span class="an-t"><b>' + esc(r.x.title) + '</b><span>' + esc(DOW[dparts(r.x.date).dow].slice(0, 3) + ', ' + span(r.x.a, r.x.b)) + '</span></span><span class="an-n">' + icon('i-star') + r.n + '</span></button>'; };
+    return '<h3 class="wg-h">Most Starred Sessions</h3><p class="sc-fine" style="margin-top:-4px">On ' + STARS.phones + (STARS.phones === 1 ? ' phone' : ' phones') + ' (people add a session to My Schedule with its star).</p><div class="an-ses">' + most.map(row).join('') + '</div>' +
+      '<h3 class="wg-h">Least Starred Sessions</h3><div class="an-ses">' + least.map(row).join('') + '</div>';
+  }
+  function pullStars() {
+    var tok = scanTok(); if (!tok || !el.isConnected || document.hidden) return;
+    relayFetch(RELAY + '/mymismo/staff/stars?summit=' + encodeURIComponent(S.sid), { read: true, headers: { Authorization: 'Bearer ' + tok } })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.counts) { STARS = j; paint(); } }, function () {});
+  }
+  pullStars(); var ts = setInterval(function () { if (!el.isConnected) { clearInterval(ts); return; } pullStars(); }, 300000);
   var clearArm = 0;
   box.addEventListener('click', function (e) {
     if (!e.target.closest('[data-an-clear]')) return;
@@ -7081,6 +7112,80 @@ function turnOnWgRem(btn) {
     n.textContent = e && e.message === 'denied' ? 'Notifications are blocked for MyMISMO. Turn them on in your phone\'s settings, then try again.' : 'Reminders couldn\'t be turned on just now. Try again in a minute.';
   });
 }
+/* Jonna, Dec 8, 2026 (relay request 29): Session Reminders. The phone sends the sessions it starred (start time, title,
+   room); MISMO's server sends a reminder 10 minutes before each. Sent again whenever a star changes. */
+function zoneMs(date, min) {
+  var p = dparts(date), guess = Date.UTC(p.y, p.m - 1, p.d, 0, min);
+  if (!S.zone) return guess + new Date(guess).getTimezoneOffset() * 60000;
+  try {
+    var f = new Intl.DateTimeFormat('en-CA', { timeZone: S.zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    var off = function (ms) { var o = {}; f.formatToParts(new Date(ms)).forEach(function (q) { o[q.type] = q.value; }); return Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute) - ms; };
+    var t = guess - off(guess); return guess - off(t);
+  } catch (e) { return guess; }
+}
+function sesList() {
+  var now = Date.now();
+  return mine().map(sessionById).filter(function (x) { return x && x.date && x.a != null; }).map(function (x) {
+    var o = { id: sesKey(x.id), at: zoneMs(x.date, x.a), t: String(x.title || x.name || 'Your session').slice(0, 120) };
+    if (x.room) o.room = String(x.room).slice(0, 60); return o;
+  }).filter(function (o) { return o.at > now - 3600000; }).sort(function (a, b) { return a.at - b.at; }).slice(0, 60);
+}
+function turnOnSesRem(btn) {
+  if (!pushSupported() || !PUSH.key) return;
+  btn.disabled = true; save('alerts-on', !!PUSH.on);
+  subscribePhone().then(function (sub) { return rp('POST', 'push/subscribe', { ses: sesList(), sub: sub.toJSON() }); }).then(function (r) {
+    if (!r.ok) throw new Error('save');
+    PUSH.ses = true; save('sesrem-on', true); closeSheet(false); settingsSheet();
+  }).catch(function (e) {
+    btn.disabled = false;
+    var row = btn.closest('.set-row') || btn.parentNode, n = row.querySelector('.problem') || row.appendChild(document.createElement('p')); n.className = 'problem';
+    n.textContent = e && e.message === 'denied' ? 'Notifications are blocked for MyMISMO. Turn them on in your phone\'s settings, then try again.' : 'Reminders couldn\'t be turned on just now. Try again in a minute.';
+  });
+}
+function turnOffSesRem(done) { pushOff('ses', function () { PUSH.ses = false; save('sesrem-on', false); if (done) done(); }); }
+/* Jonna, Dec 8, 2026: the MISMO team sees which sessions are starred most and least (relay request 29). Each phone
+   sends its starred sessions, with the same random phone id as the survey; nothing about the person goes with them. */
+function sesKey(id) { return String(id).replace(/[^A-Za-z0-9_.:-]/g, '-').slice(0, 80); }
+var STAR_T = null;
+function starSync(now) {
+  if (!S.sid) return; clearTimeout(STAR_T);
+  STAR_T = setTimeout(function () {
+    rp('POST', 'stars', { summit: S.sid, device: svDevice(), ids: mine().map(sesKey).slice(0, 200) }).then(function (r) { if (r.ok) save('stars-sent:' + S.sid, nowAt().date); });
+  }, now ? 0 : 3000);
+}
+var SES_T = null;
+function sesSync() {
+  if (!PUSH.ses || !pushSupported()) return; clearTimeout(SES_T);
+  SES_T = setTimeout(function () {
+    navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+      if (sub) return rp('POST', 'push/subscribe', { ses: sesList(), sub: sub.toJSON() });
+    }).catch(function () {});
+  }, 2500);
+}
+/* Jonna, Dec 8, 2026: notifications start on. Phones need one Allow tap from the person, so one button turns on every
+   kind at once; each can be turned off in Settings. */
+function pushAllOff() { return !PUSH.on && !PUSH.news && !PUSH.wg && !PUSH.ses; }
+function canAskPush() { return pushSupported() && !!PUSH.key && !(IOS && !standalone()) && !(window.Notification && Notification.permission === 'denied'); }
+function turnOnAll(btn, done) {
+  if (!canAskPush()) return; if (btn) btn.disabled = true;
+  var body = { news: true };
+  if (PUSH.ready) body.summit = S.sid;
+  if (PUSH.wgReady) body.wg = wgFollowing();
+  if (PUSH.sesReady && S.sid) body.ses = sesList();
+  subscribePhone().then(function (sub) { body.sub = sub.toJSON(); return rp('POST', 'push/subscribe', body); }).then(function (r) {
+    if (!r.ok) throw new Error('save');
+    PUSH.news = true; save('news-on', true); save('push-asked', true);
+    if (body.summit) { PUSH.on = true; save('alerts-on', true); }
+    if (body.wg) { PUSH.wg = true; save('wgrem-on', true); }
+    if (body.ses) { PUSH.ses = true; save('sesrem-on', true); }
+    mxToast('Notifications are on. Turn any off in Settings.'); if (done) done(true);
+  }).catch(function (e) {
+    if (btn) { btn.disabled = false;
+      var row = btn.closest('.set-row') || btn.closest('.nt-ask') || btn.parentNode, n = row.querySelector('.problem') || row.appendChild(document.createElement('p')); n.className = 'problem';
+      n.textContent = e && e.message === 'denied' ? 'Notifications are blocked for MyMISMO. Turn them on in your phone\'s settings, then try again.' : 'Notifications couldn\'t be turned on just now. Try again in a minute.'; }
+    if (done) done(false);
+  });
+}
 function turnOffWgRem(done) { pushOff('wg', function () { PUSH.wg = false; save('wgrem-on', false); if (done) done(); }); }
 /* a tapped reminder opens its group (?wg=<key>) once the schedule is in */
 function wgLink(u) {
@@ -7089,6 +7194,15 @@ function wgLink(u) {
   setTimeout(go, u ? 0 : 1200);
 }
 if (/[?&]wg=wg/.test(location.search)) setTimeout(function () { wgLink(); }, 0);
+/* a tapped session reminder (?ses=<id>, relay request 29) opens that session once the agenda is in */
+function sesLink(u) {
+  var m = /[?&]ses=([^&]+)/.exec(u || location.search); if (!m || (!u && S.sesOpened)) return;
+  var id = decodeURIComponent(m[1]), tries = 0, go = function () {
+    var x = S.sessions && S.sessions.filter(function (q) { return q.id === id || String(q.id).replace(/[^A-Za-z0-9_.:-]/g, '-').slice(0, 80) === id; })[0];
+    if (x) { S.sesOpened = true; closeSheet(true); sessionSheet(x.id); return; } if (++tries < 20) setTimeout(go, 600); };
+  setTimeout(go, u ? 0 : 1200);
+}
+if (/[?&]ses=/.test(location.search)) setTimeout(function () { sesLink(); }, 0);
 /* Jonna, Nov 27, 2026: on a group's page, Follow is a star in the corner of its header */
 function wgFollowStar(key) { var on = wgIsFollowed(key), t = on ? 'Following (tap to stop)' : 'Follow This Group'; return '<button type="button" class="wg-star' + (on ? ' on' : '') + '" data-wg-follow="' + esc(key) + '" aria-pressed="' + on + '" aria-label="' + t + '" title="' + t + '">' + icon('i-star') + '<span>' + (on ? 'Following' : 'Follow') + '</span></button>'; }
 function wgFollowBtn(key) { var on = wgIsFollowed(key); return '<button type="button" class="btn wg-fol' + (on ? ' on' : '') + '" data-wg-follow="' + esc(key) + '" aria-pressed="' + on + '">' + icon('i-star') + (on ? 'Following' : 'Follow') + '</button>'; }
@@ -8310,6 +8424,8 @@ function renderDash() {
   var picks = dashPicks() || [];
   var h = greetHead(true) + wgSoonBanner();
   if (window.ResourcesSession && !staffSession() && load('staff-was', '')) h += '<div class="re-sign">' + icon('i-lock') + '<span><b>Your MISMO staff sign-in ended</b>Sign in again to keep testing.</span><button type="button" class="btn small primary" data-staff-again>Sign In</button></div>';
+  /* Jonna, Dec 8, 2026: notifications start on with one tap (phones need the person's Allow); shown until they choose */
+  if (PUSH && PUSH.key && canAskPush() && pushAllOff() && !load('push-asked', false)) h += '<div class="re-sign nt-ask">' + icon('i-bell') + '<span><b>Turn On Notifications</b>Summit alerts, MISMO news, and workgroup and session reminders. Turn any off in Settings.</span><button type="button" class="btn small primary" data-push-all>Turn On</button><button type="button" class="btn small" data-push-no>Not Now</button></div>';
   if (recapOnDash()) h += recapCard('dash');
   var ws = picks.map(widget).filter(Boolean);
     /* squares come in pairs; a square left on its own goes full width so there's no gap */
@@ -8360,6 +8476,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   if (/[?&]msg=A/.test(u)) { msgLink(u); return; }
   if (/[?&]example=/.test(u)) { exampleLink(u); return; }
   if (/[?&]wg=wg/.test(u)) { wgLink(u); return; }
+  if (/[?&]ses=/.test(u)) { sesLink(u); return; }
   var nw = /[?&]news=(N[0-9a-z]+)/.exec(u);
   if (nw) { loadNews().then(function () { openNews(nw[1]); }); return; }
   var m = /[?&]open=([^&]+)/.exec(u); loadAlerts && loadAlerts();
@@ -9205,6 +9322,13 @@ function sitePeek(url, name) {
   return '<a class="sitepeek" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(shown) + '"><span class="pk-bar"><i></i><i></i><i></i><span class="pk-url">' + icon('i-lock') + esc(shown) + '</span></span>' +
     '<span class="pk-shot"><img data-peek="' + esc(url) + '" src="data/peeks/' + esc(host) + '.jpg" alt="' + esc(shown) + '"><span class="pk-wait"></span></span></a>';
 }
+/* Jonna, Dec 8, 2026 ("Where is FICO mini site?"): a sponsor whose website blocks the picture job (FICO's answers with a
+   bot check) still gets its website window, showing its logo and address instead of an empty space */
+function siteCard(sp) {
+  var host = ''; try { host = new URL(sp.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  return '<a class="sitepeek ready" href="' + esc(sp.url) + '" target="_blank" rel="noopener" aria-label="' + esc(host) + '"><span class="pk-bar"><i></i><i></i><i></i><span class="pk-url">' + icon('i-lock') + esc(host) + '</span></span>' +
+    '<span class="pk-shot pk-fall">' + (sp.logo ? '<img src="' + esc(sp.logo) + '" alt="' + esc(sp.name) + '">' : '') + '<b>' + icon('i-link') + 'Visit ' + esc(host) + '</b></span></a>';
+}
 function watchPeeks(root) {
   /* every picture is made and checked ahead of time by the guide job (a bot check or error page is never shown) */
   root.querySelectorAll('img[data-peek]').forEach(function (img) {
@@ -9219,7 +9343,7 @@ function sponsorSheet(key) {
   var sp = S.sponsors.concat(partners()).filter(function (s) { return slug(s.name) === key; })[0]; if (!sp) return;
   var h = '<div class="cover sp-cover" style="padding-bottom:22px"><span class="k">' + esc(sp.tier ? sp.tier + ' Sponsor' : (sp.label || 'Sponsor')) + '</span><h2>' + esc(sp.name) + '</h2>' +
     '<div class="big-logo halo shine" style="margin-top:16px">' + (sp.logo ? '<img src="' + esc(sp.logo) + '" alt="' + esc(sp.name) + '">' : '<b style="color:#0d314c;font-size:22px">' + esc(sp.name) + '</b>') + '</div></div><div class="sheet-pad">';
-  if (sp.url) h += '<div class="d-actions"><a class="btn primary" href="' + esc(sp.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Visit Website</a></div>' + sitePeek(sp.url);
+  if (sp.url) h += '<div class="d-actions"><a class="btn primary" href="' + esc(sp.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Visit Website</a></div>' + (sitePeek(sp.url) || siteCard(sp));
   var theirs = S.sessions.filter(function (x) { return sponsorFor(x).some(function (s) { return s.name === sp.name; }); });
   var gsTheirs = S.gs ? S.gs.items.filter(function (g) { return g.sponsor && coKey(g.sponsor) === coKey(sp.name); }) : [];
   var loose = unplaced(sp);
@@ -9484,13 +9608,16 @@ function checkPush() {
   return rp('GET', 'push/ready').then(function (r) {
     var key = r.ok && r.j && r.j.publicKey ? r.j.publicKey : '';
     PUSH.key = key; PUSH.newsReady = !!key; PUSH.wgReady = !!(key && r.j.wgRemind);   /* relay request 20 */
+    PUSH.sesReady = !!(key && r.j.sesRemind);   /* relay request 29 */
     PUSH.ready = !!(key && S.sid && (r.j.summits || []).indexOf(S.sid) >= 0);
     /* the bell is always in the top bar now (Jonna, Nov 28, 2026); alerts themselves open during a summit */
+    if (S.sid && mine().length && load('stars-sent:' + S.sid, '') !== nowAt().date) starSync(true);
     if (!key) return;
     loadNews();
     if (PUSH.ready) loadAlerts();
     if (pushSupported()) navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
-      PUSH.on = !!sub && load('alerts-on', true) !== false; PUSH.news = !!sub && load('news-on', false) === true; PUSH.wg = !!sub && load('wgrem-on', false) === true;
+      PUSH.on = !!sub && load('alerts-on', true) !== false; PUSH.news = !!sub && load('news-on', false) === true; PUSH.wg = !!sub && load('wgrem-on', false) === true; PUSH.ses = !!sub && load('sesrem-on', false) === true;
+      if (S.page === 'dash' && !stack.length && pushAllOff() && canAskPush() && !load('push-asked', false)) renderPage('dash');
     }).catch(function () {});
   });
 }
@@ -9671,7 +9798,7 @@ function turnOnNews(btn) {
 /* turn off one list; the phone's push address is dropped only when both are off */
 function pushOff(what, done) {
   navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
-    if (!sub) return; var ep = sub.endpoint, other = what === 'news' ? (PUSH.on || PUSH.wg) : what === 'wg' ? (PUSH.on || PUSH.news) : (PUSH.news || PUSH.wg);
+    if (!sub) return; var ep = sub.endpoint, other = ['summit', 'news', 'wg', 'ses'].some(function (k) { return k !== what && (k === 'summit' ? PUSH.on : PUSH[k]); });
     if (other) return rp('POST', 'push/unsubscribe', { endpoint: ep, what: what });
     return sub.unsubscribe().then(function () { return rp('POST', 'push/unsubscribe', { endpoint: ep }); });
   }).catch(function () {}).then(done);
@@ -9745,7 +9872,7 @@ function settingsSheet() {
   var st = staffSession(), dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   var h = '<div class="sheet-pad set">';
   h += '<div class="d-h">Account</div><div class="set-card">';
-  if (S.summit && A.ready) h += A.token && A.me ? setRow('i-user', esc(A.me.name || 'Signed in'), 'Signed in as a summit attendee', '<button type="button" class="btn small" data-set="profile">Profile</button>') :
+  if (S.summit && A.ready && (A.token || !st)) h += A.token && A.me ? setRow('i-user', esc(A.me.name || 'Signed in'), 'Signed in as a summit attendee', '<button type="button" class="btn small" data-set="profile">Profile</button>') :
     setRow('i-user', 'Summit Attendees', st ? 'Your summit profile and messages, with the MISMO sign-in you already have.' : 'Sign in with your registration email to message other attendees and get presentations.', '<button type="button" class="btn small primary" data-set="att-in">Sign In</button>');
   /* Nov 27, 2026: app store rule: an account you can make in the app, you can delete in the app (delete-account/ points here) */
   if (tvsPlayer()) h += setRow('i-x', 'Delete My Trivia Account', 'Deletes your player name, scores, Head to Head games, Trivia contacts and question history.', '<button type="button" class="btn small" data-set="tv-delete">Delete</button>');
@@ -9758,6 +9885,7 @@ function settingsSheet() {
     (load('trivia-tester', false) ? '' : '<input type="text" id="set-code" class="set-input" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Code">') + '</div></div>';
   h += '</div>';
   h += '<div class="d-h">Notifications</div><div class="set-card">';
+  if (canAskPush() && pushAllOff()) h += setRow('i-bell', 'Turn On Notifications', 'Summit alerts, MISMO news, workgroup and session reminders, all with one tap. Turn any of them off below.', '<button type="button" class="btn small primary" data-set="push-all">Turn On</button>');
   /* Jonna, Nov 28, 2026: the switch is always there; greyed out until it can be used on this phone */
   var TGL_OFF = '<button type="button" class="tgl" disabled aria-disabled="true" aria-pressed="false" aria-label="Not available yet"><i></i></button>';
   if (!S.summit) h += setRow('i-bell', 'Summit Alerts', 'Room changes and news from the MISMO team during a summit. You can turn them on once the summit is in the app.', TGL_OFF);
@@ -9782,14 +9910,15 @@ function settingsSheet() {
   else if (!pushSupported()) h += setRow('i-wgmark', 'Workgroup Meeting Reminders', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.', TGL_OFF);
   else if (window.Notification && Notification.permission === 'denied') h += setRow('i-wgmark', 'Workgroup Meeting Reminders', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.', TGL_OFF);
   else h += setRow('i-wgmark', 'Workgroup Meeting Reminders', 'Off. ' + WR + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="wgrem-on" aria-pressed="false" aria-label="Turn on Workgroup Meeting Reminders"><i></i></button>');
-  h += setRow('i-cal', 'Session Reminders', 'Add to Calendar on a session (or Add All on My Schedule) puts it in your phone\'s calendar with a reminder before it starts.');
+  var SR = 'A reminder 10 minutes before each session you star';
+  if (PUSH.ses) h += setRow('i-cal', 'Session Reminders', 'On. ' + SR + (S.sid ? ' (' + mine().filter(sessionById).length + ' starred).' : '.'), '<button type="button" class="tgl on" data-set="sesrem-off" aria-pressed="true" aria-label="Turn off Session Reminders"><i></i></button>');
+  else if (!PUSH.sesReady) h += setRow('i-cal', 'Session Reminders', SR + '. Coming soon. Until then, Add to Calendar on a session puts it in your phone\'s calendar with a reminder.', TGL_OFF);
+  else if (IOS && !standalone()) h += setRow('i-cal', 'Session Reminders', 'On iPhone, add MyMISMO to your Home Screen first (tap Share, then Add to Home Screen), then turn this on from there.', TGL_OFF);
+  else if (!pushSupported()) h += setRow('i-cal', 'Session Reminders', 'This browser can\'t get notifications. Open MyMISMO in Chrome or Safari, or install it on your phone.', TGL_OFF);
+  else if (window.Notification && Notification.permission === 'denied') h += setRow('i-cal', 'Session Reminders', 'Blocked in your phone\'s settings. Allow notifications for MyMISMO there, then come back.', TGL_OFF);
+  else h += setRow('i-cal', 'Session Reminders', 'Off. ' + SR + '. Nothing else, and you can turn it off any time.', '<button type="button" class="tgl" data-set="sesrem-on" aria-pressed="false" aria-label="Turn on Session Reminders"><i></i></button>');
   h += '</div>';
   h += '<div class="d-h">Appearance</div><div class="set-card">' + setRow('i-sun', 'Dark Mode', dark ? 'On' : 'Off', '<button type="button" class="tgl' + (dark ? ' on' : '') + '" data-set="theme" aria-pressed="' + dark + '" aria-label="Dark mode"><i></i></button>') + '</div>';
-  if (S.summit) {
-    var n = mine().filter(sessionById).length;
-    h += '<div class="d-h">My Schedule</div><div class="set-card">' + setRow('i-star', n + (n === 1 ? ' session' : ' sessions') + ' starred', 'Saved on this phone for the ' + esc(S.summit.name) + '.',
-      n ? '<button type="button" class="btn small" data-set="clear-sched">Clear</button>' : '') + '</div>';
-  }
   h += '<div class="d-h">Privacy</div><div class="set-card">' + setRow('i-lock', 'What MyMISMO keeps', 'Your schedule and settings stay on this phone. MyMISMO doesn\'t track what you do or share it with anyone. Everyone registered for a summit is in the attendee directory with their name, title and company, for other signed-in attendees. You can hide yourself in My Profile.') +
     setRow('wx-clear', 'Weather by the Date', wxLoc() ? 'On. Uses your rough location, kept on this phone; the forecast comes from Open-Meteo.' : 'Off. Turn it on to see the forecast on My Dashboard; it uses your rough location, kept on this phone.', wxLoc() ? '<button type="button" class="btn small" data-set="wx-off">Turn Off</button>' : '<button type="button" class="btn small primary" data-set="wx-on">Turn On</button>') +
     setRow('i-file', 'Clear Saved Data', 'Signs you out and removes your schedule and settings from this phone.', '<button type="button" class="btn small" data-set="clear-all">Clear</button>') +
@@ -9822,6 +9951,9 @@ function settingsSheet() {
     else if (k === 'news-on') turnOnNews(b);
     else if (k === 'wgrem-on') turnOnWgRem(b);
     else if (k === 'wgrem-off') turnOffWgRem(again);
+    else if (k === 'sesrem-on') turnOnSesRem(b);
+    else if (k === 'sesrem-off') turnOffSesRem(again);
+    else if (k === 'push-all') turnOnAll(b, function (ok) { if (ok) again(); });
     else if (k === 'news-off') turnOffNews(again);
     else if (k === 'staff-in') { closeSheet(false); ResourcesSession.signIn().then(function () { paintStaff(); }, function () {}); }
     else if (k === 'staff-out') { save('staff-was', ''); mmForget(); ResourcesSession.signOut(); paintStaff(); again(); }
@@ -9914,6 +10046,9 @@ function checkReady() {
     var saved = load('att:' + S.sid, null);
     if (A.ready && saved && saved.token && Date.parse(saved.exp) > Date.now()) { A.token = saved.token; A.me = saved.me; A.exp = saved.exp; }
     paintAccount();
+    /* Jonna, Dec 8, 2026 ("why would I see the summit attendee sign in if I have a staff sign in"): staff and contractors
+       signed in to MyMISMO are signed in for the summit on their own, with no button and no code (relay request 26) */
+    if (A.ready && !A.token && staffToken() && attFromStaff.no !== S.sid) attFromStaff(function () { renderPage(S.page); }, function () {});
     if (A.token) { rq('GET', 'me').then(function (m) { if (m.ok) { A.me = m.j.me; persist(); paintAccount(); } }); pollMessages(); attRenew(); }
     if (S.page === 'home' || S.page === 'people') renderPage(S.page);
   });
@@ -10367,6 +10502,14 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-go')) { if (t.hasAttribute('data-ptab-go')) S.peopleTab = t.getAttribute('data-ptab-go'); if (t.hasAttribute('data-gocat')) S.xcat = t.getAttribute('data-gocat'); closeSheet(true); show(t.getAttribute('data-go')); if (t.hasAttribute('data-gocat')) setTimeout(function () { var a = document.getElementById('x-around'); if (a) window.scrollTo({ top: a.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }, 250); return; }
   if (t.hasAttribute('data-star')) { e.stopPropagation(); toggleMine(t.getAttribute('data-star'), t); return; }
   if (t.hasAttribute('data-toggle-mine')) { toggleMine(t.getAttribute('data-toggle-mine')); return; }
+  /* Jonna, Dec 8, 2026: clearing My Schedule lives on My Schedule, not in Settings */
+  if (t.hasAttribute('data-push-all')) { turnOnAll(t, function (ok) { if (ok) renderPage(S.page); }); return; }
+  if (t.hasAttribute('data-push-no')) { save('push-asked', true); renderPage(S.page); return; }
+  if (t.hasAttribute('data-mine-clear')) {
+    if (t.getAttribute('data-sure')) { save('schedule:' + S.sid, []); sesSync(); starSync(); badge(); renderPage(S.page); mxToast('My Schedule is cleared'); }
+    else { t.setAttribute('data-sure', '1'); t.textContent = 'Tap to Confirm'; t.classList.add('danger'); }
+    return;
+  }
   if (t.hasAttribute('data-ics')) {
     var v = t.getAttribute('data-ics');
     ics(v === 'all' ? mine().map(sessionById).filter(Boolean).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.a - b.a; }) : [sessionById(v)].filter(Boolean));
