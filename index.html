@@ -3722,7 +3722,7 @@ function build(feed, spons) {
   if (!S.place) S.place = s.city || s.name;
   S.sessions = ((s.grid && s.grid.sessions) || []).filter(function (x) { return x.status !== 'cancelled'; }).map(function (x) {
     return { id: x.id, day: x.day || DOW[dparts(x.date).dow], date: x.date, a: mins(x.start), b: mins(x.end), type: x.type || 'Session',
-      title: x.title || '', room: x.room || '', desc: x.desc || '', sponsor: x.sponsor || '', menu: x.menu || '' };
+      title: x.title || '', room: x.room || '', desc: x.desc || '', sponsor: x.sponsor || '', sponsors: spList(x), menu: x.menu || '' };
   }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); });
   /* CN-070/CN-071: the Champions Lounge comes from the feed's summits.<id>.lounges. A missing lounges field means no lounges,
      once Summit HQ's feed has been written with lounges (its CN-070 change went live 2026-11-28T01:30Z). Until that first
@@ -3732,11 +3732,11 @@ function build(feed, spons) {
     return { title: String(x.title), room: String(x.room || ''), desc: String(x.desc || ''), days: Array.isArray(x.days) ? x.days.filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }) : null };
   });
   S.gs = s.gs || null;
-  if (S.gs) S.gs.items = (S.gs.sessions || []).map(function (g, i) { return { i: i, a: mins(g.start), b: mins(g.end), kind: g.kind || '', title: g.title || '', desc: g.desc || '', sponsor: g.sponsor || '', brk: !!g.brk, people: g.people || [], menu: g.menu || '' }; });
+  if (S.gs) S.gs.items = (S.gs.sessions || []).map(function (g, i) { return { i: i, a: mins(g.start), b: mins(g.end), kind: g.kind || '', title: g.title || '', desc: g.desc || '', sponsor: g.sponsor || '', sponsors: spList(g), brk: !!g.brk, people: g.people || [], menu: g.menu || '' }; });
   /* Jonna, Nov 27, 2026: lunch is its own line on the Agenda, as on the website (it lives inside the General Sessions) */
   if (S.gs) { var gsx = S.sessions.filter(function (x) { return x.type === 'General Session'; })[0];
     if (gsx) S.gs.items.forEach(function (g) { if (!/lunch/i.test(g.kind + ' ' + g.title)) return;
-      S.sessions.push({ id: 'gs-lunch-' + gsx.date + '-' + g.i, day: gsx.day, date: gsx.date, a: g.a, b: g.b || g.a + 60, type: 'Lunch', title: g.title || 'Lunch', room: '', desc: g.desc, sponsor: g.sponsor, menu: g.menu || '', gsItem: g }); });
+      S.sessions.push({ id: 'gs-lunch-' + gsx.date + '-' + g.i, day: gsx.day, date: gsx.date, a: g.a, b: g.b || g.a + 60, type: 'Lunch', title: g.title || 'Lunch', room: '', desc: g.desc, sponsor: g.sponsor, sponsors: g.sponsors, menu: g.menu || '', gsItem: g }); });
   }
   /* Jonna, Nov 27, 2026: the website's other lunch breaks (Monday, Wednesday, Thursday), with the same words as Tuesday's */
   var lunchG = S.gs ? S.gs.items.filter(function (g) { return /lunch/i.test(g.kind + ' ' + g.title); })[0] : null;
@@ -3750,7 +3750,7 @@ function build(feed, spons) {
   (((XTRA && XTRA.summits && XTRA.summits[pick.id]) || {}).breaks || []).forEach(function (k) {
     /* once Summit HQ's feed carries a day's breaks (CN-069), the feed's own rows win for that day and this copy steps aside */
     if (!k || !k.date || feedBrk[k.date]) return;
-    S.sessions.push({ id: 'break-' + k.date + '-' + String(k.start).replace(/\W/g, ''), day: DOW[dparts(k.date).dow], date: k.date, a: mins(k.start), b: mins(k.end), type: 'Break', title: k.title || 'Break', room: k.room || '', desc: k.desc || '', sponsor: k.sponsor || '', menu: k.menu || '' });
+    S.sessions.push({ id: 'break-' + k.date + '-' + String(k.start).replace(/\W/g, ''), day: DOW[dparts(k.date).dow], date: k.date, a: mins(k.start), b: mins(k.end), type: 'Break', title: k.title || 'Break', room: k.room || '', desc: k.desc || '', sponsor: k.sponsor || '', sponsors: spList(k), menu: k.menu || '' });
   });
   S.sessions.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); });
   S.sponsors = ((spons && spons.sponsors) || []).map(function (x) { return { name: x.name, tier: x.tier || 'Sponsor', url: x.url || '', logo: x.logo || '', placements: x.placements || [] }; });
@@ -3777,7 +3777,7 @@ function sessionById(id) { for (var i = 0; i < S.sessions.length; i++) if (S.ses
 function gsSegs() {
   var gsx = gsSession(); if (!gsx || !S.gs || !S.gs.items.length) return [];
   return S.gs.items.filter(function (g) { return !g.brk && !/lunch/i.test(g.kind + ' ' + g.title) && g.title; }).map(function (g) {
-    return { id: 'gsx:' + g.i, seg: g, parent: gsx.id, day: gsx.day, date: gsx.date, a: g.a, b: g.b || g.a + 20, type: 'General Session', kind: g.kind || '', title: g.title, room: gsx.room || '', desc: g.desc || '', sponsor: g.sponsor || '', menu: '' };
+    return { id: 'gsx:' + g.i, seg: g, parent: gsx.id, day: gsx.day, date: gsx.date, a: g.a, b: g.b || g.a + 20, type: 'General Session', kind: g.kind || '', title: g.title, room: gsx.room || '', desc: g.desc || '', sponsor: g.sponsor || '', sponsors: g.sponsors || [], menu: '' };
   });
 }
 /* The website agenda's own logos ("Powered by Viant Eye", a sponsored workgroup) for a session: same day, same start. */
@@ -3825,9 +3825,10 @@ function groupPages(x) {
   String(x.title || '').split(/\s+\+\s+|\s*\/\s*/).forEach(function (part) { var g = groupFor(part); if (g && out.indexOf(g) < 0) out.push(g); });
   return out;
 }
+function spList(x) { var a = (x && Array.isArray(x.sponsors) ? x.sponsors : []).map(function (n) { return String(n || '').trim(); }).filter(Boolean); if (!a.length && x && x.sponsor) a = [String(x.sponsor).trim()]; return a; } /* CN-430: every sponsor of a segment, falling back to sponsor */
 function groupVideo(x) { var b = tkey(x.title); return ((TAGS && TAGS.videos) || []).filter(function (v) { return tkey(v.title) === b; })[0] || null; }
 function sponsorFor(x) {
-  var out = [], names = x.sponsor ? x.sponsor.split(/\s*(?:,|&| and )\s*/) : [];
+  var out = [], names = (Array.isArray(x.sponsors) && x.sponsors.length) ? x.sponsors.slice() : x.sponsor ? x.sponsor.split(/\s*(?:,|&| and )\s*/) : [];
   S.sponsors.forEach(function (sp) {
     var hit = names.some(function (n) { return n && coKey(n) === coKey(sp.name); });
     if (!hit) hit = sp.placements.some(function (p) { return placementFits(p, x); });
@@ -3849,7 +3850,7 @@ function placementFits(p, x) {
 }
 /* placements no session on the Schedule carries yet (for example a snack break), shown on the sponsor's panel */
 function unplaced(sp) { return sp.placements.filter(function (p) { return !S.sessions.some(function (x) { return placementFits(p, x); }); }); }
-function gsSponsors() { var out = []; if (S.gs) S.gs.items.forEach(function (g) { if (g.sponsor) { var sp = sponsorByName(g.sponsor) || { name: g.sponsor, logo: '', tier: '', placements: [] }; if (!out.some(function (o) { return o.name === sp.name; })) out.push(sp); } }); return out; }
+function gsSponsors() { var out = []; if (S.gs) S.gs.items.forEach(function (g) { spList(g).forEach(function (n) { var sp = sponsorByName(n) || { name: n, logo: '', tier: '', placements: [] }; if (!out.some(function (o) { return o.name === sp.name; })) out.push(sp); }); }); return out; }
 function spChips(list) {
   return '<span class="spchips">' + list.map(function (s) { return '<span class="spchip" title="' + esc(s.name) + '">' + (s.logo ? '<img src="' + esc(s.logo) + '" alt="' + esc(s.name) + '" loading="lazy">' : '<b>' + esc(s.name) + '</b>') + '</span>'; }).join('') + '</span>';
 }
@@ -4527,7 +4528,7 @@ function renderAgenda() {
   var list = pool.filter(function (x) {
     if (!q && x.date !== S.day) return false;
     if (S.type && x.type !== S.type) return false;
-    if (q && (x.title + ' ' + x.room + ' ' + x.type + ' ' + x.sponsor + ' ' + x.desc).toLowerCase().indexOf(q) < 0) return false;
+    if (q && (x.title + ' ' + x.room + ' ' + x.type + ' ' + spList(x).join(' ') + ' ' + x.desc).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
   var h = summitHead('Agenda');
@@ -4798,7 +4799,7 @@ function spWhat(sp) {
   var out = [];
   S.sessions.forEach(function (x) { if (sponsorFor(x).some(function (o) { return coKey(o.name) === coKey(sp.name); })) out.push(x.title + ', ' + DOW[dparts(x.date).dow].slice(0, 3)); });
   unplaced(sp).forEach(function (p) { out.push(p.title + (p.day ? ', ' + p.day.slice(0, 3) : '')); });
-  if (S.gs) S.gs.items.forEach(function (g) { if (g.sponsor && coKey(g.sponsor) === coKey(sp.name)) out.push(g.title); });
+  if (S.gs) S.gs.items.forEach(function (g) { if (spList(g).some(function (n) { return coKey(n) === coKey(sp.name); })) out.push(g.title); });
   return out;
 }
 /* Jonna, Nov 25, 2026: the Sponsors page invites companies to sponsor, pointing to the current prospectus */
@@ -9258,10 +9259,10 @@ function sessionSheet(id) {
     h += '<div class="d-h">Running Order</div><div class="ro">' + S.gs.items.map(function (g) {
       var cp = clockParts(g.a);
       if (g.brk) return '<div class="ro-item brk"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + '</span></div><div><b>' + esc(g.title || g.kind) + '</b>' + brkMore(g) + '</div></div>';
-      var gsp = g.sponsor ? sponsorByName(g.sponsor) : null;
+      var gsl = spList(g);
       return '<div class="ro-item"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + (g.b ? ' to ' + esc(clock(g.b)) : '') + '</span></div><div>' +
         (g.kind ? '<div class="k">' + typeTag(g.kind) + '</div>' : '') + '<div class="tt">' + esc(g.title) + '</div>' + (g.desc ? '<div class="ds">' + esc(g.desc) + '</div>' : '') +
-        (g.sponsor ? '<div class="spline" style="margin-top:8px"><span class="spons" style="color:var(--ink-2);font-size:12.5px">Sponsored by</span>' + (gsp ? '<button type="button" class="spchip" style="cursor:pointer" data-open="sp:' + esc(slug(gsp.name)) + '" aria-label="' + esc(gsp.name) + '">' + (gsp.logo ? '<img src="' + esc(gsp.logo) + '" alt="' + esc(gsp.name) + '">' : '<b>' + esc(gsp.name) + '</b>') + '</button>' : '<b>' + esc(g.sponsor) + '</b>') + '</div>' : '') +
+        (gsl.length ? '<div class="spline" style="margin-top:8px"><span class="spons" style="color:var(--ink-2);font-size:12.5px">Sponsored by</span>' + gsl.map(function (n) { var gsp = sponsorByName(n); return gsp ? '<button type="button" class="spchip" style="cursor:pointer" data-open="sp:' + esc(slug(gsp.name)) + '" aria-label="' + esc(gsp.name) + '">' + (gsp.logo ? '<img src="' + esc(gsp.logo) + '" alt="' + esc(gsp.name) + '">' : '<b>' + esc(gsp.name) + '</b>') + '</button>' : '<b>' + esc(n) + '</b>'; }).join('') + '</div>' : '') +
         (g.people.length ? '<div class="ro-people">' + g.people.map(function (p) {
           return '<button type="button" class="pp" data-open="p:' + esc(slug(p.name)) + '">' + (p.photo ? '<img class="avatar" src="' + esc(p.photo) + '" alt="" loading="lazy" data-ini="' + esc(initials(p.name)) + '" data-ini-cls="avatar">' : '<span class="avatar">' + esc(initials(p.name)) + '</span>') +
             '<span><div class="n">' + esc(p.name) + (p.role ? ' <span class="tag">' + esc(p.role) + '</span>' : '') + '</div><div class="r">' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></span></button>';
@@ -9354,7 +9355,7 @@ function sponsorSheet(key) {
     '<div class="big-logo halo shine" style="margin-top:16px">' + (sp.logo ? '<img src="' + esc(sp.logo) + '" alt="' + esc(sp.name) + '">' : '<b style="color:#0d314c;font-size:22px">' + esc(sp.name) + '</b>') + '</div></div><div class="sheet-pad">';
   if (sp.url) h += '<div class="d-actions"><a class="btn primary" href="' + esc(sp.url) + '" target="_blank" rel="noopener">' + icon('i-link') + 'Visit Website</a></div>' + (sitePeek(sp.url) || siteCard(sp));
   var theirs = S.sessions.filter(function (x) { return sponsorFor(x).some(function (s) { return s.name === sp.name; }); });
-  var gsTheirs = S.gs ? S.gs.items.filter(function (g) { return g.sponsor && coKey(g.sponsor) === coKey(sp.name); }) : [];
+  var gsTheirs = S.gs ? S.gs.items.filter(function (g) { return spList(g).some(function (n) { return coKey(n) === coKey(sp.name); }); }) : [];
   var loose = unplaced(sp);
   if (theirs.length || gsTheirs.length || loose.length) {
     h += '<div class="d-h">' + (sp.partner ? esc((sp.label || 'Sponsored by').replace(/ by$/, '')) + ' Sessions' : 'Sponsored Sessions') + '</div>';
