@@ -2793,7 +2793,8 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .mg-sig b{display:block; font-size:14.5px} .mg-sig i{font-style:normal; font-size:12.5px; color:var(--ink-3)}
 @media (prefers-reduced-motion: reduce){ .nt-rings i, .nt-bell svg, .nt-card, .mg-aur, .mg-spk i, .mg-rings i, .mg-med, .mg-hero h2, .mg-when, .mg-body > *{animation:none} }
 .mg-ex{display:flex; align-items:center; gap:8px; margin:0 0 16px !important; padding:9px 12px; border-radius:8px; border:1px dashed #e0a83c; background:color-mix(in srgb, #f2c14e 12%, var(--surface)); font-size:13.5px; line-height:1.35; color:var(--ink-2)} .mg-ex svg{width:16px; height:16px; flex:none; color:#c98500}
-.sheet-pad > .d-h:first-child{margin-top:0} .al-exnote{margin:-4px 0 10px; font-size:13.5px; color:var(--ink-2)}
+.sheet-pad > .d-h:first-child{margin-top:0} .nt-clear{display:flex; justify-content:flex-end; margin:4px 0 -6px}
+.al-exnote{margin:-4px 0 10px; font-size:13.5px; color:var(--ink-2)}
 .al-ex{display:grid; gap:10px; cursor:default; border-left-color:#e0a83c; border-style:dashed; border-left-style:solid}
 .al-exopen{display:grid; gap:4px; padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer}
 .al-ex .al-t em{color:#a2701a; font-weight:700}
@@ -9854,7 +9855,9 @@ function ntCard(x, kind, attr, isNew, n, extra) {
 function alertsSheet() {
   var seen = load('nt-seen', 0); save('nt-seen', Date.now());
   save('alerts-seen:' + S.sid, Date.now()); $('#bell-dot').classList.remove('on');
-  var items = (PUSH.items || []).slice(0, 12), alerts = PUSH.alerts || [], exs = [];   /* Jonna, Dec 9, 2026: "remove the notification tests" (the What Notifications Look Like examples) */
+  /* Jonna, Dec 9, 2026 ("how do I clear notifications from my app"): Clear All empties this list on this phone only */
+  var clr = +load('nt-cleared', 0) || 0;
+  var items = (PUSH.items || []).filter(function (n) { return !(n.at <= clr); }).slice(0, 12), alerts = (PUSH.alerts || []).filter(function (a) { return !(a.at <= clr); }), exs = [];   /* Jonna, Dec 9, 2026: "remove the notification tests" (the What Notifications Look Like examples) */
   var fresh = items.filter(function (n) { return n.at > seen; }).length + alerts.filter(function (a) { return a.at > seen; }).length;
   var canPhone = !!(window.Notification && navigator.serviceWorker && !(IOS && !standalone()));
   var sub = fresh ? fresh + ' new since you last looked' : items.length || alerts.length ? 'You\'re all caught up' : 'News from the MISMO team lands here';
@@ -9862,6 +9865,7 @@ function alertsSheet() {
     (PUSH.ready ? '<span class="nt-chip' + (PUSH.on ? ' on' : '') + '"><i></i>Summit Alerts: ' + (PUSH.on ? 'On' : 'Off') + '</span>' : '');
   var h = '<section class="nt-hero"><span class="nt-rings" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-bell" aria-hidden="true">' + icon('i-bell') + (fresh ? '<b>' + fresh + '</b>' : '') + '</span>' +
     '<h2>Notifications</h2><p>' + esc(sub) + '</p><div class="nt-chips">' + chips + (PUSH.news && (!PUSH.ready || PUSH.on) ? '' : '<button type="button" class="nt-set" data-nt-settings>' + icon('i-gear') + 'Turn On in Settings</button>') + '</div></section><div class="sheet-pad nt-pad">';
+  if (items.length || alerts.length) h += '<div class="nt-clear"><button type="button" class="btn small" data-nt-clear>' + icon('i-x') + 'Clear All</button></div>';
   var first = ' first';
   if (alerts.length) { h += '<div class="d-h' + first + '">Summit Alerts</div><div class="nt-list">' + alerts.map(function (a, n) {
     var x = a.session && sessionById(a.session);
@@ -10458,6 +10462,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-msg-open')) { msgOpen(t.getAttribute('data-msg-open')); return; }
   if (t.hasAttribute('data-survey')) { surveySheet(t.getAttribute('data-survey')); return; }
   if (t.hasAttribute('data-nt-settings')) { closeSheet(true); settingsSheet(); return; }
+  if (t.hasAttribute('data-nt-clear')) { save('nt-cleared', Date.now()); closeSheet(false); alertsSheet(); mxToast('Notifications cleared on this phone'); return; }
   if (t.hasAttribute('data-ex-open')) { exampleOpen(t.getAttribute('data-ex-open')); return; }
   if (t.hasAttribute('data-ex-phone')) { exampleOnPhone(t.getAttribute('data-ex-phone'), t); return; }
   if (t.hasAttribute('data-news-open')) { openNews(t.getAttribute('data-news-open')); return; }

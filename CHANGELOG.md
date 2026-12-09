@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 9, 2026 (09d): Clear All in Notifications empties the list on that phone (newer notifications still show).
 - Dec 9, 2026 (09c): removed the What Notifications Look Like examples under the bell (and their ?example= links), left from testing.
 - Dec 9, 2026 (09c): a General Sessions or Workshop segment with more than one sponsor shows every one (CN-430): the app reads `sponsors` from the agenda feed and falls back to `sponsor` when it is missing or empty.
 - Dec 9, 2026 (09b): staff and contractors always have their sign-in chip: when the shared MISMO Resources sign-in has ended but MyMISMO still has them signed in, MyMISMO shows its own chip with their initials (menu: My MISMO Tools to sign in to the shared tools, Settings, Sign Out); the top bar fits on phones with Messages, scan, bell, Settings and the chip.
