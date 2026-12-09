@@ -7241,10 +7241,12 @@ function tvsSignIn(done) {
   return tvsCodeSignIn(done);
 }
 function tvsCodeSignIn(done) {
-  var started = Date.now(), em = (A && A.me && A.me.email) || '';
+  /* Jonna, Dec 8, 2026: staff who land here (the server couldn't use their sign-in) see their own email and name filled in */
+  var stS = staffSession() || {}, stN = String((A && A.me && A.me.name) || stS.name || '').trim().split(/\s+/);
+  var started = Date.now(), em = (A && A.me && A.me.email) || stS.email || '';
   var el = openSheet('Sign In to Play', '<div class="sheet-pad tvs-in"><div class="tvs-in-top">' + icon('i-star') + '<div><b>Play for Real</b><span>Your scores go on the leaderboard and Head to Head games. We email you a code; nothing else is sent.</span></div></div>' +
     '<form data-tvs-a><div class="field"><label for="tvs-e">Email</label><input id="tvs-e" type="email" autocomplete="email" required maxlength="254" value="' + esc(em) + '"></div>' +
-    '<div class="tvs-two"><div class="field"><label for="tvs-f">First Name</label><input id="tvs-f" autocomplete="given-name" required maxlength="40"></div><div class="field"><label for="tvs-l">Last Name</label><input id="tvs-l" autocomplete="family-name" required maxlength="40"></div></div>' +
+    '<div class="tvs-two"><div class="field"><label for="tvs-f">First Name</label><input id="tvs-f" autocomplete="given-name" required maxlength="40" value="' + esc(stN.length > 1 ? stN[0] : '') + '"></div><div class="field"><label for="tvs-l">Last Name</label><input id="tvs-l" autocomplete="family-name" required maxlength="40" value="' + esc(stN.length > 1 ? stN[stN.length - 1] : '') + '"></div></div>' +
     '<input type="text" id="tvs-w" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><p class="sc-fine">The leaderboard shows your first name and last initial.</p>' +
     '<button type="submit" class="tv-go">' + icon('i-mail') + 'Email Me a Code</button></form>' +
     '<form data-tvs-b hidden><div class="field"><label for="tvs-c">The 6-Digit Code</label><input id="tvs-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>' +
@@ -7449,8 +7451,8 @@ function triviaSheet(tab0) {
     '<span class="tvm-vs" aria-hidden="true">or</span>' +
     '<button type="button" class="tvm-b h2h on" data-tvm="h2h"><svg class="tvm-art" viewBox="0 0 120 80" aria-hidden="true"><circle cx="36" cy="36" r="9"/><path d="M20 72 C22 56 50 56 52 72 Z"/><circle cx="84" cy="36" r="9"/><path d="M68 72 C70 56 98 56 100 72 Z"/><path class="bolt" d="M62 18 L54 40 L62 40 L56 60 L70 34 L62 34 L68 18 Z"/></svg><b>Head to Head</b><span>Same Board, highest score wins</span></button></div>';
   h += '<div id="tv-lb"></div>';
-  h += test && ts.games ? '<div class="d-h">Your Practice</div><div class="tv-stats">' + TV_LEVELS.filter(function (l) { return !l.study; }).map(function (l) { var b = (ts.byLevel || {})[l.name]; return '<div style="border-top:4px solid ' + l.c + '"><b>' + (b ? b.toLocaleString() : '&mdash;') + '</b><span>Best ' + (l.board ? 'Board' : l.name === 'Easy' ? 'Easy Round' : 'Quick Round') + '</span></div>'; }).join('') + '</div>' : '';
-  h += '<div class="note" style="margin-top:14px">The questions are being written from the Bootcamp, AMSP and CMSP material, plus MISMO and mortgage questions.</div></div>';
+  h += !TRIVIA_LIVE && test && ts.games ? '<div class="d-h">Your Practice</div><div class="tv-stats">' + TV_LEVELS.filter(function (l) { return !l.study; }).map(function (l) { var b = (ts.byLevel || {})[l.name]; return '<div style="border-top:4px solid ' + l.c + '"><b>' + (b ? b.toLocaleString() : '&mdash;') + '</b><span>Best ' + (l.board ? 'Board' : l.name === 'Easy' ? 'Easy Round' : 'Quick Round') + '</span></div>'; }).join('') + '</div>' : '';
+  h += (TRIVIA_LIVE ? '' : '<div class="note" style="margin-top:14px">The questions are being written from the Bootcamp, AMSP and CMSP material, plus MISMO and mortgage questions.</div>') + '</div>';
   var el = openSheet('MISMO Trivia', h, { plain: true, key: 'trivia' });
   tvsFillBoard(el.querySelector('#tv-lb'), ts);
   el.addEventListener('click', function (e) {
@@ -9744,7 +9746,7 @@ function settingsSheet() {
   var h = '<div class="sheet-pad set">';
   h += '<div class="d-h">Account</div><div class="set-card">';
   if (S.summit && A.ready) h += A.token && A.me ? setRow('i-user', esc(A.me.name || 'Signed in'), 'Signed in as a summit attendee', '<button type="button" class="btn small" data-set="profile">Profile</button>') :
-    setRow('i-user', 'Summit Attendees', 'Sign in with your registration email to message other attendees and get presentations.', '<button type="button" class="btn small primary" data-set="att-in">Sign In</button>');
+    setRow('i-user', 'Summit Attendees', st ? 'Your summit profile and messages, with the MISMO sign-in you already have.' : 'Sign in with your registration email to message other attendees and get presentations.', '<button type="button" class="btn small primary" data-set="att-in">Sign In</button>');
   /* Nov 27, 2026: app store rule: an account you can make in the app, you can delete in the app (delete-account/ points here) */
   if (tvsPlayer()) h += setRow('i-x', 'Delete My Trivia Account', 'Deletes your player name, scores, Head to Head games, Trivia contacts and question history.', '<button type="button" class="btn small" data-set="tv-delete">Delete</button>');
   if (S.summit && A.ready && A.token && A.me) h += setRow('i-x', 'Delete My Attendee Account', 'Removes you from the attendee list and deletes your messages. You can sign in again later as a new account.', '<button type="button" class="btn small" data-set="att-delete">Delete</button>');
@@ -9789,7 +9791,7 @@ function settingsSheet() {
       n ? '<button type="button" class="btn small" data-set="clear-sched">Clear</button>' : '') + '</div>';
   }
   h += '<div class="d-h">Privacy</div><div class="set-card">' + setRow('i-lock', 'What MyMISMO keeps', 'Your schedule and settings stay on this phone. MyMISMO doesn\'t track what you do or share it with anyone. Everyone registered for a summit is in the attendee directory with their name, title and company, for other signed-in attendees. You can hide yourself in My Profile.') +
-    setRow('wx-clear', 'Weather by the Date', wxLoc() ? 'On. Uses your rough location, kept on this phone; the forecast comes from Open-Meteo.' : 'Off. Tap Show Weather on My Dashboard to turn it on.', wxLoc() ? '<button type="button" class="btn small" data-set="wx-off">Turn Off</button>' : '') +
+    setRow('wx-clear', 'Weather by the Date', wxLoc() ? 'On. Uses your rough location, kept on this phone; the forecast comes from Open-Meteo.' : 'Off. Turn it on to see the forecast on My Dashboard; it uses your rough location, kept on this phone.', wxLoc() ? '<button type="button" class="btn small" data-set="wx-off">Turn Off</button>' : '<button type="button" class="btn small primary" data-set="wx-on">Turn On</button>') +
     setRow('i-file', 'Clear Saved Data', 'Signs you out and removes your schedule and settings from this phone.', '<button type="button" class="btn small" data-set="clear-all">Clear</button>') +
     '<a class="set-row link" href="https://www.mismo.org/privacy-policy#mymismo" target="_blank" rel="noopener"><span class="set-ic">' + icon('i-lock') + '</span><div class="set-tx"><b>Privacy Policy</b><span>What MyMISMO collects, why, and how to delete it</span></div>' + icon('i-chev') + '</a>' +
     '<a class="set-row link" href="delete-account/" target="_blank" rel="noopener"><span class="set-ic">' + icon('i-x') + '</span><div class="set-tx"><b>Delete Your Data</b><span>How to delete a MyMISMO account and its data</span></div>' + icon('i-chev') + '</a></div>';
@@ -9823,7 +9825,7 @@ function settingsSheet() {
     else if (k === 'news-off') turnOffNews(again);
     else if (k === 'staff-in') { closeSheet(false); ResourcesSession.signIn().then(function () { paintStaff(); }, function () {}); }
     else if (k === 'staff-out') { save('staff-was', ''); mmForget(); ResourcesSession.signOut(); paintStaff(); again(); }
-    else if (k === 'att-in') { closeSheet(false); signInSheet(); }
+    else if (k === 'att-in') { closeSheet(false); attSignIn(); }
     else if (k === 'profile') { closeSheet(false); profileSheet(false); }
     else if (k === 'tv-delete') {
       if (!b.getAttribute('data-sure')) { b.setAttribute('data-sure', '1'); b.textContent = 'Tap to Confirm'; b.classList.add('danger'); return; }
@@ -9844,6 +9846,7 @@ function settingsSheet() {
     else if (k === 'clear-sched') {
       if (b.getAttribute('data-sure')) { save('schedule:' + S.sid, []); badge(); renderPage(S.page); again(); }
       else { b.setAttribute('data-sure', '1'); b.textContent = 'Tap to Confirm'; b.classList.add('danger'); }
+    } else if (k === 'wx-on') { /* Jonna, Dec 8, 2026: weather turned off can be turned back on here */ save('wx-off', false); closeSheet(false); renderPage(S.page); wxAsk(null);
     } else if (k === 'wx-off') { save('wx-loc', null); save('wx-now', null); save('wx-off', true); closeSheet(false); renderPage(S.page); mxToast('Weather is off');
     } else if (k === 'clear-all') {
       if (b.getAttribute('data-sure')) {
@@ -9962,7 +9965,7 @@ function meMenu() {
     var k = e.target.closest('[data-me]'); if (!k) return; k = k.getAttribute('data-me'); closeMe();
     if (k === 'settings') settingsSheet();
     else if (k === 'profile') profileSheet(false);
-    else if (k === 'att-in') signInSheet();
+    else if (k === 'att-in') attSignIn();
     else if (k === 'signin') signInStart();
     else if (k === 'staff-in') ResourcesSession.signIn().then(function () { paintStaff(); }, function () {});
     else if (k === 'staff-out') { save('staff-was', ''); mmForget(); ResourcesSession.signOut(); paintStaff(); }
@@ -9995,6 +9998,11 @@ function staffSignIn(email) {
    contractors already signed in get their attendee sign-in from that sign-in when they're registered for the summit
    (relay request 26, POST /mymismo/att/session). Until that's live, or if they aren't registered, it answers 404 and
    nothing changes: the emailed code still works. */
+/* Jonna, Dec 8, 2026: every attendee Sign In button tries the staff sign-in first (no second code), then the emailed code */
+function attSignIn() {
+  if (staffToken() && attFromStaff.no !== S.sid && !A.token) attFromStaff(function () { mxToast('Signed in for the summit'); renderPage(S.page); }, function () { signInSheet(); });
+  else signInSheet();
+}
 function attFromStaff(done, fail) {
   var tok = staffToken();
   if (!tok || !S.summit || !A.ready || A.token) { if (fail) fail(0); return; }
@@ -10408,7 +10416,7 @@ document.addEventListener('click', function (e) {
   if (t.id === 'me-btn') { meMenu(); return; }
   if (t.id === 'set-btn') { settingsSheet(); return; }
   if (t.hasAttribute('data-myname')) { S.focusName = true; settingsSheet(); return; }
-  if (t.id === 'acct-btn') { if (A.token) profileSheet(false); else signInSheet(); return; }
+  if (t.id === 'acct-btn') { if (A.token) profileSheet(false); else attSignIn(); return; }
   if (t.id === 'msg-btn') { inboxSheet(); return; }
   if (t.id === 'install-x') { save('install-dismissed', true); $('#install').classList.remove('on'); return; }
   if (t.id === 'install-go' && deferred) { INSTALL_ASKING = true; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; INSTALL_ASKING = false; $('#install').classList.remove('on'); }, function () { INSTALL_ASKING = false; }); return; }

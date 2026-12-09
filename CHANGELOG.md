@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 8, 2026 (08u): Settings' Summit Attendees Sign In (and the account button) use the staff sign-in first, like My Profile, so staff and contractors aren't sent to the emailed code; Weather by the Date has a Turn On button in Settings after it's turned off; Trivia no longer shows the beta Your Practice numbers or the questions-being-written note; if Trivia ever has to ask a signed-in staff member for a code, their email and name are filled in.
 - 2026-12-08: The summit surveys read their questions from the relay once relay request 28 is live (MBA Relay Request 16), so the MISMO team can edit them per summit in MISMO Media; until then the built-in questions show exactly as before. Adds pick-several questions and choice ids.
 - 2026-12-08: When Summit Alerts can't be turned on, the reason stays on screen instead of Settings redrawing over it.
 - 2026-12-08: No Staff View note above the attendee list. Staff and contractors signed in to MyMISMO open My Profile without an emailed code once relay request 26 is live (MBA Relay Request 16); until then the attendee sign-in shows as before. The attendee sign-in has a MISMO Staff and Contractors: Sign In Here button at the top. Settings checks again for notifications each time it opens, so a phone that had the app open before the push keys went live can turn them on.
