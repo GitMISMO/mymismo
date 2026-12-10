@@ -3807,6 +3807,9 @@ function wkSegs() {
     return { id: 'wkx:' + g.i, seg: g, wkseg: true, parent: wx.id, day: wx.day, date: wx.date, a: g.a, b: g.b || g.a + 20, type: 'Workshop', kind: g.kind || '', title: g.title, room: (S.wk.room || wx.room || ''), desc: g.desc || '', sponsor: g.sponsor || '', sponsors: g.sponsors || [], menu: '' };
   });
 }
+/* CN-440: at the same start, a Workshop or General Sessions block's own tile comes before its sessions (Agenda, My Schedule, Home) */
+function isBlock(x) { var w = wkSession(), g = gsSession(); return !!x && !x.wkseg && !x.seg && ((w && x.id === w.id) || (g && x.id === g.id)); }
+function cmpSlot(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (isBlock(b) - isBlock(a)) || (a.b - b.b) || String(a.title).localeCompare(b.title); }
 function allSessions() { return S.sessions.concat(wkSegs()); }
 /* The website agenda's own logos ("Powered by Viant Eye", a sponsored workgroup) for a session: same day, same start. */
 function startMin(t) { var m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(t || ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : -1; }
@@ -3999,7 +4002,7 @@ function recapHeroFill() {
 function recapData(cb) {
   phAll(function (ph) {
     ph = ph.filter(function (p) { return (p.sid === S.sid || !p.sid) && p.blob; });
-    var ses = mine().map(sessionById).filter(Boolean).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.a - b.a; });
+    var ses = mine().map(sessionById).filter(Boolean).sort(cmpSlot);
     var met = (canScan() ? myScans(S.sid) : []).map(function (x) { var w = x.reg ? regLookup(x.reg) : null; return { name: x.name || (w && w.name) || (x.pic ? 'Someone I Met' : ''), title: x.title || (w && w.title) || '', company: x.company || (w && w.company) || '', email: x.email || '', note: x.note || '', kind: scanKind(x), pic: x.pic || '' }; }).filter(function (x) { return x.name; });
     var done = {}; ph.forEach(function (p) { if (p.prompt) done[p.prompt] = 1; });
     cb({ ses: ses, met: met, ph: ph, ch: PH_PROMPTS.filter(function (p) { return done[p]; }).length });
@@ -4300,7 +4303,7 @@ function renderHome() {
   h += wifiCard();
   if (during) {
     var live = allSessions().filter(function (x) { return isLive(x) && !MEALS.test(x.type); });
-    var next = allSessions().filter(function (x) { return x.date === n.date && x.a > n.min && !MEALS.test(x.type); }).sort(function (a, b) { return a.a - b.a; });
+    var next = allSessions().filter(function (x) { return x.date === n.date && x.a > n.min && !MEALS.test(x.type); }).sort(cmpSlot);
     var nextA = next.length ? next[0].a : null; next = next.filter(function (x) { return x.a === nextA; });
     if (live.length) h += '<div class="section-h"><h2>On Now</h2><button type="button" class="linkbtn" data-go="agenda">Full Agenda&nbsp;→</button></div><div class="rail' + (live.length === 1 ? ' one' : '') + '">' + live.map(nowCard).join('') + '</div>';
     if (next.length) h += '<div class="section-h"><h2>Up Next at ' + esc(clock(nextA)) + '</h2></div>' + slots(next);
@@ -4310,7 +4313,7 @@ function renderHome() {
     if (opens.length) h += '<div class="section-h"><h2>How ' + esc(DOW[dparts(S.first).dow]) + ' Opens</h2></div>' + slots(opens);
   }
   var mineList = mine().map(sessionById).filter(Boolean).filter(function (x) { return x.date > n.date || (x.date === n.date && x.b > n.min) || n.date < S.first; })
-    .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.a - b.a; });
+    .sort(cmpSlot);
   if (mineList.length) h += '<div class="section-h"><h2>Next on My Schedule</h2><button type="button" class="linkbtn" data-go="mine">My Schedule&nbsp;→</button></div>' + slots(mineList.slice(0, 3), { withDay: true });
   h += picksBlock(3);
   var gsx = gsSession();
@@ -4552,7 +4555,7 @@ function renderAgenda() {
   if (!S.day || !ds.some(function (d) { return d.date === S.day; })) S.day = (ds.filter(function (d) { return d.date === n.date; })[0] || ds[0] || {}).date || '';
   var types = []; S.sessions.forEach(function (x) { if (types.indexOf(x.type) < 0) types.push(x.type); }); types.sort();
   var q = S.q.trim().toLowerCase();
-  var segs = gsSegs(), pool = segs.length ? S.sessions.filter(function (x) { return x.id !== segs[0].parent; }).concat(segs).concat(wkSegs()).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); }) : S.sessions.concat(wkSegs()).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); });
+  var segs = gsSegs(), pool = segs.length ? S.sessions.filter(function (x) { return x.id !== segs[0].parent; }).concat(segs).concat(wkSegs()).sort(cmpSlot) : S.sessions.concat(wkSegs()).sort(cmpSlot);
   var list = pool.filter(function (x) {
     if (!q && x.date !== S.day) return false;
     if (S.type && x.type !== S.type) return false;
@@ -4605,7 +4608,7 @@ function loungeSheet(title, day) {
 
 /* ---------- My Schedule ---------- */
 function renderMine() {
-  var ids = mine(), list = ids.map(sessionById).filter(Boolean).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.a - b.a; });
+  var ids = mine(), list = ids.map(sessionById).filter(Boolean).sort(cmpSlot);
   var h = summitHead('My Schedule');
   if (!list.length) {
     return h + '<div class="empty-sched"><span class="es-star">' + icon('i-star') + '</span><b>Your schedule is empty</b><p>Tap the star on any session to add it here. Your schedule stays on this phone, and Add to Calendar puts it in your phone\'s calendar with a reminder before each session.</p>' +
@@ -10622,7 +10625,7 @@ document.addEventListener('click', function (e) {
   }
   if (t.hasAttribute('data-ics')) {
     var v = t.getAttribute('data-ics');
-    ics(v === 'all' ? mine().map(sessionById).filter(Boolean).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.a - b.a; }) : [sessionById(v)].filter(Boolean));
+    ics(v === 'all' ? mine().map(sessionById).filter(Boolean).sort(cmpSlot) : [sessionById(v)].filter(Boolean));
     return;
   }
   if (t.hasAttribute('data-open')) {
