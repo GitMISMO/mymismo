@@ -18,4 +18,10 @@ ok(vm.runInContext('sessionById("wkx:1")', ctx).title === wk.sessions[1].title, 
 ok(vm.runInContext('allSessions()', ctx).length === 4, 'the Workshop itself stays beside its sessions');
 ok(/S\.wk = s\.wk/.test(html) && /parts\.push\(\{ role: p\.role \|\| '', gs: g, day: S\.wk\.day, wk: true \}\)/.test(html), 'index.html reads wk and adds its speakers');
 { const l = vm.runInContext('allSessions().filter(function(x){return x.a===810}).sort(cmpSlot)', ctx); ok(l.length === 2 && l[0].id === 'workshop@mon' && l[1].id === 'wkx:0', 'CN-440: at 1:30 PM the Workshop tile is first, Welcome right below'); }
+{ // CN-441: the block header names the tile, its time range and sponsors
+  const m = /\[\['General Session', S.gs\][\s\S]*?\n  \}\);\n/.exec(html); ok(!!m, 'CN-441 header block exists');
+  const S2 = { sessions: [{ id: 'workshop@mon', type: 'Workshop', title: 'Workshop', a: 810, b: 1020, sponsors: [], sponsor: '' }], gs: null, wk: { header: { title: 'AI Governance in Practice Workshop', start: '1:30 PM', end: '5:00 PM', sponsors: ['Dark Matter Technologies', 'Guidehouse'] } } };
+  const c2 = vm.createContext({ S: S2, mins, spList: x => x.sponsors || [] }); vm.runInContext(m[0], c2);
+  const w = S2.sessions[0]; ok(w.title === 'AI Governance in Practice Workshop' && w.a === 810 && w.b === 1020 && w.sponsors.join('|') === 'Dark Matter Technologies|Guidehouse', 'header sets title, times and both sponsors');
+}
 console.log(`${pass} checks passed`); process.exit(fail ? 1 : 0);

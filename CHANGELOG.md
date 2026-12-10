@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 9, 2026 (09k): the Workshop and General Sessions tiles take their title, time range and sponsors from the feed block header (`summits.<id>.wk.header` / `gs.header`: title, start, end, sponsors) when it is there (CN-441), so Workshop shows Dark Matter Technologies and Guidehouse and Welcome shows no sponsor from the feed. Nothing else was typed in where the feed carries it. tests/test-workshop.mjs.
 - Dec 9, 2026 (09j): when a Workshop or General Sessions block starts at the same time as one of its own sessions, the block comes first (CN-440): Monday 1:30 PM shows the AI Governance in Practice Workshop above Welcome & Sponsor Thank You, on Agenda, My Schedule and Home. tests/test-workshop.mjs.
 - Dec 9, 2026 (09i): the Workshop's running order shows (CN-439): the app reads `summits.<id>.wk` like the General Sessions, so the Monday Workshop's sessions (Welcome & Sponsor Thank You, FRAME Version 2.0, Preparing for GSE Reviews) are their own rows on Home (On Now / Up Next), Agenda and My Schedule, the Workshop's pop-up has a Running Order with its speakers, and People: Speakers lists them with their bios. tests/test-workshop.mjs.
 - Dec 9, 2026 (09h): the Trivia card's Top of the Board shows this month's real leader from the leaderboard (it showed whoever was looking); nothing shows until someone has a score.

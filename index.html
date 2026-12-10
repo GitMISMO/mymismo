@@ -3742,6 +3742,17 @@ function build(feed, spons) {
   /* CN-439: the Workshop's running order (summits.<id>.wk), read the same way as gs */
   S.wk = s.wk || null;
   if (S.wk) S.wk.items = (S.wk.sessions || []).map(function (g, i) { return { i: i, a: mins(g.start), b: mins(g.end), kind: g.kind || '', title: g.title || '', desc: g.desc || '', sponsor: g.sponsor || '', sponsors: spList(g), brk: !!g.brk, people: g.people || [], menu: g.menu || '' }; });
+  /* CN-441: the feed's block header (summits.<id>.gs.header / .wk.header: title, start, end, sponsors) names the Workshop and
+     General Sessions tiles, with its time range and sponsors, instead of the grid row's own words */
+  [['General Session', S.gs], ['Workshop', S.wk]].forEach(function (p) {
+    var h = p[1] && p[1].header; if (!h || typeof h !== 'object') return;
+    var bx = S.sessions.filter(function (x) { return x.type === p[0]; })[0]; if (!bx) return;
+    var hs = spList(h), a = mins(h.start), b = mins(h.end);
+    if (h.title) bx.title = String(h.title);
+    if (h.start && a >= 0) bx.a = a;
+    if (h.end && b >= 0) bx.b = b;
+    bx.sponsors = hs; bx.sponsor = hs.join(', ');
+  });
   /* Jonna, Nov 27, 2026: lunch is its own line on the Agenda, as on the website (it lives inside the General Sessions) */
   if (S.gs) { var gsx = S.sessions.filter(function (x) { return x.type === 'General Session'; })[0];
     if (gsx) S.gs.items.forEach(function (g) { if (!/lunch/i.test(g.kind + ' ' + g.title)) return;
