@@ -9305,11 +9305,20 @@ function menuList(menu, small) {
 }
 /* a break or lunch in the General Sessions running order: the website agenda's words, its menu if it has one, and
    (Jonna, Nov 27, 2026) the lunch recommendations link opens the app's own Explore page on Eat and Drink instead */
+/* CN-449: a description that points to www.mismo.org/events/hotel shows no address; the sheet gets a Where to Eat button into Explore */
+var HOTEL_URL = /https?:\/\/(www\.)?mismo\.org\/events\/hotel\S*/i;
+function descHotel(d) { return HOTEL_URL.test(String(d || '')); }
+function descClean(d) {
+  d = String(d || ''); if (!HOTEL_URL.test(d)) return d;
+  return d.replace(/\s*(See|Find|Check out|Visit)[^.!?\n]*?https?:\/\/(www\.)?mismo\.org\/events\/hotel\S*?[.!?]?\s*$/i, '').replace(HOTEL_URL, '').replace(/\s+([.!?])/g, '$1').trim();
+}
+function descWhere() { return '<button type="button" class="ro-go" data-go="explore" data-gocat="eat">' + icon('i-fork') + 'Where to Eat' + icon('i-chev', 'go') + '</button>'; }
+function descHtml(d, cls) { var c = descClean(d); return (c ? '<div class="' + cls + '">' + esc(c) + '</div>' : '') + (descHotel(d) ? descWhere() : ''); }
 function brkMore(g, noMenu) {
-  var d = String(g.desc || ''), url = /https?:\/\/\S+/.exec(d), eat = !!url || /lunch|dinner|eat/i.test(g.kind + ' ' + g.title);
+  var hot = descHotel(g.desc), d = descClean(g.desc), url = hot ? null : /https?:\/\/\S+/.exec(d), eat = !!url || /lunch|dinner|eat/i.test(g.kind + ' ' + g.title);
   if (url) d = d.replace(/\s*(See|Find|Check out)[^.!?]*?(https?:\/\/\S+?)[.!?]?\s*$/i, '').replace(/\s*https?:\/\/\S+/g, '').trim();
   return (d ? '<div class="ro-ds">' + esc(d) + '</div>' : '') + (g.menu && !noMenu ? menuList(g.menu, true) : '') +
-    (eat && (url || /on your own/i.test(g.desc || '')) ? '<button type="button" class="ro-go" data-go="explore" data-gocat="eat">' + icon('i-fork') + 'See Lunch Spots Near the Hotel' + icon('i-chev', 'go') + '</button>' : '');
+    (hot ? descWhere() : '') + (!hot && eat && (url || /on your own/i.test(g.desc || '')) ? '<button type="button" class="ro-go" data-go="explore" data-gocat="eat">' + icon('i-fork') + 'See Lunch Spots Near the Hotel' + icon('i-chev', 'go') + '</button>' : '');
 }
 function menuBlock(x) {
   if (!x.menu && /on your own/i.test(x.desc || '')) return '';   /* lunch on your own has no menu */
@@ -9332,7 +9341,7 @@ function sessionSheet(id) {
     '<button type="button" class="btn" data-ics="' + esc(x.id) + '">' + icon('i-cal') + 'Add to Calendar</button></div>';
   if (x.type === 'General Session' && liveWindow(x)) h += liveCard(x);
   h += slidesBlock(x);
-  if (x.gsItem) h += '<div class="d-desc lunch">' + brkMore(x.gsItem, true) + '</div>'; else if (x.desc) h += '<div class="d-desc">' + esc(x.desc) + '</div>';
+  if (x.gsItem) h += '<div class="d-desc lunch">' + brkMore(x.gsItem, true) + '</div>'; else if (x.desc) h += '<div class="d-desc">' + esc(descClean(x.desc)) + (descHotel(x.desc) ? descWhere() : '') + '</div>';
   h += menuBlock(x);
   function spBlock() { return '<div class="d-h">' + esc(spLabel(x).replace(/ by$/, ' By')) + '</div><div class="list">' + sp.map(function (s) {
     return '<button type="button" class="sp-card" data-open="sp:' + esc(slug(s.name)) + '" aria-label="' + esc(s.name) + '">' + (s.logo ? '<img src="' + esc(s.logo) + '" alt="' + esc(s.name) + '">' : '<span>' + esc(s.name) + '</span>') + '</button>';
@@ -9363,7 +9372,7 @@ function sessionSheet(id) {
       if (g.brk) return '<div class="ro-item brk"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + '</span></div><div><b>' + esc(g.title || g.kind) + '</b>' + brkMore(g) + '</div></div>';
       var gsl = spList(g);
       return '<div class="ro-item"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + (g.b ? ' to ' + esc(clock(g.b)) : '') + '</span></div><div>' +
-        (g.kind ? '<div class="k">' + typeTag(g.kind) + '</div>' : '') + '<div class="tt">' + esc(g.title) + '</div>' + (g.desc ? '<div class="ds">' + esc(g.desc) + '</div>' : '') +
+        (g.kind ? '<div class="k">' + typeTag(g.kind) + '</div>' : '') + '<div class="tt">' + esc(g.title) + '</div>' + (descClean(g.desc) ? '<div class="ds">' + esc(descClean(g.desc)) + '</div>' : '') +
         (gsl.length ? '<div class="spline" style="margin-top:8px"><span class="spons" style="color:var(--ink-2);font-size:12.5px">Sponsored by</span>' + gsl.map(function (n) { var gsp = sponsorByName(n); return gsp ? '<button type="button" class="spchip" style="cursor:pointer" data-open="sp:' + esc(slug(gsp.name)) + '" aria-label="' + esc(gsp.name) + '">' + (gsp.logo ? '<img src="' + esc(gsp.logo) + '" alt="' + esc(gsp.name) + '">' : '<b>' + esc(gsp.name) + '</b>') + '</button>' : '<b>' + esc(n) + '</b>'; }).join('') + '</div>' : '') +
         (g.people.length ? '<div class="ro-people">' + g.people.map(function (p) {
           return '<button type="button" class="pp" data-open="p:' + esc(slug(p.name)) + '">' + (p.photo ? '<img class="avatar" src="' + esc(p.photo) + '" alt="" loading="lazy" data-ini="' + esc(initials(p.name)) + '" data-ini-cls="avatar">' : '<span class="avatar">' + esc(initials(p.name)) + '</span>') +
@@ -9407,7 +9416,7 @@ function speakerSheet(key) {
   h += '<div class="d-h">Speaking At</div><div class="ro">' + p.parts.map(function (pt) {
     var g = pt.gs, cp = clockParts(g.a);
     return '<div class="ro-item"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + ', ' + esc((pt.day || '').slice(0, 3)) + '</span></div><div>' + (pt.role ? '<div class="k"><span class="tag">' + esc(pt.role) + '</span></div>' : '') +
-      '<div class="tt">' + esc(g.title) + '</div>' + (g.desc ? '<div class="ds">' + esc(g.desc) + '</div>' : '') + '</div></div>';
+      '<div class="tt">' + esc(g.title) + '</div>' + (descClean(g.desc) ? '<div class="ds">' + esc(descClean(g.desc)) + '</div>' : '') + '</div></div>';
   }).join('') + '</div>';
   if (gsx) h += '<div class="d-actions" style="margin-top:14px"><button type="button" class="btn" data-open="s:' + esc(gsx.id) + '">' + icon('i-agenda') + 'General Sessions Running Order</button></div>';
   openSheet(p.name, h + '</div>', { color: '#14486e' });

@@ -1,4 +1,5 @@
 # MyMISMO Changelog
+- Dec 9, 2026 (09o): a session description that points to www.mismo.org/events/hotel no longer shows the address; the session pop-up shows a Where to Eat button that opens Explore at Where to Eat, for every session (Lunch on each day and any other), in light and dark; the feed text is untouched (CN-449).
 - Dec 9, 2026 (09n): session tiles put the tags side by side first (Workshop, Presentation) and the speakers' headshots after them, so a second tag never wraps alone under the headshots (CN-448).
 
 
