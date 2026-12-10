@@ -1587,6 +1587,7 @@ svg.wg-go{width:18px; height:18px; color:var(--ink-3)}
 .lb-list li.you{background:rgba(116,191,235,.18); box-shadow:inset 0 0 0 1px #74bfeb}
 .lb-rk{width:26px; height:26px; display:grid; place-items:center; border-radius:6px; background:rgba(242,193,78,.16); color:#f2c14e; font-weight:800; font-size:13px}
 .lb-list b{font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .lb-list i{font-style:normal; font-size:12px; color:rgba(255,255,255,.6)} .lb-sc{font-family:var(--cond); font-weight:800; font-size:17px}
+.lb-rules{margin:10px 14px 0;font-size:12px;line-height:1.4;opacity:.8}
 .lb-you{display:flex; gap:8px; align-items:center; margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.07); font-size:13.5px; line-height:1.4} .lb-you svg{width:18px; height:18px; flex:none; color:#f2c14e} .lb-you b{color:#f2c14e}
 .tvs-in{display:grid; gap:14px} .tvs-in form{display:grid; gap:10px} .tvs-in .tv-go{justify-content:center; width:100%; margin-top:4px}
 .tvs-in-top{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center; padding:14px; border-radius:14px; color:#fff; background:radial-gradient(120% 120% at 50% 0%, #14486e, #071d2e)} .tvs-in-top svg{width:30px; height:30px; color:#f2c14e} .tvs-in-top b{display:block; font-family:var(--cond); font-size:20px} .tvs-in-top span{font-size:13px; color:rgba(255,255,255,.8)}
@@ -7540,6 +7541,11 @@ function tvH2HSheet() {
     if ((t = e.target.closest('[data-h2-challenge]'))) { tvsH2HGo('h2h/challenge', { to: t.getAttribute('data-h2-challenge') }); return; }
     if ((t = e.target.closest('[data-h2-play]'))) { tvsH2HGo('h2h/play', { game: t.getAttribute('data-h2-play') }); return; }
     if ((t = e.target.closest('[data-h2-resume]'))) { tvsResume(t.getAttribute('data-h2-resume'), t.getAttribute('data-vs')); return; }
+    if ((t = e.target.closest('[data-h2-stop]'))) {   /* CN-446: stop waiting for an opponent; no win, loss or tie. Needs the relay's h2h/cancel route (the next relay request). */
+      if (!window.confirm('Stop waiting for an opponent? This game will be taken off your list and its Board freed.')) return;
+      tvsApi('POST', 'h2h/cancel', { game: t.getAttribute('data-h2-stop') }).then(function (r) { if (!r.ok) { mxToast(r.status === 404 ? 'Stopping a game isn\'t switched on yet. It will be soon.' : (r.j.message || 'That didn\'t go through. Try again.')); return; } mxToast('Stopped waiting'); tvsLobby(lobby()); });
+      return;
+    }
     if ((t = e.target.closest('[data-h2-decline]'))) { tvsApi('POST', 'h2h/decline', { game: t.getAttribute('data-h2-decline') }).then(function () { tvsLobby(lobby()); }); return; }
     if ((t = e.target.closest('[data-h2-add]'))) { contact(t.getAttribute('data-h2-add'), 'add', 'Request sent'); return; }
     if ((t = e.target.closest('[data-h2-accept]'))) { contact(t.getAttribute('data-h2-accept'), 'accept', 'You\'re Trivia contacts now'); return; }
@@ -7603,7 +7609,7 @@ function tvsLobby(box) {
       var row = function (g) {
         var act = g.state === 'your-turn' ? '<button type="button" class="h2-btn go" data-h2-play="' + esc(g.id) + '" data-vs="' + esc(g.opponent || '') + '">Play</button><button type="button" class="h2-btn" data-h2-decline="' + esc(g.id) + '">Pass</button>'
           : g.state === 'playing' ? '<button type="button" class="h2-btn go" data-h2-resume="' + esc(g.id) + '" data-vs="' + esc(g.opponent || '') + '">Keep Playing</button>'
-          : g.state === 'waiting' ? '<span class="h2-st">Their turn</span>'
+          : g.state === 'waiting' ? (!g.opponent ? '<button type="button" class="h2-btn" data-h2-stop="' + esc(g.id) + '">Stop Waiting</button>' : '<span class="h2-st">Their turn</span>')
           : g.result ? '<span class="h2-res ' + g.result + '">' + (g.result === 'won' ? 'Won' : g.result === 'lost' ? 'Lost' : 'Tie') + '</span>' : '<span class="h2-st">' + esc(g.state) + '</span>';
         var sc = g.result ? '<i>' + (g.you ? g.you.total.toLocaleString() : '0') + ' to ' + (g.them ? g.them.total.toLocaleString() : '0') + '</i>' : g.you ? '<i>Your score: ' + g.you.total.toLocaleString() + '</i>' : '<i>' + (g.mode === 'open' ? 'Anyone can take this one' : 'New board') + '</i>';
         return '<div class="h2-g ' + esc(g.state) + '"><span class="h2-av">' + esc((g.opponent || '?').slice(0, 1)) + '</span><div><b>' + esc(g.opponent || 'Waiting for an opponent') + '</b>' + sc + '</div><div class="h2-acts">' + act + '</div></div>';
@@ -7638,6 +7644,7 @@ function tvsBoardMarkup(rows, me, live, ts) {
         '<span class="lb-plinth"><em>' + n + '</em></span></div>';
     }).join('') + '</div>' +
     (rows.length > 3 ? '<ol class="lb-list" start="4">' + rows.slice(3, 10).map(function (p) { return '<li' + (me && me.rank === p.rank ? ' class="you"' : '') + '><span class="lb-rk">' + p.rank + '</span><b>' + esc(p.name) + '</b><i>' + p.right + ' right</i><span class="lb-sc">' + p.score.toLocaleString() + '</span></li>'; }).join('') + '</ol>' : '') +
+    (live ? '<p class="lb-rules"><b>How to get on it:</b> finish a Solo Board while signed in (every square played, End Game, or the round clock). Your best Board this month counts. There is no minimum score. Head to Head games and Test Runs don\'t count; a Board you leave without finishing is only counted once it ends.</p>' : '') +
     (live ? (me ? '<div class="lb-you">' + icon('i-star') + '<span>You\'re <b>#' + me.rank + '</b> this month with <b>' + me.score.toLocaleString() + '</b></span></div>' : '<div class="lb-you">' + icon('i-play') + '<span>Play the Board to get on it. Your best Board this month counts.</span></div>')
       : '<div class="lb-you">' + icon('i-info') + '<span>The leaderboard opens with MISMO\'s server.' + (ts && ts.byLevel && ts.byLevel.Hard ? ' Your practice best: <b>' + ts.byLevel.Hard.toLocaleString() + '</b>' : ' Play Solo now to practice.') + '</span></div>') +
     '</section>';

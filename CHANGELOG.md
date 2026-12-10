@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- Dec 9, 2026 (09m): Head to Head: Stop Waiting on a game still waiting for an opponent (asks first; needs relay route h2h/cancel, in _internal/relay-request-30); the Trivia leaderboard now says plainly what counts (CN-446).
+
 - Dec 9, 2026 (09l): the Workshop and General Sessions tiles read title, start, end and sponsors straight from `summits.<id>.wk` / `gs` (CN-442, correcting CN-441); `.header` stays as a fallback. tests/test-workshop.mjs.
 - Dec 9, 2026 (09k): the Workshop and General Sessions tiles take their title, time range and sponsors from the feed block header (`summits.<id>.wk.header` / `gs.header`: title, start, end, sponsors) when it is there (CN-441), so Workshop shows Dark Matter Technologies and Guidehouse and Welcome shows no sponsor from the feed. Nothing else was typed in where the feed carries it. tests/test-workshop.mjs.
 - Dec 9, 2026 (09j): when a Workshop or General Sessions block starts at the same time as one of its own sessions, the block comes first (CN-440): Monday 1:30 PM shows the AI Governance in Practice Workshop above Welcome & Sponsor Thank You, on Agenda, My Schedule and Home. tests/test-workshop.mjs.
