@@ -1,5 +1,6 @@
 # MyMISMO Changelog
 
+- Dec 9, 2026 (09i): the Workshop's running order shows (CN-439): the app reads `summits.<id>.wk` like the General Sessions, so the Monday Workshop's sessions (Welcome & Sponsor Thank You, FRAME Version 2.0, Preparing for GSE Reviews) are their own rows on Home (On Now / Up Next), Agenda and My Schedule, the Workshop's pop-up has a Running Order with its speakers, and People: Speakers lists them with their bios. tests/test-workshop.mjs.
 - Dec 9, 2026 (09h): the Trivia card's Top of the Board shows this month's real leader from the leaderboard (it showed whoever was looking); nothing shows until someone has a score.
 - Dec 9, 2026 (09g): Attendees list: you're at the top as You (tap for My Profile); each person shows once in both the attendee and staff lists (registered twice, or once under MISMO and once under their own firm); two people with the same name at other companies stay apart.
 - Dec 9, 2026 (09f): Head to Head uses the MyMISMO sign-in people already have (staff, contractors, attendees) instead of asking them to sign in to Trivia.

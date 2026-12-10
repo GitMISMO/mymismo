@@ -1,0 +1,20 @@
+// CN-439: the Workshop running order (summits.<id>.wk) is read like gs: node tests/test-workshop.mjs [path/to/agenda.json]
+import fs from 'node:fs'; import vm from 'node:vm';
+let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.error('FAIL: ' + m); } };
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const fn = n => { const i = html.indexOf('function ' + n + '('); if (i < 0) throw new Error('missing ' + n); let d = 0, j = html.indexOf('{', i); for (let k = j; ; k++) { if (html[k] === '{') d++; else if (html[k] === '}' && --d === 0) return html.slice(i, k + 1); } };
+const feed = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
+const wk = feed ? feed.summits.nola.wk : { room: 'La Salle A', day: 'Monday', sessions: [
+  { start: '1:30 PM', end: '1:40 PM', title: 'Welcome', people: [{ name: 'A B' }] }, { start: '1:40 PM', end: '2:00 PM', title: 'FRAME', people: [{ name: 'C D' }] }, { start: '2:00 PM', end: '3:00 PM', title: 'GSE', people: [{ name: 'E F' }] }] };
+const code = ['wkSession', 'wkSegs', 'allSessions', 'sessionById', 'gsSegs', 'gsSession'].map(fn).join('\n');
+const mins = t => { const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t); return (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2]; };
+const S = { sessions: [{ id: 'workshop@mon', type: 'Workshop', day: 'Monday', date: '2027-01-11', room: 'La Salle A', title: 'Workshop' }], gs: null };
+S.wk = { ...wk, items: wk.sessions.map((g, i) => ({ i, a: mins(g.start), b: mins(g.end), kind: g.kind || '', title: g.title, desc: '', sponsor: '', sponsors: [], brk: !!g.brk, people: g.people || [], menu: '' })) };
+const ctx = vm.createContext({ S }); vm.runInContext(code, ctx);
+const segs = vm.runInContext('wkSegs()', ctx);
+ok(segs.length === 3, 'all three Workshop sessions become rows (' + segs.length + ')');
+ok(segs.every(x => x.type === 'Workshop' && x.parent === 'workshop@mon' && x.room === 'La Salle A' && x.seg.people.length), 'each row has the room, parent and its speakers');
+ok(vm.runInContext('sessionById("wkx:1")', ctx).title === wk.sessions[1].title, 'a Workshop row opens by its id');
+ok(vm.runInContext('allSessions()', ctx).length === 4, 'the Workshop itself stays beside its sessions');
+ok(/S\.wk = s\.wk/.test(html) && /parts\.push\(\{ role: p\.role \|\| '', gs: g, day: S\.wk\.day, wk: true \}\)/.test(html), 'index.html reads wk and adds its speakers');
+console.log(`${pass} checks passed`); process.exit(fail ? 1 : 0);

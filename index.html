@@ -3739,6 +3739,9 @@ function build(feed, spons) {
   });
   S.gs = s.gs || null;
   if (S.gs) S.gs.items = (S.gs.sessions || []).map(function (g, i) { return { i: i, a: mins(g.start), b: mins(g.end), kind: g.kind || '', title: g.title || '', desc: g.desc || '', sponsor: g.sponsor || '', sponsors: spList(g), brk: !!g.brk, people: g.people || [], menu: g.menu || '' }; });
+  /* CN-439: the Workshop's running order (summits.<id>.wk), read the same way as gs */
+  S.wk = s.wk || null;
+  if (S.wk) S.wk.items = (S.wk.sessions || []).map(function (g, i) { return { i: i, a: mins(g.start), b: mins(g.end), kind: g.kind || '', title: g.title || '', desc: g.desc || '', sponsor: g.sponsor || '', sponsors: spList(g), brk: !!g.brk, people: g.people || [], menu: g.menu || '' }; });
   /* Jonna, Nov 27, 2026: lunch is its own line on the Agenda, as on the website (it lives inside the General Sessions) */
   if (S.gs) { var gsx = S.sessions.filter(function (x) { return x.type === 'General Session'; })[0];
     if (gsx) S.gs.items.forEach(function (g) { if (!/lunch/i.test(g.kind + ' ' + g.title)) return;
@@ -3768,7 +3771,17 @@ function build(feed, spons) {
       if (!cur.photo && p.photo) cur.photo = p.photo;
       if (!cur.bio && p.bio) cur.bio = p.bio;
       if (!cur.title && p.title) cur.title = p.title;
-      cur.parts.push({ role: p.role || '', gs: g });
+      cur.parts.push({ role: p.role || '', gs: g, day: S.gs.day });
+    });
+  });
+  if (S.wk) S.wk.items.forEach(function (g) {
+    g.people.forEach(function (p) {
+      var k = slug(p.name); if (!k) return;
+      var cur = byName[k] || (byName[k] = { key: k, name: p.name, title: p.title || '', company: p.company || '', photo: p.photo || '', bio: p.bio || '', parts: [] });
+      if (!cur.photo && p.photo) cur.photo = p.photo;
+      if (!cur.bio && p.bio) cur.bio = p.bio;
+      if (!cur.title && p.title) cur.title = p.title;
+      cur.parts.push({ role: p.role || '', gs: g, day: S.wk.day, wk: true });
     });
   });
   S.speakers = Object.keys(byName).map(function (k) { return byName[k]; }).sort(function (a, b) { return lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name); });
@@ -3777,7 +3790,7 @@ function build(feed, spons) {
 }
 function lastName(n) { var p = String(n).replace(/,.*$/, '').trim().split(/\s+/); return p[p.length - 1] || n; }
 function days() { var seen = {}, out = []; S.sessions.forEach(function (x) { if (!seen[x.date]) { seen[x.date] = 1; out.push({ date: x.date, day: x.day }); } }); return out; }
-function sessionById(id) { for (var i = 0; i < S.sessions.length; i++) if (S.sessions[i].id === id) return S.sessions[i]; if (/^gsx:/.test(id)) return gsSegs().filter(function (x) { return x.id === id; })[0] || null; return null; }
+function sessionById(id) { for (var i = 0; i < S.sessions.length; i++) if (S.sessions[i].id === id) return S.sessions[i]; if (/^gsx:/.test(id)) return gsSegs().filter(function (x) { return x.id === id; })[0] || null; if (/^wkx:/.test(id)) return wkSegs().filter(function (x) { return x.id === id; })[0] || null; return null; }
 /* Jonna, Dec 5, 2026 ("Why are Tuesday general sessions a pop up window and not like the rest of the agenda"): each
    General Session segment is its own row on the Agenda, with its own time, speakers and pop-up, like every other session */
 function gsSegs() {
@@ -3786,6 +3799,15 @@ function gsSegs() {
     return { id: 'gsx:' + g.i, seg: g, parent: gsx.id, day: gsx.day, date: gsx.date, a: g.a, b: g.b || g.a + 20, type: 'General Session', kind: g.kind || '', title: g.title, room: gsx.room || '', desc: g.desc || '', sponsor: g.sponsor || '', sponsors: g.sponsors || [], menu: '' };
   });
 }
+/* CN-439: each Workshop segment is its own row on the Agenda, with its own time, speakers and pop-up (the Workshop itself stays) */
+function wkSession() { return S.sessions.filter(function (x) { return x.type === 'Workshop'; })[0] || null; }
+function wkSegs() {
+  var wx = wkSession(); if (!wx || !S.wk || !S.wk.items.length) return [];
+  return S.wk.items.filter(function (g) { return !g.brk && g.title; }).map(function (g) {
+    return { id: 'wkx:' + g.i, seg: g, wkseg: true, parent: wx.id, day: wx.day, date: wx.date, a: g.a, b: g.b || g.a + 20, type: 'Workshop', kind: g.kind || '', title: g.title, room: (S.wk.room || wx.room || ''), desc: g.desc || '', sponsor: g.sponsor || '', sponsors: g.sponsors || [], menu: '' };
+  });
+}
+function allSessions() { return S.sessions.concat(wkSegs()); }
 /* The website agenda's own logos ("Powered by Viant Eye", a sponsored workgroup) for a session: same day, same start. */
 function startMin(t) { var m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(t || ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : -1; }
 function webTags(x) {
@@ -4277,8 +4299,8 @@ function renderHome() {
   if (gsl && liveWindow(gsl)) h += liveCard(gsl);
   h += wifiCard();
   if (during) {
-    var live = S.sessions.filter(function (x) { return isLive(x) && !MEALS.test(x.type); });
-    var next = S.sessions.filter(function (x) { return x.date === n.date && x.a > n.min && !MEALS.test(x.type); });
+    var live = allSessions().filter(function (x) { return isLive(x) && !MEALS.test(x.type); });
+    var next = allSessions().filter(function (x) { return x.date === n.date && x.a > n.min && !MEALS.test(x.type); }).sort(function (a, b) { return a.a - b.a; });
     var nextA = next.length ? next[0].a : null; next = next.filter(function (x) { return x.a === nextA; });
     if (live.length) h += '<div class="section-h"><h2>On Now</h2><button type="button" class="linkbtn" data-go="agenda">Full Agenda&nbsp;→</button></div><div class="rail' + (live.length === 1 ? ' one' : '') + '">' + live.map(nowCard).join('') + '</div>';
     if (next.length) h += '<div class="section-h"><h2>Up Next at ' + esc(clock(nextA)) + '</h2></div>' + slots(next);
@@ -4530,7 +4552,7 @@ function renderAgenda() {
   if (!S.day || !ds.some(function (d) { return d.date === S.day; })) S.day = (ds.filter(function (d) { return d.date === n.date; })[0] || ds[0] || {}).date || '';
   var types = []; S.sessions.forEach(function (x) { if (types.indexOf(x.type) < 0) types.push(x.type); }); types.sort();
   var q = S.q.trim().toLowerCase();
-  var segs = gsSegs(), pool = segs.length ? S.sessions.filter(function (x) { return x.id !== segs[0].parent; }).concat(segs).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); }) : S.sessions;
+  var segs = gsSegs(), pool = segs.length ? S.sessions.filter(function (x) { return x.id !== segs[0].parent; }).concat(segs).concat(wkSegs()).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); }) : S.sessions.concat(wkSegs()).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.a - b.a) || (a.b - b.b) || a.title.localeCompare(b.title); });
   var list = pool.filter(function (x) {
     if (!q && x.date !== S.day) return false;
     if (S.type && x.type !== S.type) return false;
@@ -9306,9 +9328,10 @@ function sessionSheet(id) {
         '<span><div class="n">' + esc(p.name) + (p.role ? ' <span class="tag">' + esc(p.role) + '</span>' : '') + '</div><div class="r">' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></span></button>';
     }).join('') + '</div>';
   }
-  if (x.seg) h += '<button type="button" class="btn gs-all" data-open="s:' + esc(x.parent) + '">' + icon('i-list') + 'The Whole Day\'s General Sessions</button>';
-  if (x.type === 'General Session' && !x.seg && S.gs && S.gs.items.length) {
-    h += '<div class="d-h">Running Order</div><div class="ro">' + S.gs.items.map(function (g) {
+  if (x.seg) h += '<button type="button" class="btn gs-all" data-open="s:' + esc(x.parent) + '">' + icon('i-list') + (x.wkseg ? 'The Whole Workshop' : 'The Whole Day\'s General Sessions') + '</button>';
+  var roItems = x.seg ? null : x.type === 'General Session' && S.gs && S.gs.items.length ? S.gs.items : x.type === 'Workshop' && S.wk && S.wk.items.length && wkSession() === x ? S.wk.items : null;
+  if (roItems) {
+    h += '<div class="d-h">Running Order</div><div class="ro">' + roItems.map(function (g) {
       var cp = clockParts(g.a);
       if (g.brk) return '<div class="ro-item brk"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + '</span></div><div><b>' + esc(g.title || g.kind) + '</b>' + brkMore(g) + '</div></div>';
       var gsl = spList(g);
@@ -9343,7 +9366,7 @@ function warmHeadshots() {
 }
 function speakerSheet(key) {
   var p = S.speakers.filter(function (s) { return s.key === key; })[0]; if (!p) return;
-  var gsx = gsSession();
+  var gsx = p.parts.length && p.parts[0].wk ? wkSession() : gsSession();
   var h = '<div class="cover person-cover">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" data-ini="' + esc(initials(p.name)) + '" data-ini-cls="avatar">' : '<span class="avatar">' + esc(initials(p.name)) + '</span>') +
     '<div><span class="k">Speaker</span><h2>' + esc(p.name) + '</h2><div class="w"><div>' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></div></div></div><div class="sheet-pad">';
   if (p.bio) {
@@ -9356,7 +9379,7 @@ function speakerSheet(key) {
     '<button type="button" class="btn" data-ics="' + esc(gsx.id) + '">' + icon('i-cal') + 'Add to Calendar</button></div></div>';
   h += '<div class="d-h">Speaking At</div><div class="ro">' + p.parts.map(function (pt) {
     var g = pt.gs, cp = clockParts(g.a);
-    return '<div class="ro-item"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + ', ' + esc((S.gs.day || '').slice(0, 3)) + '</span></div><div>' + (pt.role ? '<div class="k"><span class="tag">' + esc(pt.role) + '</span></div>' : '') +
+    return '<div class="ro-item"><div class="tm">' + esc(cp.t) + '<span>' + cp.ap + ', ' + esc((pt.day || '').slice(0, 3)) + '</span></div><div>' + (pt.role ? '<div class="k"><span class="tag">' + esc(pt.role) + '</span></div>' : '') +
       '<div class="tt">' + esc(g.title) + '</div>' + (g.desc ? '<div class="ds">' + esc(g.desc) + '</div>' : '') + '</div></div>';
   }).join('') + '</div>';
   if (gsx) h += '<div class="d-actions" style="margin-top:14px"><button type="button" class="btn" data-open="s:' + esc(gsx.id) + '">' + icon('i-agenda') + 'General Sessions Running Order</button></div>';
