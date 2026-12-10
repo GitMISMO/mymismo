@@ -340,6 +340,7 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 .sess .m span{display:inline-flex; gap:5px; align-items:center; white-space:nowrap}
 .sess .m svg{width:14px; height:14px; color:var(--ink-3)}
 .sess .extra{margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.sess .tags{display:inline-flex; gap:6px; align-items:center; white-space:nowrap}
 .sess .spons{font-size:12.5px; color:var(--ink-2)}
 .sess .spons b{color:var(--ink); font-weight:600}
 .spline{display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex-basis:100%}
@@ -4246,10 +4247,11 @@ function sumLeft(n, until) {
 }
 function isLive(x) { var n = nowAt(); return n.date === x.date && n.min >= x.a && n.min < x.b; }
 function sessCard(x) {
-  var sp = sponsorFor(x), live = isLive(x), extra = '';
+  var sp = sponsorFor(x), live = isLive(x), extra = '', tagsX = '';
   if (x.seg) {
+    /* CN-448 (Jonna, Dec 9, 2026): the tags sit together first (Workshop, Presentation), the headshots after them */
+    if (x.kind) tagsX = '<span class="vchip">' + esc(x.kind) + '</span>';
     if (x.seg.people.length) extra += '<span class="faces">' + x.seg.people.slice(0, 6).map(face).join('') + '</span>';
-    if (x.kind) extra += '<span class="vchip">' + esc(x.kind) + '</span>';
   } else if (x.type === 'General Session' && S.gs && S.gs.items.length) {
     var ppl = gsPeople();
     extra += '<span class="faces">' + ppl.slice(0, 6).map(face).join('') + '</span><span class="spons gs-tease">See who\'s on stage, and when</span>';   /* Jonna, Nov 27, 2026: a line that makes you tap, not counts */
@@ -4263,7 +4265,7 @@ function sessCard(x) {
     '<button type="button" class="body" data-open="s:' + esc(x.id) + '">' +
       '<div class="t">' + esc(x.title) + '</div>' +
       '<div class="m"><span>' + icon('i-clock') + esc(span(x.a, x.b)) + '</span>' + (x.room ? '<span>' + icon('i-pin') + esc(x.room) + '</span>' : '') + '</div>' +
-      '<div class="extra">' + (live ? '<span class="livetag">NOW</span>' : '') + typeTag(x.type) + extra + '</div>' +
+      '<div class="extra">' + (live ? '<span class="livetag">NOW</span>' : '') + '<span class="tags">' + typeTag(x.type) + tagsX + '</span>' + extra + '</div>' +
     '</button>' +
     '<button type="button" class="star" data-star="' + esc(x.id) + '" aria-pressed="' + (isMine(x.id) ? 'true' : 'false') + '" aria-label="' + (isMine(x.id) ? 'Remove from' : 'Add to') + ' My Schedule">' + icon('i-star') + '</button></div>';
 }

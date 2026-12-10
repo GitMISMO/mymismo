@@ -1,4 +1,6 @@
 # MyMISMO Changelog
+- Dec 9, 2026 (09n): session tiles put the tags side by side first (Workshop, Presentation) and the speakers' headshots after them, so a second tag never wraps alone under the headshots (CN-448).
+
 
 - Dec 9, 2026 (09m): Head to Head: Stop Waiting on a game still waiting for an opponent (asks first; needs relay route h2h/cancel, in _internal/relay-request-30); the Trivia leaderboard now says plainly what counts (CN-446).
 
