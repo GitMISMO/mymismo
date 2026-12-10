@@ -3745,7 +3745,11 @@ function build(feed, spons) {
   /* CN-441: the feed's block header (summits.<id>.gs.header / .wk.header: title, start, end, sponsors) names the Workshop and
      General Sessions tiles, with its time range and sponsors, instead of the grid row's own words */
   [['General Session', S.gs], ['Workshop', S.wk]].forEach(function (p) {
-    var h = p[1] && p[1].header; if (!h || typeof h !== 'object') return;
+    var blk = p[1]; if (!blk) return;
+    var hd = (blk.header && typeof blk.header === 'object') ? blk.header : {};
+    /* CN-442: the fields sit straight on the block; .header is only a fallback */
+    var h = {}; ['title', 'start', 'end', 'sponsors', 'sponsor'].forEach(function (k) { h[k] = (blk[k] != null && blk[k] !== '' && !(Array.isArray(blk[k]) && !blk[k].length)) ? blk[k] : hd[k]; });
+    if (!h.title && !h.start && !h.end && !(h.sponsors && h.sponsors.length) && !h.sponsor) return;
     var bx = S.sessions.filter(function (x) { return x.type === p[0]; })[0]; if (!bx) return;
     var hs = spList(h), a = mins(h.start), b = mins(h.end);
     if (h.title) bx.title = String(h.title);

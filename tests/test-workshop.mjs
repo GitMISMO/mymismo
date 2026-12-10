@@ -24,4 +24,10 @@ ok(/S\.wk = s\.wk/.test(html) && /parts\.push\(\{ role: p\.role \|\| '', gs: g, 
   const c2 = vm.createContext({ S: S2, mins, spList: x => x.sponsors || [] }); vm.runInContext(m[0], c2);
   const w = S2.sessions[0]; ok(w.title === 'AI Governance in Practice Workshop' && w.a === 810 && w.b === 1020 && w.sponsors.join('|') === 'Dark Matter Technologies|Guidehouse', 'header sets title, times and both sponsors');
 }
+{ // CN-442: the fields sit straight on the block
+  const m = /\[\['General Session', S.gs\][\s\S]*?\n  \}\);\n/.exec(html);
+  const S3 = { sessions: [{ id: 'workshop@mon', type: 'Workshop', title: 'Workshop', a: 0, b: 0, sponsors: [], sponsor: '' }], gs: null, wk: { title: 'AI Governance in Practice Workshop: Lessons from Lenders and Regulators', start: '1:30 PM', end: '5:00 PM', sponsors: ['Dark Matter Technologies', 'Guidehouse'] } };
+  const c3 = vm.createContext({ S: S3, mins, spList: x => x.sponsors || [] }); vm.runInContext(m[0], c3);
+  const w = S3.sessions[0]; ok(w.title.startsWith('AI Governance') && w.a === 810 && w.b === 1020 && w.sponsors.length === 2, 'direct block fields set title, times, sponsors');
+}
 console.log(`${pass} checks passed`); process.exit(fail ? 1 : 0);
