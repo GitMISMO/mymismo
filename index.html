@@ -2127,6 +2127,16 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .an-note{display:flex; gap:10px; padding:10px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--rule); font-size:13px; color:var(--ink-2)} .an-note svg{flex:none; width:18px; height:18px; color:var(--sky)}
 .an-kpis{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px} .an-kpis div{display:grid; gap:2px; padding:12px; border-radius:12px; background:linear-gradient(160deg, #123d61, #0b2a44); color:#fff} .an-kpis b{font-family:var(--cond); font-size:30px; line-height:1} .an-kpis span{font-size:12px; color:#a9d8f3; font-weight:600}
 .an-ses{display:grid; gap:8px}
+.an-t em.an-test{color:var(--ink-3); font-weight:600}
+.ans-sub{margin:-4px 0 12px; font-size:13.5px; color:var(--ink-2)} .ans-k{margin-bottom:6px}
+.ans-list{display:grid; gap:6px}
+.ans-row{display:grid; grid-template-columns:34px minmax(0,1fr) auto; column-gap:10px; align-items:center; padding:9px 10px; border:1px solid var(--border); border-radius:10px; background:var(--surface)}
+.ans-row .h2-av{grid-row:span 2; width:34px; height:34px; font-size:14px}
+.ans-row b{font-size:14.5px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .ans-row i{grid-column:2; font-style:normal; font-size:12.5px; color:var(--ink-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ans-row em{grid-row:1 / span 2; grid-column:3; font-style:normal; font-size:12.5px; color:var(--ink-3)}
+.ans-row .ans-rm{grid-row:1 / span 2; grid-column:3; border-radius:6px}
+.ans-dup{display:inline-block; margin-left:6px; padding:1px 6px; border-radius:4px; background:#fdf0d5; color:#8a5a00; font-size:11px; font-weight:700; vertical-align:middle} .ans-row.dupe{border-color:#e0a83c}
+.ans-send{margin-top:18px; display:grid; gap:8px} .ans-send .wg-h{margin:0} .ans-k{grid-template-columns:repeat(auto-fit, minmax(0, 1fr))} .ans-row .ans-rm svg{width:14px; height:14px} .ans-row .ans-rm.arm{background:#b3372c; border-color:#b3372c; color:#fff}
 .an-row{display:grid; grid-template-columns:1fr auto; gap:6px 10px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer}
 .an-row.live{border-color:#2fd08a; box-shadow:0 0 0 1px #2fd08a inset}
 .an-t{display:grid; gap:2px; min-width:0} .an-t b{font-size:14.5px} .an-t > span{font-size:12.5px; color:var(--ink-3)} .an-t em{display:inline-flex; align-items:center; gap:5px; margin-left:8px; font-style:normal; font-weight:800; color:var(--good)} .an-t em i{width:7px; height:7px; border-radius:50%; background:currentColor; animation:wg-pulse 1.4s infinite}
@@ -5655,6 +5665,20 @@ function testBadge() {
 function checkinsKey() { return 'checkins:' + S.sid; }
 function myCheckins() { return load(checkinsKey(), []); }
 /* the camera, reading name tags over and over; the same tag is ignored for a few seconds so it isn't counted twice */
+/* Jonna, Dec 11, 2026: test scans logged cut-off numbers (196443, 19644: pieces of real 7-digit tag numbers). A read is
+   only taken if it's a number on the attendee list; a number that isn't (an onsite registration not on the list yet)
+   must be read again and again, must be as long as the list's numbers, and can't be part of one of them. */
+function scanKnownRegs() {
+  var k = Object.keys(PV.byReg || {}).concat(Object.keys(load('scan-names:' + S.sid, {})));
+  return k;
+}
+function scanPlausible(n, strong) {
+  if (regLookup(n)) return true;
+  var k = scanKnownRegs();
+  if (k.some(function (r) { return r !== n && r.indexOf(n) >= 0; })) return false;
+  if (k.length) { var len = {}; k.forEach(function (r) { len[r.length] = (len[r.length] || 0) + 1; }); var top = +Object.keys(len).sort(function (a, b) { return len[b] - len[a]; })[0]; if (n.length < top) return false; }
+  return strong;
+}
 function scanRig(el, onCode) {
   var v = el.querySelector('video'), cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true }), stream = null, alive = true, det = null, busy = false, last = {}, seen = {};
   var AC = null; try { var ACx = window.AudioContext || window.webkitAudioContext; if (ACx) { AC = new ACx(); AC.resume && AC.resume(); } } catch (e) {}
@@ -5678,12 +5702,12 @@ function scanRig(el, onCode) {
       for (var i = 0; i < W; i++) row[i] = (d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114) / 1000;
       var r = c39Row(row); if (r && /^\d{5,10}$/.test(r)) votes[r] = (votes[r] || 0) + 1;
     }
-    Object.keys(votes).forEach(function (k) { seen[k] = (seen[k] || 0) + votes[k]; if (votes[k] >= 2 || seen[k] >= 3) hit(k); });
+    Object.keys(votes).forEach(function (k) { seen[k] = (seen[k] || 0) + votes[k]; if ((votes[k] >= 2 || seen[k] >= 3) && scanPlausible(k, seen[k] >= 6)) hit(k); });
   }
   function loop() {
     if (!alive) return;
     if (!el.isConnected) { stop(); return; }
-    if (det && !busy) { busy = true; det.detect(v).then(function (c) { busy = false; c = (c || []).filter(function (x) { return /^\d{5,10}$/.test(x.rawValue); })[0]; if (c) hit(c.rawValue); }).catch(function () { busy = false; det = null; }); }
+    if (det && !busy) { busy = true; det.detect(v).then(function (c) { busy = false; c = (c || []).filter(function (x) { return /^\d{5,10}$/.test(x.rawValue); })[0]; if (c) { seen[c.rawValue] = (seen[c.rawValue] || 0) + 1; if (scanPlausible(c.rawValue, seen[c.rawValue] >= 3)) hit(c.rawValue); } }).catch(function () { busy = false; det = null; }); }
     else if (!det) frame();
     setTimeout(loop, 140);
   }
@@ -5697,7 +5721,7 @@ function scanRig(el, onCode) {
   else { var m = el.querySelector('.sc-msg'); if (m) m.innerHTML = '<div class="note">This phone\'s browser can\'t open the camera here. Use Type the Number.</div>'; }
   /* Jonna, Nov 27, 2026: louder and crisper, like a store's handheld scanner gun: one clean high beep, a pure tone and a
      square layered so it cuts through a noisy room */
-  return { stop: stop, ok: function () { tone([[2730, 0, .12, 'square', .2], [2730, 0, .12, 'sine', .3], [5460, 0, .12, 'sine', .05]]); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }, again: function () { tone([[300, 0, .26, 'sawtooth', .12], [304, 0, .26, 'square', .06]]); try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch (e) {} } };
+  return { stop: stop, ok: function () { tone([[2730, 0, .12, 'square', .2], [2730, 0, .12, 'sine', .3], [5460, 0, .12, 'sine', .05]]); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }, again: function () { tone([[660, 0, .09, 'sine', .1], [495, .11, .16, 'sine', .1]]);   /* Jonna, Dec 11, 2026: the buzz was too harsh; a soft two-note 'already have it' */ try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch (e) {} } };
 }
 /* the sessions to check people in to: Summit HQ's list, the same sessions and codes as its TrackPod Scanner Sheet
    (CN-056, read with the staff sign-in like the attendee list); until that's published, the agenda */
@@ -6405,17 +6429,143 @@ function phSync() {
 }
 setInterval(scanSync, 20000);
 window.addEventListener('online', function () { scanSync(); });
+/* Removing a check-in (Jonna, Dec 11, 2026: "how do i delete scans we need the ability"). Removals are kept on the phone
+   and sent to the relay's /scan/checkins/remove (relay request 31, in MBA Relay Request 17); until that route answers, a
+   removed check-in is gone from this phone's lists and counts only, and is sent again on its own once it does. */
+function ciRemovedKey() { return 'ci-removed:' + S.sid; }
+function ciRemoved() { var o = {}; load(ciRemovedKey(), []).forEach(function (r) { o[r.id] = r; }); return o; }
+function ciRemove(ids) {
+  var l = load(ciRemovedKey(), []), have = {}; l.forEach(function (r) { have[r.id] = 1; });
+  ids.forEach(function (id) { if (!have[id]) l.push({ id: id, at: Date.now(), sent: false }); });
+  save(ciRemovedKey(), l.slice(-500));
+  save(checkinsKey(), myCheckins().filter(function (c) { return ids.indexOf(ciId(c)) < 0; }));
+  if (SYNC.all) SYNC.all = SYNC.all.filter(function (c) { return ids.indexOf(c.id) < 0; });
+  return ciRemoveSend();
+}
+function ciRemoveSend() {
+  var l = load(ciRemovedKey(), []), un = l.filter(function (r) { return !r.sent; }).slice(0, 100), tok = scanTok();
+  if (!un.length || !tok || navigator.onLine === false) return Promise.resolve(un.length ? 'later' : 'done');
+  return relayFetch(RELAY + '/mymismo/scan/checkins/remove', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ summit: S.sid, ids: un.map(function (r) { return r.id; }) }) })
+    .then(function (r) {
+      if (r.status !== 200) return 'later';
+      var sent = {}; un.forEach(function (r2) { sent[r2.id] = 1; });
+      save(ciRemovedKey(), load(ciRemovedKey(), []).map(function (r2) { if (sent[r2.id]) r2.sent = true; return r2; }));
+      return 'done';
+    }, function () { return 'later'; });
+}
+/* Send to Meeting Tracker (Jonna, Dec 11, 2026: facilitators review a session's scans, clean up bad or duplicate ones, then
+   send it; scans before the summit never reach Meeting Trackers). Sent through the relay's /scan/checkins/send (relay
+   request 31, in MBA Relay Request 17); until that answers, a send waits on the phone and goes on its own once it does.
+   Removals go first, so a list is never sent with a scan that was taken out. */
+function ciSendKey() { return 'ci-send:' + S.sid; }
+function ciSendQueue(ses, date, ids) {
+  var l = load(ciSendKey(), []).filter(function (x) { return x.ses !== ses; });
+  l.push({ ses: ses, date: date, ids: ids, at: Date.now(), sent: false }); save(ciSendKey(), l.slice(-200));
+  return ciSendFlush();
+}
+function ciSendFlush() {
+  var tok = scanTok(); if (!tok || navigator.onLine === false) return Promise.resolve('later');
+  return ciRemoveSend().then(function (rs) {
+    var un = load(ciSendKey(), []).filter(function (x) { return !x.sent; });
+    if (!un.length) return 'done';
+    return un.reduce(function (pr, x) { return pr.then(function (st) {
+      return relayFetch(RELAY + '/mymismo/scan/checkins/send', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ summit: S.sid, ses: x.ses, date: x.date, ids: x.ids }) })
+        .then(function (r) { if (r.status !== 200) return 'later'; save(ciSendKey(), load(ciSendKey(), []).map(function (y) { if (y.ses === x.ses && y.at === x.at) y.sent = true; return y; })); return st; }, function () { return 'later'; });
+    }); }, Promise.resolve('done'));
+  });
+}
+setInterval(function () { if (!S.sid) return; if (load(ciSendKey(), []).some(function (r) { return !r.sent; })) ciSendFlush(); else if (load(ciRemovedKey(), []).some(function (r) { return !r.sent; })) ciRemoveSend(); }, 60000);
+/* the summit's own day of a check-in; a check-in scanned before its session's day is a test (Jonna, Dec 11, 2026: attendance
+   is logged on the appropriate day), listed but not counted. With the test clock (?now=) every scan counts. */
+function ciDay(at) {
+  try { var o = {}; new Intl.DateTimeFormat('en-CA', { timeZone: S.zone || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(at)).forEach(function (p) { o[p.type] = p.value; }); return o.year + '-' + o.month + '-' + o.day; }
+  catch (e) { return new Date(at).toISOString().slice(0, 10); }
+}
+function ciCounts(c, x) { return nowAt().test || !x || !x.date || ciDay(c.at) >= x.date; }
+function ciAll() {   /* everyone's (when live) and this phone's, each once, without removed ones */
+  var rm = ciRemoved(), seen = {}, out = [];
+  (SYNC.all || []).concat(myCheckins().map(function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.id = ciId(c); o.mine = true; return o; }))
+    .forEach(function (c) { if (rm[c.id]) return; if (seen[c.id]) { if (c.mine) seen[c.id].mine = true; return; } seen[c.id] = c; out.push(c); });
+  return out;
+}
+/* who's been checked in to one session (Jonna, Dec 11, 2026: tap a session in Attendance Now to see the list) */
+function anSessionSheet(sesId) {
+  var x = ciById(sesId); if (!x) return;
+  var el = openSheet(x.name, '<div class="sheet-pad an ans"></div>', { plain: true }), box = el.querySelector('.ans'), arm = '';
+  var staff = scanRole() === 'staff', SENT = null, sending = false;
+  var tok0 = scanTok();
+  if (tok0) relayFetch(RELAY + '/mymismo/scan/checkins/sent?summit=' + encodeURIComponent(S.sid), { read: true, headers: { Authorization: 'Bearer ' + tok0 } })
+    .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.items) { SENT = j.items.filter(function (y) { return y.ses === sesId; })[0] || null; paint(); } }, function () {});
+  function paint() {
+    if (!el.isConnected) return;
+    var pk = function (c) { return c.reg || 'n:' + (c.name + '|' + (c.company || '')).toLowerCase(); }, by = {};
+    ciAll().filter(function (c) { return c.ses === sesId; }).forEach(function (c) { var k = pk(c); (by[k] = by[k] || []).push(c); });
+    var rows = Object.keys(by).map(function (k) {
+      var l = by[k].sort(function (a, b) { return a.at - b.at; }), c = l[0], w = c.reg ? regLookup(c.reg) : null;
+      return { k: k, ids: l.map(function (z) { return z.id; }), name: (w && w.name) || c.name || 'Registration ' + c.reg, co: (w && w.company) || c.company || '', at: c.at, counts: l.some(function (z) { return ciCounts(z, x); }), mine: l.some(function (z) { return z.mine; }), manual: c.manual };
+    }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var real = rows.filter(function (r) { return r.counts; }), test = rows.filter(function (r) { return !r.counts; });
+    var row = function (r) {
+      var d = new Date(r.at), when = clockParts(d.getHours() * 60 + d.getMinutes()).t + clockParts(d.getHours() * 60 + d.getMinutes()).ap + (r.counts ? '' : ', ' + MON[d.getMonth()] + ' ' + d.getDate());
+      var can = staff || r.mine;
+      var dupe = real.concat(test).some(function (o) { return o !== r && o.name.toLowerCase() === r.name.toLowerCase(); });
+      return '<div class="ans-row' + (dupe ? ' dupe' : '') + '"><span class="h2-av">' + esc(r.name.slice(0, 1)) + '</span><b>' + esc(r.name) + (dupe ? ' <span class="ans-dup">Possible Duplicate</span>' : '') + '</b><i>' + esc([r.co + (r.manual ? (r.co ? ', ' : '') + 'added by hand' : ''), when].filter(Boolean).join(' · ')) + '</i>' +
+        (can ? '<button type="button" class="btn small ans-rm' + (arm === r.k ? ' arm' : '') + '" data-ans-rm="' + esc(r.k) + '" data-ids="' + esc(r.ids.join(' ')) + '">' + icon('i-x') + (arm === r.k ? 'Tap to Remove' : 'Remove') + '</button>' : '') + '</div>';
+    };
+    box.innerHTML = '<p class="ans-sub">' + esc(DOW[dparts(x.date).dow] + ', ' + span(x.a, x.b) + (x.room ? ', ' + x.room : '')) + '</p>' +
+      '<div class="an-kpis ans-k"><div><b>' + real.length + '</b><span>Checked In</span></div>' + (test.length ? '<div><b>' + test.length + '</b><span>Test Scans</span></div>' : '') + '</div>' +
+      (real.length ? '<h3 class="wg-h">Checked In</h3><div class="ans-list">' + real.map(row).join('') + '</div>' : '<div class="an-note">' + icon('i-info') + '<span>No one is checked in to this session yet.</span></div>') +
+      (test.length ? '<h3 class="wg-h">Test Scans</h3><p class="sc-fine">Scanned before ' + esc(DOW[dparts(x.date).dow]) + ', so they aren\'t counted as attendance.</p><div class="ans-list">' + test.map(row).join('') + '</div>' : '') +
+      sendBlock(real) +
+      '<button type="button" class="btn scl-new" data-ans-go>' + icon('i-scan') + 'Check People In</button>';
+  }
+  function sendBlock(real) {
+    var q = load(ciSendKey(), []).filter(function (y) { return y.ses === sesId; })[0], ids = real.reduce(function (a, r) { return a.concat(r.ids); }, []);
+    var st = '';
+    if (q && !q.sent) st = 'Ready to send ' + q.ids.length + ' check-in' + (q.ids.length === 1 ? '' : 's') + '. It goes to Meeting Tracker on its own as soon as sending is switched on.';
+    else if (SENT) { var d = new Date(SENT.at), changed = ids.length !== SENT.n || ids.some(function (i) { return (SENT.ids || []).indexOf(i) < 0; });
+      st = 'Sent to Meeting Tracker ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + clockParts(d.getHours() * 60 + d.getMinutes()).t + clockParts(d.getHours() * 60 + d.getMinutes()).ap + (SENT.byName ? ' by ' + SENT.byName : '') + ' (' + SENT.n + (SENT.n === 1 ? ' person' : ' people') + ').' + (changed ? ' The list has changed since: send it again to update Meeting Tracker.' : ''); }
+    var label = SENT || (q && q.sent) ? 'Send Again to Meeting Tracker' : 'Send to Meeting Tracker';
+    return '<div class="ans-send"><h3 class="wg-h">Meeting Tracker</h3><p class="sc-fine">' + (real.length ? 'Check the list, remove any bad or duplicate scans, then send it. Test scans are never sent.' : 'Nothing to send yet. Check-ins count from the session\'s own day.') + '</p>' +
+      (st ? '<div class="an-note">' + icon('i-info') + '<span>' + esc(st) + '</span></div>' : '') +
+      (real.length ? '<button type="button" class="btn primary scl-new" data-ans-send' + (sending ? ' disabled' : '') + '>' + icon('i-check') + label + ' (' + real.length + ')</button>' : '') + '</div>';
+  }
+  box.addEventListener('click', function (e) {
+    if (e.target.closest('[data-ans-go]')) { checkinSheet(sesId); return; }
+    if (e.target.closest('[data-ans-send]')) {
+      var real = []; ciAll().filter(function (c) { return c.ses === sesId && ciCounts(c, x); }).forEach(function (c) { real.push(c.id); });
+      var people = {}; ciAll().filter(function (c) { return c.ses === sesId && ciCounts(c, x); }).forEach(function (c) { people[c.reg || c.name] = 1; });
+      var n = Object.keys(people).length;
+      if (!window.confirm('Send ' + n + (n === 1 ? ' person' : ' people') + ' to Meeting Tracker as attendance for ' + x.name + ' on ' + DOW[dparts(x.date).dow] + '?')) return;
+      sending = true; paint();
+      ciSendQueue(sesId, x.date, real).then(function (st) {
+        sending = false;
+        if (st === 'done') { SENT = { ses: sesId, at: Date.now(), byName: 'you', n: n, ids: real }; mxToast('Sent to Meeting Tracker'); }
+        else mxToast('Ready to send. It goes to Meeting Tracker on its own as soon as sending is switched on.');
+        paint();
+      });
+      return;
+    }
+    var b = e.target.closest('[data-ans-rm]'); if (!b) return;
+    var k = b.getAttribute('data-ans-rm');
+    if (arm !== k) { arm = k; paint(); setTimeout(function () { if (arm === k) { arm = ''; paint(); } }, 4000); return; }   /* two taps, so it can't happen by accident */
+    arm = '';
+    ciRemove(b.getAttribute('data-ids').split(' ')).then(function (st) { mxToast(st === 'done' ? 'Check-in removed' : 'Removed on this phone. It\'s removed for everyone once removing is switched on.'); paint(); });
+    paint();
+  });
+  paint(); var t = setInterval(function () { if (!el.isConnected) { clearInterval(t); return; } paint(); }, 5000);
+}
 /* Attendance Now: counts per session as check-ins come in */
 function attendanceSheet() {
   if (!PV.state) loadPreviewAttendees();
   var el = openSheet('Attendance Now', '<div class="sheet-pad an"></div>', { plain: true }), box = el.querySelector('.an'), t = null;
   function paint() {
     if (!el.isConnected) { clearInterval(t); return; }
-    var all = SYNC.all ? SYNC.all.concat(myCheckins()) : myCheckins(), n = nowAt(), byS = {}, people = {}, cos = {};
+    var all = ciAll(), n = nowAt(), byS = {}, people = {}, cos = {}, tests = {};
     var pk = function (c) { return c.reg || 'n:' + (c.name + '|' + (c.company || '')).toLowerCase(); };
-    all.forEach(function (c) { var k = pk(c); (byS[c.ses] = byS[c.ses] || {})[k] = 1; people[k] = c; });
+    all.forEach(function (c) { var k = pk(c); byS[c.ses] = byS[c.ses] || {}; if (!ciCounts(c, ciById(c.ses))) { (tests[c.ses] = tests[c.ses] || {})[k] = 1; return; } byS[c.ses][k] = 1; people[k] = c; });
     Object.keys(people).forEach(function (r) { var c = people[r], w = c.reg ? regLookup(c.reg) : null; var k = w && w.company ? w.company : c.company || ''; if (k) cos[k] = (cos[k] || 0) + 1; });
-    var ses = Object.keys(byS).map(function (id) { return { x: ciById(id), n: Object.keys(byS[id]).length }; }).filter(function (s) { return s.x; })
+    var ses = Object.keys(byS).map(function (id) { return { x: ciById(id), n: Object.keys(byS[id]).length, t: tests[id] ? Object.keys(tests[id]).length : 0 }; }).filter(function (s) { return s.x; })
       .sort(function (a, b) { return a.x.date < b.x.date ? 1 : a.x.date > b.x.date ? -1 : b.x.a - a.x.a; });
     var max = Math.max.apply(null, ses.map(function (s) { return s.n; }).concat([1]));
     var live = ses.filter(function (s) { return s.x.date === n.date && s.x.a <= n.min && s.x.b > n.min; });
@@ -6424,7 +6574,7 @@ function attendanceSheet() {
       '<div class="an-kpis"><div><b>' + Object.keys(people).length + '</b><span>People Checked In</span></div><div><b>' + ses.length + '</b><span>Sessions Scanned</span></div><div><b>' + live.reduce(function (t, s) { return t + s.n; }, 0) + '</b><span>In Sessions Now</span></div></div>' +
       (ses.length ? '<h3 class="wg-h">By Session</h3><div class="an-ses">' + ses.map(function (s) {
         var on = live.indexOf(s) >= 0;
-        return '<button type="button" class="an-row' + (on ? ' live' : '') + '" data-ci-open="' + esc(s.x.id) + '"><span class="an-t"><b>' + esc(s.x.name) + '</b><span>' + esc(DOW[dparts(s.x.date).dow].slice(0, 3) + ', ' + span(s.x.a, s.x.b) + (s.x.room ? ', ' + s.x.room : '')) + (on ? '<em><i></i>On now</em>' : '') + '</span></span><span class="an-n">' + s.n + '</span><span class="an-bar"><i style="width:' + Math.round(s.n / max * 100) + '%"></i></span></button>'; }).join('') + '</div>' : '<div class="mx-empty">' + icon('i-scan') + '<b>No check-ins yet</b><span>Open Session Check-In and scan name tags at the door.</span></div>') +
+        return '<button type="button" class="an-row' + (on ? ' live' : '') + '" data-ci-open="' + esc(s.x.id) + '"><span class="an-t"><b>' + esc(s.x.name) + '</b><span>' + esc(DOW[dparts(s.x.date).dow].slice(0, 3) + ', ' + span(s.x.a, s.x.b) + (s.x.room ? ', ' + s.x.room : '')) + (on ? '<em><i></i>On now</em>' : '') + (s.t ? '<em class="an-test">' + s.t + ' test scan' + (s.t === 1 ? '' : 's') + '</em>' : '') + '</span></span><span class="an-n">' + s.n + '</span><span class="an-bar"><i style="width:' + Math.round(s.n / max * 100) + '%"></i></span></button>'; }).join('') + '</div>' : '<div class="mx-empty">' + icon('i-scan') + '<b>No check-ins yet</b><span>Open Session Check-In and scan name tags at the door.</span></div>') +
       anStars() +
       (topCo.length ? '<h3 class="wg-h">Most Checked-In Companies</h3><div class="an-cos">' + topCo.map(function (k) { return '<div><span>' + esc(k) + '</span><b>' + cos[k] + '</b></div>'; }).join('') + '</div>' : '') +
       '<button type="button" class="btn primary scl-new" data-ci-go>' + icon('i-scan') + 'Session Check-In</button>' +
@@ -6465,7 +6615,7 @@ function attendanceSheet() {
   document.addEventListener('visibilitychange', anVis);
   pull(); var tp = setInterval(function () { if (!el.isConnected) { clearInterval(tp); document.removeEventListener('visibilitychange', anVis); return; } if (Date.now() - anAt >= relayEvery() - 1000) pull(); }, 15000);
   paint(); t = setInterval(paint, 5000);
-  el.addEventListener('click', function (e) { var b = e.target.closest('[data-ci-open]'); if (b) { checkinSheet(b.getAttribute('data-ci-open')); return; } if (e.target.closest('[data-ci-go]')) checkinSheet(); });
+  el.addEventListener('click', function (e) { var b = e.target.closest('[data-ci-open]'); if (b) { anSessionSheet(b.getAttribute('data-ci-open')); return; } if (e.target.closest('[data-ci-go]')) checkinSheet(); });
 }
 /* Works with no Wi-Fi (Jonna, Nov 27, 2026): from three weeks before a summit to its last day, the phone quietly keeps the
    floor map, the speakers' headshots and the sponsors' logos, so the agenda, map, Walk Me There, your schedule, your
