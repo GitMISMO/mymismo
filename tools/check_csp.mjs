@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = ['index.html', 'support/index.html', 'privacy/index.html', 'delete-account/index.html'];
+const PAGES = ['index.html', 'support/index.html', 'privacy/index.html', 'survey/index.html', 'delete-account/index.html'];
 let passed = 0, failed = 0;
 function ok(cond, what) { if (cond) passed++; else { failed++; console.error('FAIL: ' + what); } }
 

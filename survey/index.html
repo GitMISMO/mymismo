@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Page safety list (Content-Security-Policy, CN-243): the only places this page may load code from or send data to. tools/check_csp.mjs checks it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://rgvdi67cg27o5kcmiytcqbqnrm0hmztx.lambda-url.us-east-1.on.aws; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg?v=1">
+<link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png?v=1">
+<title>Summit Survey | MyMISMO</title>
+<style>
+/* CN-460 (Dec 11, 2026): the web page the survey emails link to. MyMISMO-branded, no sign-in, no get-the-app screen
+   (an exception to app only that Jonna approved, for this page only). Same questions, same answer route as the app. */
+:root{--ink:#0d314c;--ink2:#35566e;--ink3:#617b8e;--border:#d5dee5;--surface:#fff;--surface2:#f3f6f9;--bad:#b3261e;--pur:#5b3fb0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#eaf0f5}
+.wrap{max-width:640px;margin:0 auto;padding-bottom:40px}
+.top{padding:12px 16px;background:#0d314c;color:#fff;font-weight:800;letter-spacing:.02em}
+.hero{padding:22px 20px 20px;color:#fff;background:radial-gradient(80% 120% at 100% 0%,rgba(242,193,78,.32),transparent 60%),linear-gradient(150deg,#6a4cc4,#3d2a85 55%,#24185a)}
+.hk{display:inline-block;padding:5px 10px;border-radius:6px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.3);font-size:12.5px;font-weight:700}
+.hero h1{margin:12px 0 0;font-size:clamp(28px,7.6vw,38px);line-height:1.08}
+.hero p{margin:8px 0 0;font-size:14.5px;color:#e6defc}
+.pad{display:grid;gap:14px;padding:16px}
+fieldset.q{margin:0;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:0}
+fieldset.q[hidden]{display:none}
+legend{float:left;width:100%;padding:0;margin:0 0 12px;font-weight:700;font-size:15.5px;line-height:1.35;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+legend + *{clear:both}
+legend i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#3d2a85;color:#fff;font-size:13px}
+legend em{display:block;margin-top:2px;font-style:normal;font-weight:600;font-size:12px;color:var(--ink3)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts.col{display:grid}
+.o{padding:10px 14px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface2);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left}
+.o.on{border-color:var(--pur);background:#ece7f8;box-shadow:0 0 0 3px rgba(91,63,176,.18)}
+.o.pick{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center}
+.o.pick b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed #9fb1be;font-size:14px}
+.o.pick.on b{border:0;background:linear-gradient(135deg,#f2c14e,#e0a83c);color:#0d314c}
+.count{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--pur)}
+.rate{display:grid;gap:10px}.row{display:grid;gap:6px}.row>span{font-size:14px;font-weight:600;color:var(--ink2)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr) 1.2fr;gap:5px}
+.n{padding:9px 0;border-radius:8px;border:1.5px solid var(--border);background:var(--surface2);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.n.na{font-size:12.5px;color:var(--ink3)}.n.on{border-color:var(--pur);background:var(--pur);color:#fff}
+textarea,input[type=email]{width:100%;padding:10px 12px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface2);color:var(--ink);font:inherit;font-size:15px}
+input[type=email]{margin-top:10px}
+.draw{display:flex;align-items:center;gap:10px;font-weight:700}.draw input{width:20px;height:20px;accent-color:var(--pur)}
+.fine{margin:8px 0 0;font-size:12.5px;color:var(--ink3)}
+.problem{margin:0;padding:10px 12px;border-radius:9px;background:#fbe9e7;color:var(--bad);font-weight:600;font-size:14px}
+.problem[hidden]{display:none}
+.send{width:100%;padding:14px;border:0;border-radius:10px;font:inherit;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6a4cc4,#3d2a85);cursor:pointer}
+.send:disabled{opacity:.6}
+.msg{padding:40px 24px;text-align:center}.msg h2{font-size:30px;margin:12px 0 6px}.msg p{margin:0 auto;color:var(--ink2);max-width:34ch}
+.burst{width:84px;height:84px;border-radius:50%;display:inline-grid;place-items:center;background:radial-gradient(circle at 35% 30%,#7be3bd,#1baf7a);color:#fff;font-size:44px}
+.msg a{color:#14486e;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">MyMISMO</div>
+  <div id="app"><div class="msg"><p>Loading the survey…</p></div></div>
+</div>
+<script>
+(function () {
+  var RELAY = 'https://rgvdi67cg27o5kcmiytcqbqnrm0hmztx.lambda-url.us-east-1.on.aws';
+  var qs = new URLSearchParams(location.search), SID = (qs.get('summit') || '').trim(), K = qs.get('survey') === 'experience' ? 'experience' : qs.get('survey') === 'sessions' ? 'sessions' : '';
+  var app = document.getElementById('app');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function load(k, d) { try { var v = localStorage.getItem('mymismo-web-survey:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem('mymismo-web-survey:' + k, JSON.stringify(v)); } catch (e) {} }
+  function device() { var d = load('device', ''); if (!d) { var a = new Uint8Array(16); if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 16; i++) a[i] = Math.random() * 256 | 0; d = btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); save('device', d); } return d; }
+  function say(h, t) { app.innerHTML = '<div class="msg"><h2>' + esc(h) + '</h2><p>' + t + '</p></div>'; }
+  function rp(method, path, body) {
+    return fetch(RELAY + '/mymismo/' + path, { method: method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .catch(function () { return { ok: false, status: 0, j: {} }; });
+  }
+  if (!SID || !K) { say('This survey link isn\'t complete', 'Open the link from your email again, or open the MyMISMO app.'); return; }
+
+  /* the General Sessions list, for an older "top3" question that carries no choices (same rule as the app) */
+  function top3(agenda) {
+    var s = agenda && agenda.summits && agenda.summits[SID], list = s && s.gs && (s.gs.sessions || []);
+    return (list || []).filter(function (g) { return g.title && !g['break'] && !/lunch|break/i.test((g.kind || g.type || '') + ' ' + g.title); }).map(function (g) { return g.title; });
+  }
+  function norm(D, agenda) {
+    var o = function (x) { return typeof x === 'string' ? { id: x, t: x } : { id: String(x.id), t: String(x.t) }; };
+    D.qs = (D.qs || []).map(function (q) { q = Object.assign({}, q);
+      if (q.kind === 'yesno') q.kind = 'one';
+      if (q.kind === 'top3') { q.opts = top3(agenda); q.max = 3; }
+      if (q.opts) q.opts = q.opts.map(o);
+      if (q.rows) q.rows = q.rows.map(o);
+      if (q.kind === 'several' && !q.max) q.max = q.opts.length;
+      return q; }).filter(function (q) { return q.kind !== 'top3' || q.opts.length; });
+    return D;
+  }
+  function shown(q, a) { return !q.when || a[q.when[0]] === q.when[1]; }
+  function qHtml(q, a, n) {
+    var v = a[q.id], h = '<fieldset class="q" data-q="' + esc(q.id) + '"' + (shown(q, a) ? '' : ' hidden') + '><legend><i>' + n + '</i><span>' + esc(q.q) + (q.req ? '' : '<em>Optional</em>') + '</span></legend>';
+    if (q.kind === 'one') h += '<div class="opts">' + q.opts.map(function (o) { return '<button type="button" class="o' + (v === o.id ? ' on' : '') + '" data-one="' + esc(q.id) + '" data-v="' + esc(o.id) + '" aria-pressed="' + (v === o.id) + '">' + esc(o.t) + '</button>'; }).join('') + '</div>';
+    if (q.kind === 'top3' || q.kind === 'several') { var p = Array.isArray(v) ? v : [];
+      h += '<p class="count" data-count="' + esc(q.id) + '">' + p.length + ' of ' + q.max + ' picked</p><div class="opts col">' + q.opts.map(function (o) { var i = p.indexOf(o.id); return '<button type="button" class="o pick' + (i >= 0 ? ' on' : '') + '" data-pick="' + esc(q.id) + '" data-max="' + q.max + '" data-v="' + esc(o.id) + '" aria-pressed="' + (i >= 0) + '"><b>' + (i >= 0 ? i + 1 : '') + '</b><span>' + esc(o.t) + '</span></button>'; }).join('') + '</div>'; }
+    if (q.kind === 'rate') { var rv = v && typeof v === 'object' ? v : {};
+      h += '<div class="rate">' + q.rows.map(function (rw) { return '<div class="row"><span>' + esc(rw.t) + '</span><div class="scale">' + [1, 2, 3, 4, 5, 'NA'].map(function (x) { var on = rv[rw.id] === x; return '<button type="button" class="n' + (on ? ' on' : '') + (x === 'NA' ? ' na' : '') + '" data-rate="' + esc(q.id) + '" data-row="' + esc(rw.id) + '" data-v="' + x + '" aria-pressed="' + on + '" aria-label="' + esc(rw.t) + ': ' + (x === 'NA' ? 'Not applicable' : x) + '">' + (x === 'NA' ? 'N/A' : x) + '</button>'; }).join('') + '</div></div>'; }).join('') + '</div>'; }
+    if (q.kind === 'text') h += '<textarea data-text="' + esc(q.id) + '" rows="3" maxlength="2000" placeholder="Your answer">' + esc(v || '') + '</textarea>';
+    if (q.kind === 'draw') h += '<label class="draw"><input type="checkbox" data-draw' + (a.drawOn ? ' checked' : '') + '><span>Yes, enter me</span></label><input type="email" data-email placeholder="Your email" autocomplete="email" value="' + esc(a.drawEmail || '') + '"' + (a.drawOn ? '' : ' hidden') + '><p class="fine">Only used for the drawing, and kept apart from your answers.</p>';
+    return h + '</fieldset>';
+  }
+  function render(D, summitName) {
+    var a = load('draft:' + SID + ':' + K, {}), n = 0, keep = function () { save('draft:' + SID + ':' + K, a); };
+    document.title = D.title + ' | MyMISMO';
+    app.innerHTML = '<section class="hero"><span class="hk">' + esc(summitName) + '</span><h1>' + esc(D.title) + '</h1><p>' + esc(D.lead || '') + '</p></section>' +
+      '<div class="pad">' + D.qs.map(function (q) { return qHtml(q, a, ++n); }).join('') + '<p class="problem" hidden></p><button type="button" class="send">Send My Answers</button></div>';
+    var el = app, p = el.querySelector('.problem');
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.hasAttribute('data-one')) { var id = t.getAttribute('data-one'); a[id] = t.getAttribute('data-v');
+        el.querySelectorAll('[data-one="' + id + '"]').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        D.qs.forEach(function (q) { var f = el.querySelector('[data-q="' + q.id + '"]'); if (f) f.hidden = !shown(q, a); }); keep(); return; }
+      if (t.hasAttribute('data-pick')) { var pid = t.getAttribute('data-pick'), list = Array.isArray(a[pid]) ? a[pid] : [], v = t.getAttribute('data-v'), i = list.indexOf(v), mx = +(t.getAttribute('data-max') || 3);
+        if (i >= 0) list.splice(i, 1); else if (list.length < mx) list.push(v); else { p.hidden = false; p.textContent = 'Pick up to ' + mx + '. Tap one to take it off.'; return; }
+        p.hidden = true; a[pid] = list;
+        el.querySelectorAll('[data-pick="' + pid + '"]').forEach(function (b) { var j = list.indexOf(b.getAttribute('data-v')); b.classList.toggle('on', j >= 0); b.setAttribute('aria-pressed', j >= 0); b.querySelector('b').textContent = j >= 0 ? j + 1 : ''; });
+        el.querySelector('[data-count="' + pid + '"]').textContent = list.length + ' of ' + mx + ' picked'; keep(); return; }
+      if (t.hasAttribute('data-rate')) { var rid = t.getAttribute('data-rate'), rv = t.getAttribute('data-v'); a[rid] = a[rid] && typeof a[rid] === 'object' ? a[rid] : {}; a[rid][t.getAttribute('data-row')] = rv === 'NA' ? 'NA' : +rv;
+        t.parentNode.querySelectorAll('button').forEach(function (b) { var on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); keep(); return; }
+      if (t.classList.contains('send')) send(D, a, el, t, p);
+    });
+    el.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.hasAttribute('data-text')) { a[t.getAttribute('data-text')] = t.value; keep(); }
+      if (t.hasAttribute('data-email')) { a.drawEmail = t.value; keep(); }
+      if (t.hasAttribute('data-draw')) { a.drawOn = t.checked; el.querySelector('[data-email]').hidden = !t.checked; keep(); }
+    });
+  }
+  function send(D, a, el, btn, p) {
+    var miss = D.qs.filter(function (q) { var v = a[q.id]; return q.req && shown(q, a) && !(Array.isArray(v) ? v.length : v); });
+    if (miss.length) { p.hidden = false; p.textContent = 'Please answer question' + (miss.length > 1 ? 's ' : ' ') + miss.map(function (q) { return D.qs.indexOf(q) + 1; }).join(', ') + '.'; var f = el.querySelector('[data-q="' + miss[0].id + '"]'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (a.drawOn && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.drawEmail || '')) { p.hidden = false; p.textContent = 'Please add your email for the gift card drawing, or untick it.'; return; }
+    var answers = {}; D.qs.forEach(function (q) { var v = a[q.id]; if (q.kind === 'draw' || !shown(q, a) || v == null || v === '' || (Array.isArray(v) && !v.length)) return; answers[q.id] = typeof v === 'string' ? v.trim() : v; });
+    btn.disabled = true; p.hidden = true;
+    rp('POST', 'survey/answer', { summit: SID, survey: K, device: device(), answers: answers, drawing: a.drawOn ? a.drawEmail.trim() : '' }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok) { save('done:' + SID + ':' + K, Date.now()); try { localStorage.removeItem('mymismo-web-survey:draft:' + SID + ':' + K); } catch (e) {}
+        app.innerHTML = '<div class="msg"><span class="burst" aria-hidden="true">&#10003;</span><h2>Thank You!</h2><p>Your answers are in. MISMO reads every one as we plan the next summit.</p>' + (a.drawOn ? '<p class="fine">You\'re in the $50 gift card drawing.</p>' : '') + '<p class="fine"><a href="https://resources.mismo.org/mymismo/">Open MyMISMO</a></p></div>'; window.scrollTo(0, 0); return; }
+      p.hidden = false;
+      p.textContent = r.status === 404 ? 'The survey isn\'t taking answers yet. Please try again once it opens.' : r.status === 409 ? 'This survey is closed.' : 'Your answers couldn\'t be sent just now. They\'re kept on this page; please try again in a minute.';
+    });
+  }
+
+  Promise.all([rp('GET', 'survey/questions?summit=' + encodeURIComponent(SID)), fetch('/summit-agenda/agenda.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (x) {
+    var r = x[0], agenda = x[1], S = r.j && r.j.surveys;
+    if (!r.ok || !S || !S[K]) { say('This survey isn\'t open', 'The survey isn\'t taking answers right now. If you were sent a link, please try it again later.'); return; }
+    var nm = (r.j.name || r.j.summitName || (agenda && agenda.summits && agenda.summits[SID] && agenda.summits[SID].name) || 'MISMO Summit');
+    var D = norm({ title: S[K].title || 'Summit Survey', lead: S[K].lead || '', qs: S[K].qs }, agenda);
+    if (load('done:' + SID + ':' + K, 0)) { /* still lets them change answers: one answer per browser, sending again replaces it */ }
+    render(D, nm);
+  });
+})();
+</script>
+</body>
+</html>
