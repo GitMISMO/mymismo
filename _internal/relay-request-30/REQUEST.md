@@ -1,6 +1,6 @@
 # Relay request 30 (next, CN-446): Stop Waiting in Head to Head
 
-App side is live (index.html, `data-h2-stop`). Until the route exists the app says "Stopping a game isn't switched on yet."
+Goes in MBA Relay Request 17. App side is live (index.html, `data-h2-stop`). Until the route exists, Stop Waiting takes the game off that phone's list only (11b, Dec 11, 2026); once the route answers, the app closes the game on the relay instead, with no app change.
 
 `POST /mymismo/trivia/h2h/cancel` `{ game }` (player token, same guards as h2h/decline): only the starter (`g.a === who.id`) of a game whose
 status is `open` (waiting for an opponent, nobody matched) or `first`. Set `status: 'cancelled'`, `ended: now`; it must never match `find`
