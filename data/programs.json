@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-25T21:49:31Z",
+ "updated": "2026-12-11T21:02:54Z",
  "source": "https://www.mismo.org/standards-resources/certification",
  "programs": [
   {
@@ -37,7 +37,7 @@
     {
      "name": "Docutech",
      "slug": "docutech",
-     "logo": "https://higherlogicdownload.s3.amazonaws.com/MISMO/b0af7660-1193-44cf-ad90-4073559f7527/UploadedImages/fa_docutech-r_horz_1clr-4x.png"
+     "logo": "https://resources.mismo.org/certified/logos/docutech-logo.png"
     },
     {
      "name": "Eltropy",
@@ -67,7 +67,7 @@
     {
      "name": "NotaryHub",
      "slug": "notaryhub",
-     "logo": "https://higherlogicdownload.s3.amazonaws.com/MISMO/b0af7660-1193-44cf-ad90-4073559f7527/UploadedImages/notaryhub1.png"
+     "logo": "https://resources.mismo.org/certified/logos/notary-hub-logo.png"
     },
     {
      "name": "NotaryLive",
@@ -166,7 +166,7 @@
     {
      "name": "Docutech",
      "slug": "docutech",
-     "logo": "https://higherlogicdownload.s3.amazonaws.com/MISMO/b0af7660-1193-44cf-ad90-4073559f7527/UploadedImages/fa_docutech-r_horz_1clr-4x.png"
+     "logo": "https://resources.mismo.org/certified/logos/docutech-logo.png"
     },
     {
      "name": "ICE Mortgage Technology",
@@ -206,6 +206,11 @@
      "name": "DocMagic",
      "slug": "docmagic",
      "logo": "https://higherlogicdownload.s3.amazonaws.com/MISMO/b0af7660-1193-44cf-ad90-4073559f7527/UploadedImages/1_dm_logo_horizontal.png"
+    },
+    {
+     "name": "Docutech",
+     "slug": "docutech",
+     "logo": "https://resources.mismo.org/certified/logos/docutech-logo.png"
     },
     {
      "name": "Snapdocs",
