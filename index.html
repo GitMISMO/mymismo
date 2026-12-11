@@ -438,6 +438,8 @@ main{max-width:1240px; margin:0 auto; padding:14px 14px 28px; overflow-x:clip}
 .field{display:grid; gap:5px; margin-bottom:12px}
 .field label{font-weight:600; font-size:13.5px}
 .field input,.field textarea{border:1px solid var(--border-strong); border-radius:7px; padding:10px 12px; font:inherit; color:var(--ink); background:var(--surface); width:100%}
+/* Jonna, Dec 11, 2026: a text box only gets longer, never wider; it grows as you type */
+.field textarea{resize:vertical; max-width:100%; box-sizing:border-box; overflow-y:hidden; min-height:96px}
 .field .hint{color:var(--ink-3); font-size:12.5px}
 .ld-in{border:1px solid var(--border-strong); border-radius:7px; padding:10px 12px; font:inherit; color:var(--ink); background:var(--surface); width:100%; min-width:0}
 .codebox{font-family:var(--cond); font-size:34px; letter-spacing:.35em; text-align:center; font-weight:700; padding:10px 0 10px .35em !important}
@@ -3609,6 +3611,7 @@ function $$(sel, root) { return Array.prototype.slice.call((root || document).qu
 function icon(id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#' + id + '"/></svg>'; }
 function load(key, dflt) { try { var v = localStorage.getItem(STORE + key); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }
 function save(key, v) { try { localStorage.setItem(STORE + key, JSON.stringify(v)); } catch (e) {} }
+document.addEventListener('input', function (e) { var t = e.target; if (t && t.matches && t.matches('textarea[data-grow]')) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } });
 function drop(key) { try { localStorage.removeItem(STORE + key); } catch (e) {} }
 function initials(n) { var p = String(n || '').replace(/\([^)]*\)/g, ' ').replace(/^(dr|mr|ms|mrs)\.?\s+/i, '').split(/\s+/).filter(function (w) { return /^[A-Za-z0-9]/.test(w); }); return ((p[0] || '')[0] || '') + ((p.length > 1 ? p[p.length - 1][0] : '') || ''); }
 function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -10591,7 +10594,7 @@ function profileSheet(welcome, preview) {
     '<label class="toggle"><input type="checkbox" id="pf-listed"' + (me.listed ? ' checked' : '') + '><span><b>Show Me in the Attendee Directory</b><span>Everyone registered is listed with their name, title and company. Others signed in can see what you add below and message you. Turn this off to hide yourself.</span></span></label>' +
     '<div class="field"><label for="pf-title">Job Title</label><input id="pf-title" maxlength="120" value="' + esc(me.title) + '"></div>' +
     '<div class="field"><label for="pf-company">Company</label><input id="pf-company" maxlength="120" value="' + esc(me.company) + '"></div>' +
-    '<div class="field"><label for="pf-about">A Few Sentences About You and Your Work</label><textarea id="pf-about" rows="4" maxlength="600">' + esc(me.about) + '</textarea></div>' +
+    '<div class="field"><label for="pf-about">A Few Sentences About You and Your Work</label><textarea id="pf-about" rows="4" maxlength="600" data-grow>' + esc(me.about) + '</textarea></div>' +
     '<div class="d-h">How People Can Reach You</div>' +
     '<div class="field"><label for="pf-li">LinkedIn</label><input id="pf-li" type="url" maxlength="200" placeholder="https://www.linkedin.com/in/…" value="' + esc(me.linkedin) + '"></div>' +
     '<div class="field"><label for="pf-phone">Phone</label><input id="pf-phone" type="tel" maxlength="30" autocomplete="tel" value="' + esc(me.phone || '') + '"></div>' +
@@ -10600,6 +10603,7 @@ function profileSheet(welcome, preview) {
     '<label class="toggle"><input type="checkbox" id="pf-share"' + (me.shareLead ? ' checked' : '') + '><span><b>Share My Email with Sponsors Who Scan My Name Tag</b><span>When a sponsor scans your name tag, they get your name, title and company. Turn this on to give them your email too. Off unless you turn it on.</span></span></label>' +
     '<div id="pf-msg" role="status"></div><div class="d-actions"><button class="btn primary" type="button" id="pf-save">Save</button>' + (preview ? '' : '<button class="btn quiet" type="button" id="pf-out">Sign Out</button>') + '</div></div>';
   var el = openSheet('My Profile', h, { color: '#14486e' });
+  (function (t) { if (t) setTimeout(function () { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }, 0); })($('#pf-about', el));
   if (preview) {   /* staff preview: everything works on the screen, nothing is saved */
     $('#pf-save', el).addEventListener('click', function () { $('#pf-msg', el).innerHTML = '<div class="okmsg">Preview only: saving opens when attendee sign-in goes live.</div>'; });
     $('#pf-photo', el).addEventListener('change', function () {

@@ -2,7 +2,7 @@
    The app's own files are kept on the phone so it opens without a connection.
    The agenda and sponsor feeds are fetched fresh whenever there is a connection,
    and the last copy is used when there isn't. Pictures (headshots, logos) are kept once seen. */
-var VERSION = 'mymismo-2026-12-11c';
+var VERSION = 'mymismo-2026-12-11d';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png?v=3', 'icons/favicon.svg?v=1', 'icons/favicon-48.png?v=1', 'icons/nt-summit.png', 'icons/nt-matters.png', 'icons/nt-micdup.png', 'icons/nt-update.png', 'icons/nt-workgroup.png', '/assets/back.js'];
 
 self.addEventListener('install', function (e) {
