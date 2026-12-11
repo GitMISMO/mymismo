@@ -7611,8 +7611,15 @@ function tvH2HSheet() {
     if ((t = e.target.closest('[data-h2-play]'))) { tvsH2HGo('h2h/play', { game: t.getAttribute('data-h2-play') }); return; }
     if ((t = e.target.closest('[data-h2-resume]'))) { tvsResume(t.getAttribute('data-h2-resume'), t.getAttribute('data-vs')); return; }
     if ((t = e.target.closest('[data-h2-stop]'))) {   /* CN-446: stop waiting for an opponent; no win, loss or tie. Needs the relay's h2h/cancel route (the next relay request). */
-      if (!window.confirm('Stop waiting for an opponent? This game will be taken off your list and its Board freed.')) return;
-      tvsApi('POST', 'h2h/cancel', { game: t.getAttribute('data-h2-stop') }).then(function (r) { if (!r.ok) { mxToast(r.status === 404 ? 'Stopping a game isn\'t switched on yet. It will be soon.' : (r.j.message || 'That didn\'t go through. Try again.')); return; } mxToast('Stopped waiting'); tvsLobby(lobby()); });
+      if (!window.confirm('Stop waiting for an opponent? This game comes off your list.')) return;
+      var gid = t.getAttribute('data-h2-stop');
+      /* Jonna, Dec 11, 2026: until the relay's h2h/cancel route is live (MBA Relay Request 17), Stop Waiting takes the game
+         off this phone's list. The game itself stays open on the relay, so someone may still be matched to it later. */
+      tvsApi('POST', 'h2h/cancel', { game: gid }).then(function (r) {
+        if (!r.ok && r.status !== 404) { mxToast(r.j.message || 'That didn\'t go through. Try again.'); return; }
+        if (!r.ok) save('h2h-hidden', load('h2h-hidden', []).filter(function (x) { return x !== gid; }).concat([gid]).slice(-50));
+        mxToast('Stopped waiting'); tvsLobby(lobby());
+      });
       return;
     }
     if ((t = e.target.closest('[data-h2-decline]'))) { tvsApi('POST', 'h2h/decline', { game: t.getAttribute('data-h2-decline') }).then(function () { tvsLobby(lobby()); }); return; }
@@ -7674,7 +7681,8 @@ function tvsLobby(box) {
     if (!tvsPlayer()) { box.innerHTML = '<div class="h2-wait"><div class="h2-vs" aria-hidden="true"><span>You</span><i>VS</i><span>?</span></div><b>Take On Your Colleagues</b><p>Sign in to Trivia once, add players as Trivia contacts, and challenge them. You both play the same Board; highest score wins.</p><button type="button" class="tv-go" data-tvs-signin>' + icon('i-user') + 'Sign In to Play</button></div>'; return; }
     tvsApi('GET', 'h2h').then(function (r) {
       if (!r.ok) { box.innerHTML = '<div class="note">' + esc(r.j.message || 'Head to Head didn\'t load. Try again in a minute.') + '</div>'; return; }
-      var d = r.j, me = (tvsPlayer().me || {}).name || 'You';
+      var d = r.j, me = (tvsPlayer().me || {}).name || 'You', hid = load('h2h-hidden', []);
+      d.games = (d.games || []).filter(function (g) { return hid.indexOf(g.id) < 0; });   /* games this player stopped waiting on (Dec 11, 2026) */
       var row = function (g) {
         var act = g.state === 'your-turn' ? '<button type="button" class="h2-btn go" data-h2-play="' + esc(g.id) + '" data-vs="' + esc(g.opponent || '') + '">Play</button><button type="button" class="h2-btn" data-h2-decline="' + esc(g.id) + '">Pass</button>'
           : g.state === 'playing' ? '<button type="button" class="h2-btn go" data-h2-resume="' + esc(g.id) + '" data-vs="' + esc(g.opponent || '') + '">Keep Playing</button>'
