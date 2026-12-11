@@ -5217,11 +5217,78 @@ function c39FromRuns(runs) {
   }
   return null;
 }
-function c39Row(row) {
+function c39RowA(row) {
   var runs = c39Runs(row); if (!runs) return null;
   var a = c39FromRuns(runs); if (a) return a;
   var rev = runs.slice().reverse(); return c39FromRuns(rev);
 }
+/* Jonna, Dec 11, 2026 ("the name tag scanner is doing a TERRIBLE job"): a second, sturdier reading of each row, tried when
+   the first finds nothing. The row is cut at a local threshold (half way between the darkest and lightest nearby, so
+   uneven light doesn't matter), edges are placed between pixels, and bars and spaces are judged apart (of a digit's 5
+   bars 2 are wide, of its 4 spaces 1 is), so blur and ink spread that fatten bars and thin spaces don't throw it. Each
+   character must be about as wide as the start character. Tested on simulated phone-camera shots of printed tags. */
+function c39CharB(w, o) {
+  var bars = [w[o], w[o + 2], w[o + 4], w[o + 6], w[o + 8]], sp = [w[o + 1], w[o + 3], w[o + 5], w[o + 7]];
+  var bs = bars.slice().sort(function (a, b) { return b - a; }), ss = sp.slice().sort(function (a, b) { return b - a; });
+  if (bs[1] < bs[2] * 1.3 || ss[0] < ss[1] * 1.3) return null;
+  var bc = (bs[1] + bs[2]) / 2, sc = (ss[0] + ss[1]) / 2, out = '';
+  for (var k = 0; k < 9; k++) out += (k % 2 ? w[o + k] > sc : w[o + k] > bc) ? '1' : '0';
+  var ch = C39R[out]; return ch && /[0-9*]/.test(ch) ? ch : null;
+}
+function c39Window(row, R, most) {   /* the lowest (or highest) value within R of each point, in one pass */
+  var n = row.length, out = new Array(n), q = [], h = 0, i;
+  for (i = 0; i < n + R; i++) {
+    if (i < n) { while (q.length > h && (most ? row[q[q.length - 1]] <= row[i] : row[q[q.length - 1]] >= row[i])) q.pop(); q.push(i); }
+    var c = i - R; if (c < 0) continue;
+    while (q[h] < c - R) h++;
+    out[c] = row[q[h]];
+  }
+  return out;
+}
+function c39Edges(row) {
+  var lo = c39Window(row, 24, false), hi = c39Window(row, 24, true), e = [], prev = null, brk = false;
+  for (var i = 0; i < row.length; i++) {
+    if (hi[i] - lo[i] < 30) { if (prev !== null) brk = true; prev = null; continue; }
+    var t = (hi[i] + lo[i]) / 2, d = row[i] < t;
+    if (prev !== null && d !== prev) {
+      if (brk) { e.push(null); brk = false; }
+      var a0 = row[i - 1] - (hi[i - 1] + lo[i - 1]) / 2, a1 = row[i] - t;
+      e.push({ x: i - 1 + (a0 === a1 ? .5 : a0 / (a0 - a1)), dark: d });
+    }
+    prev = d;
+  }
+  return e;
+}
+function c39FromWidths(w) {
+  for (var i = 0; i + 9 <= w.length; i += 2) {
+    if (c39CharB(w, i) !== '*') continue;
+    var cw = 0, k; for (k = 0; k < 9; k++) cw += w[i + k];
+    var out = '', j = i + 10, ok = false;
+    while (j + 9 <= w.length) {
+      var s = 0; for (k = 0; k < 9; k++) s += w[j + k];
+      if (s < cw * .75 || s > cw * 1.3 || w[j - 1] > cw * .4) break;
+      var ch = c39CharB(w, j); if (!ch) break;
+      if (ch === '*') { ok = out.length > 0; break; }
+      out += ch; j += 10;
+    }
+    if (ok) return out;
+  }
+  return null;
+}
+function c39RowB(row) {
+  var e = c39Edges(row), segs = [], cur = [];
+  for (var i = 0; i < e.length; i++) { if (!e[i]) { if (cur.length) segs.push(cur); cur = []; continue; } cur.push(e[i]); }
+  if (cur.length) segs.push(cur);
+  for (var s = 0; s < segs.length; s++) {
+    var g = segs[s], k = 0; while (k < g.length && !g[k].dark) k++;
+    var w = []; for (var m = k + 1; m < g.length; m++) w.push(g[m].x - g[m - 1].x);
+    var a = c39FromWidths(w); if (a) return a;
+    var r = w.slice().reverse(); if (r.length % 2 === 0) r.shift();
+    a = c39FromWidths(r); if (a) return a;
+  }
+  return null;
+}
+function c39Row(row) { return c39RowA(row) || c39RowB(row); }
 /* ---------- Name Tag Scanning (Jonna, Nov 27, 2026; plan in _internal/name-tag-scanning/PLAN.md). Staff test for now:
    scan a summit name tag, see who it is from Summit HQ's attendee list (its registration number, CN-055), add a note and
    Hot / Warm / Cold, and keep it. In this test, scans stay on this phone. When it goes live, engagement conversations go
@@ -5604,7 +5671,7 @@ function scanRig(el, onCode) {
   }
   function frame() {
     if (!v.videoWidth) return;
-    var W = 960, H = Math.round(v.videoHeight * W / v.videoWidth); cv.width = W; cv.height = H; ctx.drawImage(v, 0, 0, W, H);
+    var W = Math.min(v.videoWidth, 1920), H = Math.round(v.videoHeight * W / v.videoWidth);   /* the camera's full picture: shrinking it lost thin bars (Dec 11, 2026) */ cv.width = W; cv.height = H; ctx.drawImage(v, 0, 0, W, H);
     var votes = {};
     for (var y = Math.round(H * .3); y < H * .7; y += 5) {
       var d = ctx.getImageData(0, y, W, 1).data, row = new Array(W);
@@ -5621,7 +5688,7 @@ function scanRig(el, onCode) {
     setTimeout(loop, 140);
   }
   function stop() { alive = false; if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
-  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(function (s) {
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }).then(function (s) {
     if (!alive) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
     stream = s; v.srcObject = s; v.play().catch(function () {});
     try { if ('BarcodeDetector' in window) BarcodeDetector.getSupportedFormats().then(function (f) { if (f.indexOf('code_39') >= 0) det = new BarcodeDetector({ formats: ['code_39'] }); }); } catch (e) {}
