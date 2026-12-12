@@ -1,7 +1,7 @@
 # MyMISMO's automatic checks on every change (CN-243): the page safety list (Content-Security-Policy) on every page,
 # waiting out GitHub's hourly limit, touchpoint pictures, the storage watch (no saved file over 70% of 1 MB, CN-289), and
 # the tests run again with the clock at a month-end and at Dec 31 (CN-289: tests never depend on today's date).
-# No browser and no keys needed; uses only the repository's built-in key, read only.
+# The accessibility scan uses the runner's own Chrome (CN-488); no keys needed; uses only the repository's built-in key, read only.
 name: Checks
 on:
   push:
@@ -16,6 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
+      - name: Accessibility scan in a real browser (CN-488)
+        run: |
+          mkdir -p /tmp/a11y && cd /tmp/a11y && npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core axe-core
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/a11y/node_modules CHROME_PATH="$(command -v google-chrome || command -v chromium)" node tests/test-a11y.mjs
       - name: Page safety list (Content-Security-Policy)
         run: node tools/check_csp.mjs
       - name: Waiting out GitHub's hourly limit

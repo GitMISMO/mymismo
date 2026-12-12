@@ -1,0 +1,17 @@
+{
+ "/privacy/": [
+  "meta-viewport"
+ ],
+ "/?now=2027-01-12T10:30&page=dash": [
+  "color-contrast"
+ ],
+ "/?now=2027-01-12T10:30&page=agenda": [
+  "color-contrast"
+ ],
+ "/?now=2027-01-12T10:30&page=people": [
+  "color-contrast"
+ ],
+ "/?now=2027-01-12T10:30&page=explore": [
+  "color-contrast"
+ ]
+}
