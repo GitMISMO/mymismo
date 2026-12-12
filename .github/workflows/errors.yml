@@ -1,0 +1,15 @@
+# Page errors from people's screens (CN-489): reads mymismo-data health/errors.json (written by the save relay) every hour
+# and fails when an error was seen in the last day, so the Failure Watcher names the page and message.
+name: Page errors
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  errors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/check_errors.mjs
+        env: { GH_TOKEN: '${{ secrets.MYMISMO_DATA_TOKEN || github.token }}' }

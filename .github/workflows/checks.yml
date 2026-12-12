@@ -28,6 +28,8 @@ jobs:
         run: node tests/test-touchpic.mjs
       - name: Storage watch (no saved file over 716,800 bytes)
         run: node tools/check_storage.mjs data && node tests/test-storage.mjs
+      - name: Page error report check (CN-489)
+        run: node tests/test-errors.mjs
       - name: The tests again with the clock at a month-end and at Dec 31
         run: |
           for T in 2027-01-31T23:59:30Z 2026-12-31T23:59:30Z 2028-02-29T23:59:50Z; do

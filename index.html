@@ -3585,6 +3585,25 @@ function relayFetch(url, opts) {
 }
 var STORE = 'tools:mymismo:';
 var APP_VERSION = '2026.11.25';
+/* Page errors from people's screens (CN-489): one report per kind per page load to the save relay's /mymismo/errors.
+   No personal data (emails and long numbers blanked here too); ignored while the relay answers NOT_FOUND (route not live yet). */
+(function () {
+  var sent = {}, off = false;
+  function clean(v, n) { return String(v == null ? '' : v).replace(/[^\s@]+@[^\s@]+/g, '').replace(/\d{6,}/g, '#').slice(0, n); }
+  function report(msg, src, line, col) {
+    if (off) return;
+    try {
+      msg = clean(msg, 300); src = clean(src, 200);
+      var key = msg + '|' + src + '|' + line;
+      if (!msg || sent[key]) return; sent[key] = 1;
+      relayFetch(RELAY + '/mymismo/errors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ page: clean(location.pathname, 120), msg: msg, src: src, line: +line || 0, col: +col || 0, ver: APP_VERSION }) })
+        .then(function (r) { if (r.status === 404) off = true; }, function () {});
+    } catch (e) {}
+  }
+  window.addEventListener('error', function (e) { report(e.message, e.filename, e.lineno, e.colno); });
+  window.addEventListener('unhandledrejection', function (e) { var r = e.reason; report(r && r.message ? r.message : r, '', 0, 0); });
+})();
 /* Each summit's city and time zone, by its venue, so "now" and calendar entries use the summit's clock. */
 var PLACES = [[/new orleans/i, 'America/Chicago', 'New Orleans'], [/salt lake/i, 'America/Denver', 'Salt Lake City'], [/bethesda/i, 'America/New_York', 'Bethesda'],
   [/washington/i, 'America/New_York', 'Washington'], [/arlington/i, 'America/New_York', 'Arlington']];
