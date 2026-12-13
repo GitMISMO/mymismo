@@ -6503,7 +6503,16 @@ function ciDay(at) {
   try { var o = {}; new Intl.DateTimeFormat('en-CA', { timeZone: S.zone || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(at)).forEach(function (p) { o[p.type] = p.value; }); return o.year + '-' + o.month + '-' + o.day; }
   catch (e) { return new Date(at).toISOString().slice(0, 10); }
 }
-function ciCounts(c, x) { return nowAt().test || !x || !x.date || ciDay(c.at) >= x.date; }
+/* Jonna, Dec 13, 2026: until the summit starts, every scan counts in Attendance Now, so people can see how it works while
+   testing, and anyone can clear what they tested. From the first day, scans made before their session's day are test
+   scans: listed, not counted. Test scans are never sent to Meeting Tracker either way. */
+function ciTesting() { return !!S.first && nowAt().date < S.first; }
+function ciIsTest(c) { return !!S.first && ciDay(c.at) < S.first; }
+function ciCounts(c, x) { return ciTesting() || nowAt().test || !x || !x.date || ciDay(c.at) >= x.date; }
+function ciTestIds(all) { return ciAll().filter(function (c) { return ciIsTest(c) && (all || c.mine); }).map(function (c) { return c.id; }); }
+function ciTestNote() {
+  return ciTesting() ? '<div class="an-note an-testing">' + icon('i-info') + '<span><b>Testing.</b> Until the summit starts on ' + esc(DOW[dparts(S.first).dow] + ', ' + longDate(S.first).replace(/^\w+, /, '')) + ', every scan shows here so you can see how it works. Test scans are never sent to Meeting Tracker, and you can clear yours any time.</span></div>' : '';
+}
 function ciAll() {   /* everyone's (when live) and this phone's, each once, without removed ones */
   var rm = ciRemoved(), seen = {}, out = [];
   (SYNC.all || []).concat(myCheckins().map(function (c) { var o = {}; for (var k in c) o[k] = c[k]; o.id = ciId(c); o.mine = true; return o; }))
@@ -6534,7 +6543,7 @@ function anSessionSheet(sesId) {
       return '<div class="ans-row' + (dupe ? ' dupe' : '') + '"><span class="h2-av">' + esc(r.name.slice(0, 1)) + '</span><b>' + esc(r.name) + (dupe ? ' <span class="ans-dup">Possible Duplicate</span>' : '') + '</b><i>' + esc([r.co + (r.manual ? (r.co ? ', ' : '') + 'added by hand' : ''), when].filter(Boolean).join(' · ')) + '</i>' +
         (can ? '<button type="button" class="btn small ans-rm' + (arm === r.k ? ' arm' : '') + '" data-ans-rm="' + esc(r.k) + '" data-ids="' + esc(r.ids.join(' ')) + '">' + icon('i-x') + (arm === r.k ? 'Tap to Remove' : 'Remove') + '</button>' : '') + '</div>';
     };
-    box.innerHTML = '<p class="ans-sub">' + esc(DOW[dparts(x.date).dow] + ', ' + span(x.a, x.b) + (x.room ? ', ' + x.room : '')) + '</p>' +
+    box.innerHTML = '<p class="ans-sub">' + esc(DOW[dparts(x.date).dow] + ', ' + span(x.a, x.b) + (x.room ? ', ' + x.room : '')) + '</p>' + ciTestNote() +
       '<div class="an-kpis ans-k"><div><b>' + real.length + '</b><span>Checked In</span></div>' + (test.length ? '<div><b>' + test.length + '</b><span>Test Scans</span></div>' : '') + '</div>' +
       (real.length ? '<h3 class="wg-h">Checked In</h3><div class="ans-list">' + real.map(row).join('') + '</div>' : '<div class="an-note">' + icon('i-info') + '<span>No one is checked in to this session yet.</span></div>') +
       (test.length ? '<h3 class="wg-h">Test Scans</h3><p class="sc-fine">Scanned before ' + esc(DOW[dparts(x.date).dow]) + ', so they aren\'t counted as attendance.</p><div class="ans-list">' + test.map(row).join('') + '</div>' : '') +
@@ -6548,6 +6557,7 @@ function anSessionSheet(sesId) {
     else if (SENT) { var d = new Date(SENT.at), changed = ids.length !== SENT.n || ids.some(function (i) { return (SENT.ids || []).indexOf(i) < 0; });
       st = 'Sent to Meeting Tracker ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + clockParts(d.getHours() * 60 + d.getMinutes()).t + clockParts(d.getHours() * 60 + d.getMinutes()).ap + (SENT.byName ? ' by ' + SENT.byName : '') + ' (' + SENT.n + (SENT.n === 1 ? ' person' : ' people') + ').' + (changed ? ' The list has changed since: send it again to update Meeting Tracker.' : ''); }
     var label = SENT || (q && q.sent) ? 'Send Again to Meeting Tracker' : 'Send to Meeting Tracker';
+    if (!nowAt().test && nowAt().date < x.date) return '<div class="ans-send"><h3 class="wg-h">Meeting Tracker</h3><p class="sc-fine">Sending opens on ' + esc(DOW[dparts(x.date).dow]) + ', the session\'s day. Test scans are never sent.</p></div>';
     return '<div class="ans-send"><h3 class="wg-h">Meeting Tracker</h3><p class="sc-fine">' + (real.length ? 'Check the list, remove any bad or duplicate scans, then send it. Test scans are never sent.' : 'Nothing to send yet. Check-ins count from the session\'s own day.') + '</p>' +
       (st ? '<div class="an-note">' + icon('i-info') + '<span>' + esc(st) + '</span></div>' : '') +
       (real.length ? '<button type="button" class="btn primary scl-new" data-ans-send' + (sending ? ' disabled' : '') + '>' + icon('i-check') + label + ' (' + real.length + ')</button>' : '') + '</div>';
@@ -6593,6 +6603,7 @@ function attendanceSheet() {
     var live = ses.filter(function (s) { return s.x.date === n.date && s.x.a <= n.min && s.x.b > n.min; });
     var topCo = Object.keys(cos).sort(function (a, b) { return cos[b] - cos[a] || a.localeCompare(b); }).slice(0, 5);
     box.innerHTML = (SYNC.all ? '<div class="an-note">' + icon('i-info') + '<span><b>Live.</b> Everyone\'s check-ins, updated every couple of minutes; this phone\'s show right away.</span></div>' : '<div class="an-note">' + icon('i-info') + '<span><b>Staff test.</b> These are this phone\'s check-ins. When check-in goes live, everyone\'s show here the moment they\'re scanned.</span></div>') +
+      ciTestNote() +
       '<div class="an-kpis"><div><b>' + Object.keys(people).length + '</b><span>People Checked In</span></div><div><b>' + ses.length + '</b><span>Sessions Scanned</span></div><div><b>' + live.reduce(function (t, s) { return t + s.n; }, 0) + '</b><span>In Sessions Now</span></div></div>' +
       (ses.length ? '<h3 class="wg-h">By Session</h3><div class="an-ses">' + ses.map(function (s) {
         var on = live.indexOf(s) >= 0;
@@ -6601,7 +6612,7 @@ function attendanceSheet() {
       (topCo.length ? '<h3 class="wg-h">Most Checked-In Companies</h3><div class="an-cos">' + topCo.map(function (k) { return '<div><span>' + esc(k) + '</span><b>' + cos[k] + '</b></div>'; }).join('') + '</div>' : '') +
       '<button type="button" class="btn primary scl-new" data-ci-go>' + icon('i-scan') + 'Session Check-In</button>' +
       /* Jonna, Dec 5, 2026: staff testing can clear this phone's test check-ins (two taps, so it can't happen by accident) */
-      (!SYNC.all && myCheckins().length ? '<button type="button" class="btn an-clear" data-an-clear>' + icon('i-x') + (clearArm ? 'Tap Again to Clear ' + myCheckins().length + ' Test Check-In' + (myCheckins().length === 1 ? '' : 's') : 'Clear Test Check-Ins') + '</button>' : '');
+      (clearIds().length ? '<button type="button" class="btn an-clear" data-an-clear>' + icon('i-x') + (clearArm ? 'Tap Again to Clear ' + clearIds().length + ' Test Scan' + (clearIds().length === 1 ? '' : 's') : (scanRole() === 'staff' ? 'Clear All Test Scans' : 'Clear My Test Scans') + ' (' + clearIds().length + ')') + '</button>' : '');
   }
   /* Jonna, Dec 8, 2026: starred sessions, most and least (relay request 29); left out until the relay part is live */
   var STARS = null;
@@ -6623,9 +6634,10 @@ function attendanceSheet() {
   }
   pullStars(); var ts = setInterval(function () { if (!el.isConnected) { clearInterval(ts); return; } pullStars(); }, 300000);
   var clearArm = 0;
+  function clearIds() { return ciTestIds(scanRole() === 'staff'); }   /* staff clear everyone's test scans, others their own */
   box.addEventListener('click', function (e) {
     if (!e.target.closest('[data-an-clear]')) return;
-    if (clearArm && Date.now() - clearArm < 5000) { drop(checkinsKey()); clearArm = 0; paint(); mxToast('Test check-ins cleared from this phone'); return; }
+    if (clearArm && Date.now() - clearArm < 5000) { var ids = clearIds(); clearArm = 0; ciRemove(ids).then(function (st) { mxToast(st === 'done' ? 'Test scans cleared' : 'Cleared on this phone. They\'re cleared for everyone once removing is switched on.'); paint(); }); paint(); return; }
     clearArm = Date.now(); paint(); setTimeout(function () { if (clearArm && Date.now() - clearArm >= 5000) { clearArm = 0; if (el.isConnected) paint(); } }, 5100);
   });
   /* everyone's check-ins when the relay part is live (relay request 17) */
@@ -10620,8 +10632,14 @@ function profileSheet(welcome, preview) {
     '<div class="field"><label for="pf-web">Website</label><input id="pf-web" type="url" maxlength="200" placeholder="https://" value="' + esc(me.website || '') + '"></div>' +
     '<label class="toggle"><input type="checkbox" id="pf-email"' + (me.showEmail ? ' checked' : '') + '><span><b>Show My Email</b><span>' + esc(me.email || '') + ' shows on your card for people signed in. Off unless you turn it on.</span></span></label>' +
     '<label class="toggle"><input type="checkbox" id="pf-share"' + (me.shareLead ? ' checked' : '') + '><span><b>Share My Email with Sponsors Who Scan My Name Tag</b><span>When a sponsor scans your name tag, they get your name, title and company. Turn this on to give them your email too. Off unless you turn it on.</span></span></label>' +
-    '<div id="pf-msg" role="status"></div><div class="d-actions"><button class="btn primary" type="button" id="pf-save">Save</button>' + (preview ? '' : '<button class="btn quiet" type="button" id="pf-out">Sign Out</button>') + '</div></div>';
+    '<div id="pf-msg" role="status"></div><div class="d-actions"><button class="btn primary" type="button" id="pf-save">Save</button><button class="btn quiet" type="button" id="pf-peek">' + icon('i-user') + 'See How Others See Me</button>' + (preview ? '' : '<button class="btn quiet" type="button" id="pf-out">Sign Out</button>') + '</div></div>';
   var el = openSheet('My Profile', h, { color: '#14486e' });
+  /* Jonna, Dec 13, 2026: see your card exactly as other attendees see it, with what's typed here now (saved or not) */
+  $('#pf-peek', el).addEventListener('click', function () {
+    var v = function (id) { var x = $('#' + id, el); return x ? x.value.trim() : ''; }, ck = $('#pf-email', el);
+    attendeeSheet(me.id || 'me', { id: me.id || 'me', name: me.name || 'You', title: v('pf-title'), company: v('pf-company'), about: v('pf-about'), linkedin: v('pf-li'), phone: v('pf-phone'), website: v('pf-web'),
+      email: ck && ck.checked ? (me.email || '') : '', photo: me.photo, hasPhoto: me.hasPhoto, joined: true });
+  });
   (function (t) { if (t) setTimeout(function () { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }, 0); })($('#pf-about', el));
   if (preview) {   /* staff preview: everything works on the screen, nothing is saved */
     $('#pf-save', el).addEventListener('click', function () { $('#pf-msg', el).innerHTML = '<div class="okmsg">Preview only: saving opens when attendee sign-in goes live.</div>'; });
@@ -10664,9 +10682,9 @@ function loadPeople() {
     if (S.page === 'people') renderPage('people');
   });
 }
-function attendeeSheet(id) {
-  var p = A.people.filter(function (x) { return x.id === id; })[0] || (threadWith(id) || {}).with; if (!p) return;
-  var blocked = A.me && A.me.blocked && A.me.blocked.indexOf(id) >= 0;
+function attendeeSheet(id, prev) {
+  var p = prev || A.people.filter(function (x) { return x.id === id; })[0] || (threadWith(id) || {}).with; if (!p) return;
+  var blocked = !prev && A.me && A.me.blocked && A.me.blocked.indexOf(id) >= 0;
   var contact = [p.email ? '<a class="ct" href="mailto:' + esc(p.email) + '">' + icon('i-mail') + '<span>' + esc(p.email) + '</span></a>' : '',
     p.phone ? '<a class="ct" href="tel:' + esc(p.phone.replace(/[^+0-9]/g, '')) + '">' + icon('i-chat') + '<span>' + esc(p.phone) + '</span></a>' : '',
     p.linkedin ? '<a class="ct" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener">' + icon('i-link') + '<span>LinkedIn</span></a>' : '',
@@ -10675,10 +10693,11 @@ function attendeeSheet(id) {
     (p.about ? '<div class="d-h" style="margin-top:0">About ' + esc(String(p.name || '').split(' ')[0]) + '</div><div class="d-desc" style="margin-top:0">' + esc(p.about) + '</div>' : '') +
     (contact ? '<div class="d-h">Contact</div><div class="cts">' + contact + '</div>' : '') +
     (p.joined === false ? '<p class="att-note">' + esc(p.name.split(' ')[0]) + ' hasn\'t signed in to MyMISMO yet. A message waits for them until they do.</p>' : '') +
+    (prev ? '<div class="an-note" style="margin-top:14px">' + icon('i-info') + '<span><b>This is how other attendees see you.</b> ' + (p.title || p.company || p.about || p.linkedin || p.phone || p.website || p.email ? 'Anything you leave blank doesn\'t show.' : 'Fill in My Profile so people know who you are.') + ' Save My Profile to keep changes.</span></div></div>' :
     '<div class="d-actions" style="margin-top:14px">' + (blocked ? '' : '<button type="button" class="btn primary" data-chat="' + esc(id) + '">' + icon('i-chat') + 'Message</button>') +
     '<button type="button" class="btn quiet" data-block="' + esc(id) + '" data-on="' + (blocked ? '0' : '1') + '">' + (blocked ? 'Unblock' : 'Block') + '</button>' +
-    '<button type="button" class="btn quiet" data-report="' + esc(id) + '">' + icon('i-file') + 'Report</button></div></div>';
-  var el = openSheet(p.name, h, { color: '#14486e' }); watchPhotos(el);
+    '<button type="button" class="btn quiet" data-report="' + esc(id) + '">' + icon('i-file') + 'Report</button></div></div>');
+  var el = openSheet(prev ? 'How Others See You' : p.name, h, { color: '#14486e' }); watchPhotos(el);
 }
 /* App Store rule 1.2: anyone can report another attendee to the MISMO team */
 function reportSheet(id) {
