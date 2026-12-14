@@ -1,7 +1,6 @@
 {
  "_blocked": {
   "enotaryoncall.com": 1796936683,
-  "fico.com": 1796936704,
   "notarylaunchpad.com": 1796936691,
   "sagentlending.com": 1796505639,
   "wolterskluwer.com": 1797170664
@@ -11,7 +10,9 @@
   "nationalww2museum.org": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
   "neworleans.com-french-quarter": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
   "neworleans.com-frenchmen-street": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
-  "sagent.com": "Jonna's phone screenshot of sagent.com, Dec 13, 2026 (the site turns the picture job away)"
+  "sagent.com": "Jonna's phone screenshot of sagent.com, Dec 13, 2026 (the site turns the picture job away)",
+  "fico.com": "Jonna's phone screenshot, Dec 13, 2026 (the site turns the picture job away)",
+  "dmatter.com": "Jonna's phone screenshot, Dec 13, 2026 (the job's picture had a cookie bar and chat box)"
  },
  "_ours": {
   "acmeoyster.com": 1,
@@ -30,7 +31,6 @@
   "comperelapin.com": 1,
   "cotality.com": 1,
   "crittora.com": 1,
-  "dmatter.com": 1,
   "docmagic.com": 1,
   "docusign.com": 1,
   "docutech.com": 1,
@@ -101,7 +101,7 @@
  "comperelapin.com": 1797057939,
  "cotality.com": 1797057867,
  "crittora.com": 1797057528,
- "dmatter.com": 1797139065,
+ "dmatter.com": 1797220197,
  "docmagic.com": 1797057670,
  "docusign.com": 1797057614,
  "docutech.com": 1797057474,
@@ -115,13 +115,13 @@
  "guidehouse.com": 1797057604,
  "herbsaint.com": 1797057918,
  "icemortgagetechnology.com": 1797057455,
- "lendersone.com": 1797139073,
+ "lendersone.com": 0,
  "lukeneworleans.com": 1797057904,
  "magazinestreet.com": 1797058092,
  "mismo-link": 1797058099,
  "mothersrestaurant.net": 1797057910,
  "nationalww2museum.org": 1795710130,
- "ncino.com": 1797195866,
+ "ncino.com": 0,
  "neworleans.com": 1797058076,
  "neworleans.com-french-quarter": 1795710130,
  "neworleans.com-frenchmen-street": 1795710130,
@@ -136,19 +136,19 @@
  "onenotary.us": 1797057651,
  "onlinenotarycenter.com": 1797057597,
  "optimalblue.com": 1797057807,
- "pandadoc.com": 1797195839,
+ "pandadoc.com": 0,
  "pecherestaurant.com": 1797057947,
  "phoenixoutcomes.com": 1797057629,
  "pronotary.com": 1797057661,
  "qualia.com": 1797057741,
  "remotenotarez.com": 1797057709,
  "rocketclose.com": 1797057497,
- "securedsigning.com": 1797109422,
+ "securedsigning.com": 0,
  "shop.cafedumonde.com": 1797058040,
  "signix.com": 1797057505,
  "simplifile.com": 1797057556,
  "simplysecuresign.com": 1797057512,
- "snapdocs.com": 1797057716,
+ "snapdocs.com": 0,
  "stavvy.com": 1797057621,
  "stellaripl.com": 1797057756,
  "take3tech.com": 1797057562,
@@ -159,5 +159,6 @@
  "vianteye.com": 1797057549,
  "willajean.com": 1797057963,
  "xactus.com": 1797057800,
- "sagent.com": 1797215185
+ "sagent.com": 1797215185,
+ "fico.com": 1797220197
 }

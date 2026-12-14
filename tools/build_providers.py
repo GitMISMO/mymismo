@@ -141,22 +141,37 @@ _PW = {}
 CLOSE_POPUPS = r"""
 () => {
   const vw = innerWidth, vh = innerHeight;
-  const words = /^(close|dismiss|no thanks|not now|maybe later|reject all|decline|deny|only necessary|necessary only|continue without accepting|×|✕|x)$/i;
-  for (const el of document.querySelectorAll('button, [role=button], [aria-label]:not(a[href])')) {
-    const t = (el.getAttribute('aria-label') || el.textContent || '').trim();
+  /* Jonna, Dec 13, 2026: Dark Matter's picture still had its cookie bar, a chat box and the page dimmed behind them.
+     Cookie tools often live in shadow roots, so every root is searched; the most private choice is pressed when there is one. */
+  const roots = [document];
+  for (let i = 0; i < roots.length && i < 400; i++) for (const el of roots[i].querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
+  const all = sel => roots.flatMap(r => [...r.querySelectorAll(sel)]);
+  const words = /^(close|dismiss|no thanks|not now|maybe later|reject|reject all|reject all cookies|reject cookies|decline|decline all|deny|deny all|only necessary|necessary only|strictly necessary only|use necessary cookies only|essential only|only essential|accept essentials only|continue without accepting|×|✕|x)$/i;
+  for (const el of all('button, [role=button], [aria-label]:not(a[href]), a[role=button]')) {
+    const t = (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ');
     const r = el.getBoundingClientRect();
     if (r.width && r.height && words.test(t)) { try { el.click(); } catch (e) {} }
   }
-  /* anything still floating over the page (a dialog, a cookie bar, a chat bubble, a sign-up box) is taken away */
-  for (const el of document.querySelectorAll('body *')) {
-    const cs = getComputedStyle(el);
-    if (cs.position !== 'fixed' && cs.position !== 'sticky' && el.getAttribute('role') !== 'dialog' && el.getAttribute('aria-modal') !== 'true') continue;
-    const r = el.getBoundingClientRect(), tag = el.tagName;
-    if (tag === 'HEADER' || tag === 'NAV' || el.closest('header, nav')) continue;           /* keep the site's own menu bar */
-    if (r.top <= 2 && r.height < vh * 0.2 && r.width > vw * 0.8 && !/cookie|consent|banner|alert|notice|promo/i.test(el.className + ' ' + el.id)) continue;
+  const tool = /onetrust|cookie|consent|gdpr|usercentrics|truste|osano|cookiebot|cky-|termly|iubenda|didomi|qc-cmp|hs-banner|hubspot-messages|drift|intercom|livechat|zendesk|qualified|chat-?widget|chatbot|tidio|crisp|olark|hs-web-interactives|ot-sdk/i;
+  /* anything still floating over the page (a dialog, a cookie bar, a chat bubble, a sign-up box, a dimming layer) is taken away */
+  for (const el of all('*')) {
+    if (!el.isConnected) continue;
+    const cs = getComputedStyle(el), tag = el.tagName, r = el.getBoundingClientRect();
+    const named = tool.test((typeof el.className === 'string' ? el.className : '') + ' ' + el.id + ' ' + tag);
+    const floating = cs.position === 'fixed' || cs.position === 'sticky' || el.getAttribute('role') === 'dialog' || el.getAttribute('aria-modal') === 'true';
+    if (!floating && !(named && tag !== 'HTML' && tag !== 'BODY' && r.height < vh)) continue;
+    if (!named && (tag === 'HEADER' || tag === 'NAV' || el.closest('header, nav'))) continue;    /* keep the site's own menu bar */
+    if (!named && r.top <= 2 && r.height < vh * 0.2 && r.width > vw * 0.8 && !/cookie|consent|banner|alert|notice|promo/i.test((typeof el.className === 'string' ? el.className : '') + ' ' + el.id)) continue;
     el.remove();
   }
-  for (const el of [document.documentElement, document.body]) { el.style.overflow = 'auto'; el.style.filter = 'none'; }
+  /* a cookie notice that isn't floating: the box holding the words, if it sits low on the page */
+  for (const el of all('div, section, aside, form')) {
+    if (!el.isConnected || el.children.length > 40) continue;
+    const t = (el.textContent || '').replace(/\s+/g, ' ');
+    if (t.length < 600 && /we use cookies|this (web)?site uses cookies|cookie (policy|settings|preferences)|manage cookies|accept all cookies|allow all/i.test(t) && el.getBoundingClientRect().top > vh * 0.45) el.remove();
+  }
+  for (const f of all('iframe')) { const r = f.getBoundingClientRect(); if (r.width < 520 && r.top > vh * 0.4) f.remove(); }   /* chat boxes */
+  for (const el of [document.documentElement, document.body]) { el.style.overflow = 'auto'; el.style.filter = 'none'; el.style.opacity = '1'; }
   window.scrollTo(0, 0);
 }
 """
