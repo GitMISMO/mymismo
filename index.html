@@ -5772,13 +5772,25 @@ function ciSessions() {
 function ciById(id) { var l = ciSessions(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; var x = sessionById(id); return x ? { id: x.id, name: x.title, room: x.room || '', date: x.date, a: x.a, b: x.b } : null; }
 function checkinDefault() {
   var n = nowAt(), list = ciSessions().filter(function (x) { return x.date === n.date && x.b > n.min; }).sort(function (a, b) { return a.a - b.a; });
-  return list.filter(function (x) { return x.a <= n.min + 15; })[0] || list[0] || ciSessions().slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.a - b.a; })[0] || null;
+  /* a facilitator's own session, on now or next today, comes first, so most people never need to pick (Jonna, Dec 14, 2026) */
+  var me = (typeof staffSession === 'function' && staffSession() || {}).name || '', mine = me ? list.filter(function (x) { return x.fac && rkey(x.fac) === rkey(me); }) : [];
+  return mine.filter(function (x) { return x.a <= n.min + 15; })[0] || list.filter(function (x) { return x.a <= n.min + 15; })[0] || mine[0] || list[0] || ciSessions().slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.a - b.a; })[0] || null;
 }
 /* ---------- One scanner, by role (Jonna, Nov 27, 2026). The camera stays open; the mode at the top decides what a scan
    does. Staff: Workgroup Check-In, Who I Met, Log a Touchpoint. Facilitators: Workgroup Check-In, Who I Met. Sponsors
    (when the relay part is live): their leads. ---------- */
 var SCAN_MODES = { checkin: 'Check-In', met: 'Who I Met', touch: 'Touchpoint' };
 function scanModes() { var r = scanRole(); return r === 'staff' ? ['checkin', 'met', 'touch'] : r === 'facilitator' ? ['checkin', 'met'] : r === 'helper' ? ['checkin'] : r === 'attendee' ? ['met'] : []; }
+/* keeps the screen on while el is open (the Screen Wake Lock: Android Chrome, and iPhone on iOS 18.4 and later); taken again
+   when the app comes back to the front, let go when el closes */
+function keepAwake(el) {
+  if (!('wakeLock' in navigator)) return;
+  var lock = null;
+  function get() { if (!el.isConnected || document.visibilityState !== 'visible' || lock) return; navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }, function () {}); }
+  function vis() { if (!el.isConnected) { document.removeEventListener('visibilitychange', vis); if (lock) lock.release(); return; } get(); }
+  document.addEventListener('visibilitychange', vis); get();
+  var t = setInterval(function () { if (!el.isConnected) { clearInterval(t); document.removeEventListener('visibilitychange', vis); if (lock) { lock.release(); lock = null; } } }, 2000);
+}
 function scanHub(sid, mode0) {
   var modes = scanModes(); if (!modes.length) return;
   var att = scanRole() === 'attendee';
@@ -5789,7 +5801,7 @@ function scanHub(sid, mode0) {
   if (x) { var twin = ciSessions().filter(function (y) { return y.id !== x.id && y.date === x.date && y.a === x.a && rkey(y.room) === rkey(x.room); })[0]; if (CIS.list.length && twin) x = twin; }
   var hp = scanRole() === 'helper' ? helperPass() : null;
   if (hp) { x = ciById(hp.ses) || x; }
-  var ses = hp ? hp.ses : x ? x.id : '', popT = null, rig = null, paused = false;
+  var ses = hp ? hp.ses : x ? x.id : '', sesAt = Date.now(), popT = null, rig = null, paused = false;
   var el = openSheet(hp ? 'Check People In' : 'Scan Name Tags', '<div class="scx ci">' +
     (modes.length < 2 ? '' : '<div class="hub-modes seg" role="tablist" aria-label="What a scan does">' + modes.map(function (m) { return '<button type="button" role="tab" data-hub-mode="' + m + '" aria-selected="' + (m === mode) + '">' + icon(m === 'checkin' ? 'i-check' : m === 'met' ? 'i-people' : 'i-handshake') + SCAN_MODES[m] + '</button>'; }).join('') + '</div>') +
     '<div class="ci-top"></div>' +
@@ -5889,10 +5901,27 @@ function scanHub(sid, mode0) {
     pk.addEventListener('click', function (e) {
       var t;
       if ((t = e.target.closest('[data-psd]'))) { draw(t.getAttribute('data-psd')); return; }
-      if ((t = e.target.closest('[data-ps]'))) { ses = t.getAttribute('data-ps'); closeSheet(); top(); paint(); }
+      if ((t = e.target.closest('[data-ps]'))) {
+        var was = ses, since = sesAt; ses = t.getAttribute('data-ps'); sesAt = Date.now(); closeSheet(); top(); paint();
+        /* Jonna, Dec 14, 2026: picked the wrong session by mistake? The check-ins scanned since picking it can move over */
+        var moved = was && was !== ses ? myCheckins().filter(function (c) { return c.ses === was && c.at >= since; }) : [];
+        var wx = ciById(was), nx = ciById(ses);
+        if (moved.length && wx && nx && window.confirm('Move the ' + moved.length + (moved.length === 1 ? ' check-in' : ' check-ins') + ' you scanned in ' + wx.name + ' to ' + nx.name + '?')) {
+          var keep = [], drop = [], adds = [], mv = moved.map(ciId);
+          myCheckins().forEach(function (c) {
+            if (mv.indexOf(ciId(c)) < 0) { keep.push(c); return; }
+            var n2 = {}; for (var k in c) n2[k] = c[k]; n2.ses = ses; n2.at = c.at + 1; n2.sent = false; adds.push(n2);
+            if (c.sent) drop.push(ciId(c));   /* already sent: taken out through removal, like Remove */
+          });
+          save(checkinsKey(), adds.concat(keep));
+          if (drop.length) ciRemove(drop);
+          scanSync(); paint(); mxToast('Moved to ' + nx.name);
+        }
+      }
     });
   }
   top(); lower(); rig = scanRig(el, onCode);
+  keepAwake(el);   /* Jonna, Dec 14, 2026: the phone shouldn't sleep while someone is checking people in with a handheld */
   /* a handheld Bluetooth scanner types the number and presses Enter (Jonna, Nov 27, 2026); typing in a field is left alone */
   var kb = '', kbAt = 0, kbT = 0;
   /* Jonna, Dec 14, 2026: show what the handheld sent, so it's plain whether the phone is getting it; a scanner set to send
