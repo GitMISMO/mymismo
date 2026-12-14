@@ -5677,6 +5677,9 @@ function testBadge() {
     (n ? '<p class="sc-fine">Your ' + esc(S.summit ? S.summit.name : 'summit') + ' registration number, the same barcode your name tag will have. Hold this up to another phone\'s scanner.</p>'
       : '<div class="field"><label for="tb-n">Badge Number</label><input id="tb-n" inputmode="numeric" maxlength="10" placeholder="The number under a name tag\'s barcode"></div><p class="sc-fine">Your registration number shows here once you\'re registered for the summit in Aptify (it comes over each morning). Until then, type the number from any name tag to test the scanner.</p>') +
     '</div>', { plain: true });
+  /* Jonna, Dec 14, 2026: a handheld scanner paired with this phone typed into My Badge and closed it; its Enter is ignored here */
+  function tbKey(e) { if (!el.isConnected) { document.removeEventListener('keydown', tbKey, true); return; } if (el === topSheet() && e.key === 'Enter' && e.target === document.body) e.preventDefault(); }
+  document.addEventListener('keydown', tbKey, true);
   var inp = el.querySelector('#tb-n');
   if (inp) inp.addEventListener('input', function () { var v = inp.value.replace(/\D/g, ''); el.querySelector('.tbg-code').innerHTML = v ? c39Svg(v) : ''; el.querySelector('.tbg-n').textContent = v; });
 }
@@ -5891,14 +5894,18 @@ function scanHub(sid, mode0) {
   }
   top(); lower(); rig = scanRig(el, onCode);
   /* a handheld Bluetooth scanner types the number and presses Enter (Jonna, Nov 27, 2026); typing in a field is left alone */
-  var kb = '', kbAt = 0;
+  var kb = '', kbAt = 0, kbT = 0;
+  /* Jonna, Dec 14, 2026: show what the handheld sent, so it's plain whether the phone is getting it; a scanner set to send
+     no Enter after the number still works (the number is taken once it stops typing) */
+  function kbShow(t) { var n = el.querySelector('.sc-hand'); if (!n) { n = document.createElement('p'); n.className = 'sc-fine sc-hand'; var f = el.querySelector('.sc-fine'); (f ? f.parentNode : el).insertBefore(n, f ? f.nextSibling : null); } n.textContent = t; }
+  function kbTake() { clearTimeout(kbT); if (kb.length < 5) { kb = ''; return; } var code = kb; kb = ''; kbShow('Handheld scanner read ' + code + '.'); onCode(code); }
   function onKey(e) {
     if (!el.isConnected) { document.removeEventListener('keydown', onKey, true); return; }
     if (el !== topSheet()) return;
     var tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
-    var now = Date.now(); if (now - kbAt > 300) kb = ''; kbAt = now;
-    if (/^[0-9]$/.test(e.key)) { kb += e.key; e.preventDefault(); return; }
-    if ((e.key === 'Enter' || e.key === 'Tab') && kb.length >= 5) { var code = kb; kb = ''; e.preventDefault(); onCode(code); }
+    var now = Date.now(), last = kbAt;
+    if (/^[0-9]$/.test(e.key)) { if (now - last > 300) kb = ''; kbAt = now; kb += e.key; e.preventDefault(); clearTimeout(kbT); kbT = setTimeout(kbTake, 350); return; }
+    if ((e.key === 'Enter' || e.key === 'Tab') && now - last < 400) { e.preventDefault(); if (kb.length >= 5) kbTake(); }   /* a scanner's Enter never presses a button on the screen */
   }
   document.addEventListener('keydown', onKey, true);
   var rp = setInterval(function () { if (!el.isConnected) { clearInterval(rp); return; } paint(); }, 3000);
