@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- 2026-12-14e: Handheld scanner works the same on iPhone and Android: the hidden box is taken back on every tap, a one-tap line shows if it ever loses focus, a ready line shows the scanner version, and anything the handheld sends that isn't a badge number is shown on screen.
+
 - 2026-12-14d: Handheld scanner: the scanner screen keeps an invisible box ready (no on-screen keyboard) that catches what the handheld types, for phones that only pass a handheld's typing to a focused box.
 
 - 2026-12-14c: Check-In scanner keeps the phone awake while it's open, so a handheld scanner never misses scans to sleep. Picking a different session offers to move the check-ins just scanned to it. The scanner opens on a facilitator's own session when it's on now or next.

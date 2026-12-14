@@ -2086,6 +2086,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .sc-snd{position:absolute; right:12px; top:12px; z-index:2; display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border-radius:9px; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); color:#fff; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer} .sc-snd svg{width:16px; height:16px} .sc-snd[aria-pressed="false"]{opacity:.7}
 .sc-pad{display:grid; gap:12px; color:#fff}
 .sc-acts{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px} .sc-acts .btn{display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; font-size:12.5px; font-weight:700; background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.2)} .sc-acts svg{width:22px; height:22px}
+.sc-sheet .sc-ready{display:block; width:100%; text-align:center; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.35); border-radius:5px; padding:9px 10px; margin:6px 0; font:inherit; font-size:13px; color:#fff; cursor:pointer}
 .sc-fine{margin:0; font-size:12.5px; color:var(--ink-3); line-height:1.45} .sc-sheet .sc-fine{color:rgba(255,255,255,.6)}
 .ld-top{display:flex; gap:14px; align-items:center; padding:20px 16px; background:linear-gradient(135deg, #14486e, #0d314c); color:#fff}
 .ld-top .avatar{width:64px; height:64px; flex:none} .ld-top div{display:grid; gap:3px} .ld-top b{font-size:20px; line-height:1.15} .ld-top span{font-size:14px; color:#cfe3f1} .ld-top i{font-style:normal; font-size:12px; color:#a9d8f3}
@@ -5945,7 +5946,7 @@ function scanHub(sid, mode0) {
   cap.setAttribute('autocapitalize', 'off'); cap.spellcheck = false; cap.setAttribute('aria-label', 'Handheld scanner'); cap.className = 'sc-cap';
   cap.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none;caret-color:transparent';
   document.body.appendChild(cap);
-  function capTake() { clearTimeout(capT); var d = String(cap.value).replace(/[^0-9]+/g, ''); cap.value = ''; if (d.length >= 5) { kbShow('Handheld scanner read ' + d + '.'); onCode(d); } }
+  function capTake() { clearTimeout(capT); if (el !== topSheet()) { cap.value = ''; return; } var raw = String(cap.value), d = raw.replace(/[^0-9]+/g, ''); cap.value = ''; if (d.length >= 5) { kbShow('Handheld scanner read ' + d + '.'); onCode(d); } else if (raw.trim()) kbShow('Handheld scanner sent "' + raw.trim().slice(0, 30) + '", which isn\'t a badge number.'); }
   cap.addEventListener('input', function () { clearTimeout(capT); capT = setTimeout(capTake, 300); });
   cap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); capTake(); } });
   function capFocus() {
@@ -5953,10 +5954,24 @@ function scanHub(sid, mode0) {
     var a = document.activeElement; if (a === cap || (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || (a && a.isContentEditable)) return;
     try { cap.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* iPhone and Android alike (Jonna, Dec 14, 2026): an iPhone only lets a box take focus during a tap, so the box is
+     taken on every tap anywhere (after that tap's own work, so picking a session hands it straight back), as well as on
+     a timer for Android. If the box ever loses focus with no tap to bring it back (an iPhone coming back from the lock
+     screen), one line asks for a single tap, and the line itself is the tap. */
+  function capLine() {
+    var n = el.querySelector('.sc-ready'), on = mode === 'checkin' && el === topSheet(), want = on && document.activeElement !== cap, ok = el.querySelector('.sc-hok');
+    if (on && !want) { if (n) n.remove(); if (!ok) { ok = document.createElement('p'); ok.className = 'sc-fine sc-hok'; ok.textContent = 'Handheld scanner ready (scanner version 14e).'; var g = el.querySelector('.sc-fine'); (g ? g.parentNode : el).insertBefore(ok, g || null); } return; }
+    if (ok) ok.remove();
+    if (!want) { if (n) n.remove(); return; }
+    if (!n) { n = document.createElement('button'); n.type = 'button'; n.className = 'sc-fine sc-ready'; n.textContent = 'Using a handheld scanner? Tap here first.';
+      n.addEventListener('click', function (e) { e.stopPropagation(); try { cap.focus({ preventScroll: true }); } catch (x) {} capLine(); });
+      var f = el.querySelector('.sc-fine'); (f ? f.parentNode : el).insertBefore(n, f || null); }
+  }
+  function capTap() { if (!el.isConnected) { document.removeEventListener('click', capTap); return; } capFocus(); capLine(); }
   capFocus();
-  el.addEventListener('click', function () { setTimeout(capFocus, 0); });
+  document.addEventListener('click', capTap);
   document.addEventListener('visibilitychange', capFocus);
-  var cf = setInterval(function () { if (!el.isConnected) { clearInterval(cf); document.removeEventListener('visibilitychange', capFocus); if (cap.parentNode) cap.parentNode.removeChild(cap); return; } capFocus(); }, 800);
+  var cf = setInterval(function () { if (!el.isConnected) { clearInterval(cf); document.removeEventListener('visibilitychange', capFocus); document.removeEventListener('click', capTap); if (cap.parentNode) cap.parentNode.removeChild(cap); return; } capFocus(); capLine(); }, 800);
   var rp = setInterval(function () { if (!el.isConnected) { clearInterval(rp); return; } paint(); }, 3000);
   el.addEventListener('click', function (e) {
     var t;
