@@ -2087,6 +2087,7 @@ a.be-spon.foot .bs-tx > b{color:#f2c14e}
 .sc-pad{display:grid; gap:12px; color:#fff}
 .sc-acts{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px} .sc-acts .btn{display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; font-size:12.5px; font-weight:700; background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.2)} .sc-acts svg{width:22px; height:22px}
 .sc-sheet .sc-ready{display:block; width:100%; text-align:center; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.35); border-radius:5px; padding:9px 10px; margin:6px 0; font:inherit; font-size:13px; color:#fff; cursor:pointer}
+.sc-log{margin:8px 0 0; font-size:12px; color:rgba(255,255,255,.75)} .sc-log summary{cursor:pointer} .sc-log pre{white-space:pre-wrap; margin:6px 0 0; font-size:11px; max-height:180px; overflow:auto}
 .sc-fine{margin:0; font-size:12.5px; color:var(--ink-3); line-height:1.45} .sc-sheet .sc-fine{color:rgba(255,255,255,.6)}
 .ld-top{display:flex; gap:14px; align-items:center; padding:20px 16px; background:linear-gradient(135deg, #14486e, #0d314c); color:#fff}
 .ld-top .avatar{width:64px; height:64px; flex:none} .ld-top div{display:grid; gap:3px} .ld-top b{font-size:20px; line-height:1.15} .ld-top span{font-size:14px; color:#cfe3f1} .ld-top i{font-style:normal; font-size:12px; color:#a9d8f3}
@@ -5784,6 +5785,15 @@ var SCAN_MODES = { checkin: 'Check-In', met: 'Who I Met', touch: 'Touchpoint' };
 function scanModes() { var r = scanRole(); return r === 'staff' ? ['checkin', 'met', 'touch'] : r === 'facilitator' ? ['checkin', 'met'] : r === 'helper' ? ['checkin'] : r === 'attendee' ? ['met'] : []; }
 /* keeps the screen on while el is open (the Screen Wake Lock: Android Chrome, and iPhone on iOS 18.4 and later); taken again
    when the app comes back to the front, let go when el closes */
+/* a short record of what a handheld sent and what happened, kept on this phone only, for staff to look at (Jonna, Dec 14, 2026) */
+function handLog(t) { try { var l = load('hand-log', []); l.push([Date.now(), String(t).slice(0, 80)]); save('hand-log', l.slice(-30)); } catch (e) {} }
+function handLogText() { return load('hand-log', []).slice().reverse().map(function (r) { var d = new Date(r[0]); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2) + '  ' + r[1]; }).join('\n') || 'Nothing yet.'; }
+(function () {
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type || '';
+  handLog('app opened (' + (nav || 'start') + ')');
+  document.addEventListener('visibilitychange', function () { handLog('app ' + document.visibilityState); });
+  window.addEventListener('pagehide', function () { handLog('app closing'); });
+})();
 function keepAwake(el) {
   if (!('wakeLock' in navigator)) return;
   var lock = null;
@@ -5932,7 +5942,17 @@ function scanHub(sid, mode0) {
   function onKey(e) {
     if (!el.isConnected) { document.removeEventListener('keydown', onKey, true); return; }
     if (el !== topSheet()) return;
-    var tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
+    var tg = e.target;
+    handLog('key ' + e.key + ' ' + (e.code || '-') + ' ' + (e.keyCode || 0) + (tg === cap ? ' box' : tg === document.body ? ' page' : ' ' + (tg && tg.tagName || '')));
+    /* Jonna, Dec 14, 2026 (Android: a scan closed the screen): a handheld can send keys a phone takes as Back or Escape.
+       On the scanner screen, any key that isn't plain typing is kept from doing anything, unless it's in a real field. */
+    if (tg === cap) {
+      if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); capTake(); return; }
+      if (!e.key || e.key.length !== 1) { e.preventDefault(); e.stopPropagation(); }
+      return;
+    }
+    if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || tg.isContentEditable)) return;
+    if (e.key && e.key.length !== 1 && e.key !== 'Enter' && e.key !== 'Tab') { e.preventDefault(); e.stopPropagation(); return; }
     var now = Date.now(), last = kbAt;
     if (/^[0-9]$/.test(e.key)) { if (now - last > 300) kb = ''; kbAt = now; kb += e.key; e.preventDefault(); clearTimeout(kbT); kbT = setTimeout(kbTake, 350); return; }
     if ((e.key === 'Enter' || e.key === 'Tab') && now - last < 400) { e.preventDefault(); if (kb.length >= 5) kbTake(); }   /* a scanner's Enter never presses a button on the screen */
@@ -5947,7 +5967,7 @@ function scanHub(sid, mode0) {
   cap.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none;caret-color:transparent';
   document.body.appendChild(cap);
   function capTake() { clearTimeout(capT); if (el !== topSheet()) { cap.value = ''; return; } var raw = String(cap.value), d = raw.replace(/[^0-9]+/g, ''); cap.value = ''; if (d.length >= 5) { kbShow('Handheld scanner read ' + d + '.'); onCode(d); } else if (raw.trim()) kbShow('Handheld scanner sent "' + raw.trim().slice(0, 30) + '", which isn\'t a badge number.'); }
-  cap.addEventListener('input', function () { clearTimeout(capT); capT = setTimeout(capTake, 300); });
+  cap.addEventListener('input', function () { handLog('typed into box: ' + String(cap.value).slice(-12)); clearTimeout(capT); capT = setTimeout(capTake, 300); });
   cap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); capTake(); } });
   function capFocus() {
     if (!el.isConnected || el !== topSheet() || document.visibilityState !== 'visible') return;
@@ -5960,18 +5980,27 @@ function scanHub(sid, mode0) {
      screen), one line asks for a single tap, and the line itself is the tap. */
   function capLine() {
     var n = el.querySelector('.sc-ready'), on = mode === 'checkin' && el === topSheet(), want = on && document.activeElement !== cap, ok = el.querySelector('.sc-hok');
-    if (on && !want) { if (n) n.remove(); if (!ok) { ok = document.createElement('p'); ok.className = 'sc-fine sc-hok'; ok.textContent = 'Handheld scanner ready (scanner version 14e).'; var g = el.querySelector('.sc-fine'); (g ? g.parentNode : el).insertBefore(ok, g || null); } return; }
+    if (on && !want) { if (n) n.remove(); if (!ok) { ok = document.createElement('p'); ok.className = 'sc-fine sc-hok'; ok.textContent = 'Handheld scanner ready (scanner version 14f).'; var g = el.querySelector('.sc-fine'); (g ? g.parentNode : el).insertBefore(ok, g || null); } return; }
     if (ok) ok.remove();
     if (!want) { if (n) n.remove(); return; }
     if (!n) { n = document.createElement('button'); n.type = 'button'; n.className = 'sc-fine sc-ready'; n.textContent = 'Using a handheld scanner? Tap here first.';
       n.addEventListener('click', function (e) { e.stopPropagation(); try { cap.focus({ preventScroll: true }); } catch (x) {} capLine(); });
       var f = el.querySelector('.sc-fine'); (f ? f.parentNode : el).insertBefore(n, f || null); }
   }
+  /* if the phone closes the app while this screen is open (Android, Dec 14, 2026), the app opens straight back to it */
+  function live() { if (mode === 'checkin' && ses) save('scan-live', { ses: ses, at: Date.now() }); }
+  live();
+  function logPanel() {
+    if (scanRole() !== 'staff') return;
+    var d = el.querySelector('.sc-log');
+    if (!d) { d = document.createElement('details'); d.className = 'sc-log'; d.innerHTML = '<summary>Handheld Log</summary><pre></pre>'; el.appendChild(d); }
+    var t = handLogText(); if (d.querySelector('pre').textContent !== t) d.querySelector('pre').textContent = t;
+  }
   function capTap() { if (!el.isConnected) { document.removeEventListener('click', capTap); return; } capFocus(); capLine(); }
   capFocus();
   document.addEventListener('click', capTap);
   document.addEventListener('visibilitychange', capFocus);
-  var cf = setInterval(function () { if (!el.isConnected) { clearInterval(cf); document.removeEventListener('visibilitychange', capFocus); document.removeEventListener('click', capTap); if (cap.parentNode) cap.parentNode.removeChild(cap); return; } capFocus(); capLine(); }, 800);
+  var cf = setInterval(function () { if (!el.isConnected) { clearInterval(cf); document.removeEventListener('visibilitychange', capFocus); document.removeEventListener('click', capTap); if (cap.parentNode) cap.parentNode.removeChild(cap); save('scan-live', null); handLog('scanner screen closed'); return; } capFocus(); capLine(); live(); logPanel(); }, 800);
   var rp = setInterval(function () { if (!el.isConnected) { clearInterval(rp); return; } paint(); }, 3000);
   el.addEventListener('click', function (e) {
     var t;
@@ -11168,6 +11197,12 @@ document.addEventListener('click', function (e) {
 }, true);
 appGate();
 start();
+/* the Check-In screen comes straight back if the app was closed while it was open, within 10 minutes (Jonna, Dec 14, 2026) */
+setTimeout(function () {
+  var l = load('scan-live', null);
+  if (!l || !l.ses || Date.now() - l.at > 600000 || topSheet() || !scanModes().length) return;
+  handLog('scanner screen reopened after the app closed'); checkinSheet(l.ses);
+}, 1200);
 setInterval(function () { if (S.summit && (S.page === 'home' || S.page === 'agenda' || S.page === 'dash') && !stack.length && !(document.activeElement && document.activeElement.matches('input,textarea'))) renderPage(S.page); }, 60000);
 /* Keep the installed app current: check for a new version whenever it's opened or brought back, and when one
    arrives, reload (right away if nothing is open, otherwise as soon as the open panels are closed). */
