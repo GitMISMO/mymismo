@@ -3,7 +3,6 @@
   "enotaryoncall.com": 1796936683,
   "fico.com": 1796936704,
   "notarylaunchpad.com": 1796936691,
-  "sagent.com": 1797213034,
   "sagentlending.com": 1796505639,
   "wolterskluwer.com": 1797170664
  },
@@ -11,7 +10,8 @@
  "_kept": {
   "nationalww2museum.org": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
   "neworleans.com-french-quarter": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
-  "neworleans.com-frenchmen-street": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)"
+  "neworleans.com-frenchmen-street": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
+  "sagent.com": "Jonna's phone screenshot of sagent.com, Dec 13, 2026 (the site turns the picture job away)"
  },
  "_ours": {
   "acmeoyster.com": 1,
@@ -158,5 +158,6 @@
  "usanotary.net": 1797057747,
  "vianteye.com": 1797057549,
  "willajean.com": 1797057963,
- "xactus.com": 1797057800
+ "xactus.com": 1797057800,
+ "sagent.com": 1797215185
 }
