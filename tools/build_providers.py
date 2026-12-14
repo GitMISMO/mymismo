@@ -111,7 +111,10 @@ def host_of(url):
 
 PAGES = [('mismo-link', 'https://www.mismo.org/standards-resources/mismo-link')]
 BAD_PAGE = re.compile(r'security verification|forbidden|access denied|been blocked|seeing this page|not a bot|network appears|'
-                      r'security check|just a moment|attention required|page not found|\b404\b|enable javascript|unusual traffic', re.I)
+                      r'security check|just a moment|attention required|page not found|\b404\b|enable javascript|unusual traffic|'
+                      # Jonna, Dec 13, 2026: Sagent's picture was Cloudflare's "Web server is returning an unknown error" (520)
+                      r'web server is returning|server is down|error code:? ?\d{3}|bad gateway|service unavailable|gateway time-?out|'
+                      r'origin (web )?server|connection timed out|internal server error|temporarily unavailable', re.I)
 
 
 def bad_picture(im):
@@ -170,7 +173,10 @@ def shoot(url):
                                               user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36')
         pg = _PW['ctx'].new_page()
         try:
-            pg.goto(url, wait_until='domcontentloaded', timeout=45000)
+            resp = pg.goto(url, wait_until='domcontentloaded', timeout=45000)
+            if resp is not None and resp.status >= 400:   # an error page (e.g. Cloudflare's 520) is never a site's picture
+                print('  the site answered our browser with an error:', url, resp.status)
+                return 'BAD'
             try:
                 pg.wait_for_load_state('networkidle', timeout=15000)
             except Exception:
@@ -181,6 +187,13 @@ def shoot(url):
             pg.wait_for_timeout(800)
             pg.evaluate(CLOSE_POPUPS)                 # some close one box and open another
             pg.wait_for_timeout(500)
+            try:
+                txt = pg.inner_text('body', timeout=5000)[:4000]
+            except Exception:
+                txt = ''
+            if BAD_PAGE.search(txt[:1500]) and len(txt) < 3000:   # a short page saying error or bot check, not a home page
+                print('  the page our browser got is an error or bot check:', url)
+                return 'BAD'
             return pg.screenshot(type='png')
         finally:
             pg.close()
@@ -208,6 +221,15 @@ def peek(url, out_dir, index, name=None):
     # Thanksgiving pop-up on Dec 5): pictures are taken by our own browser here, today, with pop-ups closed. The old
     # screenshot service kept its own copies for weeks; it's used only when our browser can't open the page.
     b = shoot(url)
+    if b == 'BAD':
+        b = None
+        # a site that's only down for now keeps the good picture it already has (Jonna, Dec 13, 2026)
+        if os.path.exists(path) and host in index and host not in blocked:
+            try:
+                if not bad_picture(Image.open(path)):
+                    print('  kept its last good picture:', host); return True
+            except Exception:
+                pass
     if b:
         im = Image.open(io.BytesIO(b))
         if not bad_picture(im):
@@ -228,6 +250,12 @@ def peek(url, out_dir, index, name=None):
             if im.width >= 1000:
                 if bad_picture(im):
                     print('  not the home page (bot check or error):', host)
+                    if os.path.exists(path) and host in index and host not in blocked:
+                        try:
+                            if not bad_picture(Image.open(path)):
+                                print('  kept its last good picture:', host); return True
+                        except Exception:
+                            pass
                     blocked[host] = int(time.time()); index.pop(host, None)
                     if os.path.exists(path):
                         os.remove(path)
