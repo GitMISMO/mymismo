@@ -2,20 +2,19 @@
  "_blocked": {
   "enotaryoncall.com": 1796936683,
   "notarylaunchpad.com": 1796936691,
-  "sagentlending.com": 1796505639,
-  "wolterskluwer.com": 1797170664
+  "sagentlending.com": 1796505639
  },
  "_checked": 1,
  "_kept": {
   "dmatter.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
   "fico.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
+  "lendersone.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
   "nationalww2museum.org": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
+  "ncino.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
   "neworleans.com-french-quarter": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
   "neworleans.com-frenchmen-street": "captured by hand Nov 26, 2026 (the site blocks the screenshot service)",
-  "sagent.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
-  "lendersone.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
-  "ncino.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
-  "pandadoc.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)"
+  "pandadoc.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)",
+  "sagent.com": "captured by hand Dec 14, 2026 at desktop size, with cookie bars and chat boxes closed (the picture job is turned away or got a cookie bar)"
  },
  "_ours": {
   "acmeoyster.com": 1,
@@ -107,7 +106,7 @@
  "docmagic.com": 1797057670,
  "docusign.com": 1797057614,
  "docutech.com": 1797057474,
- "eltropy.com": 1796997029,
+ "eltropy.com": 1797282236,
  "emerilsrestaurant.com": 1797057985,
  "experian.com": 1797057840,
  "factualdata.com": 1797057784,
@@ -162,5 +161,6 @@
  "usanotary.net": 1797057747,
  "vianteye.com": 1797057549,
  "willajean.com": 1797057963,
+ "wolterskluwer.com": 1797282245,
  "xactus.com": 1797057800
 }
