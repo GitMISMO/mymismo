@@ -5937,6 +5937,26 @@ function scanHub(sid, mode0) {
     if ((e.key === 'Enter' || e.key === 'Tab') && now - last < 400) { e.preventDefault(); if (kb.length >= 5) kbTake(); }   /* a scanner's Enter never presses a button on the screen */
   }
   document.addEventListener('keydown', onKey, true);
+  /* Jonna, Dec 14, 2026 ("nope doesn't work"): many phones only pass a handheld's typing to a text box that has focus.
+     So the scanner screen keeps an invisible box focused, set to show no on-screen keyboard; whatever the handheld
+     types lands there and is taken as a scan. Typing in a real field on the screen still works as before. */
+  var cap = document.createElement('input'), capT = 0;
+  cap.type = 'text'; cap.setAttribute('inputmode', 'none'); cap.setAttribute('autocomplete', 'off'); cap.setAttribute('autocorrect', 'off');
+  cap.setAttribute('autocapitalize', 'off'); cap.spellcheck = false; cap.setAttribute('aria-label', 'Handheld scanner'); cap.className = 'sc-cap';
+  cap.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none;caret-color:transparent';
+  document.body.appendChild(cap);
+  function capTake() { clearTimeout(capT); var d = String(cap.value).replace(/[^0-9]+/g, ''); cap.value = ''; if (d.length >= 5) { kbShow('Handheld scanner read ' + d + '.'); onCode(d); } }
+  cap.addEventListener('input', function () { clearTimeout(capT); capT = setTimeout(capTake, 300); });
+  cap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); capTake(); } });
+  function capFocus() {
+    if (!el.isConnected || el !== topSheet() || document.visibilityState !== 'visible') return;
+    var a = document.activeElement; if (a === cap || (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || (a && a.isContentEditable)) return;
+    try { cap.focus({ preventScroll: true }); } catch (e) {}
+  }
+  capFocus();
+  el.addEventListener('click', function () { setTimeout(capFocus, 0); });
+  document.addEventListener('visibilitychange', capFocus);
+  var cf = setInterval(function () { if (!el.isConnected) { clearInterval(cf); document.removeEventListener('visibilitychange', capFocus); if (cap.parentNode) cap.parentNode.removeChild(cap); return; } capFocus(); }, 800);
   var rp = setInterval(function () { if (!el.isConnected) { clearInterval(rp); return; } paint(); }, 3000);
   el.addEventListener('click', function (e) {
     var t;

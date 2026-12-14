@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- 2026-12-14d: Handheld scanner: the scanner screen keeps an invisible box ready (no on-screen keyboard) that catches what the handheld types, for phones that only pass a handheld's typing to a focused box.
+
 - 2026-12-14c: Check-In scanner keeps the phone awake while it's open, so a handheld scanner never misses scans to sleep. Picking a different session offers to move the check-ins just scanned to it. The scanner opens on a facilitator's own session when it's on now or next.
 - Dec 14, 2026 (14a): website pictures taken at desktop size like the rest (Jonna: "Shouldn't it be the desktop site like the others"), with cookie bars and chat boxes closed: FICO, Dark Matter and Sagent (replacing the phone screenshots) and Lenders One, nCino and PandaDoc (replacing pictures with cookie bars). Kept by hand, so the picture job leaves them alone.
 - Dec 13, 2026 (13d): FICO's website window shows its home page and Dark Matter's no longer shows a cookie bar, a chat box and a dimmed page, both from Jonna's phone screenshots (kept by hand). The picture job's pop-up closer now looks inside cookie tools' hidden parts (shadow roots), presses the most private choice (Deny All, Reject All, Necessary Only and the like), takes away cookie notices, chat boxes and dimming layers, and retakes the five pictures that had a cookie bar (nCino, Snapdocs, Secured Signing, Lenders One, PandaDoc).
