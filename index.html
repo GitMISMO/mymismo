@@ -10661,7 +10661,7 @@ function signInSheet(prefill) {
     '<input type="text" name="website" id="si-web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
     '<div id="si-msg" role="status"></div><button class="btn primary" type="submit" id="si-send">Email Me a Code</button></form>' +
     '<form id="si-code-form" hidden><div class="field"><label for="si-code">6-Digit Code</label><input id="si-code" class="codebox" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><div class="hint" id="si-hint"></div></div>' +
-    '<div id="si-cmsg" role="status"></div><div class="d-actions"><button class="btn primary" type="submit" id="si-verify">Sign In</button><button class="btn quiet" type="button" id="si-again">Use a Different Email</button></div></form>' +
+    '<div id="si-cmsg" role="status"></div><div class="d-actions"><button class="btn primary" type="submit" id="si-verify">Sign In</button><button class="btn quiet" type="button" id="si-again">Use a Different Email</button><button class="btn quiet" type="button" id="si-new" hidden>Send a New Code</button></div></form>' +
     '<p class="foot" style="text-align:left">Only people registered for the summit can sign in. Your email is never shown to other attendees.</p>' +
     '</div>';
   var el = openSheet('Sign In', h, { color: '#14486e', focus: '#si-email' });
@@ -10673,25 +10673,40 @@ function signInSheet(prefill) {
   if (regE) $('#si-msg', el).innerHTML = '<div class="note" style="margin:0 0 10px">You\'re registered with <b>' + esc(regE) + '</b>, so your code goes there.</div>';
   else if (rawSession() && !prefill && PV.state === 'ready' && PV.hasReg) $('#si-msg', el).innerHTML = '<div class="note" style="margin:0 0 10px">We couldn\'t find a registration for your MISMO email. Use the email you registered with.</div>';
   var sb = $('#si-staff', el); if (sb) sb.addEventListener('click', function () { var em = $('#si-email', el).value.trim(); closeSheet(false); staffSignIn(em); });
+  /* Jonna, Dec 15, 2026 ("make sure that if 200 people at the summit general session on tuesday go to install and sign in
+     that it doesn't take forever"): when a whole room asks at once, the code emails go out over a few minutes. So the
+     request is remembered: closing this and coming back goes straight to the code box, and a new code (which replaces
+     the first one) is offered only after five minutes, so nobody makes the wait longer by asking again. */
+  var PEND_KEY = 'att-pending';
+  function pendingNow() { var p = load(PEND_KEY, null); return p && p.sid === S.sid && p.email && Date.now() - p.at < 15 * 60000 ? p : null; }
+  function showCode(p) {
+    email = p.email; $('#si-form', el).hidden = true; $('#si-code-form', el).hidden = false;
+    var t = new Date(p.at), hh = t.getHours(), mm = ('0' + t.getMinutes()).slice(-2);
+    $('#si-hint', el).innerHTML = 'If <b>' + esc(p.email) + '</b> is registered, a code is on its way (asked for at ' + ((hh + 11) % 12 + 1) + ':' + mm + (hh < 12 ? ' AM' : ' PM') + '). It works for 15 minutes. ' +
+      'When lots of people sign in at once it can take a few minutes, so check your junk folder too. You can close this and keep using MyMISMO; tap Sign In again to come back here.';
+    var nb = $('#si-new', el), wait = 5 * 60000 - (Date.now() - p.at);
+    nb.hidden = wait > 0; if (wait > 0) setTimeout(function () { if (el.isConnected) nb.hidden = false; }, wait);
+    $('#si-code', el).focus();
+  }
+  var pend0 = pendingNow(); if (pend0 && (!prefill || pend0.email.toLowerCase() === String(prefill).toLowerCase())) showCode(pend0);
+  $('#si-new', el).addEventListener('click', function () { save(PEND_KEY, null); $('#si-email', el).value = email; $('#si-code-form', el).hidden = true; $('#si-form', el).hidden = false; $('#si-form', el).requestSubmit(); });
   $('#si-form', el).addEventListener('submit', function (e) {
     e.preventDefault(); email = $('#si-email', el).value.trim();
     var btn = $('#si-send', el); btn.disabled = true; btn.textContent = 'Sending…'; $('#si-msg', el).innerHTML = '';
     rq('POST', 'code', { email: email, summit: S.sid, startedAt: started, website: $('#si-web', el).value }).then(function (r) {
       btn.disabled = false; btn.textContent = 'Email Me a Code';
       if (!r.ok) { $('#si-msg', el).innerHTML = '<div class="err">' + esc((r.j.problems && r.j.problems[0]) || r.j.message || 'That didn\'t work. Try again.') + '</div>'; return; }
-      $('#si-form', el).hidden = true; $('#si-code-form', el).hidden = false;
-      $('#si-hint', el).textContent = 'If ' + email + ' is registered, a code is on its way. It works for 15 minutes. Check your junk folder if it hasn\'t arrived in a minute.';
-      $('#si-code', el).focus();
+      var p = { email: email, sid: S.sid, at: Date.now() }; save(PEND_KEY, p); showCode(p);
     });
   });
-  $('#si-again', el).addEventListener('click', function () { $('#si-code-form', el).hidden = true; $('#si-form', el).hidden = false; $('#si-email', el).focus(); });
+  $('#si-again', el).addEventListener('click', function () { save(PEND_KEY, null); $('#si-code-form', el).hidden = true; $('#si-form', el).hidden = false; $('#si-email', el).focus(); });
   $('#si-code-form', el).addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = $('#si-verify', el); btn.disabled = true; btn.textContent = 'Checking…'; $('#si-cmsg', el).innerHTML = '';
     rq('POST', 'verify', { email: email, summit: S.sid, code: $('#si-code', el).value.trim() }).then(function (r) {
       btn.disabled = false; btn.textContent = 'Sign In';
       if (!r.ok) { $('#si-cmsg', el).innerHTML = '<div class="err">' + esc(r.j.message || 'That code isn\'t right. Try again.') + '</div>'; return; }
-      A.token = r.j.token; A.me = r.j.me; A.exp = r.j.expiresAt; A.loadedPeople = false; persist(); paintAccount();
+      A.token = r.j.token; A.me = r.j.me; A.exp = r.j.expiresAt; A.loadedPeople = false; persist(); paintAccount(); save(PEND_KEY, null);
       closeSheet(false); S.peopleTab = 'attendees';
       if (S.page === 'home' || S.page === 'people') renderPage(S.page);
       pollMessages();

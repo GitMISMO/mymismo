@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- 2026-12-15b: Attendee sign-in during a rush: the code request is remembered (closing and coming back goes straight to the code box), the screen says codes can take a few minutes when lots of people sign in at once and that MyMISMO can be used meanwhile, and Send a New Code (which replaces the first code) appears only after five minutes.
+
 - 2026-12-15a: Handheld scanner confirmed working on Jonna's Android with a real name tag; took out the temporary Handheld Log and the version tag on the ready line.
 
 - 2026-12-14f: Scanner screen ignores keys a handheld sends that a phone would take as Back or Escape; the Check-In screen opens straight back if the app closes while it's open (within 10 minutes); staff see a Handheld Log of what the handheld sent.
