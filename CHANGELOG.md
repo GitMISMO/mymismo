@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- 2026-12-15a: Handheld scanner confirmed working on Jonna's Android with a real name tag; took out the temporary Handheld Log and the version tag on the ready line.
+
 - 2026-12-14f: Scanner screen ignores keys a handheld sends that a phone would take as Back or Escape; the Check-In screen opens straight back if the app closes while it's open (within 10 minutes); staff see a Handheld Log of what the handheld sent.
 
 - 2026-12-14e: Handheld scanner works the same on iPhone and Android: the hidden box is taken back on every tap, a one-tap line shows if it ever loses focus, a ready line shows the scanner version, and anything the handheld sends that isn't a badge number is shown on screen.
