@@ -4811,13 +4811,24 @@ function onePerPerson(list, drop) {
   var co = function (c) { return String(c || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|inc|llc|corp|corporation|co)\b/g, ' ').replace(/\s+/g, ' ').trim(); };
   var nm = function (n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
   var score = function (p) { return (p.joined ? 8 : 0) + (p.photo ? 4 : 0) + (String(p.title || '').trim() ? 2 : 0) + (co(p.company) && co(p.company) !== 'mismo' ? 1 : 0); };
+  /* Jonna, Dec 16, 2026 ("why does Kathryn Williams say Manager, MISMO"): a facilitator signed in with their MISMO email
+     shows as registered, with their own firm ("Their own firm"). When the card kept says MISMO and carries the same title
+     as (or no title beside) the other entry's own firm, the firm and title come from that registration. MISMO staff,
+     whose two entries both say MISMO or MBA, are unchanged, and so is anything someone typed into their own profile. */
+  var mineCo = function (c) { var x = co(c); return x && x !== 'mismo' && x !== 'mortgage bankers association' && x !== 'mba'; };
+  var ownFirm = function (w, l) {
+    if (co(w.company) !== 'mismo' || !mineCo(l.company)) return w;
+    var wt = String(w.title || '').trim(), lt = String(l.title || '').trim();
+    if (wt && wt.toLowerCase() !== lt.toLowerCase()) return w;
+    var m = {}; for (var k in w) m[k] = w[k]; m.company = l.company; m.title = lt || wt; return m;
+  };
   var out = [];
   list.forEach(function (p) {
     if (drop && nm(p.name) === nm(drop)) return;
     for (var i = 0; i < out.length; i++) {
       var o = out[i]; if (nm(o.name) !== nm(p.name)) continue;
       var a = co(o.company), b = co(p.company);
-      if (a === b || a === 'mismo' || b === 'mismo' || !a || !b) { if (score(p) > score(o)) out[i] = p; return; }
+      if (a === b || a === 'mismo' || b === 'mismo' || !a || !b) { out[i] = ownFirm(score(p) > score(o) ? p : o, score(p) > score(o) ? o : p); return; }
     }
     out.push(p);
   });
