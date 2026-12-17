@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- 2026-12-17c: Membership levels, prices, benefits and the IIF fee are read from mismo.org twice a day (Hotel and Travel Guide job, morning and afternoon) instead of every 5 minutes, since they rarely change.
+
 - 2026-12-17b: Updates by themselves now: Membership levels, prices, the comparison rows, the core benefits, the IIF per-loan fee and the amount that unlocks membership come from mismo.org every 5 minutes (Website Watch, data/membership.json); each workgroup's MISMO Connect link comes from All Communities twice a day (MyMISMO Connect Links job in mismo-connections, signed in as the systems account). Removed the leftover lunch, break and lounge rows now that Summit HQ's feed carries them.
 
 - 2026-12-17a: MISMO Matters on My Dashboard now reads resources.mismo.org/media/matters/editions.json, the list MISMO Media keeps up to date and the website reads (CN-615); the old marketing-hq copy, frozen at November, is only a fallback.

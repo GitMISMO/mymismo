@@ -522,7 +522,7 @@ def write(out, g, what):
 
 
 def main(argv):
-    opts = dict(zip(argv[::2], argv[1::2]))
+    opts = dict(zip([a for a in argv if a != '--skip-membership'][::2], [a for a in argv if a != '--skip-membership'][1::2]))
     only_files = '--html' in opts or '--summit-html' in opts or '--agenda-html' in opts or '--groups-html' in opts or '--edu-html' in opts or '--about-html' in opts or '--schedule-html' in opts or '--membership-html' in opts
     failed = 0
     if '--html' in opts or not only_files:
@@ -591,7 +591,9 @@ def main(argv):
         else:
             print('About MISMO or MISMO Leadership did not have the team and Board headshots (%d staff, %d board); nothing written.' % (staff, board), file=sys.stderr)
             failed = 1
-    if '--membership-html' in opts or not only_files:
+    # Jonna, Dec 17, 2026 ("we dont change them that often"): the 5-minute Website Watch skips these two pages; the Hotel
+    # and Travel Guide job reads them with everything else, morning and afternoon
+    if '--membership-html' in opts or (not only_files and '--skip-membership' not in argv):
         mh = open(opts['--membership-html'], encoding='utf-8').read() if '--membership-html' in opts else fetch(MEMBERSHIP_URL)
         ih = open(opts['--iif-html'], encoding='utf-8').read() if '--iif-html' in opts else fetch(IIF_URL)
         mb = build_membership(mh, ih)
