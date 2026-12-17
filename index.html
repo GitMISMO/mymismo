@@ -4652,7 +4652,7 @@ function loungeSheet(title, day) {
   if (/champion/i.test(x.title)) h += '<div class="d-h">What\'s There</div><ul class="lg-here">' + [['i-pin', 'Right off the Floor 3 elevators, between the Pelican foyer (to your left) and the La Salle Ballroom foyer (to your right)'], ['i-people', 'Lounge seating to sit down, meet up or take a call'], ['i-bulb', 'Power outlets all around the room to charge your phone or laptop'], ['i-fork', 'Bottled water']].map(function (k) { return '<li>' + icon(k[0]) + '<span>' + k[1] + '</span></li>'; }).join('') + '</ul>';
   /* Jonna, Nov 28, 2026: the two ways to become a member, each opening its own phone page */
   h += '<div class="d-h">Become a MISMO Champion</div><p class="lg-p">Champions support MISMO at a higher level than Corporate membership. Lenders join through the Innovation Investment Fund; every other organization picks a membership level.</p>' +
-    '<div class="lg-paths"><button type="button" class="lg-path lend" data-mem-open="iif">' + icon('i-handshake') + '<b>Membership for Lenders</b><span>The Innovation Investment Fund, $0.75 per loan</span><em>See How It Works' + icon('i-chev') + '</em></button>' +
+    '<div class="lg-paths"><button type="button" class="lg-path lend" data-mem-open="iif">' + icon('i-handshake') + '<b>Membership for Lenders</b><span>The Innovation Investment Fund, ' + feeTxt() + ' per loan</span><em>See How It Works' + icon('i-chev') + '</em></button>' +
     '<button type="button" class="lg-path ind" data-mem-open="ind">' + icon('i-people') + '<b>Membership for Industry</b><span>Compare Corporate to Chair Champion</span><em>Compare Levels' + icon('i-chev') + '</em></button></div>';
   openSheet(x.title, h + '</div>', { color: '#14486e' });
 }
@@ -6811,6 +6811,7 @@ function loadExtras() {
   getJSON('data/peeks/index.json').then(function (p) { PEEKS = p; }).catch(function () {});
   getJSON('data/programs.json').then(function (p) { PRG = p; again(['dash']); }).catch(function () {});
   getJSON('data/connect.json').then(function (c) { CONNECT = c; }).catch(function () {});
+  getJSON('data/membership.json').then(function (j) { memApply(j); DASH.forEach(function (x) { if (x.feeDesc) x.desc = 'The Innovation Investment Fund: ' + feeTxt() + ' per loan'; }); again(['dash']); }).catch(function () {});
   getJSON('data/news.json').then(function (n) { if (n && n.items && n.items.length) { NEWS = n; again(['dash']); } }).catch(function () {});
   getITN().then(function () { if (ITN && NEWS) again(['dash']); });   /* In the News (CN-114) */
   getJSON('data/faces.json').then(function (f) { FACES = f; FACE_IX = null; again(['people']); }).catch(function () {});
@@ -7044,7 +7045,7 @@ var DASH = [
   { id: 'idea', name: 'Submit an Idea', desc: 'Suggest a new standard or an improvement', icon: 'i-bulb' },
   { id: 'comment', name: 'Open for Comment', desc: 'MISMO work products open for public comment, and how to respond', icon: 'i-edit' },
   { id: 'trivia', name: 'MISMO Trivia', desc: 'Play the Board, take on your colleagues and climb the leaderboard', icon: 'i-star' },
-  { id: 'lenders', name: 'Membership for Lenders', desc: 'The Innovation Investment Fund: $0.75 per loan', icon: 'i-handshake' },
+  { id: 'lenders', name: 'Membership for Lenders', desc: 'The Innovation Investment Fund: $0.75 per loan', icon: 'i-handshake', feeDesc: true },
   { id: 'industry', name: 'Membership for Industry', desc: 'Compare membership levels, from Corporate to Chair Champion', icon: 'i-people' },
   { id: 'sponsor', name: 'Sponsor a Summit', desc: 'Put your company in front of the people who build the standards', icon: 'i-banner' },
   { id: 'site', name: 'mismo.org', desc: 'MISMO FRAME, the standards, Boot Camp and more', icon: 'i-globe' },
@@ -8866,8 +8867,8 @@ function widget(id) {
   if (id === 'groups') return wgTile();
   /* Jonna, Dec 5, 2026: the member count is the headline, live from the member directory, with a button to tap */
   if (id === 'lenders') return '<button type="button" class="wd w-mem lend mk" data-mem-open="iif">' + head() +
-    (MEMN ? '<span class="mk-big" data-k="lend" data-n="' + MEMN.lend + '">' + MEMN.lend + '</span><span class="mk-lbl">Lender Members</span>' : '<span class="mk-big">$0.75</span><span class="mk-lbl">a Loan</span>') +
-    '<span class="mk-sub">' + (MEMN ? 'Just $0.75 a loan' : 'The Innovation Investment Fund') + '</span><span class="mk-go">Join Them' + icon('i-chev') + '</span>' + memHouse() + memRails() + '</button>';
+    (MEMN ? '<span class="mk-big" data-k="lend" data-n="' + MEMN.lend + '">' + MEMN.lend + '</span><span class="mk-lbl">Lender Members</span>' : '<span class="mk-big">' + feeTxt() + '</span><span class="mk-lbl">a Loan</span>') +
+    '<span class="mk-sub">' + (MEMN ? 'Just ' + feeTxt() + ' a loan' : 'The Innovation Investment Fund') + '</span><span class="mk-go">Join Them' + icon('i-chev') + '</span>' + memHouse() + memRails() + '</button>';
   if (id === 'industry') return '<button type="button" class="wd w-mem ind mk" data-mem-open="ind">' + head() +
     (MEMN ? '<span class="mk-big" data-k="ind" data-n="' + MEMN.ind + '">' + MEMN.ind + '</span><span class="mk-lbl">Industry Members</span>' : '<span class="mk-big">4</span><span class="mk-lbl">Membership Levels</span>') +
     '<span class="mk-sub">Four levels from $' + Math.min.apply(null, MEM.levels.map(function (l) { return l.price; })) / 1000 + 'K</span><span class="mk-go">Find Your Level' + icon('i-chev') + '</span></button>';
@@ -9045,6 +9046,11 @@ function readLink(u, title) { return sameSite(u) ? '<button type="button" class=
    Two ways in, each a phone version of a mismo.org page, word for word where it states a fact (read Nov 28, 2026):
    Membership for Lenders = the Innovation Investment Fund (mismo.org/membership/iif);
    Membership for Industry = Compare Levels (mismo.org/membership). Apply goes to Member 360's membership application. */
+/* Jonna, Dec 17, 2026 ("yes" to these updating by themselves): the Website Watch job copies the Compare Levels table, the
+   core benefits, the amount that unlocks membership and the IIF per-loan fee from mismo.org into data/membership.json every
+   5 minutes. memApply() puts them over the copy typed below on Nov 28, which stays only as the fallback. */
+var MEMFEE = 0.75, MEMMIN = 1000;
+function feeTxt() { return '$' + (MEMFEE % 1 ? MEMFEE.toFixed(2) : String(MEMFEE)); }
 var MEM = {
   apply: 'https://resources.mismo.org/member-360/apply/?from=mymismo',
   pay: 'https://www.mismo.org/membership/payment-remittance',
@@ -9185,18 +9191,40 @@ function countUpComma(root) {
     (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); })(performance.now());
   });
 }
+function memApply(j) {
+  if (!j || !Array.isArray(j.levels) || j.levels.length < 2 || !Array.isArray(j.rows)) return;
+  var keys = { corporate: 'corp', 'associate champion': 'assoc', 'executive champion': 'exec', 'chair champion': 'chair' };
+  var pal = ['#7a9db4', '#1baf7a', '#2477b8', '#c98500', '#e87ba4', '#eb6834'];
+  var old = {}; MEM.levels.forEach(function (l) { old[l.name.toLowerCase()] = l; });
+  var lv = j.levels.filter(function (l) { return l && l.name && l.price > 0; });
+  if (lv.length !== j.levels.length) return;
+  var rows = j.rows.filter(function (r) { return r && r.t && Array.isArray(r.v) && r.v.length === lv.length; });
+  if (rows.length !== j.rows.length || rows.length < 3) return;
+  var oldNote = {}; MEM.rows.forEach(function (r) { oldNote[r.t.toLowerCase()] = r.note || ''; });
+  MEM.levels = lv.map(function (l, i) { var o = old[l.name.toLowerCase()] || {};
+    return { k: keys[l.name.toLowerCase()] || o.k || 'lv' + i, name: l.name, tier: l.tier || o.tier || '', price: l.price, c: o.c || pal[i % pal.length], top: l.top || undefined }; });
+  MEM.rows = rows.map(function (r) {
+    var num = r.v.some(function (v) { return typeof v === 'number' || /\d/.test(String(v)); }) && !r.v.some(function (v) { return v === 'check'; });
+    var o = { t: r.t, note: r.note || (/^core member benefits$/i.test(r.t) ? 'All ' + ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][((j.core || []).length)] + ', listed below' : '') || oldNote[r.t.toLowerCase()] || '', v: r.v };
+    if (num) o.n = r.v.map(function (v) { var m = /\d+/.exec(String(v)); return typeof v === 'number' ? v : m ? +m[0] : 0; });
+    return o; });
+  if (Array.isArray(j.core) && j.core.length >= 5) MEM.core = j.core.slice();
+  var f = j.iif && +j.iif.perLoan, u = j.iif && +j.iif.unlocks;
+  if (f > 0 && f < 100) MEMFEE = f;
+  if (u > 0) MEMMIN = u;
+}
 function iifSheet() {
   var h = '<div class="mm iif">' +
     '<section class="mm-hero">' + memRails() + '<span class="mm-kick">' + icon('i-handshake') + 'Membership for Lenders</span>' +
       '<h2>Innovation<br>Investment Fund</h2><p class="mm-lead">For lenders, the Innovation Investment Fund is the path to MISMO membership.</p>' +
-      '<div class="mm-price"><b>$0.75</b><span>per loan<br>origination</span></div>' +
+      '<div class="mm-price"><b>' + feeTxt() + '</b><span>per loan<br>origination</span></div>' +
       '<p class="mm-sub">A model endorsed by both the MBA and the MISMO Boards of Directors to accelerate the development and adoption of industry standards.</p>' +
       '<div class="mm-words" aria-hidden="true"><span>People</span><span>Standards</span><span>Collaboration</span><span>Progress</span></div>' +
       '<p class="mm-goal">A more efficient mortgage industry</p></section>' +
-    '<section class="mm-card mm-calc"><h3>What Would Your Organization Pay?</h3><p class="mm-p">The fee is $0.75 per loan registered on the MERS® System, based on the prior year’s registrations.</p>' +
+    '<section class="mm-card mm-calc"><h3>What Would Your Organization Pay?</h3><p class="mm-p">The fee is ' + feeTxt() + ' per loan registered on the MERS® System, based on the prior year’s registrations.</p>' +
       '<label class="mm-in"><span>MERS® System registrations last year</span><input type="text" inputmode="numeric" data-iif-n value="2,000"></label>' +
       '<div class="mm-chips">' + [500, 2000, 10000, 50000].map(function (n) { return '<button type="button" class="chip" data-iif-pick="' + n + '">' + n.toLocaleString('en-US') + '</button>'; }).join('') + '</div>' +
-      '<div class="mm-due"><span data-iif-eq>2,000 × $0.75 =</span><b data-iif-due>$1,500</b><em>due this year</em></div>' +
+      '<div class="mm-due"><span data-iif-eq>2,000 × ' + feeTxt() + ' =</span><b data-iif-due>' + money(2000 * MEMFEE) + '</b><em>due this year</em></div>' +
       '<p class="mm-ok" data-iif-ok></p></section>' +
     '<section class="mm-stat"><div><b data-count="3000" data-comma="1">3,000</b><i>+</i></div><p>lenders, from small firms to the largest institutions in the country, have invested in MISMO’s work since the Fund launched in February 2021.</p></section>' +
     '<section><h3 class="mm-h">Why Your Investment as a Lender Matters</h3><p class="mm-p">The mortgage industry is rapidly evolving. Staying ahead takes a shared foundation.</p><div class="mm-why">' +
@@ -9204,7 +9232,7 @@ function iifSheet() {
       '<p class="mm-p">MISMO’s work addresses these challenges directly, but it requires sustained, industry-wide support.</p></section>' +
     '<section><h3 class="mm-h">Hear From MISMO’s President</h3><p class="mm-p">Brian Vieaux on the Innovation Investment Fund, a two-minute watch.</p>' + player(MEM.iifVideo, 'The Innovation Investment Fund') + '</section>' +
     '<section><h3 class="mm-h">How the Fund Works</h3><ol class="mm-how">' + MEM.how.map(function (x, i) { return '<li style="--i:' + i + '"><span class="mm-dot">' + (i + 1) + '</span><div><b>' + x[0] + '</b><p>' + x[1] + '</p></div></li>'; }).join('') + '</ol>' +
-      '<p class="mm-ex">' + icon('i-info') + '<span>Example: 2,000 MERS® System registrations last year × $0.75 = $1,500 due this year.</span></p></section>' +
+      '<p class="mm-ex">' + icon('i-info') + '<span>Example: 2,000 MERS® System registrations last year × ' + feeTxt() + ' = ' + money(2000 * MEMFEE) + ' due this year.</span></p></section>' +
     '<section><h3 class="mm-h">What Membership Unlocks</h3><p class="mm-p">By paying your Innovation Investment Fund invoice, your organization receives MISMO membership, unlocking benefits that support operational efficiency, risk management, staff development and industry influence.</p><div class="mm-acc">' +
       MEM.unlocks.map(function (u, i) { return '<details' + (i ? '' : ' open') + '><summary><span>' + u[0] + '</span>' + icon('i-plus') + '</summary><ul>' + u[1].map(function (b) { return '<li>' + icon('i-check') + '<span>' + b + '</span></li>'; }).join('') + '</ul></details>'; }).join('') + '</div></section>' +
     '<section><h3 class="mm-h">What Lenders Should Do Next</h3>' + memSteps(MEM.next) + '</section>' +
@@ -9214,11 +9242,11 @@ function iifSheet() {
       '<a class="mm-go" href="' + MEM.pay + '" target="_blank" rel="noopener">Pay the Fund' + icon('i-chev') + '</a><button type="button" class="mm-alt" data-mem-ind>Not a lender? See Membership for Industry</button></section></div>';
   var el = openSheet('Membership for Lenders', h, { plain: true });
   countUpComma(el);
-  var inp = el.querySelector('[data-iif-n]'), due = el.querySelector('[data-iif-due]'), eq = el.querySelector('[data-iif-eq]'), ok = el.querySelector('[data-iif-ok]'), shown = 1500;
+  var inp = el.querySelector('[data-iif-n]'), due = el.querySelector('[data-iif-due]'), eq = el.querySelector('[data-iif-eq]'), ok = el.querySelector('[data-iif-ok]'), shown = 2000 * MEMFEE;
   function calc(animate) {
-    var n = Math.max(0, parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10) || 0), d = n * .75, yes = d >= 1000;
-    eq.textContent = n.toLocaleString('en-US') + ' × $0.75 =';
-    ok.innerHTML = icon(yes ? 'i-check' : 'i-info') + '<span>Paying $1,000 or more unlocks MISMO membership.</span>';
+    var n = Math.max(0, parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10) || 0), d = n * MEMFEE, yes = d >= MEMMIN;
+    eq.textContent = n.toLocaleString('en-US') + ' × ' + feeTxt() + ' =';
+    ok.innerHTML = icon(yes ? 'i-check' : 'i-info') + '<span>Paying ' + money(MEMMIN) + ' or more unlocks MISMO membership.</span>';
     ok.classList.toggle('yes', yes);
     el.querySelectorAll('[data-iif-pick]').forEach(function (c) { c.setAttribute('aria-pressed', String(+c.getAttribute('data-iif-pick') === n)); });
     var from = shown, t0 = null; shown = d;

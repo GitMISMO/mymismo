@@ -1,0 +1,107 @@
+{
+ "updated": "2026-12-17T18:17:02Z",
+ "source": "https://www.mismo.org/membership",
+ "iifSource": "https://www.mismo.org/membership/iif",
+ "levels": [
+  {
+   "name": "Corporate",
+   "tier": "Standard",
+   "price": 5000,
+   "top": ""
+  },
+  {
+   "name": "Associate Champion",
+   "tier": "Champion",
+   "price": 10000,
+   "top": ""
+  },
+  {
+   "name": "Executive Champion",
+   "tier": "Champion",
+   "price": 20000,
+   "top": ""
+  },
+  {
+   "name": "Chair Champion",
+   "tier": "Champion",
+   "price": 55000,
+   "top": "Most Benefits"
+  }
+ ],
+ "rows": [
+  {
+   "t": "Core member benefits",
+   "note": "",
+   "v": [
+    "check",
+    "check",
+    "check",
+    "check"
+   ]
+  },
+  {
+   "t": "MISMO Summit registrations",
+   "note": "Complimentary per Summit, discounted for Corporate",
+   "v": [
+    "Discounted",
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "t": "Complimentary Boot Camp registrations",
+   "note": "Per year",
+   "v": [
+    1,
+    3,
+    5,
+    10
+   ]
+  },
+  {
+   "t": "Complimentary CMSP and AMSP certifications and renewals",
+   "note": "",
+   "v": [
+    "none",
+    3,
+    5,
+    10
+   ]
+  },
+  {
+   "t": "Corporate membership for wholly owned subsidiaries",
+   "note": "",
+   "v": [
+    "none",
+    "none",
+    1,
+    "Up to 3"
+   ]
+  },
+  {
+   "t": "Guest spot on MISMO Mic’d Up with MISMO President Brian Vieaux",
+   "note": "",
+   "v": [
+    "none",
+    "none",
+    "check",
+    "check"
+   ]
+  }
+ ],
+ "core": [
+  "Build a stronger AI governance program with access to FRAME, the industry’s Framework for Responsible Artificial Intelligence in the Mortgage Ecosystem.",
+  "Connect with mortgage industry experts and peers through MISMO Connect, MISMO’s member-only collaboration portal.",
+  "Stay ahead of industry change with exclusive access to works in progress before they are approved and released publicly.",
+  "Strengthen your team’s MISMO knowledge with complimentary registration(s) for MISMO Boot Camp (the path to MISMO’s Associate MISMO Standards Professional certification).",
+  "Save on high-value industry education and networking with discounted or complimentary MISMO Summit registrations.",
+  "Elevate your organization’s voice and visibility by serving as a MISMO workgroup leader or official representative.",
+  "Help shape the standards that affect your business by voting in more than 30 MISMO workgroups.",
+  "Put MISMO resources to work within your organization by downloading member-only products, including the MISMO API Toolkit."
+ ],
+ "iif": {
+  "unlocks": 1000,
+  "perLoan": 0.75
+ }
+}

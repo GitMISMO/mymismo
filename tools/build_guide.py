@@ -33,6 +33,8 @@ EDU_URL = 'https://www.mismo.org/events-education/educational-offerings'
 ABOUT_URL = 'https://www.mismo.org/about-mismo'
 LEADERSHIP_URL = 'https://www.mismo.org/mismo-leadership'
 SCHEDULE_URL = 'https://www.mismo.org/get-involved/meeting-schedule'
+MEMBERSHIP_URL = 'https://www.mismo.org/membership'
+IIF_URL = 'https://www.mismo.org/membership/iif'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
@@ -435,6 +437,65 @@ def build_wg_sponsors(html):
     return {'source': SCHEDULE_URL, 'groups': out}
 
 
+def build_membership(mem_html, iif_html):
+    """Jonna, Dec 17, 2026 ("yes" to making MyMISMO's membership details update by themselves): the Compare Levels table on
+    mismo.org/membership (each level's name, Standard or Champion, price, and every row's four values), the eight core
+    benefits, the amount that unlocks membership through the Innovation Investment Fund, and the per-loan fee from
+    mismo.org/membership/iif. MyMISMO's Membership pages show these; until this file exists they show the copy typed in on
+    Nov 28, 2026."""
+    t = Tree()
+    t.feed(mem_html)
+    root = t.root
+    out = {'source': MEMBERSHIP_URL, 'iifSource': IIF_URL, 'levels': [], 'rows': [], 'core': [], 'iif': {}}
+    lv = root.find(lambda x: 'mb-lv' in x.classes())
+    if lv is not None:
+        for row in lv.find_all(lambda x: 'mb-row' in x.classes()):
+            cells = [c for c in row.elems() if 'mb-cell' in c.classes()]
+            if 'mb-head' in row.classes():
+                for c in cells:
+                    get = lambda k: (c.find(lambda x: k in x.classes()) or Node('x', [], None)).text()
+                    price = re.sub(r'[^0-9]', '', get('mb-price'))
+                    out['levels'].append({'name': get('mb-lname'), 'tier': get('mb-tag'), 'price': int(price) if price else 0, 'top': get('mb-best')})
+                continue
+            lab = row.find(lambda x: 'mb-lab' in x.classes())
+            spans = [k for k in lab.elems() if k.tag == 'span'] if lab is not None else []
+            label = spans[0].text() if spans else (lab.text() if lab is not None else '')
+            note = spans[1].text() if len(spans) > 1 and not spans[1].find(lambda x: x.tag == 'a') else ''
+            vals = []
+            for c in cells:
+                if c.find(lambda x: 'mb-yes' in x.classes()) is not None:
+                    vals.append('check')
+                elif c.find(lambda x: 'mb-no' in x.classes()) is not None:
+                    vals.append('none')
+                else:
+                    nn = c.find(lambda x: 'mb-nn' in x.classes())
+                    u = c.find(lambda x: 'mb-u' in x.classes())
+                    v = nn.text() if nn is not None else c.text()
+                    vals.append(int(v) if re.fullmatch(r'\d+', v) else v)
+                    if u is not None and not note:
+                        note = u.text()[:1].upper() + u.text()[1:]
+            if label and vals:
+                out['rows'].append({'t': label, 'note': note, 'v': vals})
+    for ul in root.find_all(lambda x: x.tag == 'ul'):
+        par = ul.parent
+        if par is not None and 'Core Benefits Included' in par.text():
+            out['core'] = [re.sub(r'^\s*\u2713\s*', '', li.text()).strip() for li in ul.elems() if li.tag == 'li']
+            break
+    m = re.search(r'Paying \$([\d,]+) or more unlocks', re.sub(r'\s+', ' ', mem_html))
+    if m:
+        out['iif']['unlocks'] = int(m.group(1).replace(',', ''))
+    m = re.search(r'The fee is \$(\d+(?:\.\d{1,2})?) per loan', re.sub(r'<[^>]+>', ' ', iif_html)) or re.search(r'\$(\d+(?:\.\d{1,2})?) per loan', re.sub(r'<[^>]+>', ' ', iif_html))
+    if m:
+        out['iif']['perLoan'] = float(m.group(1))
+    return out
+
+
+def good_membership(m):
+    lv, rows = m.get('levels') or [], m.get('rows') or []
+    return (len(lv) >= 2 and all(l['name'] and l['price'] > 0 for l in lv) and len(rows) >= 3 and all(len(r['v']) == len(lv) for r in rows)
+            and len(m.get('core') or []) >= 5 and 0.05 <= (m.get('iif') or {}).get('perLoan', 0) <= 10 and (m.get('iif') or {}).get('unlocks', 0) > 0)
+
+
 def good_event(e):
     return bool(e.get('title') and e.get('subtitle') and e.get('dates') and e.get('paragraphs'))
 
@@ -462,7 +523,7 @@ def write(out, g, what):
 
 def main(argv):
     opts = dict(zip(argv[::2], argv[1::2]))
-    only_files = '--html' in opts or '--summit-html' in opts or '--agenda-html' in opts or '--groups-html' in opts or '--edu-html' in opts or '--about-html' in opts or '--schedule-html' in opts
+    only_files = '--html' in opts or '--summit-html' in opts or '--agenda-html' in opts or '--groups-html' in opts or '--edu-html' in opts or '--about-html' in opts or '--schedule-html' in opts or '--membership-html' in opts
     failed = 0
     if '--html' in opts or not only_files:
         html = open(opts['--html'], encoding='utf-8').read() if '--html' in opts else fetch(URL)
@@ -529,6 +590,16 @@ def main(argv):
             write(opts.get('--faces-out', 'data/faces.json'), fc, 'Website headshots (MISMO team and Board)')
         else:
             print('About MISMO or MISMO Leadership did not have the team and Board headshots (%d staff, %d board); nothing written.' % (staff, board), file=sys.stderr)
+            failed = 1
+    if '--membership-html' in opts or not only_files:
+        mh = open(opts['--membership-html'], encoding='utf-8').read() if '--membership-html' in opts else fetch(MEMBERSHIP_URL)
+        ih = open(opts['--iif-html'], encoding='utf-8').read() if '--iif-html' in opts else fetch(IIF_URL)
+        mb = build_membership(mh, ih)
+        if good_membership(mb):
+            write(opts.get('--membership-out', 'data/membership.json'), mb, 'Membership levels and the IIF fee')
+        else:
+            print('The Membership or IIF page did not have the levels, prices, rows, core benefits and fee; nothing written.', file=sys.stderr)
+            print(json.dumps(mb, indent=1)[:2000], file=sys.stderr)
             failed = 1
     return failed
 
