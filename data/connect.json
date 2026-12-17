@@ -1,6 +1,6 @@
 {
- "note": "Each workgroup's MISMO Connect community (members-only, on www.mismo.org). Read from All Communities with Jonna signed in, Nov 28, 2026. Keyed by the name in data/workgroups.json.",
- "updated": "2026-11-28",
+ "note": "Each workgroup's MISMO Connect community (members-only, on www.mismo.org). Read from All Communities signed in as the systems account, 2026-12-17. Keyed by the name in data/workgroups.json; a group not found on a run keeps its last link.",
+ "updated": "2026-12-17",
  "groups": {
   "API Community of Practice": "https://www.mismo.org/communities/community-home?CommunityKey=81c60684-9a4d-4437-82f5-59973a0d639f",
   "Architecture Workgroup": "https://www.mismo.org/communities/architecture-workgroup-awg",
@@ -17,7 +17,7 @@
   "eNote Master Control Agreement Development Workgroup": "https://www.mismo.org/communities/enote-master-controller-agreement-development-workgroup-dwg",
   "Housing Counseling Development Workgroup": "https://www.mismo.org/communities/community-home?CommunityKey=d1412d6e-f3ab-44c0-87a3-5f1fe5836bdc",
   "Housing Emerging Risks and Opportunities (HERO) Community of Practice": "https://www.mismo.org/communities/community-home?CommunityKey=1608b60b-f914-4962-8cd5-0ff34d44a3e5",
-  "Information Management": "https://www.mismo.org/communities/community-home?CommunityKey=a751c786-2d8e-405e-ade4-4e2dc17a1c98",
+  "Information Management": "https://www.mismo.org/communities/information-management-im",
   "Loan Application Data Exchange DWG": "https://www.mismo.org/communities/community-home?CommunityKey=1b98abc6-be65-4b3d-a63a-9999e101c168",
   "MI Claim Submission Development Workgroup": "https://www.mismo.org/communities/community-home?CommunityKey=a9033379-fe9b-412d-bbf3-018d4404d378",
   "Mortgage Compliance Dataset DWG": "https://www.mismo.org/communities/community-home?CommunityKey=d9973ace-e354-4715-b55e-71631dc29904",
