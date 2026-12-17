@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- 2026-12-17a: MISMO Matters on My Dashboard now reads resources.mismo.org/media/matters/editions.json, the list MISMO Media keeps up to date and the website reads (CN-615); the old marketing-hq copy, frozen at November, is only a fallback.
+
 - 2026-12-16a: Attendee list: someone registered with their own firm who signs in with a MISMO email (a facilitator such as Kathryn Williams) shows their firm and title as registered, not their registration title paired with MISMO; anything they set in their own profile still wins.
 
 - 2026-12-15b: Attendee sign-in during a rush: the code request is remembered (closing and coming back goes straight to the code box), the screen says codes can take a few minutes when lots of people sign in at once and that MyMISMO can be used meanwhile, and Send a New Code (which replaces the first code) appears only after five minutes.

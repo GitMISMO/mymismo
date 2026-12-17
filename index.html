@@ -6787,7 +6787,11 @@ function loadExtras() {
   getJSON('/podcast/micdup.json').then(function (m) { MU = m; mergeNews(); again(['dash']); }).catch(function () {});
   /* CN-072: the phone prospectus offers only the programs the Sponsorship Portal has on; with none on, no Sponsor a Summit */
   fetch('/sponsors/prospectus-app.json', { cache: 'no-store' }).then(function (r) { if (r.status === 404) return null; return r.ok ? r.json() : null; }).then(function (j) { if (j && j.pages) { PROSP = j; again(['dash', 'explore']); } }).catch(function () {});
-  getJSON('/marketing-hq/matters/editions.json').then(function (m) { MM = m; again(['dash']); }).catch(function () {});
+  /* CN-615 (Dec 17, 2026): MISMO Matters editions live at /media/matters/editions.json, the copy MISMO Media keeps up to
+     date and the website reads; the old /marketing-hq/ copy stopped at November. That copy is only the fallback. */
+  getJSON('/media/matters/editions.json').then(function (m) { if (!m || !Array.isArray(m.editions) || !m.editions.length) throw 0; return m; })
+    .catch(function () { return getJSON('/marketing-hq/matters/editions.json'); })
+    .then(function (m) { MM = m; again(['dash']); }).catch(function () {});
   /* Join a Workgroup: Meeting Trackers' published schedule, leaders, agendas and calendars, and the website's workgroup sponsors */
   getJSON('/meeting-trackers/schedule.json').then(function (d) { WGS.sched = d; again(['dash']); }).catch(function () {});
   getJSON('/meeting-trackers/leadership.json').then(function (d) { WGS.lead = d; }).catch(function () {});
