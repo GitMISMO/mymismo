@@ -3,7 +3,8 @@
 // matches each workgroup in data/workgroups.json to its community, into data/connect.json. Read only: it opens the list
 // and its page buttons, nothing else. A group it can't find this time keeps its last link; if too few match, or the
 // sign-in isn't shared with this repository, nothing is written.
-//   HL_SYSTEMS_USERNAME, HL_SYSTEMS_PASSWORD   GitMISMO organization secrets (saved by Jonna)
+//   Run by GitMISMO/mismo-connections .github/workflows/mymismo-connect-links.yml, where the systems sign-in
+//   (HL_SYSTEMS_USERNAME, HL_SYSTEMS_PASSWORD) lives with the other Higher Logic jobs; it saves data/connect.json here.
 //   node tools/build_connect.mjs                   sign in and update data/connect.json
 //   node tools/build_connect.mjs --list f.json     match a saved list [[name, href], ...] instead (the checks use this)
 import fs from 'node:fs';
