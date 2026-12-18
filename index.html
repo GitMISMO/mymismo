@@ -4320,6 +4320,10 @@ function slots(list, opts) {
 /* ---------- Home ---------- */
 function renderHome() {
   var s = S.summit, n = nowAt(), ds = days();
+  /* Dec 18, 2026 (page errors on Dec 17 and 18: "null is not an object (evaluating 's.name')"): the home page could be
+     drawn again before the summit schedule had loaded, for example when the phone wakes the app on a slow connection.
+     Until it has loaded, the page says so instead of failing. */
+  if (!s) return '<div class="note">Loading the summit…</div>';
   var until = daysBetween(n.date, S.first), during = n.date >= S.first && n.date <= S.last;
   var nonMeal = S.sessions.filter(function (x) { return !MEALS.test(x.type) && !MEALS.test(x.title); });
   var flip;
