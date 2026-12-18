@@ -1,25 +1,20 @@
 {
- "updated": "2026-11-26T16:23:43Z",
+ "updated": "2026-12-18T18:02:39Z",
  "source": "https://www.mismo.org/events-education/educational-offerings#ai-series",
  "series": "AI Webinar Series",
  "host": "MBA Education and MISMO",
  "start": "2:00 PM",
  "end": "3:00 PM",
- "note": "MISMO members attend at no cost — member pricing applies once you sign in on MBA.org.",
+ "note": "MISMO members attend at no cost when they sign in on MBA.org.",
  "sessions": [
   {
-   "date": "2026-12-07",
-   "title": "Automated Underwriting 2.0 – Income Analysis",
-   "url": "https://www.mba.org/conferences-and-education/event/2026/12/07/default-calendar/ai-in-residential-lending-automated-underwriting-2-0-income-analysis-82682"
-  },
-  {
    "date": "2027-01-11",
-   "title": "Automated Underwriting 2.0 – Income Analysis (Part II)",
+   "title": "Automated Underwriting 2.0: Income Analysis (Part II)",
    "url": "https://www.mba.org/conferences-and-education/event/2027/01/11/default-calendar/ai-in-residential-lending-automated-underwriting-2-0-income-analysis-part-ii-83319"
   },
   {
    "date": "2027-01-19",
-   "title": "The Compliance Shield – AI for Fair Lending",
+   "title": "The Compliance Shield: AI for Fair Lending",
    "url": "https://www.mba.org/conferences-and-education/event/2027/01/19/default-calendar/ai-in-residential-lending-the-compliance-shield-ai-for-fair-lending-82724"
   },
   {
@@ -29,7 +24,7 @@
   },
   {
    "date": "2027-02-01",
-   "title": "Predictive Retention – Knowing Who Will Refi First",
+   "title": "Predictive Retention: Knowing Who Will Refi First",
    "url": "https://www.mba.org/conferences-and-education/event/2027/02/01/default-calendar/ai-in-residential-lending-predictive-retention-knowing-who-will-refi-first-82725"
   },
   {
@@ -44,7 +39,7 @@
   },
   {
    "date": "2027-03-01",
-   "title": "The Empathic Chatbot – 24/7 Borrower Support",
+   "title": "The Empathic Chatbot: 24/7 Borrower Support",
    "url": "https://www.mba.org/conferences-and-education/event/2027/03/01/default-calendar/ai-in-residential-lending-the-empathic-chatbot-24-7-borrower-support-82729"
   },
   {
@@ -74,7 +69,7 @@
   },
   {
    "date": "2027-06-14",
-   "title": "Your Data Is Broken – The Prerequisite to AI",
+   "title": "Your Data Is Broken: The Prerequisite to AI",
    "url": "https://www.mba.org/conferences-and-education/event/2027/06/14/default-calendar/ai-in-residential-lending-your-data-is-broken-the-prerequisite-to-ai-82731"
   },
   {
@@ -89,7 +84,7 @@
   },
   {
    "date": "2027-09-13",
-   "title": "Your Future Roadmap – Agentic AI Workflows",
+   "title": "Your Future Roadmap: Agentic AI Workflows",
    "url": "https://www.mba.org/conferences-and-education/event/2027/09/13/default-calendar/ai-in-residential-lending-your-future-roadmap-agentic-ai-workflows-82706"
   }
  ]
