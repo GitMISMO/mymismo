@@ -1,5 +1,7 @@
 # MyMISMO Changelog
 
+- 2026-12-18b: Ready for slow summit wifi: the app opens from the copy on the phone after 4 seconds when the network is slow, and at once when the server answers with an error, then picks up the fresh copy in the background (tested: normal 0.4 s, slow 4.4 s, server errors 4.4 s). A failed check for a newer version is no longer reported as an error; it is tried again next time. Settings shows the real version (2026.12.18).
+
 - 2026-12-18a: Summit Home no longer fails if it is drawn again before the summit schedule has loaded (a slow connection when the phone wakes the app); it says Loading the summit… until it has. Seen twice on people's phones (Dec 17 and 18).
 
 - 2026-12-17c: Membership levels, prices, benefits and the IIF fee are read from mismo.org twice a day (Hotel and Travel Guide job, morning and afternoon) instead of every 5 minutes, since they rarely change.

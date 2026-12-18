@@ -3585,7 +3585,7 @@ function relayFetch(url, opts) {
   });
 }
 var STORE = 'tools:mymismo:';
-var APP_VERSION = '2026.11.25';
+var APP_VERSION = '2026.12.18';   /* bump with sw.js VERSION, so Settings and page error reports show the version in use */
 /* Page errors from people's screens (CN-489): one report per kind per page load to the save relay's /mymismo/errors.
    No personal data (emails and long numbers blanked here too); ignored while the relay answers NOT_FOUND (route not live yet). */
 (function () {
@@ -11262,7 +11262,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadSW) reloadWhenFree(); hadSW = true; });
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+    /* Dec 18, 2026: a failed check for a newer version (a dropped connection) was left unhandled and reported as a page
+       error; it is caught now and simply tried again the next time the app comes back to the screen */
+    if (document.visibilityState === 'visible') navigator.serviceWorker.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
   });
 }
 })();

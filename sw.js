@@ -2,7 +2,7 @@
    The app's own files are kept on the phone so it opens without a connection.
    The agenda and sponsor feeds are fetched fresh whenever there is a connection,
    and the last copy is used when there isn't. Pictures (headshots, logos) are kept once seen. */
-var VERSION = 'mymismo-2026-12-18a';
+var VERSION = 'mymismo-2026-12-18b';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png?v=3', 'icons/favicon.svg?v=1', 'icons/favicon-48.png?v=1', 'icons/nt-summit.png', 'icons/nt-matters.png', 'icons/nt-micdup.png', 'icons/nt-update.png', 'icons/nt-workgroup.png', '/assets/back.js'];
 
 self.addEventListener('install', function (e) {
@@ -31,8 +31,24 @@ self.addEventListener('fetch', function (e) {
      always goes to the network: never a kept copy */
   if (url.origin !== location.origin && ['image', 'font', 'style'].indexOf(req.destination) < 0) return;
   if (feed || page) {
-    /* network first, last copy when offline */
-    e.respondWith(fresh(req).catch(function () { return caches.match(req, { ignoreSearch: page }).then(function (r) { return r || caches.match('index.html'); }); }));
+    /* network first, last copy when offline. Dec 18, 2026 (getting ready for the Winter Summit): on slow venue or hotel
+       wifi the network can answer very late without failing, so after 4 seconds the kept copy is shown, and the fresh
+       one still arrives and is kept for next time. With no kept copy yet, it waits for the network as before. */
+    var kept = function () { return caches.match(req, { ignoreSearch: page }).then(function (r) { return r || (page ? caches.match('index.html') : null); }); };
+    var net = fresh(req);
+    e.respondWith(new Promise(function (resolve, reject) {
+      var done = false;
+      var t = setTimeout(function () { kept().then(function (r) { if (r && !done) { done = true; resolve(r); } }); }, 4000);
+      net.then(function (res) {
+        if (done) return;
+        /* the server answered with an error (GitHub Pages gave 502 and 503 several times on Dec 18): use the kept copy */
+        if (res && !res.ok && res.type !== 'opaque') { clearTimeout(t); kept().then(function (r) { if (!done) { done = true; resolve(r || res); } }); return; }
+        done = true; clearTimeout(t); resolve(res);
+      }, function () {
+        clearTimeout(t); kept().then(function (r) { if (!done) { done = true; r ? resolve(r) : reject(new Error('offline')); } });
+      });
+    }));
+    e.waitUntil(net.catch(function () {}));
     return;
   }
   /* everything else: the kept copy, refreshed in the background */
