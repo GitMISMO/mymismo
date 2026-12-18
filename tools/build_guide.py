@@ -362,14 +362,14 @@ def build_ai_series(html):
     if sec is None:
         return out
     txt = sec.text()
-    m = re.search(r'runs\s+(\d{1,2}:\d{2})\s*[\u2013-]\s*(\d{1,2}:\d{2})\s*([AP]M)', txt)
+    m = re.search(r'runs\s+(\d{1,2}:\d{2})\s*(?:[\u2013-]|to)\s*(\d{1,2}:\d{2})\s*([AP]M)', txt)
     if m:
         out['start'], out['end'] = m.group(1) + ' ' + m.group(3), m.group(2) + ' ' + m.group(3)
     n = re.search(r'(MISMO members attend.*?(?:MBA\.org\.|\.\s))', txt)
     out['note'] = n.group(1).strip() if n else ''
     months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
     for a in sec.find_all(lambda x: x.tag == 'a' and 'mba.org' in (x.attrs.get('href') or '')):
-        mm = re.match(MONTH + r' (\d{1,2}), (\d{4})\s*[\u2014\u2013-]+\s*(.+)$', a.text())
+        mm = re.match(MONTH + r' (\d{1,2}), (\d{4})\s*(?:[\u2014\u2013\u00b7|-]+)\s*(.+)$', a.text())
         if not mm:
             continue
         out['sessions'].append({'date': '%s-%02d-%02d' % (mm.group(3), months.index(mm.group(1)) + 1, int(mm.group(2))), 'title': mm.group(4).strip(),
