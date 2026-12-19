@@ -359,6 +359,28 @@ def build_ai_series(html):
     t.feed(html)
     sec = t.root.find(lambda x: x.attrs.get('id') == 'ai-series')
     out = {'source': EDU_URL + '#ai-series', 'series': 'AI Webinar Series', 'host': 'MBA Education and MISMO', 'start': '', 'end': '', 'note': '', 'sessions': []}
+    # Dec 18, 2026: the website now puts each session in <li data-ed="ai" data-date data-time data-title><a href=MBA page>, and
+    # #ai-series is only the intro paragraph; read those first, and fall back to the older single #ai-series card below
+    lis = t.root.find_all(lambda x: x.tag == 'li' and x.attrs.get('data-ed') == 'ai')
+    if lis:
+        for li in lis:
+            a = li.find(lambda x: x.tag == 'a' and 'mba.org' in (x.attrs.get('href') or ''))
+            d = (li.attrs.get('data-date') or '').strip()
+            # the link's own words first (data-title leaves out "&"), data-title if the link has no "date - title" form
+            lm = re.match(MONTH + r' (\d{1,2}), (\d{4})\s*(?:[\u2014\u2013\u00b7|-]+)\s*(.+)$', a.text()) if a is not None else None
+            ti = lm.group(4).strip() if lm else (li.attrs.get('data-title') or '').strip()
+            if a is None or not re.match(r'\d{4}-\d{2}-\d{2}$', d) or not ti:
+                continue
+            out['sessions'].append({'date': d, 'title': ti, 'url': (a.attrs.get('href') or '').split('?')[0]})
+            if not out['start']:
+                tm = re.match(r'\s*(\d{1,2}:\d{2})\s*(?:[\u2013-]|to)\s*(\d{1,2}:\d{2})\s*([AP]M)', li.attrs.get('data-time') or '')
+                if tm:
+                    out['start'], out['end'] = tm.group(1) + ' ' + tm.group(3), tm.group(2) + ' ' + tm.group(3)
+        if sec is not None:
+            n = re.search(r'(MISMO members attend.*?(?:MBA\.org\.|\.\s|\.$))', sec.text())
+            out['note'] = n.group(1).strip() if n else ''
+        if out['sessions']:
+            return out
     if sec is None:
         return out
     txt = sec.text()
