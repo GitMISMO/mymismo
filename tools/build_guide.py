@@ -21,7 +21,7 @@ group's "Learn More About This Group" video, which the app plays in place.
 
 Usage: python3 tools/build_guide.py [--html saved.html] [--out data/guide.json] [--summit-html saved.html] [--event-out data/event.json] [--agenda-html saved.html] [--tags-out data/agenda-tags.json]
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import http.client, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 
@@ -524,7 +524,15 @@ def good_event(e):
 
 def fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (MyMISMO guide; +https://resources.mismo.org/mymismo/)', 'Accept': 'text/html'})
-    return urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+    # the website now and then answers with a server error or drops the connection for a moment: try again before failing
+    for wait in (5, 20, None):
+        try:
+            return urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+        except (OSError, http.client.HTTPException) as e:
+            if wait is None or (isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429):
+                raise
+            print('%s: %s; trying again in %d seconds.' % (url, e, wait), file=sys.stderr)
+            time.sleep(wait)
 
 
 def write(out, g, what):
