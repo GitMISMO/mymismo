@@ -1,5 +1,5 @@
 {
- "note": "Rows the website agenda showed that Summit HQ's agenda feed didn't carry yet. Since Dec 17, 2026 the feed carries every lunch, break and lounge, so none are kept here (Jonna: \"yes\"). The membership block is no longer read for the Membership pages: those come from data/membership.json, which Website Watch copies from mismo.org every 5 minutes.",
+ "note": "Rows the website agenda showed that Summit HQ's agenda feed didn't carry yet. Since Dec 17, 2026 the feed carries every lunch, break and lounge, so none are kept here (Jonna: \"yes\"). The membership block is no longer read for the Membership pages: those come from data/membership.json, which the Hotel and Travel Guide job copies from mismo.org twice a day.",
  "summits": {},
  "membership": {
   "source": "https://www.mismo.org/membership (checked Nov 27, 2026)",
