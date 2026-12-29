@@ -4760,12 +4760,14 @@ function loadPreviewAttendees() {
            registration is jcritchley@mba.org), so either address finds your registration number */
         if (meE && regs.length && !PV.myReg && sameStaff(p.e, meE)) { PV.myReg = String(regs[0]); PV.myE = String(p.e || '').trim(); }   /* Dec 7, 2026: and the email they registered with, so attendee sign-in uses it */
       });
-      PV.people = (s && s.people || []).map(function (p, i) { var rg = Array.isArray(p.reg) ? p.reg : p.reg ? [p.reg] : []; return { id: 'pv' + i, name: ((p.first || '') + ' ' + (p.last || '')).trim(), title: p.title || '', company: p.company || '', reg: rg[0] ? String(rg[0]) : '', photo: 0, joined: false, preview: true }; })
+      PV.people = (s && s.people || []).map(function (p, i) { var rg = Array.isArray(p.reg) ? p.reg : p.reg ? [p.reg] : []; return { id: 'pv' + i, name: ((p.first || '') + ' ' + (p.last || '')).trim(), title: p.title || '', company: p.company || '', reg: rg[0] ? String(rg[0]) : '', format: ATT_FMT[p.fmt] ? p.fmt : '', photo: 0, joined: false, preview: true }; })
         .filter(function (p) { return p.name; });
       /* MISMO staff are in Summit HQ's list twice: their registration (with their title) and the staff roster (just
          "MISMO"). Keep the registration; someone only on the roster stays. */
       var plain = function (p) { return /^mismo$/i.test(p.company.trim()) && !p.title.trim(); }, byName = {};
       PV.people.forEach(function (p) { var k = p.name.toLowerCase(); (byName[k] = byName[k] || []).push(p); });
+      var fj = function (x, y) { return !x ? (y || '') : !y || x === y ? x : 'both'; };   /* in person + virtual = both */
+      PV.people.forEach(function (p) { var g = byName[p.name.toLowerCase()], o = g.filter(function (q) { return !plain(q); })[0]; if (plain(p) && o) o.format = fj(o.format, p.format); });
       PV.people = PV.people.filter(function (p) { var g = byName[p.name.toLowerCase()]; return !(plain(p) && g.some(function (o) { return !plain(o); })); });
       /* Jonna, Nov 26, 2026: someone registered twice (Rhoshunda Kelly: "Commissioner" and "Commisioner", "&" and "and")
          shows once. Same name and the same company, give or take punctuation; the one that matches their speaker
@@ -4776,6 +4778,7 @@ function loadPreviewAttendees() {
       PV.people.forEach(function (p) {
         var k = p.name.toLowerCase() + '|' + co(p.company), have = keep[k], sp = spk[p.name.toLowerCase()];
         if (!have) { keep[k] = p; return; }
+        var f = fj(have.format, p.format); have.format = f; p.format = f;
         if (sp && (sp.title || '') === p.title && (have.title || '') !== (sp.title || '')) keep[k] = p;
       });
       PV.people = onePerPerson(Object.keys(keep).map(function (k) { return keep[k]; })).sort(function (a, b) { return a.name.localeCompare(b.name); });
@@ -4801,7 +4804,7 @@ function renderPreviewAttendees() {
 }
 function previewSheet(id) {
   var p = PV.people.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-  var h = '<div class="cover person-cover">' + avatarHtml(p, 'big') + '<div><span class="k">Attendee</span><h2>' + esc(p.name) + '</h2><div class="w"><div>' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></div></div></div><div class="sheet-pad">' +
+  var h = '<div class="cover person-cover">' + avatarHtml(p, 'big') + '<div><span class="k">' + (ATT_FMT[p.format] || 'Attendee') + '</span><h2>' + esc(p.name) + '</h2><div class="w"><div>' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></div></div></div><div class="sheet-pad">' +
     (A.ready ? '<p class="att-note" style="margin-top:0">To message ' + esc(p.name.split(' ')[0]) + ' or see their headshot and bio, sign in as an attendee with the email you registered with.</p>' +
     '<div class="d-actions" style="margin-top:14px"><button type="button" class="btn primary" data-signin>' + icon('i-chat') + 'Sign In to Message</button></div></div>' : '<p class="att-note" style="margin-top:0">This is the card everyone registered gets.</p></div>');
   openSheet(p.name, h, { color: '#14486e' });
@@ -4811,6 +4814,9 @@ function previewSheet(id) {
    the two registrations says MISMO (staff and contractors registered twice, virtual and in person, once under MISMO and
    once under their own firm). Two people with the same name at two other companies stay apart. The entry with a profile
    wins, then the one with a title and their own firm, then the first. */
+/* Amy Moses, Dec 21, 2026 ("can that please indicate where they are a virtual or in-person attendee?"): how the person
+   registered, from Summit HQ's list through the relay (format). Nothing shows when the list doesn't say. */
+var ATT_FMT = { 'in-person': 'In Person Attendee', virtual: 'Virtual Attendee', both: 'In Person and Virtual Attendee' };
 function onePerPerson(list, drop) {
   var co = function (c) { return String(c || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|inc|llc|corp|corporation|co)\b/g, ' ').replace(/\s+/g, ' ').trim(); };
   var nm = function (n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
@@ -4826,13 +4832,19 @@ function onePerPerson(list, drop) {
     if (wt && wt.toLowerCase() !== lt.toLowerCase()) return w;
     var m = {}; for (var k in w) m[k] = w[k]; m.company = l.company; m.title = lt || wt; return m;
   };
+  /* Amy Moses, Dec 21, 2026: one person on an in-person and a virtual registration is both */
+  var joinFmt = function (w, l) {
+    var x = w.format || '', y = l.format || '', f = !x ? y : !y || x === y ? x : 'both';
+    if (f === (w.format || '')) return w;
+    var m = {}; for (var k in w) m[k] = w[k]; m.format = f; return m;
+  };
   var out = [];
   list.forEach(function (p) {
     if (drop && nm(p.name) === nm(drop)) return;
     for (var i = 0; i < out.length; i++) {
       var o = out[i]; if (nm(o.name) !== nm(p.name)) continue;
       var a = co(o.company), b = co(p.company);
-      if (a === b || a === 'mismo' || b === 'mismo' || !a || !b) { out[i] = ownFirm(score(p) > score(o) ? p : o, score(p) > score(o) ? o : p); return; }
+      if (a === b || a === 'mismo' || b === 'mismo' || !a || !b) { out[i] = joinFmt(ownFirm(score(p) > score(o) ? p : o, score(p) > score(o) ? o : p), score(p) > score(o) ? o : p); return; }
     }
     out.push(p);
   });
@@ -10834,7 +10846,7 @@ function attendeeSheet(id, prev) {
     p.phone ? '<a class="ct" href="tel:' + esc(p.phone.replace(/[^+0-9]/g, '')) + '">' + icon('i-chat') + '<span>' + esc(p.phone) + '</span></a>' : '',
     p.linkedin ? '<a class="ct" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener">' + icon('i-link') + '<span>LinkedIn</span></a>' : '',
     p.website ? '<a class="ct" href="' + esc(p.website) + '" target="_blank" rel="noopener">' + icon('i-globe') + '<span>' + esc(p.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</span></a>' : ''].join('');
-  var h = '<div class="cover person-cover">' + avatarHtml(p, 'big') + '<div><span class="k">Attendee</span><h2>' + esc(p.name) + '</h2><div class="w"><div>' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></div></div></div><div class="sheet-pad">' +
+  var h = '<div class="cover person-cover">' + avatarHtml(p, 'big') + '<div><span class="k">' + (ATT_FMT[p.format] || 'Attendee') + '</span><h2>' + esc(p.name) + '</h2><div class="w"><div>' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</div></div></div></div><div class="sheet-pad">' +
     (p.about ? '<div class="d-h" style="margin-top:0">About ' + esc(String(p.name || '').split(' ')[0]) + '</div><div class="d-desc" style="margin-top:0">' + esc(p.about) + '</div>' : '') +
     (contact ? '<div class="d-h">Contact</div><div class="cts">' + contact + '</div>' : '') +
     (p.joined === false ? '<p class="att-note">' + esc(p.name.split(' ')[0]) + ' hasn\'t signed in to MyMISMO yet. A message waits for them until they do.</p>' : '') +
